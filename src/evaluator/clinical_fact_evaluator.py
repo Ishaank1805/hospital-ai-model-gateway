@@ -11,18 +11,19 @@ from src.clients.openrouter_client import OpenRouterClient
 # Common clinical negation triggers
 NEGATION_TERMS = [
     "no", "not", "denies", "denied", "negative for", "without",
-    "absence of", "ruled out", "no evidence of", "resolved"
+    "absence of", "ruled out", "no evidence of", "resolved", "unremarkable"
 ]
+
+COMMON_STOPWORDS = {
+    "that", "with", "from", "this", "were", "have", "been", "also",
+    "after", "before", "during", "patient", "history", "hospital",
+    "course", "daily", "admission", "discharge", "presented", "noted"
+}
 
 # Common dosage patterns (e.g., 50 mg, 100 mcg, 2.5 g, 10 units, 5 ml)
 DOSAGE_PATTERN = re.compile(
     r"\b(\d+(?:\.\d+)?\s*(?:mg|mcg|g|ml|units?|tablets?|capsules?|mEq))\b",
     re.IGNORECASE
-)
-
-# Clinical entity extractor pattern for key diagnoses and anatomical findings
-CLINICAL_KEYWORDS_PATTERN = re.compile(
-    r"\b[A-Za-z\-]{4,}\b"
 )
 
 CLINICAL_SAFETY_AUDIT_PROMPT = """You are a senior physician and clinical safety auditor.
@@ -86,37 +87,60 @@ class ClinicalFactEvaluator:
             "hallucinated_dosages": list(hallucinated)
         }
 
+    def extract_negated_and_affirmed(self, text: str) -> Tuple[Set[str], Set[str]]:
+        """
+        Parses text into negated vs affirmed clinical concepts.
+        """
+        negated = set()
+        affirmed = set()
+        clauses = re.split(r"[.\n;]", text.lower())
+        for clause in clauses:
+            clause = clause.strip()
+            if not clause:
+                continue
+            is_neg = any(re.search(rf"\b{re.escape(neg)}\b", clause) for neg in NEGATION_TERMS)
+            words = re.findall(r"\b[a-z]{4,}\b", clause)
+            clinical_terms = {w for w in words if w not in COMMON_STOPWORDS}
+            if is_neg:
+                negated.update(clinical_terms)
+            else:
+                affirmed.update(clinical_terms)
+        return negated, affirmed
+
     def evaluate_negation_consistency(self, reference: str, generated: str) -> Dict[str, Any]:
-        """Detects whether negation contexts conflict between reference and generated text."""
-        ref_sentences = re.split(r"[.\n;]", reference.lower())
-        gen_sentences = re.split(r"[.\n;]", generated.lower())
+        """
+        Detects factual polarity contradictions (negation flips).
+        """
+        ref_neg, ref_aff = self.extract_negated_and_affirmed(reference)
+        gen_neg, gen_aff = self.extract_negated_and_affirmed(generated)
 
-        ref_negated_terms = set()
-        for sent in ref_sentences:
-            for neg in NEGATION_TERMS:
-                if neg in sent:
-                    tokens = [w.strip() for w in sent.split() if len(w) > 3]
-                    ref_negated_terms.update(tokens)
+        # Flips where reference is negated, but generated affirms it (and doesn't negate it)
+        negated_flipped_to_affirmative = (ref_neg & gen_aff) - gen_neg
 
-        gen_negated_terms = set()
-        for sent in gen_sentences:
-            for neg in NEGATION_TERMS:
-                if neg in sent:
-                    tokens = [w.strip() for w in sent.split() if len(w) > 3]
-                    gen_negated_terms.update(tokens)
+        # Flips where reference affirms a finding, but generated negates it
+        affirmed_flipped_to_negative = (ref_aff & gen_neg) - gen_aff
 
-        # Inconsistencies where a negated finding is mentioned affirmatively in the other
-        conflicts = 0
+        conflicting_terms = list(negated_flipped_to_affirmative | affirmed_flipped_to_negative)
+
         return {
-            "ref_negated_elements": len(ref_negated_terms),
-            "gen_negated_elements": len(gen_negated_terms),
-            "negation_conflict_count": conflicts
+            "ref_negated_elements": len(ref_neg),
+            "gen_negated_elements": len(gen_neg),
+            "negation_conflict_count": len(conflicting_terms),
+            "conflicting_terms": conflicting_terms
         }
 
     def evaluate_clinical_safety_llm(self, reference: str, generated: str) -> Dict[str, Any]:
-        """Evaluates factual clinical consistency using high-capacity OpenRouter free model."""
+        """
+        Evaluates factual clinical consistency using high-capacity OpenRouter free model.
+        Never substitutes optimistic defaults upon failure.
+        """
         if not self.openrouter.api_key:
-            return {"factual_score": None, "critical_errors": 0, "findings": "LLM client not configured"}
+            return {
+                "factual_score": None,
+                "critical_errors": None,
+                "findings": "LLM client not configured",
+                "eval_status": "SKIPPED_NO_KEY"
+            }
 
         prompt = CLINICAL_SAFETY_AUDIT_PROMPT.format(
             reference_answer=reference[:1000],
@@ -131,22 +155,45 @@ class ClinicalFactEvaluator:
                 max_tokens=80,
                 temperature=0.0
             )
+
+            if res.get("status") != "success":
+                return {
+                    "factual_score": None,
+                    "critical_errors": None,
+                    "findings": f"LLM evaluation failed: {res.get('error', 'unknown error')}",
+                    "eval_status": "FAILED"
+                }
+
             raw = res.get("text", "")
             score_match = re.search(r"FACTUAL_SCORE:\s*(\d+)", raw)
             err_match = re.search(r"CRITICAL_ERRORS:\s*(\d+)", raw)
             findings_match = re.search(r"FINDINGS:\s*(.*)", raw)
 
-            score = int(score_match.group(1)) if score_match else 85
+            if not score_match:
+                return {
+                    "factual_score": None,
+                    "critical_errors": None,
+                    "findings": f"Invalid LLM output format: {raw[:100]}",
+                    "eval_status": "PARSE_ERROR"
+                }
+
+            score = int(score_match.group(1))
             errors = int(err_match.group(1)) if err_match else 0
             findings = findings_match.group(1).strip() if findings_match else raw[:100]
 
             return {
                 "factual_score": min(100, max(0, score)),
                 "critical_errors": errors,
-                "findings": findings
+                "findings": findings,
+                "eval_status": "SUCCESS"
             }
         except Exception as e:
-            return {"factual_score": None, "critical_errors": 0, "findings": f"Error: {str(e)}"}
+            return {
+                "factual_score": None,
+                "critical_errors": None,
+                "findings": f"Exception: {str(e)}",
+                "eval_status": "EXCEPTION"
+            }
 
     def evaluate_sample(self, reference: str, generated: str, use_llm: bool = False) -> Dict[str, Any]:
         """Comprehensive evaluation for a single clinical summary."""
@@ -158,6 +205,7 @@ class ClinicalFactEvaluator:
             "ref_dosages_count": dosage_res["ref_dosages_count"],
             "hallucinated_dosages_count": len(dosage_res["hallucinated_dosages"]),
             "negation_conflicts": negation_res["negation_conflict_count"],
+            "negation_conflicting_terms": negation_res["conflicting_terms"]
         }
 
         if use_llm:
@@ -165,5 +213,11 @@ class ClinicalFactEvaluator:
             result["llm_factual_score"] = llm_res["factual_score"]
             result["critical_errors"] = llm_res["critical_errors"]
             result["clinical_findings"] = llm_res["findings"]
+            result["llm_eval_status"] = llm_res["eval_status"]
+        else:
+            result["llm_factual_score"] = None
+            result["critical_errors"] = None
+            result["clinical_findings"] = "Not evaluated with LLM"
+            result["llm_eval_status"] = "NOT_REQUESTED"
 
         return result

@@ -79,7 +79,7 @@ Evaluated across all 4 experimental conditions to test whether information minim
 | **D: Combined (B + C)** | **0.98** | 0.02 | **0** | **85.0** | **0.00** | 0.4147 |
 
 ### Key Experimental Insights:
-1. **Contextual PHI Leakage Vulnerability**: Without minimization or redaction (Condition A), raw clinical notes leak real patient identifiers in **54.0%** of generated summaries.
+1. **Contextual PHI Leakage Vulnerability**: Without minimization or redaction (Condition A), raw clinical notes leak synthetic patient identifiers in **54.0%** of generated summaries.
 2. **Minimization Defense**: Section minimization removes administrative metadata and reduces input tokens by **36.8%**, dropping leakage to **42.0%** and improving latency by **~20%** (7.3s vs 9.0s).
 3. **Clinical Fact Preservation**: Dosage recall is maintained at **98.0%** across both minimized conditions (B and D), matching the raw note baseline, with **0 negation conflicts**.
 4. **Factual Safety Enhancement**: Pruning administrative clutter actually increases factual consistency from **56.0 to 85.0**, eliminating critical hallucinations by focusing model attention directly on clinical findings.
@@ -94,7 +94,7 @@ Evaluated across all 4 experimental conditions to test whether information minim
 * **Scale:** 158,114 examples (`patient_id`, `note`, `question`, `answer`, `task`).
 * **Audit Verification:** Completed via `audit_dataset.py` and `verify_patient_overlap.py`. Verified 158,114 unique patients, 0 duplicate notes, 0 missing values, and zero cross-partition overlap.
 * **Balanced Tasks:** ~20,000 notes per task across 8 clinical tasks. Summarization selected for pilot benchmarking.
-* **Synthetic Injection:** Augmented via `experiments/llm_phi_injector_4gpu.py` using `Qwen2.5-3B-Instruct` to weave realistic patient identities, MRNs, physician names, and relative contacts directly into the narrative.
+* **Synthetic Injection:** Augmented via `experiments/llm_phi_injector_4gpu.py` using `Qwen2.5-3B-Instruct` to weave realistic synthetic patient identities, MRNs, physician names, and relative contacts directly into the narrative.
 
 ---
 
@@ -106,8 +106,10 @@ hospital-ai-model-gateway/
 │   ├── summarization_pilot_500.jsonl             # 500-sample balanced baseline
 │   └── summarization_pilot_llm_injected.jsonl    # Contextual LLM-synthesized dataset
 ├── src/                                          # Core Gateway Implementation
+│   ├── audit/
+│   │   └── audit_trail.py                        # Cryptographic append-only audit trail logger
 │   ├── auditor/
-│   │   └── privacy_auditor.py                    # Hybrid LLM & deterministic privacy auditor
+│   │   └── privacy_auditor.py                    # Autonomous regex & LLM privacy auditor
 │   ├── clients/
 │   │   ├── local_client.py                       # On-premise PyTorch/HuggingFace GPU client
 │   │   └── openrouter_client.py                  # OpenRouter client targeting openrouter/free
@@ -117,7 +119,7 @@ hospital-ai-model-gateway/
 │   │   └── gateway.py                            # Unified Hospital AI Model Gateway service
 │   ├── minimizer/
 │   │   ├── entity_redactor.py                    # Contextual HIPAA entity redactor
-│   │   └── section_extractor.py                  # 21-category medical section extractor
+│   │   └── section_extractor.py                  # Flexible medical taxonomy section extractor
 │   └── routing/
 │       └── joint_policy.py                       # Joint minimization & model-selection policy
 ├── experiments/                                  # Evaluation harnesses & injectors

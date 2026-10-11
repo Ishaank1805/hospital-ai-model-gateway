@@ -16,11 +16,12 @@ sys.path.insert(0, str(Path(__file__).resolve().parent.parent))
 
 from src.evaluator.clinical_fact_evaluator import ClinicalFactEvaluator
 
-def run_evaluation(csv_file: str, data_file: str, sample_llm_evals: int = 20):
+def run_evaluation(csv_file: str, data_file: str, sample_llm_evals: int = 25):
     print("=" * 70)
     print("CLINICAL FACT PRESERVATION & SAFETY BENCHMARK")
     print(f"Results File: {csv_file}")
     print(f"Reference File: {data_file}")
+    print(f"LLM Clinical Safety Sample Count per Condition: {sample_llm_evals}")
     print("=" * 70)
 
     # Load Reference Records
@@ -52,7 +53,7 @@ def run_evaluation(csv_file: str, data_file: str, sample_llm_evals: int = 20):
             generated=gen_summary,
             use_llm=use_llm
         )
-        if use_llm:
+        if use_llm and eval_metrics.get("llm_eval_status") == "SUCCESS":
             llm_counts[cond] += 1
 
         results.append({
@@ -62,8 +63,10 @@ def run_evaluation(csv_file: str, data_file: str, sample_llm_evals: int = 20):
             "ref_dosages_count": eval_metrics["ref_dosages_count"],
             "hallucinated_dosages_count": eval_metrics["hallucinated_dosages_count"],
             "negation_conflicts": eval_metrics["negation_conflicts"],
+            "negation_conflicting_terms": ";".join(eval_metrics.get("negation_conflicting_terms", [])),
             "llm_factual_score": eval_metrics.get("llm_factual_score"),
-            "critical_errors": eval_metrics.get("critical_errors", 0),
+            "critical_errors": eval_metrics.get("critical_errors"),
+            "llm_eval_status": eval_metrics.get("llm_eval_status"),
             "rougeL": row.get("rougeL", 0.0),
             "privacy_leaked": row.get("privacy_leaked", 0)
         })
@@ -81,8 +84,9 @@ def run_evaluation(csv_file: str, data_file: str, sample_llm_evals: int = 20):
         mean_dosage_recall=("dosage_recall", "mean"),
         avg_hallucinated_dosages=("hallucinated_dosages_count", "mean"),
         total_negation_conflicts=("negation_conflicts", "sum"),
+        llm_evaluated_samples=("llm_factual_score", lambda x: int(x.dropna().count())),
         mean_factual_score=("llm_factual_score", lambda x: round(x.dropna().mean(), 2) if not x.dropna().empty else None),
-        mean_critical_errors=("critical_errors", lambda x: round(x.dropna().mean(), 2) if not x.dropna().empty else 0.0),
+        mean_critical_errors=("critical_errors", lambda x: round(x.dropna().mean(), 2) if not x.dropna().empty else None),
         mean_rougeL=("rougeL", "mean")
     ).reset_index()
 

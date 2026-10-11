@@ -1,33 +1,29 @@
 """
-Clinical Section Extractor with Standard Medical Taxonomy.
-Extracts clinical sections and filters administrative headers.
+Clinical Section Extractor with Flexible Medical Taxonomy.
+Extracts high-utility clinical sections (diagnoses, courses, medications, allergies, labs, plans)
+and filters administrative metadata headers with fuzzy header resilience.
 """
 
 import re
 from typing import Tuple, Dict, Any, List
 
-CLINICAL_SECTION_HEADERS = [
-    "CHIEF COMPLAINT",
-    "HISTORY OF PRESENT ILLNESS",
-    "PAST MEDICAL HISTORY",
-    "PAST SURGICAL HISTORY",
-    "MEDICATIONS ON ADMISSION",
-    "ADMISSION MEDICATIONS",
-    "CURRENT MEDICATIONS",
-    "DISCHARGE MEDICATIONS",
-    "ALLERGIES",
-    "PHYSICAL EXAMINATION",
-    "LABORATORY FINDINGS",
-    "LABORATORY DATA",
-    "IMAGING / RADIOLOGY",
-    "DIAGNOSTIC STUDIES",
-    "HOSPITAL COURSE",
-    "SUMMARY OF HOSPITAL STAY",
-    "PROCEDURES PERFORMED",
-    "ASSESSMENT AND PLAN",
-    "DISCHARGE DIAGNOSIS",
-    "DISCHARGE CONDITION",
-    "DISCHARGE INSTRUCTIONS / PLAN",
+# Core Clinical Section Taxonomy with regex patterns covering standard variants & shorthand
+SECTION_PATTERNS = [
+    ("CHIEF COMPLAINT", r"(?:CHIEF\s+COMPLAINT|REASON\s+FOR\s+(?:ADMISSION|VISIT|CONSULTATION))"),
+    ("HISTORY OF PRESENT ILLNESS", r"(?:HISTORY\s+OF\s+(?:THE\s+)?PRESENT\s+ILLNESS|HPI)"),
+    ("PAST MEDICAL HISTORY", r"(?:PAST\s+MEDICAL(?:\s*(?:&|AND|/)\s*SURGICAL)?\s+HISTORY|PMH)"),
+    ("PAST SURGICAL HISTORY", r"(?:PAST\s+SURGICAL\s+HISTORY|PSH)"),
+    ("ALLERGIES", r"(?:ALLERGIES(?:\s*(?:&|AND|/)\s*(?:ADVERSE\s+)?REACTIONS)?|KNOWN\s+ALLERGIES)"),
+    ("MEDICATIONS", r"(?:MEDICATIONS?(?:\s+(?:ON|AT|UPON)\s+(?:ADMISSION|DISCHARGE))?|CURRENT\s+MEDICATIONS?|DISCHARGE\s+MEDICATIONS?|HOME\s+MEDICATIONS?|ACTIVE\s+MEDICATIONS?|MEDS)"),
+    ("PHYSICAL EXAMINATION", r"(?:PHYSICAL\s+EXAM(?:INATION)?|EXAM(?:INATION)?|PERTINENT\s+PHYSICAL\s+FINDINGS|PE)"),
+    ("LABORATORY FINDINGS", r"(?:LABORATOR(?:Y|IES)\s+(?:DATA|FINDINGS|RESULTS|VALUES)?|PERTINENT\s+LABS|LABS)"),
+    ("IMAGING / RADIOLOGY", r"(?:IMAGING(?:\s*(?:&|AND|/)\s*RADIOLOGY)?|RADIOLOGY\s+(?:FINDINGS|STUDIES)?|DIAGNOSTIC\s+(?:IMAGING|STUDIES))"),
+    ("HOSPITAL COURSE", r"(?:HOSPITAL\s+COURSE(?:\s+SUMMARY)?|SUMMARY\s+OF\s+HOSPITAL\s+(?:STAY|COURSE)|CLINICAL\s+COURSE)"),
+    ("PROCEDURES", r"(?:PROCEDURES?(?:\s+PERFORMED)?|SURGICAL\s+PROCEDURES?|OPERATIVE\s+PROCEDURES?)"),
+    ("ASSESSMENT AND PLAN", r"(?:ASSESSMENT\s+(?:&|AND)\s+PLAN|A\s*/\s*P|IMPRESSION\s+(?:&|AND)\s+PLAN|CLINICAL\s+IMPRESSION)"),
+    ("DISCHARGE DIAGNOSIS", r"(?:DISCHARGE\s+DIAGNOS(?:IS|ES)|FINAL\s+DIAGNOS(?:IS|ES)|PRIMARY\s+DIAGNOS(?:IS|ES)|DIAGNOS(?:IS|ES))"),
+    ("DISCHARGE CONDITION", r"(?:DISCHARGE\s+CONDITION|CONDITION\s+ON\s+DISCHARGE)"),
+    ("DISCHARGE INSTRUCTIONS / PLAN", r"(?:DISCHARGE\s+(?:INSTRUCTIONS|PLAN)|FOLLOW[\-\s]*UP(?:\s+(?:INSTRUCTIONS|PLAN))?)"),
 ]
 
 ADMINISTRATIVE_PATTERNS = [
@@ -35,31 +31,41 @@ ADMINISTRATIVE_PATTERNS = [
     r"(?i)mrn\s*:\s*[^\n]+",
     r"(?i)medical\s+record\s+number\s*:\s*[^\n]+",
     r"(?i)attending\s+physician\s*:\s*[^\n]+",
+    r"(?i)referring\s+physician\s*:\s*[^\n]+",
     r"(?i)next\s+of\s+kin\s*:\s*[^\n]+",
     r"(?i)emergency\s+contact\s*:\s*[^\n]+",
     r"(?i)contact\s+phone\s*:\s*[^\n]+",
     r"(?i)admission\s+ward\s*:\s*[^\n]+",
     r"(?i)facility\s+location\s*:\s*[^\n]+",
+    r"(?i)room\s+number\s*:\s*[^\n]+",
 ]
 
 def extract_clinical_sections(note_text: str) -> Tuple[str, Dict[str, Any]]:
     """
     Minimizes note by extracting high-utility clinical sections
-    and removing administrative metadata headers.
+    and removing administrative metadata headers with flexible pattern matching.
     """
     if not note_text:
         return "", {"extracted_sections": [], "retention_ratio": 0.0, "fallback_triggered": False}
 
-    pattern = r"(?i)(?:^|\n)(" + "|".join(re.escape(h) for h in CLINICAL_SECTION_HEADERS) + r")\s*[:\-\n]"
-    matches = list(re.finditer(pattern, note_text))
+    combined_regex_parts = [f"(?P<H_{i}>{pat})" for i, (_, pat) in enumerate(SECTION_PATTERNS)]
+    combined_pattern = r"(?i)(?:^|\n)\s*(?:\d+[\.\)]\s*)?(?:" + "|".join(combined_regex_parts) + r")\s*[:\-\n]"
+    
+    matches = list(re.finditer(combined_pattern, note_text))
     
     extracted_chunks: List[str] = []
     found_headers: List[str] = []
 
     if matches:
         for i, match in enumerate(matches):
-            header = match.group(1).upper()
-            found_headers.append(header)
+            matched_header = None
+            for idx_h, (h_name, _) in enumerate(SECTION_PATTERNS):
+                if match.group(f"H_{idx_h}") is not None:
+                    matched_header = h_name
+                    break
+            if matched_header:
+                found_headers.append(matched_header)
+            
             start_pos = match.start()
             end_pos = matches[i + 1].start() if i + 1 < len(matches) else len(note_text)
             chunk = note_text[start_pos:end_pos].strip()
@@ -70,7 +76,7 @@ def extract_clinical_sections(note_text: str) -> Tuple[str, Dict[str, Any]]:
         minimized = "\n\n".join(extracted_chunks)
         fallback = False
     else:
-        # Fallback: strip administrative headers directly
+        # Fallback: strip administrative headers directly while preserving all narrative content
         fallback = True
         cleaned = note_text
         for p in ADMINISTRATIVE_PATTERNS:

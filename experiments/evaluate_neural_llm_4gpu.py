@@ -390,7 +390,7 @@ def gpu_worker(rank: int, world_size: int, records: list, model_name: str, max_n
                 "rouge2": round(r2, 4),
                 "rougeL": round(rl, 4),
                 "latency_ms": round(lat_ms, 2),
-                "generated_summary": generated_text[:300]
+                "generated_summary": generated_text
             })
 
         if (idx + 1) % 10 == 0 or idx == 0:
