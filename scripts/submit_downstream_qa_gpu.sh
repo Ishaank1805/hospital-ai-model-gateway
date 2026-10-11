@@ -24,11 +24,16 @@ mkdir -p "$HF_HOME" "$TORCH_HOME" logs reports
 source /home2/ishaan.karan/miniconda3/bin/activate /home2/ishaan.karan/miniconda3/envs/pyg
 cd /home2/ishaan.karan/hospital-ai-model-gateway
 
-echo "Running downstream clinical task QA benchmark using local Qwen 2.5-3B on GPU..."
+echo "Re-evaluating selector spans on held-out test set with true document offsets..."
+python experiments/evaluate_selector_spans.py \
+    --test_file data/selector_test.jsonl \
+    --checkpoint checkpoints/task_selector
+
+echo "Running downstream clinical task QA benchmark (100 samples, 300 evaluations) on local GPU..."
 python experiments/evaluate_downstream_qa.py \
     --test_file data/selector_test.jsonl \
     --checkpoint checkpoints/task_selector \
-    --samples 50 \
+    --samples 100 \
     --engine local
 
 echo "=== Job Completed: $(date) ==="

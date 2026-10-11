@@ -72,7 +72,8 @@ class TaskConditionedTextSelector(nn.Module):
         question: str,
         task: str = "Question Answering",
         threshold: float = 0.5,
-        token_budget: Optional[int] = None
+        token_budget: Optional[int] = None,
+        fallback_to_full_note: bool = False
     ) -> Dict[str, Any]:
         """
         Inference method: predicts task-conditioned evidence spans and constructs selected context.
@@ -129,7 +130,14 @@ class TaskConditionedTextSelector(nn.Module):
 
         # Extract selected text spans in original source order
         extracted_chunks = [note[s:e].strip() for s, e in merged_spans if len(note[s:e].strip()) > 0]
-        selected_context = "\n".join(extracted_chunks) if extracted_chunks else note
+        empty_selection = (len(extracted_chunks) == 0)
+
+        if empty_selection:
+            selected_context = note if fallback_to_full_note else ""
+            fallback_applied = fallback_to_full_note
+        else:
+            selected_context = "\n".join(extracted_chunks)
+            fallback_applied = False
 
         orig_len = len(note)
         sel_len = len(selected_context)
@@ -142,6 +150,8 @@ class TaskConditionedTextSelector(nn.Module):
             "original_char_count": orig_len,
             "selected_char_count": sel_len,
             "spans_count": len(merged_spans),
+            "is_empty": empty_selection,
+            "fallback_applied": fallback_applied,
             "mean_token_confidence": round(sum(token_scores) / max(len(token_scores), 1), 4) if token_scores else 0.0
         }
 
@@ -151,8 +161,9 @@ class TaskConditionedTextSelector(nn.Module):
         note: str,
         question: str,
         task: str = "Question Answering",
-        threshold: float = 0.5
+        threshold: float = 0.5,
+        fallback_to_full_note: bool = False
     ) -> Tuple[str, List[Tuple[int, int]]]:
         """Convenience method returning (selected_context, selected_spans)."""
-        res = self.select_evidence(note, question, task=task, threshold=threshold)
+        res = self.select_evidence(note, question, task=task, threshold=threshold, fallback_to_full_note=fallback_to_full_note)
         return res["selected_context"], res["selected_spans"]

@@ -11,9 +11,9 @@
     "method": "2_Section_Minimizer",
     "avg_context_chars": 1833.7866666666666,
     "avg_reduction_pct": 9.0577,
-    "span_precision": 0.22168233333333334,
-    "span_recall": 0.922433,
-    "span_f1": 0.34621833333333335
+    "span_precision": 0.22926000000000002,
+    "span_recall": 0.9481283333333332,
+    "span_f1": 0.35708233333333333
   },
   {
     "method": "3_Lexical_Keyword_Selector",
@@ -25,8 +25,8 @@
   },
   {
     "method": "4_Learned_Task_Selector",
-    "avg_context_chars": 493.83666666666664,
-    "avg_reduction_pct": 73.73276666666668,
+    "avg_context_chars": 483.7266666666667,
+    "avg_reduction_pct": 74.0661,
     "span_precision": 0.6434763333333333,
     "span_recall": 0.729845,
     "span_f1": 0.6551816666666667

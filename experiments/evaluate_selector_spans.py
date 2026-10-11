@@ -130,8 +130,8 @@ def run_evaluation(
         # Approximate section spans
         sec_len = len(sec_text)
         sec_reduct = max(0.0, (orig_len - sec_len) / max(1, orig_len)) * 100.0
-        # Estimate section span overlap
-        sec_spans = [(0, sec_len)]
+        # Exact true section spans preserved from original text
+        sec_spans = sec_meta.get("section_spans", [])
         p_sec, r_sec, f1_sec = compute_span_overlap(sec_spans, gold_spans, orig_len)
         results.append({
             "patient_id": rec["patient_id"],

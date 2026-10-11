@@ -251,18 +251,21 @@ def run_downstream_benchmark(
         c1_text = note
         # Context 2: Section Minimizer
         c2_text, _ = extract_clinical_sections(note)
-        # Context 3: Learned Task Selector
-        c3_text, _ = selector.select_spans(note, question, threshold=0.5)
+        # Context 3: Learned Task Selector (without silent fallback to observe true selection behavior)
+        sel_res = selector.select_evidence(note, question, task=task, threshold=0.5, fallback_to_full_note=False)
+        c3_text = sel_res["selected_context"] if not sel_res["is_empty"] else "[NO TASK EVIDENCE IDENTIFIED]"
+        c3_is_empty = sel_res["is_empty"]
+        c3_fallback = sel_res["fallback_applied"]
 
         full_tokens = estimate_tokens(c1_text)
 
         contexts = [
-            ("Full Note", c1_text),
-            ("Section Minimizer", c2_text),
-            ("Trained Selector", c3_text)
+            ("Full Note", c1_text, False, False),
+            ("Section Minimizer", c2_text, False, False),
+            ("Trained Selector", c3_text, c3_is_empty, c3_fallback)
         ]
 
-        for cond_name, c_text in contexts:
+        for cond_name, c_text, is_emp, is_fb in contexts:
             c_tokens = estimate_tokens(c_text)
             token_reduct = max(0.0, (full_tokens - c_tokens) / max(1, full_tokens)) * 100.0
 
@@ -283,6 +286,8 @@ def run_downstream_benchmark(
                 "condition": cond_name,
                 "input_tokens": c_tokens,
                 "token_reduction_pct": round(token_reduct, 2),
+                "is_empty_selection": is_emp,
+                "fallback_applied": is_fb,
                 "generated_answer": ans_text,
                 "gold_answer": gold_answer,
                 "token_f1": metrics["token_f1"],
@@ -305,10 +310,14 @@ def run_downstream_benchmark(
     summary_rows = []
     for cond in conditions:
         sub = df[df["condition"] == cond]
+        empty_rate = (sub["is_empty_selection"].mean() * 100.0) if "is_empty_selection" in sub else 0.0
+        fallback_rate = (sub["fallback_applied"].mean() * 100.0) if "fallback_applied" in sub else 0.0
         summary_rows.append({
             "Condition": cond,
             "Input Tokens (Avg)": round(sub["input_tokens"].mean(), 1),
             "Token Reduction (%)": round(sub["token_reduction_pct"].mean(), 2),
+            "Empty Selection (%)": round(empty_rate, 2),
+            "Fallback Triggered (%)": round(fallback_rate, 2),
             "Entity Recall (%)": round(sub["entity_recall"].mean() * 100, 2),
             "Token F1": round(sub["token_f1"].mean(), 4),
             "ROUGE-1": round(sub["rouge1_f1"].mean(), 4),
@@ -318,7 +327,7 @@ def run_downstream_benchmark(
 
     summary_df = pd.DataFrame(summary_rows)
     print("\n" + "=" * 80)
-    print("DOWNSTREAM CLINICAL TASK PERFORMANCE SUMMARY")
+    print("DOWNSTREAM CLINICAL TASK PERFORMANCE SUMMARY (Overall)")
     print("=" * 80)
     print(summary_df.to_string(index=False))
     print("=" * 80)
@@ -327,7 +336,33 @@ def run_downstream_benchmark(
     with open(out_path / "downstream_qa_summary.json", "w") as f:
         json.dump(summary_rows, f, indent=2)
 
-    print(f"\nArtifacts saved to {output_dir}/downstream_qa_summary.csv and .json")
+    # 6. Per-Task Breakdown
+    task_rows = []
+    for (t_name, cond), grp in df.groupby(["task", "condition"]):
+        task_rows.append({
+            "Task": t_name,
+            "Condition": cond,
+            "Samples": len(grp),
+            "Input Tokens": round(grp["input_tokens"].mean(), 1),
+            "Token Reduction (%)": round(grp["token_reduction_pct"].mean(), 2),
+            "Empty Selection (%)": round(grp["is_empty_selection"].mean() * 100.0, 1),
+            "Entity Recall (%)": round(grp["entity_recall"].mean() * 100, 2),
+            "Token F1": round(grp["token_f1"].mean(), 4),
+            "ROUGE-1": round(grp["rouge1_f1"].mean(), 4),
+            "ROUGE-L": round(grp["rougeL_f1"].mean(), 4)
+        })
+    task_df = pd.DataFrame(task_rows)
+    print("\n" + "=" * 80)
+    print("DOWNSTREAM CLINICAL TASK PERFORMANCE BREAKDOWN (By Task)")
+    print("=" * 80)
+    print(task_df.to_string(index=False))
+    print("=" * 80)
+
+    task_df.to_csv(out_path / "downstream_qa_by_task.csv", index=False)
+    with open(out_path / "downstream_qa_by_task.json", "w") as f:
+        json.dump(task_rows, f, indent=2)
+
+    print(f"\nArtifacts saved to {output_dir}/downstream_qa_summary.csv and downstream_qa_by_task.csv")
 
 
 if __name__ == "__main__":

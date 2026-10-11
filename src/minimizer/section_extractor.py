@@ -55,6 +55,7 @@ def extract_clinical_sections(note_text: str) -> Tuple[str, Dict[str, Any]]:
     
     extracted_chunks: List[str] = []
     found_headers: List[str] = []
+    section_spans: List[Tuple[int, int]] = []
 
     if matches:
         for i, match in enumerate(matches):
@@ -68,9 +69,15 @@ def extract_clinical_sections(note_text: str) -> Tuple[str, Dict[str, Any]]:
             
             start_pos = match.start()
             end_pos = matches[i + 1].start() if i + 1 < len(matches) else len(note_text)
-            chunk = note_text[start_pos:end_pos].strip()
-            if chunk:
-                extracted_chunks.append(chunk)
+            chunk_raw = note_text[start_pos:end_pos]
+            chunk_stripped = chunk_raw.strip()
+            if chunk_stripped:
+                # Calculate exact character offsets within original text
+                leading_ws = len(chunk_raw) - len(chunk_raw.lstrip())
+                actual_start = start_pos + leading_ws
+                actual_end = actual_start + len(chunk_stripped)
+                section_spans.append((actual_start, actual_end))
+                extracted_chunks.append(chunk_stripped)
 
     if extracted_chunks:
         minimized = "\n\n".join(extracted_chunks)
@@ -78,6 +85,41 @@ def extract_clinical_sections(note_text: str) -> Tuple[str, Dict[str, Any]]:
     else:
         # Fallback: strip administrative headers directly while preserving all narrative content
         fallback = True
+        admin_spans: List[Tuple[int, int]] = []
+        for p in ADMINISTRATIVE_PATTERNS:
+            for m in re.finditer(p, note_text):
+                admin_spans.append((m.start(), m.end()))
+        admin_spans.sort(key=lambda x: x[0])
+
+        merged_admin: List[Tuple[int, int]] = []
+        for s, e in admin_spans:
+            if not merged_admin:
+                merged_admin.append((s, e))
+            else:
+                ps, pe = merged_admin[-1]
+                if s <= pe:
+                    merged_admin[-1] = (ps, max(pe, e))
+                else:
+                    merged_admin.append((s, e))
+
+        # Invert admin spans to obtain true retained content spans
+        cur = 0
+        section_spans = []
+        for as_start, as_end in merged_admin:
+            if as_start > cur:
+                sub_raw = note_text[cur:as_start]
+                sub_str = sub_raw.strip()
+                if sub_str:
+                    l_ws = len(sub_raw) - len(sub_raw.lstrip())
+                    section_spans.append((cur + l_ws, cur + l_ws + len(sub_str)))
+            cur = max(cur, as_end)
+        if cur < len(note_text):
+            sub_raw = note_text[cur:]
+            sub_str = sub_raw.strip()
+            if sub_str:
+                l_ws = len(sub_raw) - len(sub_raw.lstrip())
+                section_spans.append((cur + l_ws, cur + l_ws + len(sub_str)))
+
         cleaned = note_text
         for p in ADMINISTRATIVE_PATTERNS:
             cleaned = re.sub(p, "", cleaned)
@@ -88,6 +130,7 @@ def extract_clinical_sections(note_text: str) -> Tuple[str, Dict[str, Any]]:
 
     metadata = {
         "extracted_sections": found_headers,
+        "section_spans": section_spans,
         "retention_ratio": retention_ratio,
         "fallback_triggered": fallback,
         "original_char_count": len(note_text),
