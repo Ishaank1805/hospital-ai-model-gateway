@@ -171,7 +171,7 @@ class TaskConditionedTextSelector(nn.Module):
         selected.sort(key=lambda c: c["start"])
         selected_spans = [(c["start"], c["end"]) for c in selected]
         extracted_chunks = [note[s:e].strip() for s, e in selected_spans]
-        selected_context = "\\n".join(chunk for chunk in extracted_chunks if chunk)
+        selected_context = "\n".join(chunk for chunk in extracted_chunks if chunk)
         empty_selection = not bool(selected_context)
 
         fallback_applied = False
