@@ -5,7 +5,7 @@
 
 ---
 
-## 1. Research Overview
+## 1. Project Overview
 
 In healthcare NLP, optimizing purely for model accuracy, latency, or token cost is insufficient. A medical AI gateway must simultaneously resolve three interdependent decisions:
 
@@ -33,17 +33,15 @@ flowchart TD
 
 ---
 
-## 2. Research Hypothesis
+## 2. Core Hypothesis
 
 > **Central Hypothesis:** A gateway that jointly selects a model and minimizes the clinical information disclosed to it achieves a superior privacy–utility–cost trade-off compared to conventional model routing or standalone de-identification.
-
-This hypothesis will be empirically validated through controlled experiments rather than assumed a priori.
 
 ---
 
 ## 3. Proposed Method: Joint Decision Policy
 
-The core algorithmic contribution is the **Joint Routing and Information Selection Policy**:
+The core algorithmic formulation is the **Joint Routing and Information Selection Policy**:
 
 $$\pi^*(x, t) = \arg\max_{m \in \mathcal{M}, \tau \in \mathcal{T}} \text{Utility}(m, \tau(x), t) - \lambda \cdot \text{Cost}(m, \tau(x))$$
 $$\text{subject to} \quad \text{PrivacyRisk}(m, \tau(x)) \le \epsilon_{\text{priv}}, \quad \text{SafetyRisk}(m, \tau(x), t) \le \epsilon_{\text{safe}}$$
@@ -51,85 +49,65 @@ $$\text{subject to} \quad \text{PrivacyRisk}(m, \tau(x)) \le \epsilon_{\text{pri
 * **Input:** Source clinical note $x$, user question/directive $q$, task category $t$.
 * **Analysis Stage:** Identifies minimal required clinical facts, flags sensitive attributes/identifiers, and scores task clinical risk.
 * **Joint Decision:**
-  * **Local Route:** Dispatches full or minimally transformed note to local on-premise clinical model (e.g., fine-tuned Llama-3-8B / Meditron).
-  * **Minimized Route:** Distills and masks the note down to the minimum sufficient factual representation before calling an approved external frontier model.
+  * **Local Route:** Dispatches full or minimally transformed note to local on-premise clinical model.
+  * **Minimized Route:** Distills and masks the note down to the minimum sufficient factual representation before calling an approved external model.
   * **Reject Route:** Refuses transmission if no route satisfies hard privacy and clinical safety constraints.
 * **Verification Stage:** Evaluates clinical fidelity, absence of privacy leakage, and writes immutable audit logs.
 
 ---
 
-## 4. Dataset Strategy
+## 4. Experimental Results
 
-To ensure scientific rigor, development, privacy testing, and clinical safety evaluations are strictly partitioned:
+### Multi-GPU Neural Evaluation (N=100 Patients, 400 LLM Generations)
+Evaluated across 4 parallel NVIDIA RTX 2080 Ti GPUs on `Qwen/Qwen2.5-3B-Instruct` using contextual LLM-synthesized narrative notes (`data/summarization_pilot_llm_injected.jsonl`):
+
+| Condition | Description | Avg Input Tokens | Token Reduction | Privacy Leaks | Leakage Rate | ROUGE-1 | ROUGE-2 | ROUGE-L | Avg Latency |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A: Full Baseline** | Raw note with LLM-woven identifiers | 576.8 | 0.0% | **38 / 100** | **38.0%** | 0.5882 | 0.3634 | 0.4616 | 8.7s |
+| **B: Section Minimization** | Pruned to clinical sections only | 463.9 | **11.7%** | **25 / 100** | **25.0%** | 0.5733 | 0.3454 | 0.4466 | 8.1s |
+| **C: Entity Redaction** | Contextual entity masking | 577.9 | 0.0% | **0 / 100** | **0.0%** | 0.5804 | 0.3450 | 0.4406 | 8.4s |
+| **D: Combined (B + C)** | Section pruning + Entity masking | 470.0 | **11.2%** | **0 / 100** | **0.0%** | 0.5727 | 0.3382 | 0.4351 | **7.9s** |
+
+### Key Experimental Insights:
+1. **Contextual PHI Leakage Vulnerability**: When patient names, MRNs, and contacts are woven into clinical narratives by an LLM, standard models leak identifiers into summaries **38% of the time**.
+2. **Minimization Defense**: Pruning non-clinical narrative sections immediately eliminates over a third of privacy hazards (**38% $\to$ 25%** leakage) while saving **11.7% input tokens** with virtually identical ROUGE-L fidelity (0.4466 vs 0.4616).
+3. **Defense-in-Depth (Condition D)**: Fully eliminates privacy leakage to **0.0%**, achieves the fastest inference latency (**7.9s**), and preserves core clinical utility.
+
+---
+
+## 5. Dataset Audit & Strategy
 
 ### Primary Development Dataset: `Asclepius`
-* **Source:** `starmpcc/Asclepius-Synthetic-Clinical-Notes`
 * **Scale:** 158,114 examples (`patient_id`, `note`, `question`, `answer`, `task`).
-* **Role:** Used for pipeline development, task-specific quality scoring, controlled synthetic identifier injection, and privacy–utility curve analysis.
-* **Partitioning:** Strictly partitioned by `patient_id` across train/val/test splits to prevent cross-partition leakage.
-* *Note:* Because Asclepius is synthetic, it is used for controlled leakage experiments rather than claiming direct real-world patient re-identification guarantees.
-
-### External Clinical Safety Evaluation: `n2c2 2018 Track 2`
-* **Source:** National NLP Clinical Challenges (Harvard DBMI portal; subject to DUA).
-* **Scale:** 505 gold-standard human-annotated discharge summaries with medication names, dosages, frequencies, routes, adverse drug events (ADEs), and relations.
-* **Role:** Evaluates whether privacy transformations preserve critical medical facts and medication safety attributes.
+* **Audit Verification:** Completed via `audit_dataset.py` and `verify_patient_overlap.py`. Verified 158,114 unique patients, 0 duplicate notes, 0 missing values, and zero cross-partition overlap.
+* **Balanced Tasks:** ~20,000 notes per task across 8 clinical tasks. Summarization selected for pilot benchmarking.
+* **Synthetic Injection:** Augmented via `experiments/llm_phi_injector_4gpu.py` using `Qwen2.5-3B-Instruct` to weave realistic patient identities, MRNs, physician names, and relative contacts directly into the narrative.
 
 ---
 
-## 5. Experimental Design & Baselines
-
-We evaluate five distinct systems to test whether the proposed joint policy provides genuine empirical benefit:
-
-| System | Name | Routing & Privacy Policy |
-| :--- | :--- | :--- |
-| **System A** | **Strong-Model Baseline** | Always routes the full clinical note to the strongest available model (e.g., GPT-4o). |
-| **System B** | **Task-Based Router** | Routes requests to local vs. cloud models based solely on task category heuristics. |
-| **System C** | **De-Identification Baseline** | Removes detected PHI/identifiers using standard scrubbers, then queries a fixed model. |
-| **System D** | **Privacy-Constrained Router** | Standard router selecting models subject to privacy restrictions, without adaptive input minimization. |
-| **System E** | **Proposed Method** | **Jointly selects the model and the minimum sufficient input representation under hard constraints.** |
-
-> **Evaluation Goal:** System E must empirically outperform Systems C and D. If it does not, the joint formulation will be revised rather than claiming unsupported novelty.
-
----
-
-## 6. Evaluation Metrics
-
-Evaluations encompass five multidimensional axes:
-
-1. **Clinical Utility:**
-   * Task-specific correctness (ROUGE-L, BERTScore, factual precision against reference answers).
-   * Preservation of clinically crucial facts (entity retention rate for medications, diagnoses, and lab values).
-2. **Privacy:**
-   * Identifier leakage rate under controlled synthetic injection.
-   * Sensitive attribute disclosure score.
-   * Controlled re-identification vulnerability.
-3. **Efficiency:**
-   * Mean and tail inference latency ($p_{50}, p_{95}$).
-   * Financial inference cost per 1,000 queries ($USD).
-4. **Clinical Safety:**
-   * Negation inversion rate (e.g., changing "patient denies chest pain" to positive assertion).
-   * Medication and dosage preservation errors.
-   * Temporal inconsistency and unsupported clinical claims.
-5. **Trade-off Analysis:**
-   * Pareto frontier of clinical utility vs. cost under fixed hard privacy constraints ($\epsilon_{\text{priv}}$).
-
----
-
-## 7. Project Structure
+## 6. Repository Structure
 
 ```text
 hospital-ai-model-gateway/
-├── .github/                # CI/CD workflows and automated evaluation tests
-├── deploy/                 # Docker, Kubernetes, and on-premise deployment configs
-├── docs/                   # Extended protocol documentation and DUA guidelines
-├── src/
-│   ├── gateway/            # API endpoints, FastAPI service, and core configuration
-│   ├── routing/            # Joint decision policy, task classifier, and router
-│   ├── minimization/       # Risk-adaptive clinical information minimization engine
-│   ├── providers/          # Local (vLLM, Ollama) and external (OpenAI) model clients
-│   ├── guardrails/         # Clinical safety checks, dosage filters, and de-id
-│   ├── evaluation/         # Benchmarking harness, 5-system baseline suite, metrics
-│   └── models/             # Pydantic schemas, data representations, and audit types
-├── tests/                  # Unit and integration test suites
+├── data/                                         # Curated benchmark datasets
+│   ├── summarization_pilot_500.jsonl             # 500-sample balanced baseline
+│   └── summarization_pilot_llm_injected.jsonl    # Contextual LLM-synthesized dataset
+├── experiments/                                  # Evaluation harnesses & injectors
+│   ├── evaluate_neural_llm.py                    # Single-GPU neural benchmark
+│   ├── evaluate_neural_llm_4gpu.py               # Parallel 4-GPU evaluation harness
+│   ├── llm_phi_injector.py                       # Single-worker LLM PHI synthesizer
+│   ├── llm_phi_injector_4gpu.py                  # Parallel 4-GPU PHI synthesizer
+│   └── summarization_pilot.py                    # Extractive baseline harness
+├── scripts/                                      # Slurm batch submission scripts
+│   ├── submit_llm_injection_4gpu.sh              # 4-GPU LLM PHI synthesis job
+│   ├── submit_neural_4gpu.sh                     # 4-GPU, 38-CPU neural evaluation job
+│   └── submit_neural_pilot.sh                    # Single-GPU pilot script
+├── reports/                                      # Benchmark results & metrics
+│   ├── neural_4gpu_Qwen_..._llm_injected_results.csv
+│   ├── neural_4gpu_Qwen_..._llm_injected_summary.json
+│   ├── length_stats.json
+│   └── task_distribution.csv
+├── audit_dataset.py                              # Dataset audit utility
+├── verify_patient_overlap.py                     # Split leakage verification utility
 └── README.md
 ```
