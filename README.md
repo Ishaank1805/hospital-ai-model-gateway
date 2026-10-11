@@ -88,21 +88,58 @@ Evaluated across all 4 experimental conditions to test whether information minim
 
 ---
 
-## 5. Dataset Audit & Strategy
+---
+
+## 5. Dataset Audit & Span Alignment Feasibility
 
 ### Primary Development Dataset: `Asclepius`
 * **Scale:** 158,114 examples (`patient_id`, `note`, `question`, `answer`, `task`).
 * **Audit Verification:** Completed via `audit_dataset.py` and `verify_patient_overlap.py`. Verified 158,114 unique patients, 0 duplicate notes, 0 missing values, and zero cross-partition overlap.
-* **Balanced Tasks:** ~20,000 notes per task across 8 clinical tasks. Summarization selected for pilot benchmarking.
 * **Synthetic Injection:** Augmented via `experiments/llm_phi_injector_4gpu.py` using `Qwen2.5-3B-Instruct` to weave realistic synthetic patient identities, MRNs, physician names, and relative contacts directly into the narrative.
+
+### Span Alignment Audit for Trainable Text Selection (N=400 Samples)
+Audited feasibility of deriving high-confidence evidence spans across the 8 clinical tasks:
+
+| Task | Evidence Recall $\ge 80\%$ | Mean Sentences Needed | Retained Context Size | Compression Ratio |
+| :--- | :---: | :---: | :---: | :---: |
+| **Question Answering** | **69.0%** | **3.6** | **25.8%** | **74.2% reduction** |
+| **Summarization** | 46.6% | 4.6 | 34.9% | 65.1% reduction |
+| **Temporal Info Extraction** | 43.1% | 3.5 | 24.3% | 75.7% reduction |
+| **Relation Extraction** | 37.5% | 3.8 | 29.0% | 71.0% reduction |
+| **Coreference Resolution** | 23.6% | 4.3 | 29.9% | 70.1% reduction |
+| **Abbreviation Expansion** | 13.5% | 4.0 | 24.4% | 75.6% reduction |
+| **Paraphrasing** | 11.1% | 4.1 | 30.2% | 69.8% reduction |
+| **Named Entity Recognition** | 0.0% | 4.7 | 34.5% | 65.5% reduction |
 
 ---
 
-## 6. Repository Structure
+## 6. Trainable Task-Conditioned Clinical Text Selector
+
+Instead of relying solely on static rule-based header pruning, the gateway incorporates a trainable **Task-Conditioned Text Selector**:
+
+```mermaid
+flowchart LR
+    A["Query + Clinical Note<br/>(Task-conditioned Pair)"] --> B["Biomedical Encoder<br/>(PubMedBERT Base)"]
+    B --> C["Token Classification Head<br/>(SELECT: 1 vs DISCARD: 0)"]
+    C --> D["Span Assembler<br/>(Source-ordered Evidence)"]
+    D --> E["Gateway Context<br/>(~75% Token Reduction)"]
+```
+
+* **Backbone:** `microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract` (domain-pretrained on PubMed, ~110M parameters).
+* **Token Objective:** Evaluates token classification labels on note tokens only (`sequence_id == 1`), masking question and special tokens (`label = -100`).
+* **Loss Function:** Class-weighted cross-entropy loss addressing positive token sparsity.
+* **Span Extraction:** Extracts contiguous token spans above probability threshold and restores them in original document order.
+
+---
+
+## 7. Repository Structure
 
 ```text
 hospital-ai-model-gateway/
 ├── data/                                         # Curated benchmark datasets
+│   ├── selector_train.jsonl                      # Trainable selector training split
+│   ├── selector_val.jsonl                        # Trainable selector validation split
+│   ├── selector_test.jsonl                       # Trainable selector test split
 │   ├── summarization_pilot_500.jsonl             # 500-sample balanced baseline
 │   └── summarization_pilot_llm_injected.jsonl    # Contextual LLM-synthesized dataset
 ├── src/                                          # Core Gateway Implementation
@@ -119,28 +156,39 @@ hospital-ai-model-gateway/
 │   │   └── gateway.py                            # Unified Hospital AI Model Gateway service
 │   ├── minimizer/
 │   │   ├── entity_redactor.py                    # Contextual HIPAA entity redactor
-│   │   └── section_extractor.py                  # Flexible medical taxonomy section extractor
-│   └── routing/
-│       └── joint_policy.py                       # Joint minimization & model-selection policy
+│   │   ├── section_extractor.py                  # Flexible medical taxonomy section extractor
+│   │   └── task_selector.py                      # Task-conditioned evidence minimizer module
+│   ├── routing/
+│   │   └── joint_policy.py                       # Joint minimization & model-selection policy
+│   └── selector/
+│       ├── dataset.py                            # PyTorch Dataset with offset mapping & token labels
+│       └── model.py                              # PubMedBERT token classification architecture
 ├── experiments/                                  # Evaluation harnesses & injectors
+│   ├── audit_span_alignment.py                   # Feasibility audit of Asclepius span alignment
 │   ├── evaluate_clinical_facts.py                # Clinical fact preservation harness
 │   ├── evaluate_neural_llm.py                    # Single-GPU neural benchmark
 │   ├── evaluate_neural_llm_4gpu.py               # Parallel 4-GPU evaluation harness
 │   ├── llm_phi_injector.py                       # Single-worker LLM PHI synthesizer
 │   ├── llm_phi_injector_4gpu.py                  # Parallel 4-GPU PHI synthesizer
+│   ├── prepare_selector_dataset.py               # High-confidence evidence span generator
+│   ├── train_selector.py                         # Multi-GPU PubMedBERT training harness
 │   └── summarization_pilot.py                    # Extractive baseline harness
 ├── scripts/                                      # Slurm batch submission scripts
 │   ├── submit_llm_injection_4gpu.sh              # 4-GPU LLM PHI synthesis job
 │   ├── submit_neural_4gpu.sh                     # 4-GPU, 38-CPU neural evaluation job
-│   └── submit_neural_pilot.sh                    # Single-GPU pilot script
+│   ├── submit_neural_pilot.sh                    # Single-GPU pilot script
+│   └── submit_train_selector_4gpu.sh             # 4-GPU PubMedBERT selector training job
 ├── reports/                                      # Benchmark results & metrics
 │   ├── clinical_fact_preservation_results.csv
 │   ├── clinical_fact_preservation_summary.json
+│   ├── span_alignment_by_task.csv
+│   ├── span_alignment_audit.json
 │   ├── neural_4gpu_Qwen_..._llm_injected_results.csv
 │   ├── neural_4gpu_Qwen_..._llm_injected_summary.json
 │   ├── length_stats.json
 │   └── task_distribution.csv
 ├── audit_dataset.py                              # Dataset audit utility
 ├── verify_patient_overlap.py                     # Split leakage verification utility
+├── requirements.txt                              # Core dependencies
 └── README.md
 ```
