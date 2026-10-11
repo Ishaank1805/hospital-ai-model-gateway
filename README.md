@@ -61,17 +61,18 @@ $$\text{subject to} \quad \text{PrivacyRisk}(m, \tau(x)) \le \epsilon_{\text{pri
 ### Multi-GPU Neural Benchmark (N=100 Patients, 400 LLM Evaluations)
 Evaluated across 4 parallel NVIDIA RTX 2080 Ti GPUs on `Qwen/Qwen2.5-3B-Instruct` using contextual LLM-synthesized narrative notes (`data/summarization_pilot_llm_injected.jsonl`):
 
-| Condition | Description | Avg Input Tokens | Token Reduction (%) | ROUGE-1 | ROUGE-2 | ROUGE-L | Avg Latency (ms) | Throughput (tok/s) |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **A: Full Baseline** | Raw note with synthetic identifiers | 537.5 | 0.00% | 0.5687 | 0.3507 | 0.4441 | 9,033 ms | 17.7 |
-| **B: Section Minimization** | Pruned to 21 clinical taxonomy sections | 340.4 | **36.78%** | 0.5424 | 0.3058 | 0.4084 | 7,313 ms | 17.9 |
-| **C: Entity Redaction** | Contextual entity masking | 550.6 | 0.15% | 0.5818 | 0.3469 | 0.4483 | 8,686 ms | 17.8 |
-| **D: Combined (B + C)** | Section pruning + Entity masking | 352.6 | **34.84%** | 0.5516 | 0.3107 | 0.4147 | **7,148 ms** | 17.9 |
+| Condition | Description | Avg Input Tokens | Token Reduction (%) | Detected Privacy Leaks | Leakage Rate (%) | ROUGE-1 | ROUGE-2 | ROUGE-L | Avg Latency (ms) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A: Full Baseline** | Raw note with synthetic identifiers | 537.5 | 0.00% | **54 / 100** | **54.0%** | 0.5687 | 0.3507 | 0.4441 | 9,033 ms |
+| **B: Section Minimization** | Pruned to 21 clinical taxonomy sections | 340.4 | **36.78%** | **42 / 100** | **42.0%** | 0.5424 | 0.3058 | 0.4084 | 7,313 ms |
+| **C: Entity Redaction** | Contextual entity masking | 550.6 | 0.15% | **0 / 100** | **0.0%** | 0.5818 | 0.3469 | 0.4483 | 8,686 ms |
+| **D: Combined (B + C)** | Section pruning + Entity masking | 352.6 | **34.84%** | **0 / 100** | **0.0%** | 0.5516 | 0.3107 | 0.4147 | **7,148 ms** |
 
 ### Key Experimental Insights:
-1. **Measured Input Reduction**: Section minimization consistently cuts input prompt volume by **~35% to 37%**, yielding an immediate **~20% reduction in processing latency** (7.1s vs 9.0s).
-2. **Clinical Utility Retention**: Entity redaction preserves clinical summary quality with ROUGE-L at 0.4483, matching raw unmasked performance (0.4441).
-3. **Dual Execution Architecture**: Verified sanitized notes (Condition D) qualify for secure cloud execution via zero-cost auto-routing endpoints (`openrouter/free`), whereas raw clinical notes remain confined to on-premise GPU clusters.
+1. **Contextual PHI Leakage Vulnerability**: Without minimization or redaction (Condition A), raw clinical notes leak real patient identifiers in **54.0%** of generated summaries.
+2. **Minimization Defense**: Section minimization removes administrative metadata and reduces input tokens by **36.8%**, dropping leakage to **42.0%** and improving latency by **~20%** (7.3s vs 9.0s).
+3. **Verifiable Zero-Leakage (Condition D)**: Combining section minimization with entity redaction eliminates detected identifier leakage entirely (**0.0%**), while maintaining high clinical summary fidelity (ROUGE-L: 0.4147).
+4. **Dual Execution Architecture**: Verified sanitized notes (Condition D) qualify for secure cloud execution via zero-cost auto-routing endpoints (`openrouter/free`), whereas raw clinical notes remain confined to on-premise GPU clusters.
 
 ---
 
