@@ -1,0 +1,21 @@
+Total rows: 158114
+Unique patient IDs: 158114
+Duplicate full rows: 0
+Unique notes: 158114
+
+Missing values:
+patient_id    0
+note          0
+question      0
+answer        0
+task          0
+
+Tasks per patient:
+task
+1    158114
+
+Example summarization records:
+ patient_id                                                                                                                                                                                                                                                                  question                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                                   answer
+          2                                                                                                             What were the key improvements in the patient's medical condition during the hospital course, and how was physical therapy utilized to achieve these results?                                                                                                                                                                                                                During the hospital course, the patient's medical condition improved significantly, with his breathing frequency decreasing and oxygen saturation returning to normal limits. Physical therapy was utilized with a regimen that included positioning, deep-breathing exercises, and walking. The patient was guided to achieve a prone position resulting in a significant increase in oxygen saturation from 88% to 96%. The physical therapists also continued rehabilitation, including walking and strength training.
+          5                                                                                                                                                  How did the patient's treatment for dysphagia progress during their hospital stay, as outlined in the discharge summary?                                                                                                                                                                                                                                                                                            During the patient's hospital stay, treatment for dysphagia progressed gradually, including intensive oral stimulation, facilitation of swallowing, and protection mechanism training. After being unable to eat or drink orally, the patient progressed to pureéd food and mildly thick liquids under supervision, with cough strength remaining weak. The patient eventually became capable of independent food ingestion before discharge.
+         11 Can you provide a summary of the treatment, hospital course, and post-discharge plan for a 45-year-old female patient with a history of restrictive AN, binge-purge behavior, old traumatic brain injury, and cholecystitis, according to the provided discharge summary? The 45-year-old female patient with a history of restrictive AN, binge-purge behavior, old traumatic brain injury, and cholecystitis was treated with appropriate antibiotics, underwent an inpatient MRCP, and was referred to surgeons for elective laparoscopic cholecystectomy once deemed fit. She was finally discharged in stable condition to an Eating Disorders Unit for continuation of her treatment for AN. Close monitoring of her weight, liver function tests, and gallbladder status will be carried out, and she will be advised to follow strict COVID-19 protocols to prevent infection. However, further evaluation of her cognitive and memory problems will need to be arranged outside of the given information.
