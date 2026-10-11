@@ -10,11 +10,11 @@ dependencies = []
 
 [project.optional-dependencies]
 privacy = ["presidio-analyzer>=2.2,<3", "presidio-anonymizer>=2.2,<3", "numpy<2", "setuptools<81", "pyDeid @ git+https://github.com/GEMINI-Medicine/pyDeid.git@f93d2ddb1fd857236b2d3b4b761af2b8028c7281"]
-models = ["transformers>=4.48,<5", "torch>=2.2", "safetensors", "laya>=0.3.7"]
+models = ["transformers>=4.48,<5", "torch>=2.2", "safetensors", "laya @ git+https://github.com/Dancing-coin/l-aya.git@010bacef009c855ccba814b51f7c8e1d38ab5e3f", "rouge-score"]
 test = ["pytest>=8"]
 
 [tool.setuptools.packages.find]
-include = ["clinical_gateway*"]
+include = ["clinical_gateway*", "baselines*"]
 
 [tool.pytest.ini_options]
 pythonpath = ["."]

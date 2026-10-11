@@ -50,3 +50,4 @@ Build toward a hospital gateway that routes clinical tasks between LLMs while pr
 - Pin the existing baseline at `ebcef30759c37311b1e5769d9f2b7db5ae749a19`.
 - Privacy candidates: original profile-assisted redactor, stock Presidio, clinically extended Presidio, and research-backed pyDeid.
 - Report archival PubMedBERT comparisons separately if the original trained weights are unavailable; do not substitute a random classifier.
+- Workstation constraints: no simultaneous CPU model runs or other background workloads during them. Use one CPU thread, in-process temperature checks, pauses at 75 C until 65 C, and regular cooling rests. Do not install a large AMD GPU stack or download additional models; disk space is limited.

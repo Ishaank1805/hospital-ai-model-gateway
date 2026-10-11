@@ -49,6 +49,8 @@ def evaluate_record(record, adapter):
            "precision": metrics["precision"] if exhaustive else None,
            "recall": metrics["recall"], "f1": metrics["f1"] if exhaustive else None,
            "exact_entity_recall": exact["recall"],
+           "exact_entity_precision": exact["precision"] if exhaustive else None,
+           "exact_entity_f1": exact["f1"] if exhaustive else None,
            "known_identifier_residual_rate": residual / len(known) if known else 0,
            "known_identifier_count": len(known), "known_identifiers_remaining": residual,
            "partially_unredacted_identifier_rate": partial / len(gold) if gold else 0,
@@ -57,6 +59,16 @@ def evaluate_record(record, adapter):
            "per_type_recall": {label: span_metrics(result.spans, [s for s in gold if s.label == label], len(text))["recall"]
                                for label in sorted({s.label for s in gold})}}
     return row
+
+
+def paired_summary(rows, methods):
+    successful = [{r["patient_id"] for r in rows if r["method"] == method} for method in methods]
+    common = set.intersection(*successful) if successful else set()
+    fields = ("precision", "recall", "f1", "partially_unredacted_identifier_rate", "clinical_text_preservation", "latency_ms")
+    return {"patient_ids": sorted(common), "patients": len(common), "methods": {
+        method: {field: statistics.mean(r[field] for r in rows if r["method"] == method and r["patient_id"] in common and r.get(field) is not None)
+                 if any(r.get(field) is not None for r in rows if r["method"] == method and r["patient_id"] in common) else None
+                 for field in fields} for method in methods}}
 
 
 def main():
@@ -93,7 +105,8 @@ def main():
         summaries[name].update({"patients": len(current), "failed_patients": len(failures), "failures": failures, "initialization_ms": cold_ms,
                                "micro_known_identifier_residual_rate": sum(r["known_identifiers_remaining"] for r in current) / total if total else 0})
         print(f"{name}: {summaries[name]}", flush=True)
-    write_report(args.output, {"manifest": manifest(args.dataset, vars(args)), "summary": summaries, "rows": rows})
+    write_report(args.output, {"manifest": manifest(args.dataset, vars(args)), "summary": summaries,
+                               "paired_common_success": paired_summary(rows, args.methods), "rows": rows, "complete": True})
 
 
 if __name__ == "__main__":

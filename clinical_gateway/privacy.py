@@ -25,16 +25,45 @@ class BaselinePrivacy:
 
     def redact(self, text: str, profile=None) -> PrivacyResult:
         from baselines.entity_redactor import redact_sensitive_entities
-        redacted = redact_sensitive_entities(text, (profile or {}) if self.profile_assisted else {})
-        # Recover source spans from the unchanged literal text around upstream tags.
-        tag_pattern = r"\[(?:PATIENT_NAME|MRN|ATTENDING_PHYSICIAN|FAMILY_CONTACT|PHONE_NUMBER|HOSPITAL_FACILITY_UNIT)\]"
-        pieces = re.split(f"({tag_pattern})", redacted)
-        tags = [piece[1:-1] for piece in pieces if re.fullmatch(tag_pattern, piece)]
-        expression = "".join("(.+?)" if re.fullmatch(tag_pattern, piece) else re.escape(piece) for piece in pieces)
-        match = re.fullmatch(expression, text, re.DOTALL)
-        if match is None:
-            raise RuntimeError("Could not align original redactor output with input")
-        spans = [Span(*match.span(index), label) for index, label in enumerate(tags, 1)]
+        profile = (profile or {}) if self.profile_assisted else {}
+        redacted = redact_sensitive_entities(text, profile)
+        # Instrument the same substitutions with a source-position map; check final
+        # output against immutable upstream code so the baseline algorithm cannot drift.
+        current, positions, spans = text, list(range(len(text))), []
+
+        def substitute(pattern, replacement, label, flags=0):
+            nonlocal current, positions
+            for match in reversed(list(re.finditer(pattern, current, flags))):
+                value = match.group()
+                if value == replacement:
+                    continue
+                phi_start = match.start()
+                if replacement == "MRN: [MRN]":
+                    prefix = re.match(r"(?i)MRN\s*:\s*", value)
+                    phi_start += prefix.end()
+                original = [index for index in positions[phi_start:match.end()] if index is not None]
+                if original:
+                    spans.append(Span(min(original), max(original) + 1, label))
+                current = current[:match.start()] + replacement + current[match.end():]
+                positions = positions[:match.start()] + [None] * len(replacement) + positions[match.end():]
+
+        patient = profile.get("patient_name") or profile.get("synthetic_patient_name")
+        if isinstance(patient, str) and len(patient.strip().split()) > 1 and len(patient.strip().split()[-1]) > 2:
+            substitute(r"\b" + re.escape(patient.strip().split()[-1]) + r"\b", "[PATIENT_NAME]", "PATIENT_NAME", re.IGNORECASE)
+        for key, tag in [("patient_name", "PATIENT_NAME"), ("synthetic_patient_name", "PATIENT_NAME"),
+                         ("last_name", "PATIENT_NAME"), ("mrn", "MRN"), ("synthetic_mrn", "MRN"),
+                         ("physician", "ATTENDING_PHYSICIAN"), ("synthetic_physician", "ATTENDING_PHYSICIAN"),
+                         ("relative_name", "FAMILY_CONTACT"), ("phone", "PHONE_NUMBER"),
+                         ("synthetic_phone", "PHONE_NUMBER"), ("hospital_ward", "HOSPITAL_FACILITY_UNIT")]:
+            value = profile.get(key)
+            if isinstance(value, str) and len(value.strip()) > 1:
+                substitute(re.escape(value.strip()), f"[{tag}]", tag, re.IGNORECASE)
+        substitute(r"\bKMC-\d{5,7}\b", "[MRN]", "MRN")
+        substitute(r"\bMRN\s*:\s*\S+", "MRN: [MRN]", "MRN", re.IGNORECASE)
+        substitute(r"\+?\d{1,3}[-.\s]?\(?\d{3}\)?[-.\s]?\d{3}[-.\s]?\d{4}\b", "[PHONE_NUMBER]", "PHONE_NUMBER")
+        if current != redacted:
+            raise RuntimeError("Instrumented redactor diverged from pinned baseline")
+        spans = sorted(set(spans))
         return PrivacyResult(redacted, spans, self.name, {"profile_assisted": self.profile_assisted})
 
 

@@ -20,6 +20,17 @@ def test_profile_assisted_baseline_removes_repeated_names():
     assert all("Verma" in text[s.start:s.end] for s in result.spans)
 
 
+def test_existing_placeholder_is_not_reported_as_new_phi():
+    result = BaselinePrivacy().redact("Already [PATIENT_NAME] takes warfarin.")
+    assert result.spans == []
+
+
+def test_original_baseline_tracks_mrn_across_normalized_whitespace():
+    result = BaselinePrivacy().redact("MRN:\tKMC-123456")
+    assert "KMC-123456" not in result.text
+    assert Span(5, 15, "MRN") in result.spans
+
+
 def test_silver_annotations_do_not_claim_exhaustive_precision():
     record = {"patient_id": 1, "llm_injected_note": "Amit Verma takes 0.5 mg.",
               "synthetic_profile": {"patient_name": "Amit Verma"}}

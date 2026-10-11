@@ -1,0 +1,5405 @@
+{
+  "manifest": {
+    "created_utc": "2026-10-11T18:31:28.942930+00:00",
+    "dataset": "data/selector_val.jsonl",
+    "dataset_sha256": "706e514d0fa00bee8ec6b04f09c843a50624d2169c43529fdc77defd20ec0fd4",
+    "python": "3.12.11",
+    "platform": "Linux-7.1.3-arch1-2-x86_64-with-glibc2.43",
+    "packages": {
+      "presidio-analyzer": "2.2.364",
+      "presidio-anonymizer": "2.2.364",
+      "spacy": "3.7.5",
+      "en-core-web-sm": "3.7.1",
+      "pyDeid": "1.0.1",
+      "laya": "0.3.7",
+      "torch": "2.14.1+cpu",
+      "transformers": "4.57.6"
+    },
+    "settings": {
+      "dataset": "data/selector_val.jsonl",
+      "output": "reports/laya_validation.json",
+      "methods": [
+        "laya"
+      ],
+      "laya_path": ".cache/huggingface/hub/models--convaiinnovations--laya/snapshots/7b928d828b7b0e022f929d9bd2e44165aa270148",
+      "checkpoint": "checkpoints/task_selector",
+      "tokenizer": ".cache/qa_tokenizer",
+      "threshold": 0.5,
+      "token_budget": 256,
+      "threads": 4,
+      "limit": 30
+    },
+    "tokenizer": {
+      "name": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "laya_weights_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+    "requested_patients": 30,
+    "completion_note": "Completed run predates explicit completion field; verified 30/30 saved rows and successful process exit."
+  },
+  "initialization_ms": {
+    "laya": 3077.346556000066
+  },
+  "summary": {
+    "laya": {
+      "precision": 0.4948305859025843,
+      "recall": 0.4231207296405326,
+      "f1": 0.40796647065849717,
+      "char_reduction_pct": 83.90532261840393,
+      "token_reduction_pct": 83.46078766357985,
+      "latency_ms": 15921.04699056666,
+      "empty": 0.1,
+      "budget_exceeded": 0,
+      "patients": 30,
+      "by_task": {
+        "Question Answering": {
+          "precision": 0.498083412900458,
+          "recall": 0.3543282640282509,
+          "f1": 0.38606600668598123,
+          "char_reduction_pct": 82.88300510488345,
+          "token_reduction_pct": 82.72989590223874,
+          "latency_ms": 16165.976960800026,
+          "empty": 0.1,
+          "budget_exceeded": 0
+        },
+        "Relation Extraction": {
+          "precision": 0.6169847515893676,
+          "recall": 0.4409636599955739,
+          "f1": 0.4773268932177719,
+          "char_reduction_pct": 86.35775594332694,
+          "token_reduction_pct": 86.04689416755465,
+          "latency_ms": 15688.78076979995,
+          "empty": 0,
+          "budget_exceeded": 0
+        },
+        "Temporal Information Extraction": {
+          "precision": 0.3694235932179273,
+          "recall": 0.474070264897773,
+          "f1": 0.36050651207173834,
+          "char_reduction_pct": 82.4752068070014,
+          "token_reduction_pct": 81.60557292094613,
+          "latency_ms": 15908.3832411,
+          "empty": 0.2,
+          "budget_exceeded": 0
+        }
+      }
+    }
+  },
+  "failures": [],
+  "rows": [
+    {
+      "patient_id": 7646,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.532051282051282,
+      "recall": 0.3816091954022989,
+      "f1": 0.4444444444444444,
+      "tp_chars": 166,
+      "fp_chars": 146,
+      "fn_chars": 269,
+      "char_reduction_pct": 77.78566359119942,
+      "token_reduction_pct": 80.60200668896321,
+      "input_tokens": 299,
+      "selected_tokens": 58,
+      "latency_ms": 11784.374656000182,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The surgery was completed successfully, and the patient received spinal anesthesia preoperatively and a right femoral nerve block postoperatively.\nDuring the cardiac arrest, the patient was treated with chest compressions and atropine, after which return of spontaneous circulation was achieved within 20 seconds.",
+        "spans": [
+          {
+            "start": 466,
+            "end": 612,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 732,
+            "end": 898,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.6963,
+          0.7484
+        ],
+        "method": "laya",
+        "token_count": 58,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 20,
+          "threshold": 0.5,
+          "scoring_input_tokens": 1955,
+          "all_spans": [
+            [
+              0,
+              20
+            ],
+            [
+              21,
+              37
+            ],
+            [
+              38,
+              50
+            ],
+            [
+              51,
+              58
+            ],
+            [
+              59,
+              92
+            ],
+            [
+              94,
+              112
+            ],
+            [
+              113,
+              239
+            ],
+            [
+              240,
+              369
+            ],
+            [
+              370,
+              446
+            ],
+            [
+              449,
+              465
+            ],
+            [
+              466,
+              612
+            ],
+            [
+              613,
+              731
+            ],
+            [
+              732,
+              898
+            ],
+            [
+              899,
+              1079
+            ],
+            [
+              1081,
+              1091
+            ],
+            [
+              1092,
+              1146
+            ],
+            [
+              1148,
+              1158
+            ],
+            [
+              1159,
+              1255
+            ],
+            [
+              1258,
+              1295
+            ],
+            [
+              1296,
+              1409
+            ]
+          ],
+          "all_scores": [
+            0.1659,
+            0.1027,
+            0.0475,
+            0.0533,
+            0.0934,
+            0.3461,
+            0.0719,
+            0.1124,
+            0.0969,
+            0.3661,
+            0.6963,
+            0.4586,
+            0.7484,
+            0.1335,
+            0.1357,
+            0.1315,
+            0.4764,
+            0.1722,
+            0.2242,
+            0.4293
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 17887,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 1.0,
+      "recall": 0.33518005540166207,
+      "f1": 0.5020746887966805,
+      "tp_chars": 121,
+      "fp_chars": 0,
+      "fn_chars": 240,
+      "char_reduction_pct": 88.69158878504673,
+      "token_reduction_pct": 88.74458874458875,
+      "input_tokens": 231,
+      "selected_tokens": 26,
+      "latency_ms": 8256.139896999684,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Right ventricular (RV) enlargement with a thrombus suspected in right atrium was confirmed with a bedside echocardiogram.",
+        "spans": [
+          {
+            "start": 564,
+            "end": 685,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.7959
+        ],
+        "method": "laya",
+        "token_count": 26,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 11,
+          "threshold": 0.5,
+          "scoring_input_tokens": 1430,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              173
+            ],
+            [
+              174,
+              214
+            ],
+            [
+              215,
+              363
+            ],
+            [
+              364,
+              476
+            ],
+            [
+              477,
+              563
+            ],
+            [
+              564,
+              685
+            ],
+            [
+              686,
+              852
+            ],
+            [
+              853,
+              949
+            ],
+            [
+              950,
+              1029
+            ],
+            [
+              1032,
+              1070
+            ]
+          ],
+          "all_scores": [
+            0.0954,
+            0.4863,
+            0.1744,
+            0.1899,
+            0.0723,
+            0.2044,
+            0.7959,
+            0.1548,
+            0.0752,
+            0.0983,
+            0.1387
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 7319,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 0.6100178890876565,
+      "recall": 0.9941690962099126,
+      "f1": 0.7560975609756097,
+      "tp_chars": 341,
+      "fp_chars": 218,
+      "fn_chars": 2,
+      "char_reduction_pct": 65.89805825242718,
+      "token_reduction_pct": 66.06606606606607,
+      "input_tokens": 333,
+      "selected_tokens": 113,
+      "latency_ms": 15141.765550999935,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient was treated with bisphosphonates and required multiple orthopedic surgeries due to severe and recurring fractures in the lower extremities and progressive deformities in the upper and lower limbs and spine.\nThe patient underwent various intramedullary stabilization procedures in the left and right femur and left and right tibia.\nHe also underwent spinal fusion surgery from occiput to C4 and revision spinal fusion from C1 to C5.\nThe patient had bilateral clubfoot, which required casting using the Ponseti method and bilateral Achilles tenotomies.",
+        "spans": [
+          {
+            "start": 297,
+            "end": 515,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 517,
+            "end": 640,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 641,
+            "end": 741,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 742,
+            "end": 860,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.657,
+          0.6584,
+          0.524,
+          0.5909
+        ],
+        "method": "laya",
+        "token_count": 113,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 24,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2457,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              46,
+              61
+            ],
+            [
+              63,
+              92
+            ],
+            [
+              94,
+              123
+            ],
+            [
+              125,
+              160
+            ],
+            [
+              162,
+              178
+            ],
+            [
+              180,
+              296
+            ],
+            [
+              297,
+              515
+            ],
+            [
+              517,
+              640
+            ],
+            [
+              641,
+              741
+            ],
+            [
+              742,
+              860
+            ],
+            [
+              862,
+              955
+            ],
+            [
+              956,
+              1017
+            ],
+            [
+              1018,
+              1148
+            ],
+            [
+              1150,
+              1172
+            ],
+            [
+              1174,
+              1177
+            ],
+            [
+              1179,
+              1199
+            ],
+            [
+              1201,
+              1215
+            ],
+            [
+              1217,
+              1243
+            ],
+            [
+              1245,
+              1401
+            ],
+            [
+              1402,
+              1486
+            ],
+            [
+              1489,
+              1504
+            ],
+            [
+              1506,
+              1648
+            ]
+          ],
+          "all_scores": [
+            0.4815,
+            0.0614,
+            0.126,
+            0.0815,
+            0.1204,
+            0.1767,
+            0.2096,
+            0.0736,
+            0.657,
+            0.6584,
+            0.524,
+            0.5909,
+            0.0635,
+            0.1001,
+            0.2141,
+            0.154,
+            0.1992,
+            0.3077,
+            0.0666,
+            0.3671,
+            0.1359,
+            0.043,
+            0.2451,
+            0.1126
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 12224,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.7244897959183674,
+      "recall": 0.4251497005988024,
+      "f1": 0.5358490566037737,
+      "tp_chars": 213,
+      "fp_chars": 81,
+      "fn_chars": 288,
+      "char_reduction_pct": 79.2016806722689,
+      "token_reduction_pct": 78.79746835443038,
+      "input_tokens": 316,
+      "selected_tokens": 67,
+      "latency_ms": 17143.14859599972,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Discharge summary:\nDiagnosis:\n- Type A aortic dissection with acute hemopericardium\nDuring the course of hospitalization, the nephrology team identified a possible friction rub and stat echocardiography revealed moderate aortic valve regurgitation, possible aortic dissection, and hemopericardium.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 18,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 140,
+            "end": 150,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 151,
+            "end": 204,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 678,
+            "end": 891,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.5944,
+          0.5159,
+          0.5022,
+          0.6426
+        ],
+        "method": "laya",
+        "token_count": 67,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 27,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2800,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              45,
+              78
+            ],
+            [
+              79,
+              108
+            ],
+            [
+              109,
+              138
+            ],
+            [
+              140,
+              150
+            ],
+            [
+              151,
+              204
+            ],
+            [
+              206,
+              222
+            ],
+            [
+              223,
+              301
+            ],
+            [
+              302,
+              444
+            ],
+            [
+              445,
+              561
+            ],
+            [
+              562,
+              676
+            ],
+            [
+              678,
+              891
+            ],
+            [
+              892,
+              1000
+            ],
+            [
+              1002,
+              1094
+            ],
+            [
+              1095,
+              1179
+            ],
+            [
+              1181,
+              1204
+            ],
+            [
+              1205,
+              1263
+            ],
+            [
+              1265,
+              1275
+            ],
+            [
+              1276,
+              1290
+            ],
+            [
+              1291,
+              1305
+            ],
+            [
+              1307,
+              1330
+            ],
+            [
+              1331,
+              1359
+            ],
+            [
+              1361,
+              1383
+            ],
+            [
+              1384,
+              1390
+            ],
+            [
+              1392,
+              1415
+            ],
+            [
+              1416,
+              1428
+            ]
+          ],
+          "all_scores": [
+            0.5944,
+            0.0824,
+            0.1482,
+            0.0659,
+            0.0761,
+            0.5159,
+            0.5022,
+            0.421,
+            0.141,
+            0.1571,
+            0.1431,
+            0.0541,
+            0.6426,
+            0.225,
+            0.1799,
+            0.1645,
+            0.3682,
+            0.1308,
+            0.4124,
+            0.0386,
+            0.1006,
+            0.1619,
+            0.2476,
+            0.2375,
+            0.4011,
+            0.3505,
+            0.232
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 8466,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp_chars": 0,
+      "fp_chars": 33,
+      "fn_chars": 434,
+      "char_reduction_pct": 97.39862280030604,
+      "token_reduction_pct": 96.86274509803921,
+      "input_tokens": 255,
+      "selected_tokens": 8,
+      "latency_ms": 13079.579774000194,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Discharge Summary:\nFollow-up Care:",
+        "spans": [
+          {
+            "start": 0,
+            "end": 18,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1101,
+            "end": 1116,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.501,
+          0.5598
+        ],
+        "method": "laya",
+        "token_count": 8,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 21,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2072,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              45,
+              60
+            ],
+            [
+              61,
+              87
+            ],
+            [
+              88,
+              114
+            ],
+            [
+              116,
+              132
+            ],
+            [
+              133,
+              299
+            ],
+            [
+              300,
+              366
+            ],
+            [
+              367,
+              606
+            ],
+            [
+              607,
+              801
+            ],
+            [
+              802,
+              904
+            ],
+            [
+              906,
+              916
+            ],
+            [
+              917,
+              1021
+            ],
+            [
+              1023,
+              1033
+            ],
+            [
+              1034,
+              1099
+            ],
+            [
+              1101,
+              1116
+            ],
+            [
+              1117,
+              1177
+            ],
+            [
+              1179,
+              1192
+            ],
+            [
+              1193,
+              1284
+            ],
+            [
+              1286,
+              1296
+            ],
+            [
+              1297,
+              1307
+            ]
+          ],
+          "all_scores": [
+            0.501,
+            0.0829,
+            0.3053,
+            0.196,
+            0.2406,
+            0.4526,
+            0.3166,
+            0.1256,
+            0.4522,
+            0.0941,
+            0.2573,
+            0.3177,
+            0.1195,
+            0.2153,
+            0.1371,
+            0.5598,
+            0.0934,
+            0.4708,
+            0.3501,
+            0.2601,
+            0.3288
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 20198,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 0.23723723723723725,
+      "recall": 1.0,
+      "f1": 0.38349514563106796,
+      "tp_chars": 158,
+      "fp_chars": 508,
+      "fn_chars": 0,
+      "char_reduction_pct": 77.2619451033548,
+      "token_reduction_pct": 77.89017341040463,
+      "input_tokens": 692,
+      "selected_tokens": 153,
+      "latency_ms": 23030.395951999708,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Hospital Course:\nThe patient received tacrolimus and mycophenolate mofetil (MMF) as posttransplant immunosuppressive agents, and the early postoperative course was uneventful.\nLamivudine was administered to control HBV virus, and HBV DNA was consistently negative after transplantation.\nPolypectomy was performed, and histological examination revealed that the tumor cells were positive for anti-hepatocyte antigen staining and a diagnosis of metastasis of HCC was made.\nThe patient underwent LDLT for HCC, and a pharyngeal polyp was excised under polypectomy.\nLamivudine was administered to control HBV virus, and HBV DNA was consistently negative after transplantation.",
+        "spans": [
+          {
+            "start": 135,
+            "end": 151,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 637,
+            "end": 795,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 929,
+            "end": 1039,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1327,
+            "end": 1510,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2215,
+            "end": 2304,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2407,
+            "end": 2517,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.5135,
+          0.7884,
+          0.6987,
+          0.6257,
+          0.5635,
+          0.6987
+        ],
+        "method": "laya",
+        "token_count": 153,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 33,
+          "threshold": 0.5,
+          "scoring_input_tokens": 3784,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              45,
+              78
+            ],
+            [
+              80,
+              106
+            ],
+            [
+              107,
+              133
+            ],
+            [
+              135,
+              151
+            ],
+            [
+              153,
+              320
+            ],
+            [
+              321,
+              418
+            ],
+            [
+              419,
+              511
+            ],
+            [
+              512,
+              636
+            ],
+            [
+              637,
+              795
+            ],
+            [
+              796,
+              847
+            ],
+            [
+              848,
+              928
+            ],
+            [
+              929,
+              1039
+            ],
+            [
+              1041,
+              1162
+            ],
+            [
+              1163,
+              1249
+            ],
+            [
+              1250,
+              1326
+            ],
+            [
+              1327,
+              1510
+            ],
+            [
+              1511,
+              1554
+            ],
+            [
+              1555,
+              1685
+            ],
+            [
+              1686,
+              1831
+            ],
+            [
+              1832,
+              2032
+            ],
+            [
+              2034,
+              2044
+            ],
+            [
+              2046,
+              2200
+            ],
+            [
+              2202,
+              2213
+            ],
+            [
+              2215,
+              2304
+            ],
+            [
+              2306,
+              2316
+            ],
+            [
+              2318,
+              2406
+            ],
+            [
+              2407,
+              2517
+            ],
+            [
+              2518,
+              2663
+            ],
+            [
+              2664,
+              2893
+            ],
+            [
+              2895,
+              2907
+            ],
+            [
+              2909,
+              2951
+            ]
+          ],
+          "all_scores": [
+            0.0897,
+            0.0778,
+            0.1853,
+            0.1511,
+            0.1546,
+            0.5135,
+            0.159,
+            0.1885,
+            0.0571,
+            0.2202,
+            0.7884,
+            0.1561,
+            0.1995,
+            0.6987,
+            0.1265,
+            0.2287,
+            0.0523,
+            0.6257,
+            0.1578,
+            0.3463,
+            0.1931,
+            0.2399,
+            0.0966,
+            0.2431,
+            0.4815,
+            0.5635,
+            0.2905,
+            0.1494,
+            0.6987,
+            0.1931,
+            0.2315,
+            0.0832,
+            0.1076
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 20683,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.3555992141453831,
+      "recall": 0.5638629283489096,
+      "f1": 0.436144578313253,
+      "tp_chars": 181,
+      "fp_chars": 328,
+      "fn_chars": 140,
+      "char_reduction_pct": 76.82209144409235,
+      "token_reduction_pct": 73.90300230946882,
+      "input_tokens": 433,
+      "selected_tokens": 113,
+      "latency_ms": 15945.323355000255,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Endoscopic fragmentation with the Holmium:YAG laser was successfully used to remove the bone.\nHolmium:YAG laser was used under general anesthesia with endotracheal intubation to fragment the bone into 2 pieces, followed by the use of reusable surgical scissors to remove the sharp-edged pieces.\nHypersalivation, difficulty swallowing, esophageal foreign body, esophageal perforation.\nEsophagogastroduodenoscopy, Holmium:YAG laser fragmentation, reusable surgical scissors removal, over-the-scope clip deployment.",
+        "spans": [
+          {
+            "start": 259,
+            "end": 352,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 998,
+            "end": 1198,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1897,
+            "end": 1985,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1999,
+            "end": 2127,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.6789,
+          0.744,
+          0.553,
+          0.5255
+        ],
+        "method": "laya",
+        "token_count": 113,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 24,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2633,
+          "all_spans": [
+            [
+              0,
+              16
+            ],
+            [
+              17,
+              157
+            ],
+            [
+              158,
+              258
+            ],
+            [
+              259,
+              352
+            ],
+            [
+              353,
+              451
+            ],
+            [
+              452,
+              562
+            ],
+            [
+              564,
+              580
+            ],
+            [
+              581,
+              719
+            ],
+            [
+              720,
+              882
+            ],
+            [
+              883,
+              997
+            ],
+            [
+              998,
+              1198
+            ],
+            [
+              1199,
+              1355
+            ],
+            [
+              1356,
+              1441
+            ],
+            [
+              1442,
+              1552
+            ],
+            [
+              1554,
+              1564
+            ],
+            [
+              1566,
+              1620
+            ],
+            [
+              1621,
+              1738
+            ],
+            [
+              1739,
+              1884
+            ],
+            [
+              1886,
+              1896
+            ],
+            [
+              1897,
+              1985
+            ],
+            [
+              1987,
+              1998
+            ],
+            [
+              1999,
+              2127
+            ],
+            [
+              2129,
+              2152
+            ],
+            [
+              2153,
+              2209
+            ]
+          ],
+          "all_scores": [
+            0.155,
+            0.0985,
+            0.1556,
+            0.6789,
+            0.2796,
+            0.393,
+            0.2734,
+            0.4275,
+            0.2539,
+            0.1125,
+            0.744,
+            0.2818,
+            0.1005,
+            0.393,
+            0.2828,
+            0.4222,
+            0.1021,
+            0.1304,
+            0.2124,
+            0.553,
+            0.4991,
+            0.5255,
+            0.2258,
+            0.0932
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 11526,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 0.48380566801619435,
+      "recall": 1.0,
+      "f1": 0.6521145975443383,
+      "tp_chars": 239,
+      "fp_chars": 255,
+      "fn_chars": 0,
+      "char_reduction_pct": 75.1503006012024,
+      "token_reduction_pct": 75.48076923076923,
+      "input_tokens": 416,
+      "selected_tokens": 102,
+      "latency_ms": 16156.674657999702,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The final histopathology report was suggestive of a high-grade malignancy of epithelial origin.\nA PET scan revealed well-defined, thick-walled cavitary lesions in the superior segment of the right upper lobe and the anterior segment of the right lower lobe of the lung, and a Tru-Cut\u00ae biopsy confirmed a malignant growth in the right lobe of the lung.\nThe patient's mandible swelling was initially suspected to be a malignancy, and the subsequent pathological examination confirmed the diagnosis.",
+        "spans": [
+          {
+            "start": 794,
+            "end": 889,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1037,
+            "end": 1292,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1466,
+            "end": 1610,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.741,
+          0.5418,
+          0.5798
+        ],
+        "method": "laya",
+        "token_count": 102,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 25,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2795,
+          "all_spans": [
+            [
+              0,
+              42
+            ],
+            [
+              44,
+              68
+            ],
+            [
+              69,
+              102
+            ],
+            [
+              103,
+              132
+            ],
+            [
+              133,
+              162
+            ],
+            [
+              164,
+              172
+            ],
+            [
+              173,
+              342
+            ],
+            [
+              343,
+              395
+            ],
+            [
+              396,
+              468
+            ],
+            [
+              470,
+              486
+            ],
+            [
+              487,
+              653
+            ],
+            [
+              654,
+              793
+            ],
+            [
+              794,
+              889
+            ],
+            [
+              890,
+              1036
+            ],
+            [
+              1037,
+              1292
+            ],
+            [
+              1293,
+              1452
+            ],
+            [
+              1454,
+              1465
+            ],
+            [
+              1466,
+              1610
+            ],
+            [
+              1611,
+              1738
+            ],
+            [
+              1740,
+              1745
+            ],
+            [
+              1746,
+              1829
+            ],
+            [
+              1831,
+              1844
+            ],
+            [
+              1845,
+              1976
+            ],
+            [
+              1978,
+              1985
+            ],
+            [
+              1986,
+              1996
+            ]
+          ],
+          "all_scores": [
+            0.3629,
+            0.0836,
+            0.1086,
+            0.0621,
+            0.0535,
+            0.4879,
+            0.1803,
+            0.0788,
+            0.1375,
+            0.3349,
+            0.4557,
+            0.3571,
+            0.741,
+            0.079,
+            0.5418,
+            0.1557,
+            0.245,
+            0.5798,
+            0.3783,
+            0.0414,
+            0.0894,
+            0.1061,
+            0.1202,
+            0.2694,
+            0.2222
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 10005,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 0.7787610619469026,
+      "recall": 1.0,
+      "f1": 0.8756218905472637,
+      "tp_chars": 440,
+      "fp_chars": 125,
+      "fn_chars": 0,
+      "char_reduction_pct": 59.773371104815865,
+      "token_reduction_pct": 51.02040816326531,
+      "input_tokens": 343,
+      "selected_tokens": 168,
+      "latency_ms": 12093.424655000035,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "During the hospitalization, prednisolone, Etiasa, and MTX were administered, resulting in the gradual disappearance of joint and intestinal symptoms.\nP2 is currently being treated with anti-TNF\u03b1 (etanercept 12.5 mg/ 5 days), Etiasa, and MTX, displaying good efficacy.\nPrednisolone, Etiasa, MTX, Anti-TNF\u03b1 (etanercept 12.5 mg/ 5 days)\nP2, diagnosed with Crohn's disease and IBD-RA, was administered prednisolone, Etiasa, MTX, and Anti-TNF\u03b1 (etanercept 12.5 mg/ 5 days) which showed a positive response and resulted in the disappearance of joint and intestinal symptoms.",
+        "spans": [
+          {
+            "start": 260,
+            "end": 409,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 410,
+            "end": 527,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 628,
+            "end": 693,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1065,
+            "end": 1299,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.7905,
+          0.7555,
+          0.7561,
+          0.806
+        ],
+        "method": "laya",
+        "token_count": 168,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 20,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2033,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              51
+            ],
+            [
+              53,
+              75
+            ],
+            [
+              77,
+              99
+            ],
+            [
+              101,
+              117
+            ],
+            [
+              119,
+              259
+            ],
+            [
+              260,
+              409
+            ],
+            [
+              410,
+              527
+            ],
+            [
+              528,
+              577
+            ],
+            [
+              579,
+              589
+            ],
+            [
+              591,
+              614
+            ],
+            [
+              616,
+              626
+            ],
+            [
+              628,
+              693
+            ],
+            [
+              695,
+              705
+            ],
+            [
+              707,
+              836
+            ],
+            [
+              837,
+              961
+            ],
+            [
+              962,
+              1052
+            ],
+            [
+              1055,
+              1063
+            ],
+            [
+              1065,
+              1299
+            ],
+            [
+              1300,
+              1412
+            ]
+          ],
+          "all_scores": [
+            0.0959,
+            0.0645,
+            0.1126,
+            0.0956,
+            0.282,
+            0.0896,
+            0.7905,
+            0.7555,
+            0.0774,
+            0.0906,
+            0.0893,
+            0.343,
+            0.7561,
+            0.2137,
+            0.3189,
+            0.145,
+            0.0621,
+            0.0927,
+            0.806,
+            0.1041
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 17408,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp_chars": 0,
+      "fp_chars": 0,
+      "fn_chars": 436,
+      "char_reduction_pct": 100.0,
+      "token_reduction_pct": 100.0,
+      "input_tokens": 333,
+      "selected_tokens": 0,
+      "latency_ms": 11969.667754000056,
+      "empty": true,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "",
+        "spans": [],
+        "scores": [],
+        "method": "laya",
+        "token_count": 0,
+        "metadata": {
+          "is_empty": true,
+          "budget_exceeded": false,
+          "candidates": 17,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2053,
+          "all_spans": [
+            [
+              0,
+              24
+            ],
+            [
+              26,
+              108
+            ],
+            [
+              109,
+              309
+            ],
+            [
+              310,
+              359
+            ],
+            [
+              360,
+              458
+            ],
+            [
+              459,
+              521
+            ],
+            [
+              522,
+              630
+            ],
+            [
+              631,
+              700
+            ],
+            [
+              701,
+              767
+            ],
+            [
+              768,
+              948
+            ],
+            [
+              949,
+              1070
+            ],
+            [
+              1073,
+              1081
+            ],
+            [
+              1083,
+              1226
+            ],
+            [
+              1227,
+              1386
+            ],
+            [
+              1387,
+              1450
+            ],
+            [
+              1451,
+              1544
+            ],
+            [
+              1545,
+              1616
+            ]
+          ],
+          "all_scores": [
+            0.0655,
+            0.0535,
+            0.1282,
+            0.0401,
+            0.0906,
+            0.0734,
+            0.306,
+            0.0946,
+            0.0842,
+            0.4128,
+            0.4885,
+            0.1007,
+            0.1254,
+            0.0831,
+            0.0756,
+            0.3346,
+            0.3116
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 150,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 0.963963963963964,
+      "recall": 0.9968944099378882,
+      "f1": 0.9801526717557253,
+      "tp_chars": 321,
+      "fp_chars": 12,
+      "fn_chars": 1,
+      "char_reduction_pct": 81.86247969680564,
+      "token_reduction_pct": 80.0498753117207,
+      "input_tokens": 401,
+      "selected_tokens": 80,
+      "latency_ms": 16426.363476999995,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "In order to find the underlying cause, genetic testing was performed, which identified a heterozygous variant in DSP (c.5428C>T, p.Gln1810Ter).\nA diagnosis of familiar left-dominant arrhythmogenic cardiomyopathy was made based on genetic testing.\nThe patient's mother and sister were also found to have the same mutation and phenotype.",
+        "spans": [
+          {
+            "start": 934,
+            "end": 1077,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1078,
+            "end": 1180,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1181,
+            "end": 1269,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.5124,
+          0.5807,
+          0.5357
+        ],
+        "method": "laya",
+        "token_count": 80,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 23,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2781,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              45,
+              74
+            ],
+            [
+              75,
+              104
+            ],
+            [
+              106,
+              169
+            ],
+            [
+              171,
+              187
+            ],
+            [
+              189,
+              308
+            ],
+            [
+              309,
+              400
+            ],
+            [
+              401,
+              480
+            ],
+            [
+              481,
+              724
+            ],
+            [
+              725,
+              796
+            ],
+            [
+              797,
+              932
+            ],
+            [
+              934,
+              1077
+            ],
+            [
+              1078,
+              1180
+            ],
+            [
+              1181,
+              1269
+            ],
+            [
+              1270,
+              1394
+            ],
+            [
+              1396,
+              1518
+            ],
+            [
+              1519,
+              1629
+            ],
+            [
+              1631,
+              1653
+            ],
+            [
+              1654,
+              1691
+            ],
+            [
+              1693,
+              1708
+            ],
+            [
+              1709,
+              1778
+            ],
+            [
+              1779,
+              1847
+            ]
+          ],
+          "all_scores": [
+            0.0833,
+            0.0819,
+            0.0673,
+            0.0573,
+            0.0885,
+            0.1429,
+            0.2041,
+            0.122,
+            0.0841,
+            0.2003,
+            0.0299,
+            0.2885,
+            0.5124,
+            0.5807,
+            0.5357,
+            0.2061,
+            0.1749,
+            0.2876,
+            0.0492,
+            0.0566,
+            0.0806,
+            0.1146,
+            0.1245
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 11245,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp_chars": 0,
+      "fp_chars": 47,
+      "fn_chars": 202,
+      "char_reduction_pct": 98.24626865671642,
+      "token_reduction_pct": 98.25479930191972,
+      "input_tokens": 573,
+      "selected_tokens": 10,
+      "latency_ms": 19059.43969200007,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Admission: Left ankle and subtalar joint issues",
+        "spans": [
+          {
+            "start": 50,
+            "end": 97,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.6258
+        ],
+        "method": "laya",
+        "token_count": 10,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 27,
+          "threshold": 0.5,
+          "scoring_input_tokens": 3140,
+          "all_spans": [
+            [
+              0,
+              17
+            ],
+            [
+              19,
+              48
+            ],
+            [
+              50,
+              97
+            ],
+            [
+              99,
+              115
+            ],
+            [
+              117,
+              230
+            ],
+            [
+              231,
+              337
+            ],
+            [
+              338,
+              423
+            ],
+            [
+              424,
+              483
+            ],
+            [
+              484,
+              605
+            ],
+            [
+              606,
+              727
+            ],
+            [
+              728,
+              930
+            ],
+            [
+              932,
+              942
+            ],
+            [
+              944,
+              1085
+            ],
+            [
+              1086,
+              1166
+            ],
+            [
+              1167,
+              1209
+            ],
+            [
+              1210,
+              1311
+            ],
+            [
+              1312,
+              1469
+            ],
+            [
+              1470,
+              1578
+            ],
+            [
+              1579,
+              1654
+            ],
+            [
+              1655,
+              1883
+            ],
+            [
+              1884,
+              2053
+            ],
+            [
+              2055,
+              2063
+            ],
+            [
+              2065,
+              2242
+            ],
+            [
+              2243,
+              2343
+            ],
+            [
+              2344,
+              2552
+            ],
+            [
+              2554,
+              2574
+            ],
+            [
+              2576,
+              2680
+            ]
+          ],
+          "all_scores": [
+            0.0648,
+            0.0992,
+            0.6258,
+            0.2927,
+            0.0577,
+            0.041,
+            0.0377,
+            0.0381,
+            0.1594,
+            0.2442,
+            0.4581,
+            0.0719,
+            0.0609,
+            0.0608,
+            0.0448,
+            0.0695,
+            0.0642,
+            0.0773,
+            0.0246,
+            0.1021,
+            0.0621,
+            0.3138,
+            0.0853,
+            0.1766,
+            0.1201,
+            0.1087,
+            0.0556
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 2291,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp_chars": 0,
+      "fp_chars": 632,
+      "fn_chars": 394,
+      "char_reduction_pct": 74.06504065040652,
+      "token_reduction_pct": 71.96261682242991,
+      "input_tokens": 535,
+      "selected_tokens": 150,
+      "latency_ms": 19978.60349099983,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "She was diagnosed with Streptococcus pyogenes bacteremia and pericardial empyema.\nShe was diagnosed with severe sepsis and recurrent bacteremia.\nPresenting Symptoms: The patient presented with pleuritic chest pain, dyspnea on exertion, and elevations in Troponin-I and WBC levels.\nThe patient was diagnosed with severe pericarditis with tamponade and Streptococcus pyogenes bacteremia.\nA CT angiogram revealed a small-necked aortic pseudoaneurysm.\nPostoperatively, the patient was diagnosed with acute respiratory distress syndrome (ARDS) and acute renal failure.\nFinal Diagnosis: The patient's final diagnosis was mycotic pseudoaneurysm.",
+        "spans": [
+          {
+            "start": 617,
+            "end": 698,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 848,
+            "end": 910,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1364,
+            "end": 1499,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1729,
+            "end": 1833,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1834,
+            "end": 1895,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2009,
+            "end": 2124,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2179,
+            "end": 2253,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.7189,
+          0.7075,
+          0.5389,
+          0.724,
+          0.9018,
+          0.624,
+          0.7676
+        ],
+        "method": "laya",
+        "token_count": 150,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 28,
+          "threshold": 0.5,
+          "scoring_input_tokens": 3418,
+          "all_spans": [
+            [
+              0,
+              16
+            ],
+            [
+              18,
+              197
+            ],
+            [
+              198,
+              271
+            ],
+            [
+              272,
+              366
+            ],
+            [
+              367,
+              482
+            ],
+            [
+              483,
+              616
+            ],
+            [
+              617,
+              698
+            ],
+            [
+              699,
+              767
+            ],
+            [
+              769,
+              847
+            ],
+            [
+              848,
+              910
+            ],
+            [
+              911,
+              1016
+            ],
+            [
+              1017,
+              1179
+            ],
+            [
+              1180,
+              1274
+            ],
+            [
+              1276,
+              1293
+            ],
+            [
+              1295,
+              1324
+            ],
+            [
+              1325,
+              1362
+            ],
+            [
+              1364,
+              1499
+            ],
+            [
+              1500,
+              1615
+            ],
+            [
+              1617,
+              1728
+            ],
+            [
+              1729,
+              1833
+            ],
+            [
+              1834,
+              1895
+            ],
+            [
+              1897,
+              2008
+            ],
+            [
+              2009,
+              2124
+            ],
+            [
+              2125,
+              2177
+            ],
+            [
+              2179,
+              2253
+            ],
+            [
+              2255,
+              2392
+            ],
+            [
+              2394,
+              2430
+            ],
+            [
+              2432,
+              2460
+            ]
+          ],
+          "all_scores": [
+            0.4014,
+            0.2578,
+            0.1264,
+            0.0746,
+            0.439,
+            0.174,
+            0.7189,
+            0.1213,
+            0.0758,
+            0.7075,
+            0.4103,
+            0.4764,
+            0.1195,
+            0.339,
+            0.0661,
+            0.04,
+            0.5389,
+            0.0755,
+            0.47,
+            0.724,
+            0.9018,
+            0.4976,
+            0.624,
+            0.4906,
+            0.7676,
+            0.1519,
+            0.1801,
+            0.0153
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 1568,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 0.8095238095238095,
+      "recall": 0.45454545454545453,
+      "f1": 0.5821917808219177,
+      "tp_chars": 85,
+      "fp_chars": 20,
+      "fn_chars": 102,
+      "char_reduction_pct": 93.43653250773994,
+      "token_reduction_pct": 94.51612903225806,
+      "input_tokens": 310,
+      "selected_tokens": 17,
+      "latency_ms": 14362.222683000255,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient underwent urgent internal pelvic fixation to address her pelvic fracture.\nDischarge Condition:",
+        "spans": [
+          {
+            "start": 504,
+            "end": 589,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1031,
+            "end": 1051,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.7195,
+          0.617
+        ],
+        "method": "laya",
+        "token_count": 17,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 21,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2282,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              46,
+              79
+            ],
+            [
+              81,
+              110
+            ],
+            [
+              112,
+              141
+            ],
+            [
+              143,
+              153
+            ],
+            [
+              155,
+              193
+            ],
+            [
+              195,
+              211
+            ],
+            [
+              213,
+              342
+            ],
+            [
+              343,
+              448
+            ],
+            [
+              449,
+              502
+            ],
+            [
+              504,
+              589
+            ],
+            [
+              590,
+              691
+            ],
+            [
+              693,
+              827
+            ],
+            [
+              829,
+              1029
+            ],
+            [
+              1031,
+              1051
+            ],
+            [
+              1053,
+              1244
+            ],
+            [
+              1245,
+              1347
+            ],
+            [
+              1349,
+              1477
+            ],
+            [
+              1479,
+              1489
+            ],
+            [
+              1491,
+              1615
+            ]
+          ],
+          "all_scores": [
+            0.4391,
+            0.1291,
+            0.1079,
+            0.0995,
+            0.1102,
+            0.2662,
+            0.1111,
+            0.3743,
+            0.2205,
+            0.1414,
+            0.076,
+            0.7195,
+            0.4788,
+            0.1514,
+            0.0941,
+            0.617,
+            0.1913,
+            0.1108,
+            0.4999,
+            0.2568,
+            0.1562
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 4426,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 0.23434343434343435,
+      "recall": 0.2642369020501139,
+      "f1": 0.24839400428265526,
+      "tp_chars": 116,
+      "fp_chars": 379,
+      "fn_chars": 323,
+      "char_reduction_pct": 67.01846965699208,
+      "token_reduction_pct": 69.79472140762464,
+      "input_tokens": 341,
+      "selected_tokens": 103,
+      "latency_ms": 16209.744620000038,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Chief complaint: Non-union Proximal Tibial Stress Fracture and Secondary Knee Osteoarthritis\nNon-surgical and surgical interventions were attempted, including proximal tibia plating and bone graft augmentation.\nHowever, these interventions failed to unite the stress fracture.\nThe patient then underwent corrective surgery that involved principles of distraction osteogenesis in a TSF fixator.\nDiagnosis: Non-union of a proximal tibial stress fracture and secondary knee osteoarthritis\nInterventions:",
+        "spans": [
+          {
+            "start": 87,
+            "end": 179,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 350,
+            "end": 467,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 468,
+            "end": 533,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 536,
+            "end": 652,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1146,
+            "end": 1237,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1239,
+            "end": 1253,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.7548,
+          0.5002,
+          0.6947,
+          0.5528,
+          0.7293,
+          0.9011
+        ],
+        "method": "laya",
+        "token_count": 103,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 22,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2686,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              37
+            ],
+            [
+              39,
+              61
+            ],
+            [
+              63,
+              85
+            ],
+            [
+              87,
+              179
+            ],
+            [
+              181,
+              197
+            ],
+            [
+              200,
+              349
+            ],
+            [
+              350,
+              467
+            ],
+            [
+              468,
+              533
+            ],
+            [
+              536,
+              652
+            ],
+            [
+              653,
+              826
+            ],
+            [
+              829,
+              974
+            ],
+            [
+              975,
+              1144
+            ],
+            [
+              1146,
+              1237
+            ],
+            [
+              1239,
+              1253
+            ],
+            [
+              1255,
+              1292
+            ],
+            [
+              1293,
+              1407
+            ],
+            [
+              1408,
+              1440
+            ],
+            [
+              1442,
+              1461
+            ],
+            [
+              1463,
+              1483
+            ],
+            [
+              1485,
+              1503
+            ],
+            [
+              1505,
+              1516
+            ]
+          ],
+          "all_scores": [
+            0.0876,
+            0.1603,
+            0.22,
+            0.2474,
+            0.7548,
+            0.2545,
+            0.3975,
+            0.5002,
+            0.6947,
+            0.5528,
+            0.2657,
+            0.4351,
+            0.2193,
+            0.7293,
+            0.9011,
+            0.3165,
+            0.4758,
+            0.2901,
+            0.1888,
+            0.1714,
+            0.3835,
+            0.2735
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 10644,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.9848024316109423,
+      "recall": 0.5054602184087363,
+      "f1": 0.6680412371134021,
+      "tp_chars": 324,
+      "fp_chars": 5,
+      "fn_chars": 317,
+      "char_reduction_pct": 89.4534995206136,
+      "token_reduction_pct": 91.42857142857143,
+      "input_tokens": 630,
+      "selected_tokens": 54,
+      "latency_ms": 19742.91869999979,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "E.B. underwent a personalized program for motor recovery centered on electrical stimulation (ES) applications for lower limb strengthening.\nThe main outcome measures showed significant improvement in quadriceps isometric strength, thigh circumference, motor function evaluation, and energy expenditure during FES-assisted cycling.",
+        "spans": [
+          {
+            "start": 1595,
+            "end": 1734,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2343,
+            "end": 2533,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.6774,
+          0.6138
+        ],
+        "method": "laya",
+        "token_count": 54,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 28,
+          "threshold": 0.5,
+          "scoring_input_tokens": 3351,
+          "all_spans": [
+            [
+              0,
+              17
+            ],
+            [
+              19,
+              37
+            ],
+            [
+              38,
+              48
+            ],
+            [
+              49,
+              79
+            ],
+            [
+              80,
+              106
+            ],
+            [
+              108,
+              124
+            ],
+            [
+              125,
+              249
+            ],
+            [
+              250,
+              403
+            ],
+            [
+              404,
+              548
+            ],
+            [
+              551,
+              679
+            ],
+            [
+              680,
+              751
+            ],
+            [
+              752,
+              927
+            ],
+            [
+              928,
+              1187
+            ],
+            [
+              1189,
+              1471
+            ],
+            [
+              1472,
+              1594
+            ],
+            [
+              1595,
+              1734
+            ],
+            [
+              1737,
+              1777
+            ],
+            [
+              1778,
+              1891
+            ],
+            [
+              1892,
+              1998
+            ],
+            [
+              1999,
+              2092
+            ],
+            [
+              2093,
+              2266
+            ],
+            [
+              2267,
+              2340
+            ],
+            [
+              2343,
+              2533
+            ],
+            [
+              2534,
+              2645
+            ],
+            [
+              2646,
+              2753
+            ],
+            [
+              2754,
+              2862
+            ],
+            [
+              2865,
+              2998
+            ],
+            [
+              2999,
+              3129
+            ]
+          ],
+          "all_scores": [
+            0.3282,
+            0.0453,
+            0.0742,
+            0.0824,
+            0.1164,
+            0.2279,
+            0.0766,
+            0.1043,
+            0.1453,
+            0.1454,
+            0.1133,
+            0.2245,
+            0.3527,
+            0.3426,
+            0.3758,
+            0.6774,
+            0.0774,
+            0.4733,
+            0.2,
+            0.2038,
+            0.318,
+            0.1398,
+            0.6138,
+            0.2681,
+            0.1262,
+            0.0808,
+            0.2567,
+            0.2037
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 6362,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 0.8268733850129198,
+      "recall": 0.39167686658506734,
+      "f1": 0.53156146179402,
+      "tp_chars": 320,
+      "fp_chars": 67,
+      "fn_chars": 497,
+      "char_reduction_pct": 83.05821025195482,
+      "token_reduction_pct": 83.36713995943205,
+      "input_tokens": 493,
+      "selected_tokens": 82,
+      "latency_ms": 18918.86447199977,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient experienced a significant drop in her hemoglobin levels, which necessitated four packed red blood cell transfusions over 72 hours.\nThe patient presented with hemolysis as a result of ceftriaxone-initiated hemolysis mediated via the classical complement pathway, and hemolysis was confirmed via the CHUHE test.\nDischarge Condition:\nThe patient was discharged in stable condition.",
+        "spans": [
+          {
+            "start": 737,
+            "end": 879,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1019,
+            "end": 1197,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2234,
+            "end": 2254,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2255,
+            "end": 2302,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.509,
+          0.6058,
+          0.5703,
+          0.555
+        ],
+        "method": "laya",
+        "token_count": 82,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 27,
+          "threshold": 0.5,
+          "scoring_input_tokens": 3203,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              87
+            ],
+            [
+              89,
+              140
+            ],
+            [
+              142,
+              163
+            ],
+            [
+              164,
+              267
+            ],
+            [
+              270,
+              286
+            ],
+            [
+              287,
+              448
+            ],
+            [
+              449,
+              633
+            ],
+            [
+              634,
+              736
+            ],
+            [
+              737,
+              879
+            ],
+            [
+              880,
+              1005
+            ],
+            [
+              1008,
+              1018
+            ],
+            [
+              1019,
+              1197
+            ],
+            [
+              1199,
+              1209
+            ],
+            [
+              1210,
+              1311
+            ],
+            [
+              1312,
+              1523
+            ],
+            [
+              1525,
+              1537
+            ],
+            [
+              1538,
+              1665
+            ],
+            [
+              1666,
+              1761
+            ],
+            [
+              1762,
+              1819
+            ],
+            [
+              1820,
+              1910
+            ],
+            [
+              1911,
+              2017
+            ],
+            [
+              2019,
+              2034
+            ],
+            [
+              2035,
+              2136
+            ],
+            [
+              2137,
+              2231
+            ],
+            [
+              2234,
+              2254
+            ],
+            [
+              2255,
+              2302
+            ]
+          ],
+          "all_scores": [
+            0.4692,
+            0.1018,
+            0.0893,
+            0.2989,
+            0.1944,
+            0.2792,
+            0.2697,
+            0.1514,
+            0.1369,
+            0.509,
+            0.1022,
+            0.2158,
+            0.6058,
+            0.2244,
+            0.2244,
+            0.1697,
+            0.1448,
+            0.1187,
+            0.0688,
+            0.2095,
+            0.0882,
+            0.1245,
+            0.1,
+            0.2693,
+            0.0783,
+            0.5703,
+            0.555
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 19754,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 0.21933085501858737,
+      "recall": 0.2822966507177033,
+      "f1": 0.24686192468619247,
+      "tp_chars": 59,
+      "fp_chars": 210,
+      "fn_chars": 150,
+      "char_reduction_pct": 77.65869744435284,
+      "token_reduction_pct": 74.00722021660651,
+      "input_tokens": 277,
+      "selected_tokens": 72,
+      "latency_ms": 11699.35260300008,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Magnetic resonance imaging (MRI) was performed, which showed a soft tissue nodule measuring 1 \u00d7 0.8 \u00d7 1 cm at the ulnar aspect of the 2nd digit base, close to the palmoulnar side of the flexor tendon.\nBased on the MRI findings, nerve sheath tumor was proposed.\nDiagnosis:",
+        "spans": [
+          {
+            "start": 400,
+            "end": 600,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 601,
+            "end": 660,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 959,
+            "end": 969,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.5345,
+          0.6972,
+          0.7026
+        ],
+        "method": "laya",
+        "token_count": 72,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 18,
+          "threshold": 0.5,
+          "scoring_input_tokens": 1863,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              45,
+              58
+            ],
+            [
+              59,
+              70
+            ],
+            [
+              71,
+              122
+            ],
+            [
+              124,
+              140
+            ],
+            [
+              141,
+              291
+            ],
+            [
+              292,
+              399
+            ],
+            [
+              400,
+              600
+            ],
+            [
+              601,
+              660
+            ],
+            [
+              661,
+              787
+            ],
+            [
+              788,
+              896
+            ],
+            [
+              897,
+              957
+            ],
+            [
+              959,
+              969
+            ],
+            [
+              970,
+              1029
+            ],
+            [
+              1031,
+              1041
+            ],
+            [
+              1042,
+              1148
+            ],
+            [
+              1149,
+              1213
+            ]
+          ],
+          "all_scores": [
+            0.2183,
+            0.1372,
+            0.0999,
+            0.0467,
+            0.2117,
+            0.3626,
+            0.1665,
+            0.2368,
+            0.5345,
+            0.6972,
+            0.1371,
+            0.3553,
+            0.109,
+            0.7026,
+            0.2411,
+            0.2287,
+            0.158,
+            0.0954
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 15339,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.5156794425087108,
+      "recall": 0.4157303370786517,
+      "f1": 0.4603421461897356,
+      "tp_chars": 148,
+      "fp_chars": 139,
+      "fn_chars": 208,
+      "char_reduction_pct": 87.70595690747783,
+      "token_reduction_pct": 87.54863813229572,
+      "input_tokens": 514,
+      "selected_tokens": 64,
+      "latency_ms": 22182.75514600009,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Diagnostic Findings:\nA final diagnosis of unilateral nasolabial cysts was given based on the clinical and CT scan finding.\nThe cyst was excised by the sublabial approach.\nDischarge Summary:\nA final diagnosis of unilateral nasolabial cysts was given based on the clinical and CT scan finding.",
+        "spans": [
+          {
+            "start": 844,
+            "end": 864,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1131,
+            "end": 1232,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1251,
+            "end": 1298,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1862,
+            "end": 1880,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1981,
+            "end": 2082,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.6732,
+          0.6946,
+          0.598,
+          0.5163,
+          0.6946
+        ],
+        "method": "laya",
+        "token_count": 64,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 33,
+          "threshold": 0.5,
+          "scoring_input_tokens": 3533,
+          "all_spans": [
+            [
+              0,
+              31
+            ],
+            [
+              33,
+              50
+            ],
+            [
+              51,
+              73
+            ],
+            [
+              74,
+              96
+            ],
+            [
+              97,
+              116
+            ],
+            [
+              118,
+              139
+            ],
+            [
+              140,
+              239
+            ],
+            [
+              241,
+              268
+            ],
+            [
+              269,
+              477
+            ],
+            [
+              479,
+              495
+            ],
+            [
+              496,
+              576
+            ],
+            [
+              578,
+              599
+            ],
+            [
+              600,
+              719
+            ],
+            [
+              720,
+              759
+            ],
+            [
+              760,
+              842
+            ],
+            [
+              844,
+              864
+            ],
+            [
+              865,
+              1017
+            ],
+            [
+              1018,
+              1063
+            ],
+            [
+              1064,
+              1130
+            ],
+            [
+              1131,
+              1232
+            ],
+            [
+              1234,
+              1250
+            ],
+            [
+              1251,
+              1298
+            ],
+            [
+              1299,
+              1377
+            ],
+            [
+              1378,
+              1409
+            ],
+            [
+              1410,
+              1510
+            ],
+            [
+              1511,
+              1598
+            ],
+            [
+              1599,
+              1702
+            ],
+            [
+              1703,
+              1860
+            ],
+            [
+              1862,
+              1880
+            ],
+            [
+              1881,
+              1980
+            ],
+            [
+              1981,
+              2082
+            ],
+            [
+              2083,
+              2152
+            ],
+            [
+              2153,
+              2367
+            ]
+          ],
+          "all_scores": [
+            0.4455,
+            0.195,
+            0.095,
+            0.0843,
+            0.1211,
+            0.4437,
+            0.3294,
+            0.2685,
+            0.0687,
+            0.4953,
+            0.1882,
+            0.1873,
+            0.1269,
+            0.2164,
+            0.4681,
+            0.6732,
+            0.1697,
+            0.1178,
+            0.2074,
+            0.6946,
+            0.2726,
+            0.598,
+            0.1154,
+            0.0556,
+            0.1918,
+            0.1465,
+            0.0567,
+            0.1074,
+            0.5163,
+            0.3294,
+            0.6946,
+            0.4086,
+            0.4223
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 17102,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 1.0,
+      "recall": 0.442838370565046,
+      "f1": 0.6138433515482695,
+      "tp_chars": 337,
+      "fp_chars": 0,
+      "fn_chars": 424,
+      "char_reduction_pct": 85.0421660008877,
+      "token_reduction_pct": 83.15098468271334,
+      "input_tokens": 457,
+      "selected_tokens": 77,
+      "latency_ms": 15654.672766999738,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "In addition, anatomical variations of pulmonary venous drainage including separate drainage of the superior segment right lower lobe vein (V6) from the basilar segments right lower lobe vein into the left atrium; middle lobe veins (V4 and V5) were found to empty into the V6 and accessory V6 passing behind the right lower lobe bronchus.",
+        "spans": [
+          {
+            "start": 584,
+            "end": 921,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.7642
+        ],
+        "method": "laya",
+        "token_count": 77,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 20,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2571,
+          "all_spans": [
+            [
+              0,
+              24
+            ],
+            [
+              26,
+              48
+            ],
+            [
+              49,
+              71
+            ],
+            [
+              73,
+              96
+            ],
+            [
+              97,
+              199
+            ],
+            [
+              200,
+              402
+            ],
+            [
+              404,
+              420
+            ],
+            [
+              421,
+              583
+            ],
+            [
+              584,
+              921
+            ],
+            [
+              923,
+              1192
+            ],
+            [
+              1193,
+              1345
+            ],
+            [
+              1347,
+              1507
+            ],
+            [
+              1509,
+              1532
+            ],
+            [
+              1533,
+              1598
+            ],
+            [
+              1599,
+              1712
+            ],
+            [
+              1714,
+              1722
+            ],
+            [
+              1723,
+              1827
+            ],
+            [
+              1828,
+              2048
+            ],
+            [
+              2049,
+              2139
+            ],
+            [
+              2140,
+              2253
+            ]
+          ],
+          "all_scores": [
+            0.0906,
+            0.071,
+            0.105,
+            0.0652,
+            0.4857,
+            0.1425,
+            0.1602,
+            0.1796,
+            0.7642,
+            0.4599,
+            0.3437,
+            0.0951,
+            0.1598,
+            0.118,
+            0.0882,
+            0.11,
+            0.1258,
+            0.4777,
+            0.0875,
+            0.0882
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 2713,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp_chars": 0,
+      "fp_chars": 0,
+      "fn_chars": 425,
+      "char_reduction_pct": 100.0,
+      "token_reduction_pct": 100.0,
+      "input_tokens": 427,
+      "selected_tokens": 0,
+      "latency_ms": 20055.478512999798,
+      "empty": true,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "",
+        "spans": [],
+        "scores": [],
+        "method": "laya",
+        "token_count": 0,
+        "metadata": {
+          "is_empty": true,
+          "budget_exceeded": false,
+          "candidates": 31,
+          "threshold": 0.5,
+          "scoring_input_tokens": 3125,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              45,
+              57
+            ],
+            [
+              58,
+              65
+            ],
+            [
+              66,
+              101
+            ],
+            [
+              102,
+              137
+            ],
+            [
+              139,
+              159
+            ],
+            [
+              160,
+              261
+            ],
+            [
+              262,
+              330
+            ],
+            [
+              331,
+              447
+            ],
+            [
+              448,
+              689
+            ],
+            [
+              690,
+              818
+            ],
+            [
+              820,
+              836
+            ],
+            [
+              837,
+              936
+            ],
+            [
+              937,
+              1057
+            ],
+            [
+              1058,
+              1242
+            ],
+            [
+              1243,
+              1399
+            ],
+            [
+              1400,
+              1533
+            ],
+            [
+              1535,
+              1555
+            ],
+            [
+              1556,
+              1603
+            ],
+            [
+              1605,
+              1628
+            ],
+            [
+              1629,
+              1631
+            ],
+            [
+              1632,
+              1720
+            ],
+            [
+              1721,
+              1723
+            ],
+            [
+              1724,
+              1777
+            ],
+            [
+              1778,
+              1843
+            ],
+            [
+              1844,
+              1846
+            ],
+            [
+              1847,
+              1973
+            ],
+            [
+              1974,
+              2035
+            ],
+            [
+              2036,
+              2038
+            ],
+            [
+              2039,
+              2155
+            ]
+          ],
+          "all_scores": [
+            0.111,
+            0.0595,
+            0.0376,
+            0.1693,
+            0.4646,
+            0.4197,
+            0.2257,
+            0.3792,
+            0.0527,
+            0.063,
+            0.1798,
+            0.0149,
+            0.4512,
+            0.0406,
+            0.4347,
+            0.2722,
+            0.0524,
+            0.2811,
+            0.2842,
+            0.1053,
+            0.1326,
+            0.1676,
+            0.1377,
+            0.1537,
+            0.1449,
+            0.2392,
+            0.1955,
+            0.0913,
+            0.0855,
+            0.1793,
+            0.0987
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 4455,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.8963730569948186,
+      "recall": 0.43467336683417085,
+      "f1": 0.5854483925549916,
+      "tp_chars": 173,
+      "fp_chars": 20,
+      "fn_chars": 225,
+      "char_reduction_pct": 83.29048843187661,
+      "token_reduction_pct": 81.63265306122449,
+      "input_tokens": 245,
+      "selected_tokens": 45,
+      "latency_ms": 12010.725106000336,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient is a 63-year-old woman who presented with nightly attacks of fear, a sensed presence in the living room, and an increase in benzodiazepine use to help her sleep.\nMedical History:\nNone",
+        "spans": [
+          {
+            "start": 18,
+            "end": 191,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 332,
+            "end": 348,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 734,
+            "end": 738,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.7002,
+          0.6762,
+          0.5335
+        ],
+        "method": "laya",
+        "token_count": 45,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 20,
+          "threshold": 0.5,
+          "scoring_input_tokens": 1886,
+          "all_spans": [
+            [
+              0,
+              16
+            ],
+            [
+              18,
+              191
+            ],
+            [
+              192,
+              330
+            ],
+            [
+              332,
+              348
+            ],
+            [
+              350,
+              402
+            ],
+            [
+              404,
+              419
+            ],
+            [
+              421,
+              536
+            ],
+            [
+              537,
+              612
+            ],
+            [
+              614,
+              628
+            ],
+            [
+              630,
+              673
+            ],
+            [
+              674,
+              711
+            ],
+            [
+              713,
+              732
+            ],
+            [
+              734,
+              738
+            ],
+            [
+              740,
+              756
+            ],
+            [
+              758,
+              827
+            ],
+            [
+              828,
+              938
+            ],
+            [
+              939,
+              1053
+            ],
+            [
+              1055,
+              1067
+            ],
+            [
+              1069,
+              1108
+            ],
+            [
+              1109,
+              1167
+            ]
+          ],
+          "all_scores": [
+            0.2796,
+            0.7002,
+            0.1425,
+            0.6762,
+            0.1238,
+            0.0592,
+            0.1028,
+            0.0849,
+            0.3154,
+            0.0715,
+            0.12,
+            0.1171,
+            0.5335,
+            0.2796,
+            0.1497,
+            0.1281,
+            0.0649,
+            0.2038,
+            0.0785,
+            0.1063
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 9757,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 0.2053388090349076,
+      "recall": 0.18083182640144665,
+      "f1": 0.19230769230769232,
+      "tp_chars": 100,
+      "fp_chars": 387,
+      "fn_chars": 453,
+      "char_reduction_pct": 76.78486997635933,
+      "token_reduction_pct": 77.87810383747178,
+      "input_tokens": 443,
+      "selected_tokens": 98,
+      "latency_ms": 15334.81739600029,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Medical History:\nDiagnostic Studies:\nPrior workup, including laboratory and imaging studies (abdominal ultrasound and CT of the abdomen and pelvis), esophagogastroduodenoscopy, and colonoscopy, were previously negative for underlying pathology, except for unexplained intermittent subjective fever, leukocytosis, and RUQ sharp abdominal pain.\nBased on the clinical presentation and imaging findings, the diagnosis of microgallbladder was made.\nThe patient was discharged in stable condition.",
+        "spans": [
+          {
+            "start": 707,
+            "end": 723,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 959,
+            "end": 978,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 979,
+            "end": 1284,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1695,
+            "end": 1795,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2068,
+            "end": 2115,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.6875,
+          0.5045,
+          0.6706,
+          0.8585,
+          0.5066
+        ],
+        "method": "laya",
+        "token_count": 98,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 23,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2531,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              45,
+              58
+            ],
+            [
+              59,
+              71
+            ],
+            [
+              72,
+              105
+            ],
+            [
+              107,
+              123
+            ],
+            [
+              124,
+              373
+            ],
+            [
+              374,
+              704
+            ],
+            [
+              707,
+              723
+            ],
+            [
+              724,
+              849
+            ],
+            [
+              850,
+              957
+            ],
+            [
+              959,
+              978
+            ],
+            [
+              979,
+              1284
+            ],
+            [
+              1285,
+              1476
+            ],
+            [
+              1477,
+              1681
+            ],
+            [
+              1684,
+              1694
+            ],
+            [
+              1695,
+              1795
+            ],
+            [
+              1797,
+              1807
+            ],
+            [
+              1808,
+              1962
+            ],
+            [
+              1965,
+              1975
+            ],
+            [
+              1976,
+              2045
+            ],
+            [
+              2047,
+              2067
+            ],
+            [
+              2068,
+              2115
+            ]
+          ],
+          "all_scores": [
+            0.4428,
+            0.0986,
+            0.0604,
+            0.0826,
+            0.0561,
+            0.4187,
+            0.2277,
+            0.3685,
+            0.6875,
+            0.2404,
+            0.2898,
+            0.5045,
+            0.6706,
+            0.4763,
+            0.3757,
+            0.4253,
+            0.8585,
+            0.1914,
+            0.4691,
+            0.3916,
+            0.159,
+            0.4005,
+            0.5066
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 10348,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp_chars": 0,
+      "fp_chars": 0,
+      "fn_chars": 284,
+      "char_reduction_pct": 100.0,
+      "token_reduction_pct": 100.0,
+      "input_tokens": 525,
+      "selected_tokens": 0,
+      "latency_ms": 12598.23647300027,
+      "empty": true,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "",
+        "spans": [],
+        "scores": [],
+        "method": "laya",
+        "token_count": 0,
+        "metadata": {
+          "is_empty": true,
+          "budget_exceeded": false,
+          "candidates": 18,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2020,
+          "all_spans": [
+            [
+              0,
+              25
+            ],
+            [
+              27,
+              85
+            ],
+            [
+              86,
+              144
+            ],
+            [
+              146,
+              325
+            ],
+            [
+              326,
+              445
+            ],
+            [
+              448,
+              613
+            ],
+            [
+              614,
+              716
+            ],
+            [
+              717,
+              893
+            ],
+            [
+              894,
+              967
+            ],
+            [
+              970,
+              1159
+            ],
+            [
+              1160,
+              1248
+            ],
+            [
+              1249,
+              1418
+            ],
+            [
+              1419,
+              1457
+            ],
+            [
+              1458,
+              1514
+            ],
+            [
+              1515,
+              1629
+            ],
+            [
+              1632,
+              1836
+            ],
+            [
+              1837,
+              1962
+            ],
+            [
+              1963,
+              2125
+            ]
+          ],
+          "all_scores": [
+            0.0161,
+            0.2627,
+            0.2036,
+            0.0518,
+            0.1499,
+            0.0585,
+            0.0566,
+            0.1903,
+            0.084,
+            0.0488,
+            0.0262,
+            0.0196,
+            0.0,
+            0.0255,
+            0.0616,
+            0.0412,
+            0.0298,
+            0.0231
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 6416,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.715,
+      "recall": 0.25719424460431656,
+      "f1": 0.3783068783068783,
+      "tp_chars": 143,
+      "fp_chars": 57,
+      "fn_chars": 413,
+      "char_reduction_pct": 90.27181688125894,
+      "token_reduction_pct": 91.48936170212765,
+      "input_tokens": 470,
+      "selected_tokens": 40,
+      "latency_ms": 19341.690481000114,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Reason for Admission:\nThe patient was admitted with acute painless urethral bleeding associated with lower urinary tract symptoms (LUTS), mainly voiding obstruction.\nHospital Course:\nDiagnosis:\nTreatment:",
+        "spans": [
+          {
+            "start": 108,
+            "end": 129,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 130,
+            "end": 273,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 275,
+            "end": 291,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1430,
+            "end": 1440,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1649,
+            "end": 1659,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.7877,
+          0.7954,
+          0.5094,
+          0.5395,
+          0.6492
+        ],
+        "method": "laya",
+        "token_count": 40,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 27,
+          "threshold": 0.5,
+          "scoring_input_tokens": 3041,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              46,
+              75
+            ],
+            [
+              77,
+              106
+            ],
+            [
+              108,
+              129
+            ],
+            [
+              130,
+              273
+            ],
+            [
+              275,
+              291
+            ],
+            [
+              292,
+              397
+            ],
+            [
+              398,
+              471
+            ],
+            [
+              472,
+              559
+            ],
+            [
+              560,
+              707
+            ],
+            [
+              708,
+              827
+            ],
+            [
+              828,
+              913
+            ],
+            [
+              914,
+              1016
+            ],
+            [
+              1017,
+              1171
+            ],
+            [
+              1172,
+              1334
+            ],
+            [
+              1335,
+              1428
+            ],
+            [
+              1430,
+              1440
+            ],
+            [
+              1441,
+              1527
+            ],
+            [
+              1528,
+              1647
+            ],
+            [
+              1649,
+              1659
+            ],
+            [
+              1660,
+              1733
+            ],
+            [
+              1735,
+              1758
+            ],
+            [
+              1759,
+              1834
+            ],
+            [
+              1835,
+              2038
+            ],
+            [
+              2040,
+              2050
+            ],
+            [
+              2051,
+              2097
+            ]
+          ],
+          "all_scores": [
+            0.1642,
+            0.2781,
+            0.1054,
+            0.0861,
+            0.7877,
+            0.7954,
+            0.5094,
+            0.213,
+            0.0655,
+            0.0559,
+            0.1279,
+            0.3228,
+            0.2646,
+            0.1702,
+            0.1289,
+            0.1319,
+            0.0775,
+            0.5395,
+            0.1626,
+            0.3228,
+            0.6492,
+            0.1265,
+            0.2086,
+            0.059,
+            0.0788,
+            0.3735,
+            0.0527
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 5432,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 0.0,
+      "recall": 0.0,
+      "f1": 0.0,
+      "tp_chars": 0,
+      "fp_chars": 95,
+      "fn_chars": 379,
+      "char_reduction_pct": 95.6896551724138,
+      "token_reduction_pct": 95.60185185185185,
+      "input_tokens": 432,
+      "selected_tokens": 19,
+      "latency_ms": 24482.252539,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "1. high flow arterial venous fistula within the transplanted kidney causing acute heart failure",
+        "spans": [
+          {
+            "start": 1640,
+            "end": 1735,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.6774
+        ],
+        "method": "laya",
+        "token_count": 19,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 36,
+          "threshold": 0.5,
+          "scoring_input_tokens": 3764,
+          "all_spans": [
+            [
+              0,
+              17
+            ],
+            [
+              19,
+              39
+            ],
+            [
+              40,
+              78
+            ],
+            [
+              79,
+              114
+            ],
+            [
+              116,
+              132
+            ],
+            [
+              134,
+              248
+            ],
+            [
+              249,
+              361
+            ],
+            [
+              362,
+              461
+            ],
+            [
+              463,
+              618
+            ],
+            [
+              619,
+              740
+            ],
+            [
+              741,
+              830
+            ],
+            [
+              831,
+              940
+            ],
+            [
+              942,
+              965
+            ],
+            [
+              967,
+              969
+            ],
+            [
+              970,
+              1062
+            ],
+            [
+              1063,
+              1065
+            ],
+            [
+              1066,
+              1184
+            ],
+            [
+              1185,
+              1187
+            ],
+            [
+              1188,
+              1236
+            ],
+            [
+              1237,
+              1239
+            ],
+            [
+              1240,
+              1271
+            ],
+            [
+              1272,
+              1274
+            ],
+            [
+              1275,
+              1382
+            ],
+            [
+              1384,
+              1406
+            ],
+            [
+              1408,
+              1526
+            ],
+            [
+              1527,
+              1615
+            ],
+            [
+              1618,
+              1638
+            ],
+            [
+              1640,
+              1735
+            ],
+            [
+              1736,
+              1758
+            ],
+            [
+              1760,
+              1782
+            ],
+            [
+              1785,
+              1878
+            ],
+            [
+              1879,
+              1933
+            ],
+            [
+              1935,
+              1955
+            ],
+            [
+              1957,
+              2109
+            ],
+            [
+              2111,
+              2133
+            ],
+            [
+              2136,
+              2204
+            ]
+          ],
+          "all_scores": [
+            0.0225,
+            0.0658,
+            0.0224,
+            0.0537,
+            0.3074,
+            0.1187,
+            0.1579,
+            0.0767,
+            0.1814,
+            0.0513,
+            0.1073,
+            0.1158,
+            0.1827,
+            0.1922,
+            0.1031,
+            0.1615,
+            0.0228,
+            0.165,
+            0.1254,
+            0.1436,
+            0.0941,
+            0.1475,
+            0.0278,
+            0.1423,
+            0.0621,
+            0.0526,
+            0.1143,
+            0.6774,
+            0.1659,
+            0.1934,
+            0.0691,
+            0.0486,
+            0.1345,
+            0.0948,
+            0.0473,
+            0.0506
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 6987,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 0.6145454545454545,
+      "recall": 1.0,
+      "f1": 0.7612612612612613,
+      "tp_chars": 169,
+      "fp_chars": 106,
+      "fn_chars": 0,
+      "char_reduction_pct": 85.47888774459321,
+      "token_reduction_pct": 86.58536585365853,
+      "input_tokens": 410,
+      "selected_tokens": 55,
+      "latency_ms": 18895.871137000086,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Medical History:\nCondition on Discharge:\nAt the time of discharge, the patient's condition improved, and there were no signs of acute gastroenteritis.\nFinal Condition:\nImproved.\nPatient Information:\nDischarge Medications:\nNo new medications were prescribed on the time of discharge.",
+        "spans": [
+          {
+            "start": 340,
+            "end": 356,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 957,
+            "end": 980,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 981,
+            "end": 1090,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1438,
+            "end": 1454,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1455,
+            "end": 1464,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1467,
+            "end": 1487,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1627,
+            "end": 1649,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1650,
+            "end": 1710,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.7012,
+          0.7766,
+          0.5938,
+          0.6568,
+          0.931,
+          0.5006,
+          0.7976,
+          0.6602
+        ],
+        "method": "laya",
+        "token_count": 55,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 33,
+          "threshold": 0.5,
+          "scoring_input_tokens": 3133,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              44
+            ],
+            [
+              45,
+              52
+            ],
+            [
+              53,
+              67
+            ],
+            [
+              68,
+              98
+            ],
+            [
+              99,
+              128
+            ],
+            [
+              129,
+              155
+            ],
+            [
+              157,
+              178
+            ],
+            [
+              179,
+              338
+            ],
+            [
+              340,
+              356
+            ],
+            [
+              357,
+              489
+            ],
+            [
+              490,
+              652
+            ],
+            [
+              654,
+              670
+            ],
+            [
+              671,
+              739
+            ],
+            [
+              740,
+              838
+            ],
+            [
+              840,
+              865
+            ],
+            [
+              866,
+              955
+            ],
+            [
+              957,
+              980
+            ],
+            [
+              981,
+              1090
+            ],
+            [
+              1091,
+              1210
+            ],
+            [
+              1212,
+              1227
+            ],
+            [
+              1228,
+              1394
+            ],
+            [
+              1397,
+              1413
+            ],
+            [
+              1414,
+              1436
+            ],
+            [
+              1438,
+              1454
+            ],
+            [
+              1455,
+              1464
+            ],
+            [
+              1467,
+              1487
+            ],
+            [
+              1488,
+              1624
+            ],
+            [
+              1627,
+              1649
+            ],
+            [
+              1650,
+              1710
+            ],
+            [
+              1712,
+              1735
+            ],
+            [
+              1736,
+              1829
+            ],
+            [
+              1830,
+              1942
+            ]
+          ],
+          "all_scores": [
+            0.2573,
+            0.1154,
+            0.0815,
+            0.0598,
+            0.3481,
+            0.1977,
+            0.2151,
+            0.4014,
+            0.1226,
+            0.7012,
+            0.1231,
+            0.1019,
+            0.3457,
+            0.1783,
+            0.2154,
+            0.4369,
+            0.4363,
+            0.7766,
+            0.5938,
+            0.1489,
+            0.1736,
+            0.1396,
+            0.3826,
+            0.088,
+            0.6568,
+            0.931,
+            0.5006,
+            0.1381,
+            0.7976,
+            0.6602,
+            0.2727,
+            0.1114,
+            0.0983
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 7329,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.256838905775076,
+      "recall": 0.5596026490066225,
+      "f1": 0.35208333333333336,
+      "tp_chars": 169,
+      "fp_chars": 489,
+      "fn_chars": 133,
+      "char_reduction_pct": 70.23381294964028,
+      "token_reduction_pct": 69.93464052287581,
+      "input_tokens": 459,
+      "selected_tokens": 138,
+      "latency_ms": 11560.562322999886,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient underwent two rounds of transsphenoidal surgery, during which a corticotroph adenoma was confirmed via pathological analysis.\nSurgery revealed the cause of the pain to be a 1.5 x 3 cm perforation of the sigmoid colon.\nDistal sigmoidectomy was required to remove the perforated stercoral ulcer, which resulted in the creation of an end colostomy.\nFollowing confirmation of ACTH-dependent Cushing's Syndrome, the patient underwent two rounds of transsphenoidal surgery, with a corticotroph adenoma being confirmed on pathology.\nThe patient required a distal sigmoidectomy, following which he made a full recovery and was discharged in stable condition.",
+        "spans": [
+          {
+            "start": 332,
+            "end": 469,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 942,
+            "end": 1033,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1034,
+            "end": 1161,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1406,
+            "end": 1585,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2015,
+            "end": 2139,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.5143,
+          0.7131,
+          0.686,
+          0.5671,
+          0.6173
+        ],
+        "method": "laya",
+        "token_count": 138,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 18,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2126,
+          "all_spans": [
+            [
+              0,
+              16
+            ],
+            [
+              18,
+              196
+            ],
+            [
+              197,
+              331
+            ],
+            [
+              332,
+              469
+            ],
+            [
+              471,
+              661
+            ],
+            [
+              662,
+              794
+            ],
+            [
+              795,
+              941
+            ],
+            [
+              942,
+              1033
+            ],
+            [
+              1034,
+              1161
+            ],
+            [
+              1164,
+              1293
+            ],
+            [
+              1296,
+              1314
+            ],
+            [
+              1316,
+              1405
+            ],
+            [
+              1406,
+              1585
+            ],
+            [
+              1586,
+              1721
+            ],
+            [
+              1722,
+              1829
+            ],
+            [
+              1830,
+              2014
+            ],
+            [
+              2015,
+              2139
+            ],
+            [
+              2140,
+              2224
+            ]
+          ],
+          "all_scores": [
+            0.2009,
+            0.0914,
+            0.1443,
+            0.5143,
+            0.0747,
+            0.1441,
+            0.1613,
+            0.7131,
+            0.686,
+            0.062,
+            0.4579,
+            0.136,
+            0.5671,
+            0.0996,
+            0.1856,
+            0.4879,
+            0.6173,
+            0.2013
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 20137,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 0.8803418803418803,
+      "recall": 0.6076696165191741,
+      "f1": 0.7190226876090751,
+      "tp_chars": 206,
+      "fp_chars": 28,
+      "fn_chars": 133,
+      "char_reduction_pct": 86.463133640553,
+      "token_reduction_pct": 84.81675392670157,
+      "input_tokens": 382,
+      "selected_tokens": 58,
+      "latency_ms": 14216.220034999878,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The intravascular cells were negative for estrogen and progesterone receptors, CK7, EMA, and AE1/AE3 in the immunohistochemistry, which excluded the hypothesis of telangiectatic metastatic breast carcinoma.\nIntravascular Histiocytosis.",
+        "spans": [
+          {
+            "start": 745,
+            "end": 951,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1708,
+            "end": 1736,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.7147,
+          0.502
+        ],
+        "method": "laya",
+        "token_count": 58,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 23,
+          "threshold": 0.5,
+          "scoring_input_tokens": 2675,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              47
+            ],
+            [
+              48,
+              70
+            ],
+            [
+              71,
+              93
+            ],
+            [
+              94,
+              132
+            ],
+            [
+              134,
+              150
+            ],
+            [
+              152,
+              285
+            ],
+            [
+              286,
+              441
+            ],
+            [
+              442,
+              590
+            ],
+            [
+              591,
+              744
+            ],
+            [
+              745,
+              951
+            ],
+            [
+              952,
+              992
+            ],
+            [
+              993,
+              1190
+            ],
+            [
+              1192,
+              1197
+            ],
+            [
+              1199,
+              1341
+            ],
+            [
+              1342,
+              1388
+            ],
+            [
+              1390,
+              1400
+            ],
+            [
+              1402,
+              1491
+            ],
+            [
+              1492,
+              1590
+            ],
+            [
+              1592,
+              1614
+            ],
+            [
+              1616,
+              1688
+            ],
+            [
+              1690,
+              1706
+            ],
+            [
+              1708,
+              1736
+            ]
+          ],
+          "all_scores": [
+            0.3412,
+            0.1149,
+            0.0988,
+            0.1273,
+            0.4236,
+            0.3475,
+            0.259,
+            0.3993,
+            0.4786,
+            0.3096,
+            0.7147,
+            0.1429,
+            0.3612,
+            0.0922,
+            0.3962,
+            0.4023,
+            0.2207,
+            0.1207,
+            0.0826,
+            0.2669,
+            0.1428,
+            0.3517,
+            0.502
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 1160,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 1.0,
+      "recall": 0.2,
+      "f1": 0.33333333333333337,
+      "tp_chars": 111,
+      "fp_chars": 0,
+      "fn_chars": 444,
+      "char_reduction_pct": 93.41637010676158,
+      "token_reduction_pct": 92.43697478991596,
+      "input_tokens": 357,
+      "selected_tokens": 27,
+      "latency_ms": 10300.123214999985,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "An emergency splenectomy was performed, and the resected spleen was enlarged with a large parenchymal hematoma.",
+        "spans": [
+          {
+            "start": 1334,
+            "end": 1445,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.6036
+        ],
+        "method": "laya",
+        "token_count": 27,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 19,
+          "threshold": 0.5,
+          "scoring_input_tokens": 1903,
+          "all_spans": [
+            [
+              0,
+              16
+            ],
+            [
+              17,
+              179
+            ],
+            [
+              180,
+              264
+            ],
+            [
+              265,
+              345
+            ],
+            [
+              346,
+              515
+            ],
+            [
+              516,
+              629
+            ],
+            [
+              631,
+              642
+            ],
+            [
+              643,
+              699
+            ],
+            [
+              700,
+              803
+            ],
+            [
+              804,
+              897
+            ],
+            [
+              898,
+              990
+            ],
+            [
+              991,
+              1098
+            ],
+            [
+              1099,
+              1214
+            ],
+            [
+              1215,
+              1333
+            ],
+            [
+              1334,
+              1445
+            ],
+            [
+              1446,
+              1505
+            ],
+            [
+              1506,
+              1577
+            ],
+            [
+              1579,
+              1587
+            ],
+            [
+              1588,
+              1686
+            ]
+          ],
+          "all_scores": [
+            0.4844,
+            0.1425,
+            0.0658,
+            0.1993,
+            0.1487,
+            0.0327,
+            0.2251,
+            0.2174,
+            0.0491,
+            0.0665,
+            0.1887,
+            0.0515,
+            0.2004,
+            0.4195,
+            0.6036,
+            0.1986,
+            0.1069,
+            0.2645,
+            0.4251
+          ],
+          "max_len": 1024
+        }
+      }
+    }
+  ],
+  "complete": true
+}

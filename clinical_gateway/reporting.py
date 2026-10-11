@@ -26,4 +26,12 @@ def manifest(dataset, settings):
 def write_report(output, payload):
     target = Path(output)
     target.parent.mkdir(parents=True, exist_ok=True)
-    target.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n")
+    temporary = target.with_suffix(target.suffix + ".tmp")
+    temporary.write_text(json.dumps(payload, indent=2, allow_nan=False) + "\n")
+    temporary.replace(target)
+
+
+def file_hashes(directory):
+    base = Path(directory)
+    return {str(path.relative_to(base)): hashlib.sha256(path.read_bytes()).hexdigest()
+            for path in sorted(base.rglob("*")) if path.is_file() and path.suffix in (".json", ".txt", ".jinja")}
