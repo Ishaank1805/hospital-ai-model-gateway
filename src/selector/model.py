@@ -23,10 +23,13 @@ class TaskConditionedTextSelector(nn.Module):
         self.num_labels = num_labels
         self.pos_weight = pos_weight
 
-        self.tokenizer = AutoTokenizer.from_pretrained(model_name)
+        from pathlib import Path
+        local_only = Path(model_name).exists()
+        self.tokenizer = AutoTokenizer.from_pretrained(model_name, local_files_only=local_only)
         self.encoder = AutoModelForTokenClassification.from_pretrained(
             model_name,
-            num_labels=num_labels
+            num_labels=num_labels,
+            local_files_only=local_only
         )
 
         self.device = torch.device(device or ("cuda" if torch.cuda.is_available() else "cpu"))
@@ -141,3 +144,15 @@ class TaskConditionedTextSelector(nn.Module):
             "spans_count": len(merged_spans),
             "mean_token_confidence": round(sum(token_scores) / max(len(token_scores), 1), 4) if token_scores else 0.0
         }
+
+    @torch.no_grad()
+    def select_spans(
+        self,
+        note: str,
+        question: str,
+        task: str = "Question Answering",
+        threshold: float = 0.5
+    ) -> Tuple[str, List[Tuple[int, int]]]:
+        """Convenience method returning (selected_context, selected_spans)."""
+        res = self.select_evidence(note, question, task=task, threshold=threshold)
+        return res["selected_context"], res["selected_spans"]

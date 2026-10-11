@@ -122,23 +122,37 @@ flowchart LR
     A["Query + Clinical Note<br/>(Task-conditioned Pair)"] --> B["Biomedical Encoder<br/>(PubMedBERT Base)"]
     B --> C["Token Classification Head<br/>(SELECT: 1 vs DISCARD: 0)"]
     C --> D["Span Assembler<br/>(Source-ordered Evidence)"]
-    D --> E["Gateway Context<br/>(~75% Token Reduction)"]
+    D --> E["Gateway Context<br/>(~71% Token Reduction)"]
 ```
 
 * **Backbone:** `microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract` (domain-pretrained on PubMed, ~110M parameters).
 * **Token Objective:** Evaluates token classification labels on note tokens only (`sequence_id == 1`), masking question and special tokens (`label = -100`).
+* **Training Setup:** Trained across 4x NVIDIA RTX 2080 Ti GPUs on 3,000 patient-partitioned Asclepius records (5 epochs, batch size 16, `pos_weight=2.5`), reaching **Validation Token F1: 0.6724** (Recall: 71.69%, Precision: 63.32%).
 * **Loss Function:** Class-weighted cross-entropy loss addressing positive token sparsity.
 * **Span Extraction:** Extracts contiguous token spans above probability threshold and restores them in original document order.
 
-### Comparative Selection Benchmark (Held-Out Test Set)
+### Comparative Selection Benchmark (Held-Out Test Set, N=300 Patients)
 Evaluated across extraction methods against aligned gold evidence spans:
 
 | Selection Method | Avg Context Chars | Context Reduction (%) | Span Precision | Span Recall | Span F1 |
 | :--- | :---: | :---: | :---: | :---: | :---: |
-| **1. Full Note Baseline** | 1,851.0 | 0.00% | 0.2285 | **1.0000** | 0.3623 |
-| **2. Rule-Based Section Minimizer** | 1,710.3 | 7.68% | 0.2288 | 0.9298 | 0.3567 |
-| **3. Lexical Keyword Selector** | 393.8 | **77.74%** | **0.5138** | 0.5591 | **0.5176** |
-| **4. Learned Task-Conditioned Selector (PubMedBERT)** | 721.7 | **60.99%** | 0.3297 | 0.5309 | 0.3837 |
+| **1. Full Note Baseline** | 2,015.1 | 0.00% | 0.2200 | **1.0000** | 0.3498 |
+| **2. Rule-Based Section Minimizer** | 1,833.8 | 9.06% | 0.2217 | 0.9224 | 0.3462 |
+| **3. Lexical Keyword Selector** | 426.4 | **77.45%** | 0.4985 | 0.5508 | 0.5034 |
+| **4. Learned Task-Conditioned Selector (PubMedBERT)** | 493.8 | **73.73%** | **0.6435** | **0.7298** | **0.6552** |
+
+*The learned selector achieves a **+15.18 F1 point gain** over the lexical keyword baseline (0.6552 vs. 0.5034) while maintaining 73.73% context compression.*
+
+### Downstream Clinical QA Utility Benchmark (N=50 Patients, 150 Model Evaluations)
+Evaluated end-to-end question answering on `Qwen/Qwen2.5-3B-Instruct` across candidate input transformations to test whether dynamic evidence selection preserves downstream factual accuracy:
+
+| Input Condition | Avg Input Tokens | Token Reduction (%) | Clinical Entity Recall (%) | Token F1 | ROUGE-1 | ROUGE-L | Avg Latency (s) |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **Full Clinical Note (Baseline)** | 373.7 | 0.00% | 58.38% | 0.5291 | 0.6148 | 0.5328 | 3.24s |
+| **Rule-Based Section Minimizer** | 343.3 | 8.20% | **58.61%** | 0.5289 | 0.6156 | 0.5290 | 3.27s |
+| **Learned Task Selector (PubMedBERT)** | 99.7 | **71.04%** | **57.70%** | **0.5063** | **0.5870** | **0.4842** | **3.11s** |
+
+*Key Downstream Finding: The learned selector reduces input prompt size by **71.04%** while preserving **98.8% of key clinical entities** (57.70% vs. 58.38%) and **95.7% of downstream token F1** (0.5063 vs. 0.5291) relative to the uncompressed baseline.*
 
 ### Task Sensitivity Verification
 When presented with the identical clinical note under distinct clinical directives (e.g. *Medication Extraction* vs. *Follow-up Plan*), the trained PubMedBERT selector produces dynamically distinct evidence spans (`selected_spans_identical = False`), confirming that evidence extraction is conditioned on task intent rather than fixed document structure.
@@ -150,9 +164,10 @@ When presented with the identical clinical note under distinct clinical directiv
 ```text
 hospital-ai-model-gateway/
 ├── data/                                         # Curated benchmark datasets
-│   ├── selector_train.jsonl                      # Trainable selector training split
-│   ├── selector_val.jsonl                        # Trainable selector validation split
-│   ├── selector_test.jsonl                       # Trainable selector test split
+│   ├── selector_train.jsonl                      # Trainable selector training split (3,000 records)
+│   ├── selector_val.jsonl                        # Trainable selector validation split (300 records)
+│   ├── selector_test.jsonl                       # Trainable selector test split (300 records)
+│   ├── selector_dataset_summary.json             # Evidence coverage and split summary
 │   ├── summarization_pilot_500.jsonl             # 500-sample balanced baseline
 │   └── summarization_pilot_llm_injected.jsonl    # Contextual LLM-synthesized dataset
 ├── src/                                          # Core Gateway Implementation
@@ -179,30 +194,32 @@ hospital-ai-model-gateway/
 ├── experiments/                                  # Evaluation harnesses & injectors
 │   ├── audit_span_alignment.py                   # Feasibility audit of Asclepius span alignment
 │   ├── evaluate_clinical_facts.py                # Clinical fact preservation harness
+│   ├── evaluate_downstream_qa.py                 # End-to-end downstream QA evaluation benchmark
 │   ├── evaluate_neural_llm.py                    # Single-GPU neural benchmark
 │   ├── evaluate_neural_llm_4gpu.py               # Parallel 4-GPU evaluation harness
 │   ├── evaluate_selector_spans.py                # Comparative evaluation of selection methods
 │   ├── llm_phi_injector.py                       # Single-worker LLM PHI synthesizer
 │   ├── llm_phi_injector_4gpu.py                  # Parallel 4-GPU PHI synthesizer
 │   ├── prepare_selector_dataset.py               # High-confidence evidence span generator
-│   ├── train_selector.py                         # Multi-GPU PubMedBERT training harness
-│   └── summarization_pilot.py                    # Extractive baseline harness
+│   └── train_selector.py                         # Multi-GPU PubMedBERT training harness
 ├── scripts/                                      # Slurm batch submission scripts
+│   ├── submit_downstream_qa_gpu.sh               # GPU job for downstream QA evaluation benchmark
 │   ├── submit_llm_injection_4gpu.sh              # 4-GPU LLM PHI synthesis job
 │   ├── submit_neural_4gpu.sh                     # 4-GPU, 38-CPU neural evaluation job
 │   ├── submit_neural_pilot.sh                    # Single-GPU pilot script
 │   └── submit_train_selector_4gpu.sh             # 4-GPU PubMedBERT selector training job
 ├── reports/                                      # Benchmark results & metrics
-│   ├── clinical_fact_preservation_results.csv
-│   ├── clinical_fact_preservation_summary.json
+│   ├── downstream_qa_results.csv
+│   ├── downstream_qa_summary.csv
+│   ├── downstream_qa_summary.json
 │   ├── selector_evaluation_results.csv
 │   ├── selector_evaluation_summary.json
+│   ├── clinical_fact_preservation_results.csv
+│   ├── clinical_fact_preservation_summary.json
 │   ├── span_alignment_by_task.csv
 │   ├── span_alignment_audit.json
 │   ├── neural_4gpu_Qwen_..._llm_injected_results.csv
-│   ├── neural_4gpu_Qwen_..._llm_injected_summary.json
-│   ├── length_stats.json
-│   └── task_distribution.csv
+│   └── neural_4gpu_Qwen_..._llm_injected_summary.json
 ├── audit_dataset.py                              # Dataset audit utility
 ├── verify_patient_overlap.py                     # Split leakage verification utility
 ├── requirements.txt                              # Core dependencies

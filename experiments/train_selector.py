@@ -68,6 +68,9 @@ def train(
     num_gpus = torch.cuda.device_count()
     print(f"Available CUDA GPUs: {num_gpus}")
 
+    if torch.cuda.is_available():
+        torch.set_num_threads(10)
+
     selector = TaskConditionedTextSelector(
         model_name=model_name,
         pos_weight=pos_weight,
@@ -86,8 +89,8 @@ def train(
     train_dataset = TaskConditionedClinicalDataset(train_file, tokenizer=tokenizer, max_length=512)
     val_dataset = TaskConditionedClinicalDataset(val_file, tokenizer=tokenizer, max_length=512)
 
-    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=2)
-    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=2)
+    train_loader = DataLoader(train_dataset, batch_size=batch_size, shuffle=True, num_workers=4)
+    val_loader = DataLoader(val_dataset, batch_size=batch_size, shuffle=False, num_workers=4)
 
     print(f"Train samples: {len(train_dataset)} ({len(train_loader)} batches)")
     print(f"Val samples:   {len(val_dataset)} ({len(val_loader)} batches)")

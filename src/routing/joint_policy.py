@@ -22,6 +22,7 @@ class MinimizationStrategy(str, Enum):
     SECTION_MINIMIZATION = "section_minimization"
     ENTITY_REDACTION = "entity_redaction"
     COMBINED = "combined"
+    TASK_CONDITIONED_SELECTOR = "task_conditioned_selector"
     NONE = "none"
 
 def estimate_tokens(text: str) -> int:
@@ -37,11 +38,13 @@ class JointRoutingPolicy:
     def __init__(
         self,
         privacy_auditor: Optional[PrivacyAuditor] = None,
+        selector_model: Optional[Any] = None,
         default_local_model: str = "Qwen/Qwen2.5-3B-Instruct",
         default_cloud_model: str = "openrouter/free",
         allow_local_fallback: bool = True
     ):
         self.auditor = privacy_auditor or PrivacyAuditor()
+        self.selector = selector_model
         self.default_local_model = default_local_model
         self.default_cloud_model = default_cloud_model
         self.allow_local_fallback = allow_local_fallback
@@ -51,11 +54,13 @@ class JointRoutingPolicy:
         clinical_note: str,
         task_query: str,
         patient_profile: Optional[Dict[str, Any]] = None,
-        prefer_cloud: bool = True
+        prefer_cloud: bool = True,
+        use_selector: bool = False
     ) -> Dict[str, Any]:
         """
         Executes the joint minimization and routing decision.
         Enforces verifiable privacy gates with fail-closed security.
+        Supports both deterministic section minimization and learned task-conditioned selection.
         """
         profile = patient_profile or {}
         orig_chars = len(clinical_note)
@@ -64,11 +69,18 @@ class JointRoutingPolicy:
         # Step 1: Pre-flight audit of raw clinical note
         raw_audit = self.auditor.audit_summary(clinical_note, profile, use_llm=False)
 
-        # Step 2: Determine Candidate Transformation
+        # Step 2: Extract task-relevant content using selector or section extractor
+        if use_selector and self.selector is not None:
+            minimized_text, _ = self.selector.select_spans(clinical_note, task_query)
+            active_strategy = MinimizationStrategy.TASK_CONDITIONED_SELECTOR
+        else:
+            minimized_text, meta = extract_clinical_sections(clinical_note)
+            active_strategy = MinimizationStrategy.COMBINED if prefer_cloud else MinimizationStrategy.SECTION_MINIMIZATION
+
+        # Step 3: Determine Candidate Transformation & Target Tier
         if prefer_cloud:
-            # Cloud egress strictly requires verifiable information minimization
-            minimized_sections, meta = extract_clinical_sections(clinical_note)
-            fully_sanitized = redact_sensitive_entities(minimized_sections, profile)
+            # Cloud egress strictly requires verifiable information minimization and PHI redaction
+            fully_sanitized = redact_sensitive_entities(minimized_text, profile)
             
             # Rigorous pre-flight verification gate before external transmission
             pre_flight_audit = self.auditor.audit_summary(fully_sanitized, profile, use_llm=False)
@@ -83,7 +95,7 @@ class JointRoutingPolicy:
                 return {
                     "tier": ExecutionTier.OPENROUTER_FREE_CLOUD,
                     "target_model": self.default_cloud_model,
-                    "strategy": MinimizationStrategy.COMBINED,
+                    "strategy": active_strategy,
                     "processed_text": fully_sanitized,
                     "task_query": task_query,
                     "orig_tokens": orig_tokens,
@@ -92,23 +104,24 @@ class JointRoutingPolicy:
                     "char_reduction_pct": round(char_reduct, 2),
                     "privacy_audit": pre_flight_audit,
                     "cost_estimate": 0.0,
-                    "routing_rationale": "Verified sanitized note routed to OpenRouter Free tier at $0 cost."
+                    "routing_rationale": f"Verified sanitized note ({active_strategy.value}) routed to OpenRouter Free tier at $0 cost."
                 }
             else:
                 # Sanitization incomplete / residual PHI detected
                 if self.allow_local_fallback:
-                    min_tokens = estimate_tokens(minimized_sections)
+                    min_tokens = estimate_tokens(minimized_text)
                     token_reduct = max(0.0, (orig_tokens - min_tokens) / max(1, orig_tokens)) * 100.0
+                    char_reduct = max(0.0, (orig_chars - len(minimized_text)) / max(1, orig_chars)) * 100.0
                     return {
                         "tier": ExecutionTier.LOCAL_ON_PREMISE,
                         "target_model": self.default_local_model,
-                        "strategy": MinimizationStrategy.SECTION_MINIMIZATION,
-                        "processed_text": minimized_sections,
+                        "strategy": active_strategy if active_strategy == MinimizationStrategy.TASK_CONDITIONED_SELECTOR else MinimizationStrategy.SECTION_MINIMIZATION,
+                        "processed_text": minimized_text,
                         "task_query": task_query,
                         "orig_tokens": orig_tokens,
                         "processed_tokens": min_tokens,
                         "token_reduction_pct": round(token_reduct, 2),
-                        "char_reduction_pct": round((1.0 - meta["retention_ratio"]) * 100, 2),
+                        "char_reduction_pct": round(char_reduct, 2),
                         "privacy_audit": pre_flight_audit,
                         "cost_estimate": 0.0,
                         "routing_rationale": "Residual PHI detected: cloud egress blocked; routed safely to on-premise GPU."
@@ -130,21 +143,21 @@ class JointRoutingPolicy:
                     }
         else:
             # Policy explicitly requests on-premise execution
-            minimized_sections, meta = extract_clinical_sections(clinical_note)
-            min_tokens = estimate_tokens(minimized_sections)
+            min_tokens = estimate_tokens(minimized_text)
             token_reduct = max(0.0, (orig_tokens - min_tokens) / max(1, orig_tokens)) * 100.0
+            char_reduct = max(0.0, (orig_chars - len(minimized_text)) / max(1, orig_chars)) * 100.0
 
             return {
                 "tier": ExecutionTier.LOCAL_ON_PREMISE,
                 "target_model": self.default_local_model,
-                "strategy": MinimizationStrategy.SECTION_MINIMIZATION,
-                "processed_text": minimized_sections,
+                "strategy": active_strategy if active_strategy == MinimizationStrategy.TASK_CONDITIONED_SELECTOR else MinimizationStrategy.SECTION_MINIMIZATION,
+                "processed_text": minimized_text,
                 "task_query": task_query,
                 "orig_tokens": orig_tokens,
                 "processed_tokens": min_tokens,
                 "token_reduction_pct": round(token_reduct, 2),
-                "char_reduction_pct": round((1.0 - meta["retention_ratio"]) * 100, 2),
+                "char_reduction_pct": round(char_reduct, 2),
                 "privacy_audit": raw_audit,
                 "cost_estimate": 0.0,
-                "routing_rationale": "Direct on-premise GPU allocation with section minimization for local efficiency."
+                "routing_rationale": "Direct on-premise GPU allocation with task-conditioned evidence selection." if use_selector else "Direct on-premise GPU allocation with section minimization for local efficiency."
             }

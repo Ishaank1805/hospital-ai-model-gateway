@@ -1,0 +1,4 @@
+Condition,Input Tokens (Avg),Token Reduction (%),Entity Recall (%),Token F1,ROUGE-1,ROUGE-L,Avg Latency (s)
+Full Note,373.7,0.0,58.38,0.5291,0.6148,0.5328,3.24
+Section Minimizer,343.3,8.2,58.61,0.5289,0.6156,0.529,3.27
+Trained Selector,99.7,71.04,57.7,0.5063,0.587,0.4842,3.11

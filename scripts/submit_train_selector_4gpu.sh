@@ -27,22 +27,36 @@ source /home2/ishaan.karan/miniconda3/bin/activate /home2/ishaan.karan/miniconda
 
 cd /home2/ishaan.karan/hospital-ai-model-gateway
 
-# Step 1: Ensure dataset is prepared
-if [ ! -f "data/selector_train.jsonl" ]; then
-    echo "Preparing selector training dataset from Asclepius..."
+# Step 1: Ensure dataset has full scaled examples
+TRAIN_COUNT=$(wc -l < data/selector_train.jsonl 2>/dev/null || echo 0)
+if [ "$TRAIN_COUNT" -lt 1000 ]; then
+    echo "Preparing scaled selector training dataset from Asclepius (3,000 train, 300 val, 300 test)..."
     python experiments/prepare_selector_dataset.py --train 3000 --val 300 --test 300
 fi
 
-# Step 2: Launch 4-GPU Training
-echo "Starting multi-GPU training of PubMedBERT Selector..."
+# Step 2: Launch 4-GPU Training (5 epochs)
+echo "Starting multi-GPU training of PubMedBERT Selector (5 epochs)..."
 python experiments/train_selector.py \
     --train_file data/selector_train.jsonl \
     --val_file data/selector_val.jsonl \
     --output_dir checkpoints/task_selector \
     --model_name microsoft/BiomedNLP-PubMedBERT-base-uncased-abstract \
-    --epochs 3 \
+    --epochs 5 \
     --batch_size 16 \
     --lr 3e-5 \
     --pos_weight 2.5
+
+# Step 3: Run held-out evaluation benchmark
+echo "Evaluating trained selector on held-out test set..."
+python experiments/evaluate_selector_spans.py \
+    --test_file data/selector_test.jsonl \
+    --checkpoint checkpoints/task_selector
+
+# Step 4: Run downstream clinical task QA benchmark
+echo "Running downstream clinical task QA evaluation benchmark..."
+python experiments/evaluate_downstream_qa.py \
+    --test_file data/selector_test.jsonl \
+    --checkpoint checkpoints/task_selector \
+    --samples 30
 
 echo "=== Job Completed: $(date) ==="

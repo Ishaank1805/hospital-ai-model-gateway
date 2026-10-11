@@ -1,0 +1,32 @@
+[
+  {
+    "Condition": "Full Note",
+    "Input Tokens (Avg)": 373.7,
+    "Token Reduction (%)": 0.0,
+    "Entity Recall (%)": 58.38,
+    "Token F1": 0.5291,
+    "ROUGE-1": 0.6148,
+    "ROUGE-L": 0.5328,
+    "Avg Latency (s)": 3.24
+  },
+  {
+    "Condition": "Section Minimizer",
+    "Input Tokens (Avg)": 343.3,
+    "Token Reduction (%)": 8.2,
+    "Entity Recall (%)": 58.61,
+    "Token F1": 0.5289,
+    "ROUGE-1": 0.6156,
+    "ROUGE-L": 0.529,
+    "Avg Latency (s)": 3.27
+  },
+  {
+    "Condition": "Trained Selector",
+    "Input Tokens (Avg)": 99.7,
+    "Token Reduction (%)": 71.04,
+    "Entity Recall (%)": 57.7,
+    "Token F1": 0.5063,
+    "ROUGE-1": 0.587,
+    "ROUGE-L": 0.4842,
+    "Avg Latency (s)": 3.11
+  }
+]
