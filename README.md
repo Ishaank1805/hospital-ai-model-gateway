@@ -151,34 +151,34 @@ Evaluated across extraction methods against aligned gold evidence spans:
 | **1. Full Note Baseline** | 2,015.1 | 0.00% | 0.2200 | **1.0000** | 0.3498 |
 | **2. Rule-Based Section Minimizer** | 1,833.8 | 9.06% | 0.2293 | 0.9481 | 0.3571 |
 | **3. Lexical Keyword Selector** | 426.4 | **77.45%** | 0.4985 | 0.5508 | 0.5034 |
-| **4. Learned Task-Conditioned Selector (PubMedBERT)** | 483.7 | **74.07%** | **0.6435** | **0.7298** | **0.6552** |
+| **4. Learned Task-Conditioned Selector (PubMedBERT)** | 518.5 | **72.28%** | **0.6288** | **0.7554** | **0.6558** |
 
-*The learned selector achieves a **+15.18 F1 point gain** over the lexical keyword baseline (0.6552 vs. 0.5034) while maintaining 74.07% context compression. Measuring with true character offsets reveals that the rule-based section minimizer retains 94.81% recall but achieves only 9.06% compression.*
+*The sentence-level evidence ranking improves Span Recall to **0.7554** (+2.56 points over token-level selection) and raises Span F1 to **0.6558**, achieving a **+15.24 F1 point gain** over the lexical keyword baseline while maintaining 72.28% context compression and preserving complete clinical sentences.*
 
 ### Downstream Clinical QA Utility Benchmark (N=100 Patients, 300 Model Evaluations)
 Evaluated end-to-end question answering on `Qwen/Qwen2.5-3B-Instruct` across candidate input transformations without silent fallbacks (`fallback_to_full_note=False`) to observe true downstream utility:
 
 | Input Condition | Avg Input Tokens | Token Reduction (%) | Empty Selection Rate (%) | Fallback Rate (%) | Clinical Entity Recall (%) | Token F1 | ROUGE-1 | ROUGE-L | Avg Latency (s) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Full Clinical Note (Baseline)** | 377.2 | 0.00% | 0.0% | 0.0% | 59.60% | 0.5378 | 0.6244 | **0.5356** | 3.21s |
-| **Rule-Based Section Minimizer** | 347.6 | 7.93% | 0.0% | 0.0% | 58.93% | 0.5333 | 0.6169 | 0.5306 | 3.18s |
-| **Learned Task Selector (PubMedBERT)** | 99.2 | **71.43%** | **0.0%** | **0.0%** | **61.32%** | **0.5403** | **0.6333** | 0.5298 | **3.10s** |
+| **Full Clinical Note (Baseline)** | 377.2 | 0.00% | 0.0% | 0.0% | 59.50% | 0.5375 | 0.6234 | 0.5357 | 2.81s |
+| **Rule-Based Section Minimizer** | 347.6 | 7.93% | 0.0% | 0.0% | 58.93% | 0.5336 | 0.6174 | 0.5310 | 2.79s |
+| **Learned Task Selector (PubMedBERT)** | 104.7 | **69.93%** | **0.0%** | **0.0%** | **62.63%** | **0.5439** | **0.6340** | **0.5433** | 2.90s |
 
-*Key Downstream Finding: The learned selector reduces input prompt size by **71.43%** while achieving **higher Clinical Entity Recall** (61.32% vs. 59.60%) and **higher Token F1** (0.5403 vs. 0.5378) than the full note baseline. Pruning unneeded narrative context concentrates model attention directly on task-relevant facts without any empty selection failures.*
+*Key Downstream Finding: Transitioning to sentence-level evidence ranking boosted Clinical Entity Recall to **62.63%** (+3.13% over baseline) and Downstream Token F1 to **0.5439** (+0.0064 over baseline), while ROUGE-L improved to **0.5433** (surpassing full notes). Input tokens are compressed by **69.93%** without any empty selection failures.*
 
 ### Downstream Performance Breakdown by Clinical Task (N=100)
 
 | Clinical Task | Input Condition | Samples | Input Tokens | Token Reduction (%) | Empty Selection (%) | Entity Recall (%) | Token F1 | ROUGE-1 | ROUGE-L |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Question Answering** | Full Note | 44 | 360.8 | 0.00% | 0.0% | 52.70% | 0.4815 | 0.5682 | 0.4811 |
-| | Section Minimizer | 44 | 324.8 | 10.21% | 0.0% | 51.02% | 0.4701 | 0.5493 | 0.4590 |
-| | **Trained Selector** | 44 | **109.9** | **65.87%** | **0.0%** | **54.74%** | **0.4851** | **0.5834** | 0.4794 |
-| **Relation Extraction** | Full Note | 30 | 398.5 | 0.00% | 0.0% | 60.01% | 0.5197 | 0.6140 | 0.5068 |
-| | Section Minimizer | 30 | 368.5 | 7.32% | 0.0% | 60.61% | 0.5258 | 0.6234 | 0.5130 |
-| | **Trained Selector** | 30 | **109.3** | **71.02%** | **0.0%** | 59.42% | 0.5148 | 0.6089 | 0.4937 |
+| | Section Minimizer | 44 | 324.8 | 10.21% | 0.0% | 51.02% | 0.4707 | 0.5497 | 0.4593 |
+| | **Trained Selector** | 44 | **114.1** | **64.64%** | **0.0%** | **55.56%** | **0.4927** | **0.5905** | **0.4965** |
+| **Relation Extraction** | Full Note | 30 | 398.5 | 0.00% | 0.0% | 59.70% | 0.5187 | 0.6107 | 0.5070 |
+| | Section Minimizer | 30 | 368.5 | 7.32% | 0.0% | 60.61% | 0.5258 | 0.6244 | 0.5140 |
+| | **Trained Selector** | 30 | **116.3** | **69.16%** | **0.0%** | **60.56%** | **0.5191** | **0.6029** | 0.4980 |
 | **Temporal Info Extraction** | Full Note | 26 | 380.7 | 0.00% | 0.0% | 70.79% | 0.6540 | 0.7317 | 0.6613 |
 | | Section Minimizer | 26 | 362.3 | 4.76% | 0.0% | 70.39% | 0.6492 | 0.7239 | 0.6721 |
-| | **Trained Selector** | 26 | **69.6** | **81.31%** | **0.0%** | **74.66%** | **0.6632** | **0.7461** | 0.6569 |
+| | **Trained Selector** | 26 | **75.3** | **79.76%** | **0.0%** | **76.99%** | **0.6590** | **0.7437** | **0.6749** |
 
 ### Task Sensitivity Verification
 When presented with the identical clinical note under distinct clinical directives (e.g. *Medication Extraction* vs. *Follow-up Plan*), the trained PubMedBERT selector produces dynamically distinct evidence spans (`selected_spans_identical = False`), confirming that evidence extraction is conditioned on task intent rather than fixed document structure.

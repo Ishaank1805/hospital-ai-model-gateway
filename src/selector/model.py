@@ -118,16 +118,34 @@ class TaskConditionedTextSelector(nn.Module):
                 max_scored_char = max(max_scored_char, end_char)
 
         # Sentence candidates preserve exact original character offsets.
-        sentence_matches = list(re.finditer(r"[^.!?\n]+(?:[.!?]+|$)|[^\n]+(?:\n+|$)", note))
+        # Use boundary pattern that protects decimal points (e.g. 0.5 mm, 1.25 mg) and titles (Dr., Mr., etc.)
+        boundary_pattern = re.compile(r"\n+|(?:(?<=[.!?])(?<!\d\.)(?<!\bDr\.)(?<!\bMr\.)(?<!\bMs\.)(?<!\bvs\.)\s+(?=[A-Z0-9\[]))")
+        sentence_matches = []
+        last_end = 0
+        for match in boundary_pattern.finditer(note):
+            start = last_end
+            end = match.start()
+            chunk = note[start:end]
+            left = len(chunk) - len(chunk.lstrip())
+            right = len(chunk.rstrip())
+            if right > left:
+                s, e = start + left, start + right
+                text = note[s:e]
+                if len(text.strip()) >= 8:
+                    sentence_matches.append((s, e, text))
+            last_end = match.end()
+        if last_end < len(note):
+            chunk = note[last_end:]
+            left = len(chunk) - len(chunk.lstrip())
+            right = len(chunk.rstrip())
+            if right > left:
+                s, e = last_end + left, last_end + right
+                text = note[s:e]
+                if len(text.strip()) >= 8:
+                    sentence_matches.append((s, e, text))
+
         candidates = []
-        for match in sentence_matches:
-            raw = match.group(0)
-            left = len(raw) - len(raw.lstrip())
-            right = len(raw.rstrip())
-            s, e = match.start() + left, match.start() + right
-            text = note[s:e]
-            if e <= s or len(text.strip()) < 8:
-                continue
+        for s, e, text in sentence_matches:
 
             scores = [score for ts, te, score in note_tokens if max(ts, s) < min(te, e)]
             if not scores:

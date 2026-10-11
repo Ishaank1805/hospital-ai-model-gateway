@@ -19,21 +19,21 @@
     "Token Reduction (%)": 10.21,
     "Empty Selection (%)": 0.0,
     "Entity Recall (%)": 51.02,
-    "Token F1": 0.4701,
-    "ROUGE-1": 0.5493,
-    "ROUGE-L": 0.459
+    "Token F1": 0.4707,
+    "ROUGE-1": 0.5497,
+    "ROUGE-L": 0.4593
   },
   {
     "Task": "Question Answering",
     "Condition": "Trained Selector",
     "Samples": 44,
-    "Input Tokens": 109.9,
-    "Token Reduction (%)": 65.87,
+    "Input Tokens": 114.1,
+    "Token Reduction (%)": 64.64,
     "Empty Selection (%)": 0.0,
-    "Entity Recall (%)": 54.74,
-    "Token F1": 0.4851,
-    "ROUGE-1": 0.5834,
-    "ROUGE-L": 0.4794
+    "Entity Recall (%)": 55.56,
+    "Token F1": 0.4927,
+    "ROUGE-1": 0.5905,
+    "ROUGE-L": 0.4965
   },
   {
     "Task": "Relation Extraction",
@@ -42,10 +42,10 @@
     "Input Tokens": 398.5,
     "Token Reduction (%)": 0.0,
     "Empty Selection (%)": 0.0,
-    "Entity Recall (%)": 60.01,
-    "Token F1": 0.5197,
-    "ROUGE-1": 0.614,
-    "ROUGE-L": 0.5068
+    "Entity Recall (%)": 59.7,
+    "Token F1": 0.5187,
+    "ROUGE-1": 0.6107,
+    "ROUGE-L": 0.507
   },
   {
     "Task": "Relation Extraction",
@@ -56,20 +56,20 @@
     "Empty Selection (%)": 0.0,
     "Entity Recall (%)": 60.61,
     "Token F1": 0.5258,
-    "ROUGE-1": 0.6234,
-    "ROUGE-L": 0.513
+    "ROUGE-1": 0.6244,
+    "ROUGE-L": 0.514
   },
   {
     "Task": "Relation Extraction",
     "Condition": "Trained Selector",
     "Samples": 30,
-    "Input Tokens": 109.3,
-    "Token Reduction (%)": 71.02,
+    "Input Tokens": 116.3,
+    "Token Reduction (%)": 69.16,
     "Empty Selection (%)": 0.0,
-    "Entity Recall (%)": 59.42,
-    "Token F1": 0.5148,
-    "ROUGE-1": 0.6089,
-    "ROUGE-L": 0.4937
+    "Entity Recall (%)": 60.56,
+    "Token F1": 0.5191,
+    "ROUGE-1": 0.6029,
+    "ROUGE-L": 0.498
   },
   {
     "Task": "Temporal Information Extraction",
@@ -99,12 +99,12 @@
     "Task": "Temporal Information Extraction",
     "Condition": "Trained Selector",
     "Samples": 26,
-    "Input Tokens": 69.6,
-    "Token Reduction (%)": 81.31,
+    "Input Tokens": 75.3,
+    "Token Reduction (%)": 79.76,
     "Empty Selection (%)": 0.0,
-    "Entity Recall (%)": 74.66,
-    "Token F1": 0.6632,
-    "ROUGE-1": 0.7461,
-    "ROUGE-L": 0.6569
+    "Entity Recall (%)": 76.99,
+    "Token F1": 0.659,
+    "ROUGE-1": 0.7437,
+    "ROUGE-L": 0.6749
   }
 ]

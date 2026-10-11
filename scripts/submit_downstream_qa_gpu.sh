@@ -3,9 +3,9 @@
 #SBATCH -A research
 #SBATCH -p u22
 #SBATCH -q medium
-#SBATCH --gres=gpu:1
-#SBATCH -c 10
-#SBATCH --mem=32G
+#SBATCH --gres=gpu:4
+#SBATCH -c 40
+#SBATCH --mem=96G
 #SBATCH --time=00:30:00
 #SBATCH --output=logs/eval_downstream_qa_%j.out
 #SBATCH --error=logs/eval_downstream_qa_%j.err

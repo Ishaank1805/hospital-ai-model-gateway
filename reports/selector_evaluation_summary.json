@@ -25,10 +25,10 @@
   },
   {
     "method": "4_Learned_Task_Selector",
-    "avg_context_chars": 483.7266666666667,
-    "avg_reduction_pct": 74.0661,
-    "span_precision": 0.6434763333333333,
-    "span_recall": 0.729845,
-    "span_f1": 0.6551816666666667
+    "avg_context_chars": 518.5233333333333,
+    "avg_reduction_pct": 72.27773333333333,
+    "span_precision": 0.6287636666666666,
+    "span_recall": 0.7553733333333333,
+    "span_f1": 0.6558093333333332
   }
 ]
