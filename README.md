@@ -130,6 +130,19 @@ flowchart LR
 * **Loss Function:** Class-weighted cross-entropy loss addressing positive token sparsity.
 * **Span Extraction:** Extracts contiguous token spans above probability threshold and restores them in original document order.
 
+### Comparative Selection Benchmark (Held-Out Test Set)
+Evaluated across extraction methods against aligned gold evidence spans:
+
+| Selection Method | Avg Context Chars | Context Reduction (%) | Span Precision | Span Recall | Span F1 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. Full Note Baseline** | 1,851.0 | 0.00% | 0.2285 | **1.0000** | 0.3623 |
+| **2. Rule-Based Section Minimizer** | 1,710.3 | 7.68% | 0.2288 | 0.9298 | 0.3567 |
+| **3. Lexical Keyword Selector** | 393.8 | **77.74%** | **0.5138** | 0.5591 | **0.5176** |
+| **4. Learned Task-Conditioned Selector (PubMedBERT)** | 721.7 | **60.99%** | 0.3297 | 0.5309 | 0.3837 |
+
+### Task Sensitivity Verification
+When presented with the identical clinical note under distinct clinical directives (e.g. *Medication Extraction* vs. *Follow-up Plan*), the trained PubMedBERT selector produces dynamically distinct evidence spans (`selected_spans_identical = False`), confirming that evidence extraction is conditioned on task intent rather than fixed document structure.
+
 ---
 
 ## 7. Repository Structure
@@ -168,6 +181,7 @@ hospital-ai-model-gateway/
 │   ├── evaluate_clinical_facts.py                # Clinical fact preservation harness
 │   ├── evaluate_neural_llm.py                    # Single-GPU neural benchmark
 │   ├── evaluate_neural_llm_4gpu.py               # Parallel 4-GPU evaluation harness
+│   ├── evaluate_selector_spans.py                # Comparative evaluation of selection methods
 │   ├── llm_phi_injector.py                       # Single-worker LLM PHI synthesizer
 │   ├── llm_phi_injector_4gpu.py                  # Parallel 4-GPU PHI synthesizer
 │   ├── prepare_selector_dataset.py               # High-confidence evidence span generator
@@ -181,6 +195,8 @@ hospital-ai-model-gateway/
 ├── reports/                                      # Benchmark results & metrics
 │   ├── clinical_fact_preservation_results.csv
 │   ├── clinical_fact_preservation_summary.json
+│   ├── selector_evaluation_results.csv
+│   ├── selector_evaluation_summary.json
 │   ├── span_alignment_by_task.csv
 │   ├── span_alignment_audit.json
 │   ├── neural_4gpu_Qwen_..._llm_injected_results.csv

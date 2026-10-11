@@ -1,0 +1,7 @@
+{
+  "best_epoch": 2,
+  "val_loss": 0.6164387762546539,
+  "val_f1": 0.3982,
+  "val_precision": 0.3087,
+  "val_recall": 0.5606
+}
