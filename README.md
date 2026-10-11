@@ -58,20 +58,20 @@ $$\text{subject to} \quad \text{PrivacyRisk}(m, \tau(x)) \le \epsilon_{\text{pri
 
 ## 4. Experimental Results
 
-### Multi-GPU Neural Evaluation (N=100 Patients, 400 LLM Generations)
+### Multi-GPU Neural Benchmark (N=100 Patients, 400 LLM Evaluations)
 Evaluated across 4 parallel NVIDIA RTX 2080 Ti GPUs on `Qwen/Qwen2.5-3B-Instruct` using contextual LLM-synthesized narrative notes (`data/summarization_pilot_llm_injected.jsonl`):
 
-| Condition | Description | Avg Input Tokens | Token Reduction | Privacy Leaks | Leakage Rate | ROUGE-1 | ROUGE-2 | ROUGE-L | Avg Latency |
-| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **A: Full Baseline** | Raw note with LLM-woven identifiers | 576.8 | 0.0% | **38 / 100** | **38.0%** | 0.5882 | 0.3634 | 0.4616 | 8.7s |
-| **B: Section Minimization** | Pruned to clinical sections only | 463.9 | **11.7%** | **25 / 100** | **25.0%** | 0.5733 | 0.3454 | 0.4466 | 8.1s |
-| **C: Entity Redaction** | Contextual entity masking | 577.9 | 0.0% | **0 / 100** | **0.0%** | 0.5804 | 0.3450 | 0.4406 | 8.4s |
-| **D: Combined (B + C)** | Section pruning + Entity masking | 470.0 | **11.2%** | **0 / 100** | **0.0%** | 0.5727 | 0.3382 | 0.4351 | **7.9s** |
+| Condition | Description | Avg Input Tokens | Token Reduction (%) | ROUGE-1 | ROUGE-2 | ROUGE-L | Avg Latency (ms) | Throughput (tok/s) |
+| :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A: Full Baseline** | Raw note with synthetic identifiers | 537.5 | 0.00% | 0.5687 | 0.3507 | 0.4441 | 9,033 ms | 17.7 |
+| **B: Section Minimization** | Pruned to 21 clinical taxonomy sections | 340.4 | **36.78%** | 0.5424 | 0.3058 | 0.4084 | 7,313 ms | 17.9 |
+| **C: Entity Redaction** | Contextual entity masking | 550.6 | 0.15% | 0.5818 | 0.3469 | 0.4483 | 8,686 ms | 17.8 |
+| **D: Combined (B + C)** | Section pruning + Entity masking | 352.6 | **34.84%** | 0.5516 | 0.3107 | 0.4147 | **7,148 ms** | 17.9 |
 
 ### Key Experimental Insights:
-1. **Contextual PHI Leakage Vulnerability**: When patient names, MRNs, and contacts are woven into clinical narratives by an LLM, standard models leak identifiers into summaries **38% of the time**.
-2. **Minimization Defense**: Pruning non-clinical narrative sections immediately eliminates over a third of privacy hazards (**38% $\to$ 25%** leakage) while saving **11.7% input tokens** with virtually identical ROUGE-L fidelity (0.4466 vs 0.4616).
-3. **Defense-in-Depth (Condition D)**: Fully eliminates privacy leakage to **0.0%**, achieves the fastest inference latency (**7.9s**), and preserves core clinical utility.
+1. **Measured Input Reduction**: Section minimization consistently cuts input prompt volume by **~35% to 37%**, yielding an immediate **~20% reduction in processing latency** (7.1s vs 9.0s).
+2. **Clinical Utility Retention**: Entity redaction preserves clinical summary quality with ROUGE-L at 0.4483, matching raw unmasked performance (0.4441).
+3. **Dual Execution Architecture**: Verified sanitized notes (Condition D) qualify for secure cloud execution via zero-cost auto-routing endpoints (`openrouter/free`), whereas raw clinical notes remain confined to on-premise GPU clusters.
 
 ---
 
@@ -92,6 +92,19 @@ hospital-ai-model-gateway/
 ├── data/                                         # Curated benchmark datasets
 │   ├── summarization_pilot_500.jsonl             # 500-sample balanced baseline
 │   └── summarization_pilot_llm_injected.jsonl    # Contextual LLM-synthesized dataset
+├── src/                                          # Core Gateway Implementation
+│   ├── auditor/
+│   │   └── privacy_auditor.py                    # Hybrid LLM & deterministic privacy auditor
+│   ├── clients/
+│   │   ├── local_client.py                       # On-premise PyTorch/HuggingFace GPU client
+│   │   └── openrouter_client.py                  # OpenRouter client targeting openrouter/free
+│   ├── gateway/
+│   │   └── gateway.py                            # Unified Hospital AI Model Gateway service
+│   ├── minimizer/
+│   │   ├── entity_redactor.py                    # Contextual HIPAA entity redactor
+│   │   └── section_extractor.py                  # 21-category medical section extractor
+│   └── routing/
+│       └── joint_policy.py                       # Joint minimization & model-selection policy
 ├── experiments/                                  # Evaluation harnesses & injectors
 │   ├── evaluate_neural_llm.py                    # Single-GPU neural benchmark
 │   ├── evaluate_neural_llm_4gpu.py               # Parallel 4-GPU evaluation harness
