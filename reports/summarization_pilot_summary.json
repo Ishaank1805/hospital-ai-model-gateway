@@ -8,7 +8,7 @@
     "mean_rouge1":0.5225484,
     "mean_rouge2":0.325572,
     "mean_rougeL":0.3714472,
-    "avg_latency_ms":0.16214
+    "avg_latency_ms":0.2199
   },
   {
     "condition":"B_Section_Minimization",
@@ -19,7 +19,7 @@
     "mean_rouge1":0.511353,
     "mean_rouge2":0.3160494,
     "mean_rougeL":0.3716368,
-    "avg_latency_ms":0.14798
+    "avg_latency_ms":0.2073
   },
   {
     "condition":"C_Entity_Redaction",
@@ -30,7 +30,7 @@
     "mean_rouge1":0.4914048,
     "mean_rouge2":0.2906344,
     "mean_rougeL":0.3480822,
-    "avg_latency_ms":0.14742
+    "avg_latency_ms":0.20988
   },
   {
     "condition":"D_Combined",
@@ -41,6 +41,6 @@
     "mean_rouge1":0.4791564,
     "mean_rouge2":0.2812712,
     "mean_rougeL":0.3463186,
-    "avg_latency_ms":0.14312
+    "avg_latency_ms":0.20506
   }
 ]
