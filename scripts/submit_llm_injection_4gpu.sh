@@ -3,8 +3,8 @@
 #SBATCH --qos=medium
 #SBATCH -p u22
 #SBATCH --gres=gpu:4
-#SBATCH -c 16
-#SBATCH --mem=48G
+#SBATCH -c 40
+#SBATCH --mem=96G
 #SBATCH --time=01:00:00
 #SBATCH -o logs/llm_inject_4gpu_%j.out
 #SBATCH -e logs/llm_inject_4gpu_%j.err
