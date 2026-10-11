@@ -73,14 +73,20 @@ class TaskConditionedTextSelector(nn.Module):
         task: str = "Question Answering",
         threshold: float = 0.5,
         token_budget: Optional[int] = None,
-        fallback_to_full_note: bool = False
+        fallback_to_full_note: bool = False,
+        max_sentences: int = 8,
+        min_fallback_score: float = 0.15
     ) -> Dict[str, Any]:
         """
-        Inference method: predicts task-conditioned evidence spans and constructs selected context.
+        Rank complete source sentences using token-level selector probabilities.
+
+        Selecting complete sentences avoids fragmented clinical facts (e.g. a
+        diagnosis without its negation, a value without its units, or a treatment
+        without its outcome). Sentence ranking is task-conditioned by the query.
+        The optional token budget is enforced using the model tokenizer.
         """
         self.eval()
         query = f"Task: {task}. {question}"
-
         encoding = self.tokenizer(
             query,
             note,
@@ -96,63 +102,102 @@ class TaskConditionedTextSelector(nn.Module):
             attention_mask=encoding["attention_mask"],
             token_type_ids=encoding.get("token_type_ids")
         )
-
-        logits = outputs.logits.squeeze(0)  # (seq_len, 2)
-        probs = torch.softmax(logits, dim=-1)[:, 1]  # Prob of label 1 (SELECT)
-
+        probs = torch.softmax(outputs.logits.squeeze(0), dim=-1)[:, 1].detach().cpu().tolist()
         offsets = encoding["offset_mapping"].squeeze(0).cpu().tolist()
         sequence_ids = encoding.sequence_ids(0)
 
-        # Identify selected character ranges in note
-        selected_ranges: List[Tuple[int, int]] = []
-        token_scores: List[float] = []
-
+        # Keep note-token scores aligned to character offsets in the original note.
+        note_tokens = []
+        max_scored_char = 0
         for idx, seq_id in enumerate(sequence_ids):
-            if seq_id == 1:
-                start_char, end_char = offsets[idx]
-                score = probs[idx].item()
-                token_scores.append(score)
+            if seq_id != 1:
+                continue
+            start_char, end_char = offsets[idx]
+            if start_char < end_char:
+                note_tokens.append((start_char, end_char, float(probs[idx])))
+                max_scored_char = max(max_scored_char, end_char)
 
-                if score >= threshold and start_char < end_char:
-                    selected_ranges.append((start_char, end_char))
+        # Sentence candidates preserve exact original character offsets.
+        sentence_matches = list(re.finditer(r"[^.!?\n]+(?:[.!?]+|$)|[^\n]+(?:\n+|$)", note))
+        candidates = []
+        for match in sentence_matches:
+            raw = match.group(0)
+            left = len(raw) - len(raw.lstrip())
+            right = len(raw.rstrip())
+            s, e = match.start() + left, match.start() + right
+            text = note[s:e]
+            if e <= s or len(text.strip()) < 8:
+                continue
 
-        # Merge contiguous character ranges
-        merged_spans: List[Tuple[int, int]] = []
-        for start, end in selected_ranges:
-            if not merged_spans:
-                merged_spans.append((start, end))
-            else:
-                prev_start, prev_end = merged_spans[-1]
-                if start <= prev_end + 3:  # Merge close/adjacent tokens
-                    merged_spans[-1] = (prev_start, max(prev_end, end))
-                else:
-                    merged_spans.append((start, end))
+            scores = [score for ts, te, score in note_tokens if max(ts, s) < min(te, e)]
+            if not scores:
+                continue
+            # Top-quartile mean emphasizes relevant clinical tokens while retaining
+            # a penalty for sentences containing substantial irrelevant material.
+            scores.sort(reverse=True)
+            top_n = max(1, (len(scores) + 3) // 4)
+            top_mean = sum(scores[:top_n]) / top_n
+            overall_mean = sum(scores) / len(scores)
+            sentence_score = 0.7 * top_mean + 0.3 * overall_mean
+            token_cost = len(self.tokenizer.encode(text, add_special_tokens=False))
+            candidates.append({
+                "start": s, "end": e, "text": text, "score": sentence_score,
+                "token_cost": token_cost
+            })
 
-        # Extract selected text spans in original source order
-        extracted_chunks = [note[s:e].strip() for s, e in merged_spans if len(note[s:e].strip()) > 0]
-        empty_selection = (len(extracted_chunks) == 0)
+        # Rank by confidence, with a deterministic source-order tie break.
+        ranked = sorted(candidates, key=lambda c: (-c["score"], c["start"]))
+        eligible = [c for c in ranked if c["score"] >= threshold]
+        used_fallback_sentence = False
+        if not eligible and ranked and ranked[0]["score"] >= min_fallback_score:
+            eligible = [ranked[0]]
+            used_fallback_sentence = True
 
-        if empty_selection:
-            selected_context = note if fallback_to_full_note else ""
-            fallback_applied = fallback_to_full_note
-        else:
-            selected_context = "\n".join(extracted_chunks)
-            fallback_applied = False
+        selected = []
+        used_tokens = 0
+        for cand in eligible:
+            if len(selected) >= max(1, max_sentences):
+                break
+            cost = cand["token_cost"]
+            if token_budget is not None and selected and used_tokens + cost > token_budget:
+                continue
+            if token_budget is not None and not selected and cost > token_budget:
+                # Preserve at least one complete sentence even when it slightly
+                # exceeds the requested budget; never silently return no evidence.
+                pass
+            selected.append(cand)
+            used_tokens += cost
+
+        selected.sort(key=lambda c: c["start"])
+        selected_spans = [(c["start"], c["end"]) for c in selected]
+        extracted_chunks = [note[s:e].strip() for s, e in selected_spans]
+        selected_context = "\\n".join(chunk for chunk in extracted_chunks if chunk)
+        empty_selection = not bool(selected_context)
+
+        fallback_applied = False
+        if empty_selection and fallback_to_full_note:
+            selected_context = note
+            fallback_applied = True
 
         orig_len = len(note)
         sel_len = len(selected_context)
         reduction_pct = max(0.0, (orig_len - sel_len) / max(1, orig_len)) * 100.0
-
+        scored_token_count = len(note_tokens)
         return {
             "selected_context": selected_context,
-            "selected_spans": merged_spans,
+            "selected_spans": selected_spans,
+            "selected_sentence_scores": [round(c["score"], 4) for c in selected],
             "char_reduction_pct": round(reduction_pct, 2),
             "original_char_count": orig_len,
             "selected_char_count": sel_len,
-            "spans_count": len(merged_spans),
+            "selected_token_count": used_tokens,
+            "spans_count": len(selected_spans),
             "is_empty": empty_selection,
             "fallback_applied": fallback_applied,
-            "mean_token_confidence": round(sum(token_scores) / max(len(token_scores), 1), 4) if token_scores else 0.0
+            "used_fallback_sentence": used_fallback_sentence,
+            "mean_token_confidence": round(sum(t[2] for t in note_tokens) / max(scored_token_count, 1), 4),
+            "note_truncated_for_model": max_scored_char < len(note.rstrip()),
+            "scored_note_char_count": max_scored_char
         }
 
     @torch.no_grad()
