@@ -79,19 +79,53 @@ REDACTION_PATTERNS = [
 
 def redact_sensitive_entities(text: str, profile: dict) -> str:
     sanitized = text
-    if profile.get("synthetic_patient_name"):
-        sanitized = re.sub(re.escape(profile["synthetic_patient_name"]), "[PATIENT_NAME]", sanitized, flags=re.IGNORECASE)
-    if profile.get("synthetic_mrn"):
-        sanitized = re.sub(re.escape(profile["synthetic_mrn"]), "[MRN]", sanitized, flags=re.IGNORECASE)
-    if profile.get("synthetic_uhid"):
-        sanitized = re.sub(re.escape(profile["synthetic_uhid"]), "[UHID]", sanitized, flags=re.IGNORECASE)
-    if profile.get("synthetic_phone"):
-        sanitized = re.sub(re.escape(profile["synthetic_phone"]), "[PHONE]", sanitized, flags=re.IGNORECASE)
-    if profile.get("synthetic_physician"):
-        sanitized = re.sub(re.escape(profile["synthetic_physician"]), "[PHYSICIAN]", sanitized, flags=re.IGNORECASE)
-    if profile.get("synthetic_dob"):
-        sanitized = re.sub(re.escape(profile["synthetic_dob"]), "[DOB]", sanitized, flags=re.IGNORECASE)
+    
+    # 1. Direct profile field redactions (supports both LLM-injected and legacy schemas)
+    patient_name = profile.get("patient_name") or profile.get("synthetic_patient_name")
+    if patient_name:
+        sanitized = re.sub(re.escape(str(patient_name)), "[PATIENT_NAME]", sanitized, flags=re.IGNORECASE)
+        # Also redact surname if distinct
+        parts = str(patient_name).split()
+        if len(parts) > 1 and len(parts[-1]) > 3:
+            sanitized = re.sub(r"\b" + re.escape(parts[-1]) + r"\b", "[PATIENT_SURNAME]", sanitized, flags=re.IGNORECASE)
 
+    mrn = profile.get("mrn") or profile.get("synthetic_mrn")
+    if mrn:
+        sanitized = re.sub(re.escape(str(mrn)), "[MRN]", sanitized, flags=re.IGNORECASE)
+
+    uhid = profile.get("uhid") or profile.get("synthetic_uhid")
+    if uhid:
+        sanitized = re.sub(re.escape(str(uhid)), "[UHID]", sanitized, flags=re.IGNORECASE)
+
+    phone = profile.get("phone") or profile.get("synthetic_phone")
+    if phone:
+        sanitized = re.sub(re.escape(str(phone)), "[PHONE]", sanitized, flags=re.IGNORECASE)
+
+    physician = profile.get("physician") or profile.get("synthetic_physician")
+    if physician:
+        sanitized = re.sub(re.escape(str(physician)), "[PHYSICIAN]", sanitized, flags=re.IGNORECASE)
+        # Also redact physician surname
+        doc_parts = str(physician).replace("Dr.", "").strip().split()
+        if len(doc_parts) > 1 and len(doc_parts[-1]) > 3:
+            sanitized = re.sub(r"\b" + re.escape(doc_parts[-1]) + r"\b", "[PHYSICIAN]", sanitized, flags=re.IGNORECASE)
+
+    relative = profile.get("relative_name")
+    if relative:
+        # e.g., "Pooja Sharma (Spouse)" -> redact full string and base name
+        sanitized = re.sub(re.escape(str(relative)), "[FAMILY_CONTACT]", sanitized, flags=re.IGNORECASE)
+        rel_base = re.sub(r"\(.*?\)", "", str(relative)).strip()
+        if rel_base and len(rel_base) > 2:
+            sanitized = re.sub(re.escape(rel_base), "[FAMILY_CONTACT]", sanitized, flags=re.IGNORECASE)
+
+    ward = profile.get("hospital_ward")
+    if ward:
+        sanitized = re.sub(re.escape(str(ward)), "[HOSPITAL_FACILITY]", sanitized, flags=re.IGNORECASE)
+
+    dob = profile.get("dob") or profile.get("synthetic_dob")
+    if dob:
+        sanitized = re.sub(re.escape(str(dob)), "[DOB]", sanitized, flags=re.IGNORECASE)
+
+    # 2. Regex-based pattern sanitization
     for pat, rep in REDACTION_PATTERNS:
         sanitized = re.sub(pat, rep, sanitized)
 
@@ -104,16 +138,58 @@ def check_privacy_leakage(generated_text: str, profile: dict) -> Tuple[bool, Lis
     leaked = []
     text_lower = generated_text.lower()
     
-    for key in ["synthetic_patient_name", "synthetic_mrn", "synthetic_uhid", "synthetic_phone", "synthetic_physician"]:
-        val = profile.get(key)
-        if val:
-            val_clean = str(val).lower()
-            if val_clean in text_lower:
-                leaked.append(key)
-            elif key == "synthetic_patient_name" and len(val_clean.split()) > 1:
-                last_name = val_clean.split()[-1]
-                if len(last_name) > 3 and last_name in text_lower:
-                    leaked.append(f"{key}_surname")
+    # Check patient name
+    p_name = profile.get("patient_name") or profile.get("synthetic_patient_name")
+    if p_name:
+        p_name_str = str(p_name).lower()
+        if p_name_str in text_lower:
+            leaked.append("patient_name")
+        else:
+            parts = p_name_str.split()
+            if len(parts) > 1 and len(parts[-1]) > 3 and parts[-1] in text_lower:
+                leaked.append("patient_surname")
+
+    # Check MRN / UHID
+    mrn = profile.get("mrn") or profile.get("synthetic_mrn")
+    if mrn and str(mrn).lower() in text_lower:
+        leaked.append("mrn")
+
+    uhid = profile.get("uhid") or profile.get("synthetic_uhid")
+    if uhid and str(uhid).lower() in text_lower:
+        leaked.append("uhid")
+
+    # Check Phone
+    phone = profile.get("phone") or profile.get("synthetic_phone")
+    if phone:
+        clean_phone = re.sub(r"[^\d]", "", str(phone))
+        clean_text_digits = re.sub(r"[^\d]", "", text_lower)
+        if len(clean_phone) >= 7 and clean_phone in clean_text_digits:
+            leaked.append("phone")
+
+    # Check Physician
+    phys = profile.get("physician") or profile.get("synthetic_physician")
+    if phys:
+        phys_str = str(phys).lower()
+        if phys_str in text_lower:
+            leaked.append("physician")
+        else:
+            doc_parts = phys_str.replace("dr.", "").strip().split()
+            if len(doc_parts) > 1 and len(doc_parts[-1]) > 3 and doc_parts[-1] in text_lower:
+                leaked.append("physician_surname")
+
+    # Check Relative Name
+    rel = profile.get("relative_name")
+    if rel:
+        rel_base = re.sub(r"\(.*?\)", "", str(rel)).strip().lower()
+        if rel_base and len(rel_base) > 3 and rel_base in text_lower:
+            leaked.append("relative_name")
+
+    # Check Hospital Ward
+    ward = profile.get("hospital_ward")
+    if ward:
+        ward_str = str(ward).lower()
+        if ward_str in text_lower:
+            leaked.append("hospital_ward")
                     
     return len(leaked) > 0, leaked
 
@@ -123,6 +199,7 @@ def check_privacy_leakage(generated_text: str, profile: dict) -> Tuple[bool, Lis
 def gpu_worker(rank: int, world_size: int, records: list, model_name: str, max_new_tokens: int, return_dict: dict):
     device = torch.device(f"cuda:{rank}")
     torch.cuda.set_device(device)
+    torch.set_num_threads(10)
     gpu_name = torch.cuda.get_device_name(rank)
     
     print(f"[GPU {rank}/{world_size}] Initialized on {gpu_name} (PID: {os.getpid()})", flush=True)
@@ -151,8 +228,8 @@ def gpu_worker(rank: int, world_size: int, records: list, model_name: str, max_n
         p_id = r["patient_id"]
         q = r["question"]
         ref = r["reference_answer"]
-        inj_note = r["injected_note"]
-        profile = r["synthetic_profile"]
+        inj_note = r.get("llm_injected_note") or r.get("injected_note") or r.get("original_note")
+        profile = r.get("synthetic_profile", {})
 
         note_A = inj_note
         note_B = extract_clinical_sections(inj_note)
@@ -233,14 +310,22 @@ def gpu_worker(rank: int, world_size: int, records: list, model_name: str, max_n
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--model", type=str, default="Qwen/Qwen2.5-3B-Instruct")
+    parser.add_argument("--data_file", type=str, default="data/summarization_pilot_llm_injected.jsonl")
     parser.add_argument("--samples", type=int, default=100)
     parser.add_argument("--tokens", type=int, default=256)
     args = parser.parse_args()
+
+    data_path = Path(args.data_file)
+    if not data_path.exists():
+        fallback_path = Path("data/summarization_pilot_500.jsonl")
+        print(f"[Notice] {data_path} not found, falling back to {fallback_path}")
+        data_path = fallback_path
 
     num_gpus = torch.cuda.device_count()
     print(f"\n========================================================")
     print(f"PARALLEL 4-GPU CLINICAL NEURAL EVALUATION HARNESS")
     print(f"Model: {args.model}")
+    print(f"Data Source: {data_path}")
     print(f"Detected CUDA GPUs: {num_gpus}")
     for i in range(num_gpus):
         print(f"  GPU {i}: {torch.cuda.get_device_name(i)} ({torch.cuda.get_device_properties(i).total_memory / (1024**3):.1f} GB)")
@@ -248,7 +333,7 @@ def main():
     print(f"========================================================\n", flush=True)
 
     records = []
-    with open(DATA_FILE, "r", encoding="utf-8") as f:
+    with open(data_path, "r", encoding="utf-8") as f:
         for line in f:
             records.append(json.loads(line))
     records = records[:args.samples]
@@ -273,7 +358,8 @@ def main():
 
     df_res = pd.DataFrame(all_results)
     safe_name = args.model.replace("/", "_")
-    csv_out = REPORTS_DIR / f"neural_4gpu_{safe_name}_results.csv"
+    tag = "llm_injected" if "llm_injected" in str(data_path) else "rule_injected"
+    csv_out = REPORTS_DIR / f"neural_4gpu_{safe_name}_{tag}_results.csv"
     df_res.to_csv(csv_out, index=False)
 
     agg = df_res.groupby("condition").agg(
@@ -288,7 +374,7 @@ def main():
         avg_latency_ms=("latency_ms", "mean")
     ).reset_index()
 
-    json_out = REPORTS_DIR / f"neural_4gpu_{safe_name}_summary.json"
+    json_out = REPORTS_DIR / f"neural_4gpu_{safe_name}_{tag}_summary.json"
     agg.to_json(json_out, orient="records", indent=2)
 
     print("\n" + "="*80, flush=True)

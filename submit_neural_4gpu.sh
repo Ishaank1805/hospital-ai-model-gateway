@@ -3,8 +3,8 @@
 #SBATCH --qos=medium
 #SBATCH -p u22
 #SBATCH --gres=gpu:4
-#SBATCH -c 16
-#SBATCH --mem=48G
+#SBATCH -c 40
+#SBATCH --mem=96G
 #SBATCH --time=02:00:00
 #SBATCH -o logs/neural_4gpu_%j.out
 #SBATCH -e logs/neural_4gpu_%j.err
@@ -28,6 +28,7 @@ nvidia-smi
 
 python -u experiments/evaluate_neural_llm_4gpu.py \
     --model Qwen/Qwen2.5-3B-Instruct \
+    --data_file data/summarization_pilot_llm_injected.jsonl \
     --samples 100 \
     --tokens 256
 
