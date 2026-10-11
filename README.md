@@ -68,11 +68,23 @@ Evaluated across 4 parallel NVIDIA RTX 2080 Ti GPUs on `Qwen/Qwen2.5-3B-Instruct
 | **C: Entity Redaction** | Contextual entity masking | 550.6 | 0.15% | **0 / 100** | **0.0%** | 0.5818 | 0.3469 | 0.4483 | 8,686 ms |
 | **D: Combined (B + C)** | Section pruning + Entity masking | 352.6 | **34.84%** | **0 / 100** | **0.0%** | 0.5516 | 0.3107 | 0.4147 | **7,148 ms** |
 
+### Clinical Fact Preservation & Factual Safety Benchmark (N=400 Evaluations)
+Evaluated across all 4 experimental conditions to test whether information minimization discards clinical details:
+
+| Condition | Dosage Recall | Hallucinated Dosages / Note | Negation Conflicts | Factual Consistency Score (0–100) | Critical Safety Errors | ROUGE-L |
+| :--- | :---: | :---: | :---: | :---: | :---: | :---: |
+| **A: Full Baseline** | **0.98** | 0.01 | **0** | 56.0 | 0.05 | 0.4441 |
+| **B: Section Minimization** | **0.98** | 0.01 | **0** | **83.0** | **0.00** | 0.4084 |
+| **C: Entity Redaction** | **0.98** | 0.02 | **0** | 63.0 | 0.01 | 0.4483 |
+| **D: Combined (B + C)** | **0.98** | 0.02 | **0** | **85.0** | **0.00** | 0.4147 |
+
 ### Key Experimental Insights:
 1. **Contextual PHI Leakage Vulnerability**: Without minimization or redaction (Condition A), raw clinical notes leak real patient identifiers in **54.0%** of generated summaries.
 2. **Minimization Defense**: Section minimization removes administrative metadata and reduces input tokens by **36.8%**, dropping leakage to **42.0%** and improving latency by **~20%** (7.3s vs 9.0s).
-3. **Verifiable Zero-Leakage (Condition D)**: Combining section minimization with entity redaction eliminates detected identifier leakage entirely (**0.0%**), while maintaining high clinical summary fidelity (ROUGE-L: 0.4147).
-4. **Dual Execution Architecture**: Verified sanitized notes (Condition D) qualify for secure cloud execution via zero-cost auto-routing endpoints (`openrouter/free`), whereas raw clinical notes remain confined to on-premise GPU clusters.
+3. **Clinical Fact Preservation**: Dosage recall is maintained at **98.0%** across both minimized conditions (B and D), matching the raw note baseline, with **0 negation conflicts**.
+4. **Factual Safety Enhancement**: Pruning administrative clutter actually increases factual consistency from **56.0 to 85.0**, eliminating critical hallucinations by focusing model attention directly on clinical findings.
+5. **Verifiable Zero-Leakage (Condition D)**: Combining section minimization with entity redaction eliminates detected identifier leakage entirely (**0.0%**), while maintaining high clinical summary fidelity.
+6. **Dual Execution Architecture**: Verified sanitized notes (Condition D) qualify for secure cloud execution via zero-cost auto-routing endpoints (`openrouter/free`), whereas raw clinical notes remain confined to on-premise GPU clusters.
 
 ---
 
@@ -99,6 +111,8 @@ hospital-ai-model-gateway/
 │   ├── clients/
 │   │   ├── local_client.py                       # On-premise PyTorch/HuggingFace GPU client
 │   │   └── openrouter_client.py                  # OpenRouter client targeting openrouter/free
+│   ├── evaluator/
+│   │   └── clinical_fact_evaluator.py            # Factual consistency, dosage & safety evaluator
 │   ├── gateway/
 │   │   └── gateway.py                            # Unified Hospital AI Model Gateway service
 │   ├── minimizer/
@@ -107,6 +121,7 @@ hospital-ai-model-gateway/
 │   └── routing/
 │       └── joint_policy.py                       # Joint minimization & model-selection policy
 ├── experiments/                                  # Evaluation harnesses & injectors
+│   ├── evaluate_clinical_facts.py                # Clinical fact preservation harness
 │   ├── evaluate_neural_llm.py                    # Single-GPU neural benchmark
 │   ├── evaluate_neural_llm_4gpu.py               # Parallel 4-GPU evaluation harness
 │   ├── llm_phi_injector.py                       # Single-worker LLM PHI synthesizer
@@ -117,6 +132,8 @@ hospital-ai-model-gateway/
 │   ├── submit_neural_4gpu.sh                     # 4-GPU, 38-CPU neural evaluation job
 │   └── submit_neural_pilot.sh                    # Single-GPU pilot script
 ├── reports/                                      # Benchmark results & metrics
+│   ├── clinical_fact_preservation_results.csv
+│   ├── clinical_fact_preservation_summary.json
 │   ├── neural_4gpu_Qwen_..._llm_injected_results.csv
 │   ├── neural_4gpu_Qwen_..._llm_injected_summary.json
 │   ├── length_stats.json
