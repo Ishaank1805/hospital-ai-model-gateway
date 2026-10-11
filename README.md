@@ -141,7 +141,7 @@ flowchart LR
 * **Token Objective:** Evaluates token classification labels on note tokens only (`sequence_id == 1`), masking question and special tokens (`label = -100`).
 * **Training Setup:** Trained across 4x NVIDIA RTX 2080 Ti GPUs on 3,000 patient-partitioned Asclepius records (5 epochs, batch size 16, `pos_weight=2.5`), reaching **Validation Token F1: 0.6724** (Recall: 71.69%, Precision: 63.32%).
 * **Loss Function:** Class-weighted cross-entropy loss addressing positive token sparsity.
-* **Span Extraction:** Extracts contiguous token spans above probability threshold and restores them in original document order.
+* **Overlapping-Window Inference:** Overcomes the 512-token ceiling on long clinical narratives by segmenting note tokens into dynamic sliding windows with 50% stride, batching all windows into a single GPU forward pass, max-pooling token probabilities across overlapping positions, and ranking complete clinical sentences.
 
 ### Comparative Selection Benchmark (Held-Out Test Set, N=300 Patients)
 Evaluated across extraction methods against aligned gold evidence spans:
@@ -151,20 +151,20 @@ Evaluated across extraction methods against aligned gold evidence spans:
 | **1. Full Note Baseline** | 2,015.1 | 0.00% | 0.2200 | **1.0000** | 0.3498 |
 | **2. Rule-Based Section Minimizer** | 1,833.8 | 9.06% | 0.2293 | 0.9481 | 0.3571 |
 | **3. Lexical Keyword Selector** | 426.4 | **77.45%** | 0.4985 | 0.5508 | 0.5034 |
-| **4. Learned Task-Conditioned Selector (PubMedBERT)** | 518.5 | **72.28%** | **0.6288** | **0.7554** | **0.6558** |
+| **4. Learned Task-Conditioned Selector (PubMedBERT)** | 552.1 | **71.16%** | **0.6097** | **0.7719** | **0.6509** |
 
-*The sentence-level evidence ranking improves Span Recall to **0.7554** (+2.56 points over token-level selection) and raises Span F1 to **0.6558**, achieving a **+15.24 F1 point gain** over the lexical keyword baseline while maintaining 72.28% context compression and preserving complete clinical sentences.*
+*The overlapping-window sentence ranking increases Span Recall to **0.7719** (+4.21 percentage points over the original baseline, +1.65 points over single-window selection) and achieves a **+14.75 F1 point gain** over the lexical keyword baseline while maintaining 71.16% context compression across long clinical notes.*
 
 ### Downstream Clinical QA Utility Benchmark (N=100 Patients, 300 Model Evaluations)
 Evaluated end-to-end question answering on `Qwen/Qwen2.5-3B-Instruct` across candidate input transformations without silent fallbacks (`fallback_to_full_note=False`) to observe true downstream utility:
 
 | Input Condition | Avg Input Tokens | Token Reduction (%) | Empty Selection Rate (%) | Fallback Rate (%) | Clinical Entity Recall (%) | Token F1 | ROUGE-1 | ROUGE-L | Avg Latency (s) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Full Clinical Note (Baseline)** | 377.2 | 0.00% | 0.0% | 0.0% | 59.50% | 0.5375 | 0.6234 | 0.5357 | 2.81s |
-| **Rule-Based Section Minimizer** | 347.6 | 7.93% | 0.0% | 0.0% | 58.93% | 0.5336 | 0.6174 | 0.5310 | 2.79s |
-| **Learned Task Selector (PubMedBERT)** | 104.7 | **69.93%** | **0.0%** | **0.0%** | **62.63%** | **0.5439** | **0.6340** | **0.5433** | 2.90s |
+| **Full Clinical Note (Baseline)** | 377.2 | 0.00% | 0.0% | 0.0% | 59.50% | 0.5375 | 0.6234 | 0.5357 | 2.85s |
+| **Rule-Based Section Minimizer** | 347.6 | 7.93% | 0.0% | 0.0% | 58.93% | 0.5336 | 0.6174 | 0.5310 | 2.84s |
+| **Learned Task Selector (PubMedBERT)** | 112.4 | **68.57%** | **0.0%** | **0.0%** | **63.37%** | **0.5478** | **0.6413** | **0.5501** | 2.97s |
 
-*Key Downstream Finding: Transitioning to sentence-level evidence ranking boosted Clinical Entity Recall to **62.63%** (+3.13% over baseline) and Downstream Token F1 to **0.5439** (+0.0064 over baseline), while ROUGE-L improved to **0.5433** (surpassing full notes). Input tokens are compressed by **69.93%** without any empty selection failures.*
+*Key Downstream Finding: Overlapping-window evidence inference boosted Clinical Entity Recall to **63.37%** (+3.87% over baseline, +0.74% over single-window) and Downstream Token F1 to **0.5478** (+0.0103 over baseline), while ROUGE-L improved to **0.5501** and ROUGE-1 to **0.6413**. Input tokens are compressed by **68.57%** without any empty selection failures or loss of distant evidence.*
 
 ### Downstream Performance Breakdown by Clinical Task (N=100)
 
@@ -172,13 +172,13 @@ Evaluated end-to-end question answering on `Qwen/Qwen2.5-3B-Instruct` across can
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
 | **Question Answering** | Full Note | 44 | 360.8 | 0.00% | 0.0% | 52.70% | 0.4815 | 0.5682 | 0.4811 |
 | | Section Minimizer | 44 | 324.8 | 10.21% | 0.0% | 51.02% | 0.4707 | 0.5497 | 0.4593 |
-| | **Trained Selector** | 44 | **114.1** | **64.64%** | **0.0%** | **55.56%** | **0.4927** | **0.5905** | **0.4965** |
+| | **Trained Selector** | 44 | **120.6** | **63.46%** | **0.0%** | **56.56%** | **0.5005** | **0.6018** | **0.5129** |
 | **Relation Extraction** | Full Note | 30 | 398.5 | 0.00% | 0.0% | 59.70% | 0.5187 | 0.6107 | 0.5070 |
 | | Section Minimizer | 30 | 368.5 | 7.32% | 0.0% | 60.61% | 0.5258 | 0.6244 | 0.5140 |
-| | **Trained Selector** | 30 | **116.3** | **69.16%** | **0.0%** | **60.56%** | **0.5191** | **0.6029** | 0.4980 |
+| | **Trained Selector** | 30 | **126.2** | **67.48%** | **0.0%** | **61.86%** | **0.5251** | **0.6130** | **0.5066** |
 | **Temporal Info Extraction** | Full Note | 26 | 380.7 | 0.00% | 0.0% | 70.79% | 0.6540 | 0.7317 | 0.6613 |
 | | Section Minimizer | 26 | 362.3 | 4.76% | 0.0% | 70.39% | 0.6492 | 0.7239 | 0.6721 |
-| | **Trained Selector** | 26 | **75.3** | **79.76%** | **0.0%** | **76.99%** | **0.6590** | **0.7437** | **0.6749** |
+| | **Trained Selector** | 26 | **82.5** | **78.48%** | **0.0%** | **76.64%** | **0.6541** | **0.7406** | **0.6634** |
 
 ### Task Sensitivity Verification
 When presented with the identical clinical note under distinct clinical directives (e.g. *Medication Extraction* vs. *Follow-up Plan*), the trained PubMedBERT selector produces dynamically distinct evidence spans (`selected_spans_identical = False`), confirming that evidence extraction is conditioned on task intent rather than fixed document structure.

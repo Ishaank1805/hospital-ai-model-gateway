@@ -27,13 +27,13 @@
     "Task": "Question Answering",
     "Condition": "Trained Selector",
     "Samples": 44,
-    "Input Tokens": 114.1,
-    "Token Reduction (%)": 64.64,
+    "Input Tokens": 120.6,
+    "Token Reduction (%)": 63.46,
     "Empty Selection (%)": 0.0,
-    "Entity Recall (%)": 55.56,
-    "Token F1": 0.4927,
-    "ROUGE-1": 0.5905,
-    "ROUGE-L": 0.4965
+    "Entity Recall (%)": 56.56,
+    "Token F1": 0.5005,
+    "ROUGE-1": 0.6018,
+    "ROUGE-L": 0.5129
   },
   {
     "Task": "Relation Extraction",
@@ -63,13 +63,13 @@
     "Task": "Relation Extraction",
     "Condition": "Trained Selector",
     "Samples": 30,
-    "Input Tokens": 116.3,
-    "Token Reduction (%)": 69.16,
+    "Input Tokens": 126.2,
+    "Token Reduction (%)": 67.48,
     "Empty Selection (%)": 0.0,
-    "Entity Recall (%)": 60.56,
-    "Token F1": 0.5191,
-    "ROUGE-1": 0.6029,
-    "ROUGE-L": 0.498
+    "Entity Recall (%)": 61.86,
+    "Token F1": 0.5251,
+    "ROUGE-1": 0.613,
+    "ROUGE-L": 0.5066
   },
   {
     "Task": "Temporal Information Extraction",
@@ -99,12 +99,12 @@
     "Task": "Temporal Information Extraction",
     "Condition": "Trained Selector",
     "Samples": 26,
-    "Input Tokens": 75.3,
-    "Token Reduction (%)": 79.76,
+    "Input Tokens": 82.5,
+    "Token Reduction (%)": 78.48,
     "Empty Selection (%)": 0.0,
-    "Entity Recall (%)": 76.99,
-    "Token F1": 0.659,
-    "ROUGE-1": 0.7437,
-    "ROUGE-L": 0.6749
+    "Entity Recall (%)": 76.64,
+    "Token F1": 0.6541,
+    "ROUGE-1": 0.7406,
+    "ROUGE-L": 0.6634
   }
 ]

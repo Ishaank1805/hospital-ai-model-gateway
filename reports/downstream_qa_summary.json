@@ -9,7 +9,7 @@
     "Token F1": 0.5375,
     "ROUGE-1": 0.6234,
     "ROUGE-L": 0.5357,
-    "Avg Latency (s)": 2.81
+    "Avg Latency (s)": 2.85
   },
   {
     "Condition": "Section Minimizer",
@@ -21,18 +21,18 @@
     "Token F1": 0.5336,
     "ROUGE-1": 0.6174,
     "ROUGE-L": 0.531,
-    "Avg Latency (s)": 2.79
+    "Avg Latency (s)": 2.84
   },
   {
     "Condition": "Trained Selector",
-    "Input Tokens (Avg)": 104.7,
-    "Token Reduction (%)": 69.93,
+    "Input Tokens (Avg)": 112.4,
+    "Token Reduction (%)": 68.57,
     "Empty Selection (%)": 0.0,
     "Fallback Triggered (%)": 0.0,
-    "Entity Recall (%)": 62.63,
-    "Token F1": 0.5439,
-    "ROUGE-1": 0.634,
-    "ROUGE-L": 0.5433,
-    "Avg Latency (s)": 2.9
+    "Entity Recall (%)": 63.37,
+    "Token F1": 0.5478,
+    "ROUGE-1": 0.6413,
+    "ROUGE-L": 0.5501,
+    "Avg Latency (s)": 2.97
   }
 ]

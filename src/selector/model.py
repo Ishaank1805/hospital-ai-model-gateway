@@ -75,47 +75,116 @@ class TaskConditionedTextSelector(nn.Module):
         token_budget: Optional[int] = None,
         fallback_to_full_note: bool = False,
         max_sentences: int = 8,
-        min_fallback_score: float = 0.15
+        min_fallback_score: float = 0.15,
+        window_stride: Optional[int] = None
     ) -> Dict[str, Any]:
         """
-        Rank complete source sentences using token-level selector probabilities.
+        Rank complete source sentences across the entire note using
+        overlapping-window token-level selector probabilities.
 
         Selecting complete sentences avoids fragmented clinical facts (e.g. a
         diagnosis without its negation, a value without its units, or a treatment
         without its outcome). Sentence ranking is task-conditioned by the query.
+        Long clinical notes exceeding the 512-token ceiling are evaluated via
+        overlapping windows to prevent truncation of distant evidence.
         The optional token budget is enforced using the model tokenizer.
         """
         self.eval()
         query = f"Task: {task}. {question}"
-        encoding = self.tokenizer(
-            query,
-            note,
-            truncation=True,
-            max_length=512,
-            padding="longest",
-            return_offsets_mapping=True,
-            return_tensors="pt"
-        ).to(self.device)
+        query_enc = self.tokenizer(query, add_special_tokens=False)
+        query_ids = query_enc["input_ids"]
+        q_len = len(query_ids)
+        max_note_tokens = max(64, 512 - q_len - 3)
+
+        note_enc = self.tokenizer(note, add_special_tokens=False, return_offsets_mapping=True)
+        note_ids = note_enc["input_ids"]
+        note_offsets = note_enc["offset_mapping"]
+        total_tokens = len(note_ids)
+
+        if total_tokens == 0:
+            return {
+                "selected_context": note if fallback_to_full_note else "",
+                "selected_spans": [(0, len(note))] if fallback_to_full_note else [],
+                "selected_sentence_scores": [],
+                "char_reduction_pct": 0.0,
+                "original_char_count": len(note),
+                "selected_char_count": len(note) if fallback_to_full_note else 0,
+                "selected_token_count": 0,
+                "spans_count": 1 if fallback_to_full_note else 0,
+                "is_empty": not fallback_to_full_note,
+                "fallback_applied": fallback_to_full_note,
+                "used_fallback_sentence": False,
+                "mean_token_confidence": 0.0,
+                "note_truncated_for_model": False,
+                "scored_note_char_count": 0,
+                "windows_evaluated": 0
+            }
+
+        # Determine sliding windows
+        if total_tokens <= max_note_tokens:
+            windows = [(0, total_tokens)]
+        else:
+            stride = window_stride if window_stride is not None else max_note_tokens // 2
+            stride = max(32, min(stride, max_note_tokens))
+            windows = []
+            st = 0
+            while st < total_tokens:
+                en = min(st + max_note_tokens, total_tokens)
+                windows.append((st, en))
+                if en >= total_tokens:
+                    break
+                st += stride
+
+        # Construct batch of window sequences
+        cls_id = self.tokenizer.cls_token_id
+        sep_id = self.tokenizer.sep_token_id
+        pad_id = self.tokenizer.pad_token_id or 0
+
+        batch_input_ids = []
+        batch_attention_mask = []
+        batch_token_type_ids = []
+
+        for w_st, w_en in windows:
+            win_ids = note_ids[w_st:w_en]
+            inp_ids = [cls_id] + query_ids + [sep_id] + win_ids + [sep_id]
+            batch_input_ids.append(inp_ids)
+            batch_attention_mask.append([1] * len(inp_ids))
+            batch_token_type_ids.append([0] * (1 + q_len + 1) + [1] * (len(win_ids) + 1))
+
+        # Pad to max length in this batch
+        max_batch_len = max(len(ids) for ids in batch_input_ids)
+        padded_input_ids = [ids + [pad_id] * (max_batch_len - len(ids)) for ids in batch_input_ids]
+        padded_attention_mask = [mask + [0] * (max_batch_len - len(mask)) for mask in batch_attention_mask]
+        padded_token_type_ids = [types + [0] * (max_batch_len - len(types)) for types in batch_token_type_ids]
+
+        t_input_ids = torch.tensor(padded_input_ids, dtype=torch.long, device=self.device)
+        t_attention_mask = torch.tensor(padded_attention_mask, dtype=torch.long, device=self.device)
+        t_token_type_ids = torch.tensor(padded_token_type_ids, dtype=torch.long, device=self.device)
 
         outputs = self.encoder(
-            input_ids=encoding["input_ids"],
-            attention_mask=encoding["attention_mask"],
-            token_type_ids=encoding.get("token_type_ids")
+            input_ids=t_input_ids,
+            attention_mask=t_attention_mask,
+            token_type_ids=t_token_type_ids
         )
-        probs = torch.softmax(outputs.logits.squeeze(0), dim=-1)[:, 1].detach().cpu().tolist()
-        offsets = encoding["offset_mapping"].squeeze(0).cpu().tolist()
-        sequence_ids = encoding.sequence_ids(0)
+        batch_probs = torch.softmax(outputs.logits, dim=-1)[:, :, 1]
 
-        # Keep note-token scores aligned to character offsets in the original note.
+        # Aggregate token scores across windows using max pooling
+        token_scores = {}
+        for b_idx, (w_st, w_en) in enumerate(windows):
+            win_len = w_en - w_st
+            win_p = batch_probs[b_idx, 1 + q_len + 1 : 1 + q_len + 1 + win_len].detach().cpu().tolist()
+            for offset_i, p in enumerate(win_p):
+                g_idx = w_st + offset_i
+                token_scores.setdefault(g_idx, []).append(float(p))
+
         note_tokens = []
         max_scored_char = 0
-        for idx, seq_id in enumerate(sequence_ids):
-            if seq_id != 1:
-                continue
-            start_char, end_char = offsets[idx]
-            if start_char < end_char:
-                note_tokens.append((start_char, end_char, float(probs[idx])))
-                max_scored_char = max(max_scored_char, end_char)
+        for idx in range(total_tokens):
+            sc, ec = note_offsets[idx]
+            if sc < ec:
+                p = max(token_scores[idx]) if idx in token_scores else 0.0
+                note_tokens.append((sc, ec, p))
+                max_scored_char = max(max_scored_char, ec)
 
         # Sentence candidates preserve exact original character offsets.
         # Use boundary pattern that protects decimal points (e.g. 0.5 mm, 1.25 mg) and titles (Dr., Mr., etc.)

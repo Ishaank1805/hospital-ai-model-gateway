@@ -22,7 +22,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 4431,1_Full_Note,3357,0.0,0.1263,1.0,0.2243
 4431,2_Section_Minimizer,3335,0.66,0.1273,1.0,0.2258
 4431,3_Lexical_Keyword_Selector,317,90.56,0.0,0.0,0.0
-4431,4_Learned_Task_Selector,631,81.2,0.0,0.0,0.0
+4431,4_Learned_Task_Selector,1319,60.71,0.3222,0.9976,0.487
 13558,1_Full_Note,1801,0.0,0.166,1.0,0.2848
 13558,2_Section_Minimizer,1680,6.72,0.1782,1.0,0.3025
 13558,3_Lexical_Keyword_Selector,386,78.57,0.6458,0.8294,0.7262
@@ -70,7 +70,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 472,1_Full_Note,2970,0.0,0.1939,1.0,0.3249
 472,2_Section_Minimizer,2830,4.71,0.2037,1.0,0.3384
 472,3_Lexical_Keyword_Selector,338,88.62,0.0,0.0,0.0
-472,4_Learned_Task_Selector,571,80.77,0.2095,0.2066,0.208
+472,4_Learned_Task_Selector,813,72.63,0.1473,0.2066,0.172
 7908,1_Full_Note,2096,0.0,0.1813,1.0,0.3069
 7908,2_Section_Minimizer,1855,11.5,0.2049,1.0,0.34
 7908,3_Lexical_Keyword_Selector,404,80.73,0.6816,0.7211,0.7008
@@ -94,7 +94,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 7018,1_Full_Note,2810,0.0,0.1299,1.0,0.2299
 7018,2_Section_Minimizer,1743,37.97,0.2094,1.0,0.3463
 7018,3_Lexical_Keyword_Selector,381,86.44,0.3404,0.3534,0.3468
-7018,4_Learned_Task_Selector,578,79.43,0.2243,0.3534,0.2745
+7018,4_Learned_Task_Selector,666,76.3,0.3097,0.5616,0.3992
 3826,1_Full_Note,1340,0.0,0.247,1.0,0.3962
 3826,2_Section_Minimizer,931,30.52,0.3555,1.0,0.5246
 3826,3_Lexical_Keyword_Selector,445,66.79,0.4492,0.6012,0.5142
@@ -134,7 +134,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 3991,1_Full_Note,3332,0.0,0.2062,1.0,0.3419
 3991,2_Section_Minimizer,3199,3.99,0.2153,1.0,0.3543
 3991,3_Lexical_Keyword_Selector,577,82.68,0.7096,0.5939,0.6466
-3991,4_Learned_Task_Selector,995,70.14,0.6919,0.9971,0.8169
+3991,4_Learned_Task_Selector,1117,66.48,0.6166,0.9971,0.762
 5021,1_Full_Note,1313,0.0,0.3892,1.0,0.5603
 5021,2_Section_Minimizer,1170,10.89,0.4375,1.0,0.6087
 5021,3_Lexical_Keyword_Selector,349,73.42,0.7118,0.4834,0.5758
@@ -150,7 +150,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 9868,1_Full_Note,2921,0.0,0.1794,1.0,0.3042
 9868,2_Section_Minimizer,2799,4.18,0.1873,1.0,0.3156
 9868,3_Lexical_Keyword_Selector,450,84.59,0.3951,0.3378,0.3642
-9868,4_Learned_Task_Selector,529,81.89,0.9924,0.9981,0.9952
+9868,4_Learned_Task_Selector,684,76.58,0.768,0.9981,0.868
 17620,1_Full_Note,1000,0.0,0.421,1.0,0.5925
 17620,2_Section_Minimizer,1000,0.0,0.421,1.0,0.5925
 17620,3_Lexical_Keyword_Selector,466,53.4,0.3448,0.38,0.3616
@@ -162,7 +162,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 13572,1_Full_Note,2756,0.0,0.1753,1.0,0.2982
 13572,2_Section_Minimizer,2664,3.34,0.1816,1.0,0.3073
 13572,3_Lexical_Keyword_Selector,346,87.45,0.7703,0.5487,0.6409
-13572,4_Learned_Task_Selector,650,76.42,0.5341,0.7143,0.6112
+13572,4_Learned_Task_Selector,1095,60.27,0.4439,1.0,0.6149
 15480,1_Full_Note,1742,0.0,0.3375,1.0,0.5047
 15480,2_Section_Minimizer,1556,10.68,0.3779,1.0,0.5485
 15480,3_Lexical_Keyword_Selector,365,79.05,0.7052,0.4354,0.5384
@@ -178,7 +178,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 12796,1_Full_Note,2527,0.0,0.2113,1.0,0.3489
 12796,2_Section_Minimizer,2415,4.43,0.2217,1.0,0.3629
 12796,3_Lexical_Keyword_Selector,328,87.02,0.0,0.0,0.0
-12796,4_Learned_Task_Selector,660,73.88,0.6494,0.7978,0.716
+12796,4_Learned_Task_Selector,946,62.56,0.4537,0.7978,0.5784
 10536,1_Full_Note,1839,0.0,0.3246,1.0,0.4901
 10536,2_Section_Minimizer,1675,8.92,0.3568,1.0,0.526
 10536,3_Lexical_Keyword_Selector,276,84.99,0.7153,0.3283,0.4501
@@ -222,11 +222,11 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 3051,1_Full_Note,3068,0.0,0.1314,1.0,0.2322
 3051,2_Section_Minimizer,2892,5.74,0.1398,1.0,0.2454
 3051,3_Lexical_Keyword_Selector,439,85.69,0.3181,0.3449,0.331
-3051,4_Learned_Task_Selector,378,87.68,0.5984,0.5583,0.5777
+3051,4_Learned_Task_Selector,718,76.6,0.3156,0.5583,0.4032
 16663,1_Full_Note,2524,0.0,0.2651,1.0,0.419
 16663,2_Section_Minimizer,2216,12.2,0.3019,1.0,0.4638
 16663,3_Lexical_Keyword_Selector,541,78.57,0.4341,0.3498,0.3874
-16663,4_Learned_Task_Selector,542,78.53,1.0,0.8072,0.8933
+16663,4_Learned_Task_Selector,811,67.87,0.8265,0.997,0.9038
 2018,1_Full_Note,2003,0.0,0.1408,1.0,0.2468
 2018,2_Section_Minimizer,1881,6.09,0.1506,1.0,0.2617
 2018,3_Lexical_Keyword_Selector,369,81.58,0.7684,1.0,0.869
@@ -238,7 +238,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 353,1_Full_Note,3952,0.0,0.1326,1.0,0.2341
 353,2_Section_Minimizer,3768,4.66,0.1391,1.0,0.2443
 353,3_Lexical_Keyword_Selector,396,89.98,0.6624,0.4981,0.5686
-353,4_Learned_Task_Selector,642,83.76,0.8197,0.9981,0.9002
+353,4_Learned_Task_Selector,955,75.84,0.3956,0.7156,0.5095
 5872,1_Full_Note,1668,0.0,0.1259,1.0,0.2236
 5872,2_Section_Minimizer,1640,1.68,0.1282,1.0,0.2273
 5872,3_Lexical_Keyword_Selector,575,65.53,0.3665,1.0,0.5364
@@ -246,7 +246,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 5129,1_Full_Note,3448,0.0,0.136,1.0,0.2395
 5129,2_Section_Minimizer,3341,3.1,0.1406,1.0,0.2466
 5129,3_Lexical_Keyword_Selector,314,90.89,0.7724,0.5139,0.6172
-5129,4_Learned_Task_Selector,609,82.34,0.7752,1.0,0.8734
+5129,4_Learned_Task_Selector,904,73.78,0.5223,1.0,0.6862
 5147,1_Full_Note,1964,0.0,0.3243,1.0,0.4898
 5147,2_Section_Minimizer,1820,7.33,0.3504,1.0,0.5189
 5147,3_Lexical_Keyword_Selector,525,73.27,1.0,0.821,0.9017
@@ -258,7 +258,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 18292,1_Full_Note,3339,0.0,0.1333,1.0,0.2352
 18292,2_Section_Minimizer,3200,4.16,0.1391,1.0,0.2443
 18292,3_Lexical_Keyword_Selector,404,87.9,0.495,0.4472,0.4699
-18292,4_Learned_Task_Selector,685,79.48,0.4816,0.7371,0.5826
+18292,4_Learned_Task_Selector,803,75.95,0.5576,1.0,0.716
 14390,1_Full_Note,1826,0.0,0.1911,1.0,0.3209
 14390,2_Section_Minimizer,1634,10.51,0.2144,1.0,0.3531
 14390,3_Lexical_Keyword_Selector,446,75.58,0.786,1.0,0.8802
@@ -274,7 +274,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 13021,1_Full_Note,2902,0.0,0.1644,1.0,0.2823
 13021,2_Section_Minimizer,2709,6.65,0.1763,1.0,0.2998
 13021,3_Lexical_Keyword_Selector,493,83.01,0.0,0.0,0.0
-13021,4_Learned_Task_Selector,687,76.33,0.4561,0.6541,0.5375
+13021,4_Learned_Task_Selector,872,69.95,0.3594,0.6541,0.4639
 2416,1_Full_Note,2078,0.0,0.3123,1.0,0.476
 2416,2_Section_Minimizer,2078,0.0,0.3123,1.0,0.476
 2416,3_Lexical_Keyword_Selector,498,76.03,0.6492,0.4961,0.5624
@@ -334,7 +334,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 9136,1_Full_Note,2460,0.0,0.0724,1.0,0.135
 9136,2_Section_Minimizer,2396,2.6,0.0743,1.0,0.1383
 9136,3_Lexical_Keyword_Selector,451,81.67,0.3964,1.0,0.5678
-9136,4_Learned_Task_Selector,657,73.29,0.2722,1.0,0.4279
+9136,4_Learned_Task_Selector,1000,59.35,0.1789,1.0,0.3035
 804,1_Full_Note,944,0.0,0.3941,1.0,0.5653
 804,2_Section_Minimizer,944,0.0,0.3957,1.0,0.5671
 804,3_Lexical_Keyword_Selector,374,60.38,0.2661,0.2661,0.2661
@@ -374,7 +374,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 18696,1_Full_Note,2723,0.0,0.0488,1.0,0.0931
 18696,2_Section_Minimizer,2415,11.31,0.0,0.0,0.0
 18696,3_Lexical_Keyword_Selector,309,88.65,0.4332,1.0,0.6045
-18696,4_Learned_Task_Selector,133,95.12,1.0,1.0,1.0
+18696,4_Learned_Task_Selector,229,91.59,0.5833,1.0,0.7368
 15847,1_Full_Note,1233,0.0,0.1825,1.0,0.3086
 15847,2_Section_Minimizer,1100,10.79,0.2049,1.0,0.3401
 15847,3_Lexical_Keyword_Selector,349,71.7,0.2363,0.3644,0.2867
@@ -478,11 +478,11 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 20421,1_Full_Note,3161,0.0,0.0554,1.0,0.1049
 20421,2_Section_Minimizer,3026,4.27,0.0579,1.0,0.1095
 20421,3_Lexical_Keyword_Selector,489,84.53,0.3593,1.0,0.5287
-20421,4_Learned_Task_Selector,175,94.46,1.0,1.0,1.0
+20421,4_Learned_Task_Selector,347,89.02,0.5058,1.0,0.6718
 20849,1_Full_Note,3257,0.0,0.0479,1.0,0.0914
 20849,2_Section_Minimizer,3106,4.64,0.0503,1.0,0.0958
 20849,3_Lexical_Keyword_Selector,393,87.93,0.399,1.0,0.5704
-20849,4_Learned_Task_Selector,783,75.96,0.2003,1.0,0.3337
+20849,4_Learned_Task_Selector,1138,65.06,0.1379,1.0,0.2424
 19998,1_Full_Note,2514,0.0,0.1611,1.0,0.2775
 19998,2_Section_Minimizer,2353,6.4,0.1726,1.0,0.2943
 19998,3_Lexical_Keyword_Selector,405,83.89,1.0,0.9951,0.9975
@@ -566,7 +566,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 11824,1_Full_Note,2838,0.0,0.2459,1.0,0.3948
 11824,2_Section_Minimizer,2786,1.83,0.2511,1.0,0.4014
 11824,3_Lexical_Keyword_Selector,451,84.11,0.6347,0.4083,0.4969
-11824,4_Learned_Task_Selector,657,76.85,0.6426,0.6003,0.6207
+11824,4_Learned_Task_Selector,920,67.58,0.7634,0.9986,0.8653
 5259,1_Full_Note,2253,0.0,0.1727,1.0,0.2945
 5259,2_Section_Minimizer,1962,12.92,0.1989,1.0,0.3318
 5259,3_Lexical_Keyword_Selector,396,82.42,0.3223,0.3265,0.3244
@@ -602,7 +602,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 1041,1_Full_Note,2567,0.0,0.3323,1.0,0.4988
 1041,2_Section_Minimizer,2485,3.19,0.3441,1.0,0.512
 1041,3_Lexical_Keyword_Selector,516,79.9,0.4144,0.2497,0.3116
-1041,4_Learned_Task_Selector,465,81.89,1.0,0.544,0.7046
+1041,4_Learned_Task_Selector,810,68.45,0.7084,0.6694,0.6884
 16604,1_Full_Note,1337,0.0,0.2087,1.0,0.3453
 16604,2_Section_Minimizer,882,34.03,0.2687,0.8495,0.4083
 16604,3_Lexical_Keyword_Selector,294,78.01,0.3253,0.3405,0.3327
@@ -618,7 +618,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 7701,1_Full_Note,3033,0.0,0.1015,1.0,0.1844
 7701,2_Section_Minimizer,3032,0.03,0.1012,0.9935,0.1837
 7701,3_Lexical_Keyword_Selector,407,86.58,0.5852,0.7695,0.6648
-7701,4_Learned_Task_Selector,111,96.34,1.0,0.3604,0.5298
+7701,4_Learned_Task_Selector,356,88.26,0.5508,0.6331,0.5891
 3151,1_Full_Note,2259,0.0,0.1487,1.0,0.259
 3151,2_Section_Minimizer,2259,0.0,0.149,1.0,0.2594
 3151,3_Lexical_Keyword_Selector,452,79.99,0.7444,0.997,0.8524
@@ -670,7 +670,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 20929,1_Full_Note,3776,0.0,0.1486,1.0,0.2587
 20929,2_Section_Minimizer,2906,23.04,0.1349,0.6988,0.2261
 20929,3_Lexical_Keyword_Selector,442,88.29,0.7023,0.5508,0.6174
-20929,4_Learned_Task_Selector,272,92.8,0.6236,0.3012,0.4062
+20929,4_Learned_Task_Selector,831,77.99,0.3736,0.5508,0.4452
 953,1_Full_Note,1974,0.0,0.2421,1.0,0.3899
 953,2_Section_Minimizer,1771,10.28,0.2705,1.0,0.4258
 953,3_Lexical_Keyword_Selector,354,82.07,0.0,0.0,0.0
@@ -746,7 +746,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 20806,1_Full_Note,2831,0.0,0.1455,1.0,0.2541
 20806,2_Section_Minimizer,2495,11.87,0.1658,1.0,0.2844
 20806,3_Lexical_Keyword_Selector,264,90.67,0.4313,0.2743,0.3353
-20806,4_Learned_Task_Selector,245,91.35,0.4979,0.2937,0.3695
+20806,4_Learned_Task_Selector,266,90.6,0.4601,0.2937,0.3585
 15136,1_Full_Note,2189,0.0,0.2316,1.0,0.3761
 15136,2_Section_Minimizer,2051,6.3,0.2477,1.0,0.397
 15136,3_Lexical_Keyword_Selector,459,79.03,0.1969,0.1775,0.1867
@@ -758,7 +758,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 8088,1_Full_Note,3213,0.0,0.1323,1.0,0.2336
 8088,2_Section_Minimizer,3074,4.33,0.1385,1.0,0.2433
 8088,3_Lexical_Keyword_Selector,477,85.15,0.3642,0.4071,0.3844
-8088,4_Learned_Task_Selector,1227,61.81,0.2057,0.5906,0.3052
+8088,4_Learned_Task_Selector,1265,60.63,0.337,0.9976,0.5039
 6211,1_Full_Note,1845,0.0,0.2157,1.0,0.3549
 6211,2_Section_Minimizer,1845,0.0,0.2164,1.0,0.3558
 6211,3_Lexical_Keyword_Selector,556,69.86,0.7184,1.0,0.8361
@@ -770,7 +770,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 4975,1_Full_Note,3287,0.0,0.1539,1.0,0.2668
 4975,2_Section_Minimizer,3172,3.5,0.1599,1.0,0.2757
 4975,3_Lexical_Keyword_Selector,535,83.72,0.4765,0.502,0.4889
-4975,4_Learned_Task_Selector,506,84.61,1.0,0.9941,0.997
+4975,4_Learned_Task_Selector,1215,63.04,0.3336,0.7964,0.4702
 4428,1_Full_Note,1893,0.0,0.2229,1.0,0.3646
 4428,2_Section_Minimizer,1714,9.46,0.2471,1.0,0.3962
 4428,3_Lexical_Keyword_Selector,458,75.81,0.6294,0.6801,0.6538
@@ -794,7 +794,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 19148,1_Full_Note,3081,0.0,0.2025,1.0,0.3368
 19148,2_Section_Minimizer,2850,7.5,0.2196,1.0,0.3601
 19148,3_Lexical_Keyword_Selector,425,86.21,0.7116,0.4824,0.575
-19148,4_Learned_Task_Selector,327,89.39,1.0,0.5224,0.6863
+19148,4_Learned_Task_Selector,435,85.88,0.7529,0.5224,0.6168
 8680,1_Full_Note,1572,0.0,0.3111,1.0,0.4745
 8680,2_Section_Minimizer,1572,0.0,0.3119,1.0,0.4754
 8680,3_Lexical_Keyword_Selector,413,73.73,0.4842,0.407,0.4422
@@ -826,7 +826,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 8975,1_Full_Note,2517,0.0,0.1851,1.0,0.3124
 8975,2_Section_Minimizer,2418,3.93,0.1929,1.0,0.3234
 8975,3_Lexical_Keyword_Selector,350,86.09,0.6897,0.515,0.5897
-8975,4_Learned_Task_Selector,874,65.28,0.4241,0.7918,0.5524
+8975,4_Learned_Task_Selector,1200,52.32,0.3906,1.0,0.5618
 8007,1_Full_Note,2300,0.0,0.2143,1.0,0.353
 8007,2_Section_Minimizer,2167,5.78,0.2275,1.0,0.3707
 8007,3_Lexical_Keyword_Selector,572,75.13,0.6667,0.7708,0.715
@@ -890,11 +890,11 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 14080,1_Full_Note,3322,0.0,0.1752,1.0,0.2982
 14080,2_Section_Minimizer,3184,4.15,0.183,1.0,0.3094
 14080,3_Lexical_Keyword_Selector,487,85.34,0.666,0.555,0.6054
-14080,4_Learned_Task_Selector,441,86.72,0.631,0.4759,0.5426
+14080,4_Learned_Task_Selector,795,76.07,0.5544,0.7526,0.6385
 9776,1_Full_Note,2939,0.0,0.0602,1.0,0.1136
 9776,2_Section_Minimizer,2300,21.74,0.0772,1.0,0.1434
 9776,3_Lexical_Keyword_Selector,326,88.91,0.358,0.6554,0.4631
-9776,4_Learned_Task_Selector,715,75.67,0.1634,0.6554,0.2616
+9776,4_Learned_Task_Selector,977,66.76,0.1825,1.0,0.3086
 8930,1_Full_Note,2278,0.0,0.3077,1.0,0.4706
 8930,2_Section_Minimizer,1713,24.8,0.2353,0.5749,0.3339
 8930,3_Lexical_Keyword_Selector,524,77.0,0.3065,0.2282,0.2617
@@ -930,7 +930,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 20626,1_Full_Note,3605,0.0,0.1423,1.0,0.2492
 20626,2_Section_Minimizer,3416,5.24,0.1505,1.0,0.2617
 20626,3_Lexical_Keyword_Selector,350,90.29,0.7443,0.5049,0.6016
-20626,4_Learned_Task_Selector,320,91.12,0.6698,0.4152,0.5126
+20626,4_Learned_Task_Selector,732,79.69,0.4787,0.6784,0.5613
 1550,1_Full_Note,1683,0.0,0.1551,1.0,0.2685
 1550,2_Section_Minimizer,308,81.7,0.0,0.0,0.0
 1550,3_Lexical_Keyword_Selector,361,78.55,0.727,1.0,0.8419
@@ -946,7 +946,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 8906,1_Full_Note,2778,0.0,0.0616,1.0,0.116
 8906,2_Section_Minimizer,1359,51.08,0.0,0.0,0.0
 8906,3_Lexical_Keyword_Selector,432,84.45,0.3977,1.0,0.5691
-8906,4_Learned_Task_Selector,391,85.93,0.4385,1.0,0.6096
+8906,4_Learned_Task_Selector,683,75.41,0.2515,1.0,0.4019
 1215,1_Full_Note,2459,0.0,0.1484,1.0,0.2585
 1215,2_Section_Minimizer,2101,14.56,0.1742,1.0,0.2967
 1215,3_Lexical_Keyword_Selector,357,85.48,0.6592,0.6411,0.65
@@ -1022,7 +1022,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 9902,1_Full_Note,3053,0.0,0.2581,1.0,0.4103
 9902,2_Section_Minimizer,3053,0.0,0.2581,1.0,0.4103
 9902,3_Lexical_Keyword_Selector,494,83.82,0.3476,0.217,0.2672
-9902,4_Learned_Task_Selector,1230,59.71,0.3494,0.5431,0.4252
+9902,4_Learned_Task_Selector,1059,65.31,0.4057,0.5431,0.4645
 12848,1_Full_Note,1839,0.0,0.2447,1.0,0.3932
 12848,2_Section_Minimizer,1752,4.73,0.2574,1.0,0.4095
 12848,3_Lexical_Keyword_Selector,645,64.93,0.6998,1.0,0.8234
@@ -1090,7 +1090,7 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 9285,1_Full_Note,2756,0.0,0.2079,1.0,0.3442
 9285,2_Section_Minimizer,2639,4.25,0.2175,1.0,0.3572
 9285,3_Lexical_Keyword_Selector,226,91.8,0.3527,0.1379,0.1982
-9285,4_Learned_Task_Selector,760,72.42,0.5139,0.6771,0.5843
+9285,4_Learned_Task_Selector,989,64.11,0.5031,0.8621,0.6354
 6594,1_Full_Note,2126,0.0,0.2968,1.0,0.4577
 6594,2_Section_Minimizer,2020,4.99,0.3133,1.0,0.4771
 6594,3_Lexical_Keyword_Selector,394,81.47,0.7219,0.4485,0.5533
@@ -1098,11 +1098,11 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 11651,1_Full_Note,3000,0.0,0.094,1.0,0.1718
 11651,2_Section_Minimizer,2860,4.67,0.0986,1.0,0.1795
 11651,3_Lexical_Keyword_Selector,465,84.5,0.6091,1.0,0.757
-11651,4_Learned_Task_Selector,404,86.53,0.7015,1.0,0.8246
+11651,4_Learned_Task_Selector,1201,59.97,0.2362,1.0,0.3821
 20109,1_Full_Note,2413,0.0,0.1347,1.0,0.2374
 20109,2_Section_Minimizer,2413,0.0,0.1351,1.0,0.2381
 20109,3_Lexical_Keyword_Selector,662,72.57,0.4924,1.0,0.6599
-20109,4_Learned_Task_Selector,771,68.05,0.4226,1.0,0.5941
+20109,4_Learned_Task_Selector,847,64.9,0.3851,1.0,0.556
 7519,1_Full_Note,2031,0.0,0.099,1.0,0.1801
 7519,2_Section_Minimizer,241,88.13,0.0,0.0,0.0
 7519,3_Lexical_Keyword_Selector,552,72.82,0.3655,1.0,0.5353
@@ -1186,11 +1186,11 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 17164,1_Full_Note,3601,0.0,0.1222,1.0,0.2178
 17164,2_Section_Minimizer,3426,4.86,0.1286,1.0,0.2279
 17164,3_Lexical_Keyword_Selector,326,90.95,0.4938,0.3636,0.4188
-17164,4_Learned_Task_Selector,818,77.28,0.197,0.3636,0.2556
+17164,4_Learned_Task_Selector,964,73.23,0.3511,0.7636,0.481
 594,1_Full_Note,2538,0.0,0.1773,1.0,0.3012
 594,2_Section_Minimizer,2466,2.84,0.1828,1.0,0.3091
 594,3_Lexical_Keyword_Selector,508,79.98,0.5731,0.6444,0.6067
-594,4_Learned_Task_Selector,78,96.93,1.0,0.1733,0.2955
+594,4_Learned_Task_Selector,393,84.52,0.6087,0.5289,0.566
 6919,1_Full_Note,1057,0.0,0.245,1.0,0.3936
 6919,2_Section_Minimizer,1057,0.0,0.245,1.0,0.3936
 6919,3_Lexical_Keyword_Selector,277,73.79,0.2545,0.2703,0.2622
@@ -1198,4 +1198,4 @@ patient_id,method,context_chars,reduction_pct,precision,recall,f1
 5232,1_Full_Note,2537,0.0,0.1328,1.0,0.2345
 5232,2_Section_Minimizer,2343,7.65,0.1442,1.0,0.2521
 5232,3_Lexical_Keyword_Selector,412,83.76,0.6317,0.7685,0.6934
-5232,4_Learned_Task_Selector,337,86.72,1.0,0.997,0.9985
+5232,4_Learned_Task_Selector,566,77.69,0.5957,0.997,0.7458
