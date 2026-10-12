@@ -253,6 +253,9 @@ hospital-ai-model-gateway/
 │   └── neural_4gpu_Qwen_..._llm_injected_summary.json
 ├── audit_dataset.py                              # Dataset audit utility
 ├── verify_patient_overlap.py                     # Split leakage verification utility
+├── slides/                                       # Project presentation slides (LaTeX Beamer)
+│   ├── main.tex                                  # 3-slide project update Beamer presentation
+│   └── overleaf-logo.pdf                         # Presentation asset
 ├── requirements.txt                              # Core dependencies
 └── README.md
 ```
