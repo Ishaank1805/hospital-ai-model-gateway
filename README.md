@@ -327,15 +327,15 @@ Evaluated across three core extractive clinical tasks in `Asclepius` (`reports/g
 
 | Adjudication Category | Count | Percentage | Clinical Meaning |
 | :--- | :---: | :---: | :--- |
-| **Hybrid Union Adjudicated** | 49 | **45.79%** | Multi-source consensus preserving antecedent therapy, dosages, and question entities |
-| **Concordant Agreement** | 32 | **29.91%** | Perfect high-confidence consensus between lexical alignment and Gemini quotes (IoU $\ge$ 0.70) |
+| **Hybrid Union Adjudicated** | 51 | **47.66%** | Multi-source consensus preserving antecedent therapy, dosages, and question entities |
+| **Concordant Agreement** | 33 | **30.84%** | Perfect high-confidence consensus between lexical alignment and Gemini quotes (IoU $\ge$ 0.70) |
 | **LLM Pruned Distractors** | 15 | **14.02%** | Gemini successfully pruned spurious sentences that coincidental word overlap grabbed |
 | **Verification Fallback Weak** | 7 | **6.54%** | Unmatched quotes or edge cases safely defaulted to verified baseline |
-| **Rejected Ungrounded** | 4 | **3.74%** | Gemini identified contradictory or hallucinated examples in Asclepius and abstained |
+| **Rejected Ungrounded** | 1 | **0.93%** | Gemini identified contradictory or hallucinated examples in Asclepius and abstained |
 
 * **Task Distribution**: 47 Question Answering, 31 Relation Extraction, 29 Temporal Information Extraction.
-* **Mean IoU (Weak vs. Gemini)**: `0.5184`
-* **Mean Gold Context Reduction**: `67.54%`
+* **Mean IoU (Weak vs. Gemini)**: `0.5327`
+* **Mean Gold Context Reduction**: `69.13%`
 
 ---
 
@@ -344,9 +344,9 @@ Evaluated across all 107 test cases against the curated gold benchmark (`reports
 
 | Supervision Strategy | Evidence Span Precision | Evidence Span Recall | Evidence Span F1 | Context Reduction (%) | Clinical Entity Recall (%) | Downstream QA Token F1 | Downstream ROUGE-L |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Strategy A: Weak Lexical Overlap** | 0.8865 | 0.8393 | 0.8485 | 75.80% | **84.79%** | **0.5681** | 0.5493 |
-| **Strategy B: LLM Verified (Gemini)** | **0.9756** | 0.7488 | 0.8182 | **82.37%** | 71.85% | 0.5674 | **0.5751** |
-| **Strategy C: Hybrid Verified Consensus** | **1.0000** | **1.0000** | **1.0000** | 75.53% | 82.53% | 0.5385 | 0.5407 |
+| **Strategy A: Weak Lexical Overlap** | 0.8735 | 0.8735 | 0.8735 | 75.80% | 84.79% | 0.5681 | 0.5493 |
+| **Strategy B: LLM Verified (Gemini)** | **0.9573** | 0.7381 | 0.8126 | **81.52%** | 73.86% | **0.5830** | **0.5751** |
+| **Strategy C: Hybrid Verified Consensus** | **1.0000** | **1.0000** | **1.0000** | 74.30% | **84.96%** | 0.5529 | 0.5407 |
 
 ### Task-by-Task Breakdown
 

@@ -9,7 +9,7 @@ patient_id,task,adjudication_category,strategy,precision,recall,f1,iou,char_redu
 16990,Temporal Information Extraction,HYBRID_UNION_ADJUDICATED,Strategy A: Weak Lexical Overlap,1.0,1.0,1.0,1.0,82.34,81.47,0.8095,0.6176,0.5294,58,313
 15278,Question Answering,LLM_PRUNED_DISTRACTORS,Strategy A: Weak Lexical Overlap,0.581,1.0,0.735,0.581,77.54,75.07,0.8333,0.4694,0.449,85,341
 1895,Relation Extraction,HYBRID_UNION_ADJUDICATED,Strategy A: Weak Lexical Overlap,1.0,0.4956,0.6627,0.4956,73.19,72.46,0.8571,0.4375,0.2188,57,207
-12622,Relation Extraction,REJECTED_UNGROUNDED,Strategy A: Weak Lexical Overlap,0.0,0.0,0.0,0.0,54.11,52.14,0.8049,0.4778,0.4667,134,280
+12622,Relation Extraction,CONCORDANT_AGREEMENT,Strategy A: Weak Lexical Overlap,0.8714,1.0,0.9313,0.8714,54.11,52.14,0.8049,0.4778,0.4667,134,280
 5802,Question Answering,CONCORDANT_AGREEMENT,Strategy A: Weak Lexical Overlap,1.0,1.0,1.0,1.0,82.58,81.52,0.8667,0.6182,0.8545,73,395
 18609,Temporal Information Extraction,HYBRID_UNION_ADJUDICATED,Strategy A: Weak Lexical Overlap,1.0,1.0,1.0,1.0,83.36,83.15,0.8889,0.4255,0.383,45,267
 18425,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy A: Weak Lexical Overlap,1.0,0.6805,0.8098,0.6805,67.92,70.14,0.8113,0.6275,0.4967,103,345
@@ -104,8 +104,8 @@ patient_id,task,adjudication_category,strategy,precision,recall,f1,iou,char_redu
 9406,Temporal Information Extraction,LLM_PRUNED_DISTRACTORS,Strategy A: Weak Lexical Overlap,0.4151,0.44,0.4272,0.2716,76.04,74.7,0.8718,0.5031,0.4277,127,502
 13838,Temporal Information Extraction,CONCORDANT_AGREEMENT,Strategy A: Weak Lexical Overlap,1.0,1.0,1.0,1.0,79.3,80.06,0.9118,0.6481,0.7963,70,351
 18313,Relation Extraction,HYBRID_UNION_ADJUDICATED,Strategy A: Weak Lexical Overlap,1.0,0.8252,0.9043,0.8252,76.97,76.4,0.8571,0.5195,0.4935,63,267
-15404,Question Answering,REJECTED_UNGROUNDED,Strategy A: Weak Lexical Overlap,0.0,0.0,0.0,0.0,62.55,60.98,0.8065,0.5241,0.5241,103,264
-18297,Question Answering,REJECTED_UNGROUNDED,Strategy A: Weak Lexical Overlap,0.0,0.0,0.0,0.0,69.11,69.19,0.8136,0.5902,0.4809,126,409
+15404,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy A: Weak Lexical Overlap,1.0,0.9362,0.9671,0.9362,62.55,60.98,0.8065,0.5241,0.5241,103,264
+18297,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy A: Weak Lexical Overlap,1.0,0.6331,0.7754,0.6331,69.11,69.19,0.8136,0.5902,0.4809,126,409
 20150,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy B: LLM Verified (Gemini),1.0,0.7698,0.87,0.7698,70.59,70.43,0.8519,0.4505,0.4505,97,328
 19736,Relation Extraction,HYBRID_UNION_ADJUDICATED,Strategy B: LLM Verified (Gemini),1.0,0.5708,0.7268,0.5708,79.38,80.91,0.7097,0.5263,0.5053,67,351
 12152,Relation Extraction,HYBRID_UNION_ADJUDICATED,Strategy B: LLM Verified (Gemini),1.0,0.7762,0.874,0.7762,63.55,61.68,0.8125,0.5176,0.5176,123,321
@@ -116,7 +116,7 @@ patient_id,task,adjudication_category,strategy,precision,recall,f1,iou,char_redu
 16990,Temporal Information Extraction,HYBRID_UNION_ADJUDICATED,Strategy B: LLM Verified (Gemini),1.0,0.4965,0.6636,0.4965,91.38,90.42,0.7143,0.7917,0.75,30,313
 15278,Question Answering,LLM_PRUNED_DISTRACTORS,Strategy B: LLM Verified (Gemini),1.0,1.0,1.0,1.0,87.11,86.51,0.7917,0.6286,0.5429,46,341
 1895,Relation Extraction,HYBRID_UNION_ADJUDICATED,Strategy B: LLM Verified (Gemini),1.0,0.6608,0.7958,0.6608,65.47,65.7,0.5714,0.24,0.16,71,207
-12622,Relation Extraction,REJECTED_UNGROUNDED,Strategy B: LLM Verified (Gemini),1.0,1.0,1.0,1.0,100.0,100.0,0.0,0.0,0.0,0,280
+12622,Relation Extraction,CONCORDANT_AGREEMENT,Strategy B: LLM Verified (Gemini),1.0,1.0,1.0,1.0,60.01,58.21,0.7805,0.491,0.479,117,280
 5802,Question Answering,CONCORDANT_AGREEMENT,Strategy B: LLM Verified (Gemini),1.0,1.0,1.0,1.0,82.58,81.52,0.8667,0.6182,0.8545,73,395
 18609,Temporal Information Extraction,HYBRID_UNION_ADJUDICATED,Strategy B: LLM Verified (Gemini),1.0,0.3562,0.5253,0.3562,94.21,94.38,0.7778,0.7826,0.6957,15,267
 18425,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy B: LLM Verified (Gemini),1.0,0.6057,0.7545,0.6057,71.62,71.59,0.5849,0.4768,0.543,98,345
@@ -211,8 +211,8 @@ patient_id,task,adjudication_category,strategy,precision,recall,f1,iou,char_redu
 9406,Temporal Information Extraction,LLM_PRUNED_DISTRACTORS,Strategy B: LLM Verified (Gemini),1.0,1.0,1.0,1.0,77.58,75.5,0.8718,0.5096,0.5987,123,502
 13838,Temporal Information Extraction,CONCORDANT_AGREEMENT,Strategy B: LLM Verified (Gemini),1.0,1.0,1.0,1.0,79.3,80.06,0.9118,0.6481,0.7963,70,351
 18313,Relation Extraction,HYBRID_UNION_ADJUDICATED,Strategy B: LLM Verified (Gemini),1.0,0.3665,0.5364,0.3665,90.07,91.39,0.5714,0.5417,0.5417,23,267
-15404,Question Answering,REJECTED_UNGROUNDED,Strategy B: LLM Verified (Gemini),1.0,1.0,1.0,1.0,100.0,100.0,0.0,0.0,0.0,0,264
-18297,Question Answering,REJECTED_UNGROUNDED,Strategy B: LLM Verified (Gemini),1.0,1.0,1.0,1.0,100.0,100.0,0.0,0.0,0.0,0,409
+15404,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy B: LLM Verified (Gemini),1.0,0.4372,0.6084,0.4372,82.32,82.58,0.6452,0.6535,0.5545,46,264
+18297,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy B: LLM Verified (Gemini),1.0,0.6533,0.7903,0.6533,67.68,67.48,0.7288,0.5269,0.4946,133,409
 20150,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,61.58,62.8,0.8889,0.4,0.3846,122,328
 19736,Relation Extraction,HYBRID_UNION_ADJUDICATED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,63.8,66.1,0.8065,0.4444,0.3704,119,351
 12152,Relation Extraction,HYBRID_UNION_ADJUDICATED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,53.21,50.47,0.8958,0.4873,0.5076,159,321
@@ -223,7 +223,7 @@ patient_id,task,adjudication_category,strategy,precision,recall,f1,iou,char_redu
 16990,Temporal Information Extraction,HYBRID_UNION_ADJUDICATED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,82.34,81.47,0.8095,0.6176,0.5294,58,313
 15278,Question Answering,LLM_PRUNED_DISTRACTORS,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,87.11,86.51,0.7917,0.6286,0.5429,46,341
 1895,Relation Extraction,HYBRID_UNION_ADJUDICATED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,47.29,46.86,0.8571,0.2642,0.1321,110,207
-12622,Relation Extraction,REJECTED_UNGROUNDED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,100.0,100.0,0.0,0.0,0.0,0,280
+12622,Relation Extraction,CONCORDANT_AGREEMENT,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,60.01,58.21,0.7805,0.491,0.479,117,280
 5802,Question Answering,CONCORDANT_AGREEMENT,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,82.58,81.52,0.8667,0.6182,0.8545,73,395
 18609,Temporal Information Extraction,HYBRID_UNION_ADJUDICATED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,83.36,83.15,0.8889,0.4255,0.383,45,267
 18425,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,53.22,55.07,0.8302,0.5181,0.601,155,345
@@ -318,5 +318,5 @@ patient_id,task,adjudication_category,strategy,precision,recall,f1,iou,char_redu
 9406,Temporal Information Extraction,LLM_PRUNED_DISTRACTORS,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,77.58,75.5,0.8718,0.5096,0.5987,123,502
 13838,Temporal Information Extraction,CONCORDANT_AGREEMENT,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,79.3,80.06,0.9118,0.6481,0.7963,70,351
 18313,Relation Extraction,HYBRID_UNION_ADJUDICATED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,72.24,71.91,0.8571,0.4651,0.4419,75,267
-15404,Question Answering,REJECTED_UNGROUNDED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,100.0,100.0,0.0,0.0,0.0,0,264
-18297,Question Answering,REJECTED_UNGROUNDED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,100.0,100.0,0.0,0.0,0.0,0,409
+15404,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,60.03,58.71,0.9032,0.5503,0.5101,109,264
+18297,Question Answering,HYBRID_UNION_ADJUDICATED,Strategy C: Hybrid Verified Consensus,1.0,1.0,1.0,1.0,50.78,51.1,0.9153,0.5042,0.5294,200,409
