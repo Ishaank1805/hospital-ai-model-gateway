@@ -3,6 +3,7 @@
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
 \usepackage{tabularx}
+\usepackage{graphicx}
 \usepackage{tikz}
 \usetikzlibrary{shapes.geometric,arrows.meta,positioning,calc}
 
@@ -12,30 +13,38 @@
 
 % Color customizations for modern clinical theme
 \definecolor{ClinicalNavy}{RGB}{20, 55, 90}
-\definecolor{ClinicalTeal}{RGB}{0, 128, 128}
-\definecolor{ClinicalLight}{RGB}{240, 245, 250}
-\definecolor{AlertRed}{RGB}{180, 40, 40}
-\definecolor{SuccessGreen}{RGB}{34, 139, 34}
+\definecolor{ClinicalNavyMedium}{RGB}{35, 80, 125}
+\definecolor{ClinicalTeal}{RGB}{0, 120, 120}
+\definecolor{ClinicalLight}{RGB}{244, 247, 251}
+\definecolor{AlertRed}{RGB}{175, 35, 35}
+\definecolor{AlertRedLight}{RGB}{254, 242, 242}
+\definecolor{ClinicalTealLight}{RGB}{240, 249, 249}
 
 \setbeamercolor{palette primary}{bg=ClinicalNavy,fg=white}
 \setbeamercolor{palette secondary}{bg=ClinicalTeal,fg=white}
-\setbeamercolor{palette tertiary}{bg=ClinicalNavy!80,fg=white}
+\setbeamercolor{palette tertiary}{bg=ClinicalNavyMedium,fg=white}
 \setbeamercolor{structure}{fg=ClinicalNavy}
-\setbeamercolor{titlelike}{fg=ClinicalNavy}
+
+% Title and FrameTitle text MUST be white on navy background
+\setbeamercolor{titlelike}{bg=ClinicalNavy,fg=white}
+\setbeamercolor{title}{bg=ClinicalNavy,fg=white}
+\setbeamercolor{frametitle}{bg=ClinicalNavy,fg=white}
+
+% Block color styling
 \setbeamercolor{block title}{bg=ClinicalNavy,fg=white}
 \setbeamercolor{block body}{bg=ClinicalLight,fg=black}
 \setbeamercolor{block title alerted}{bg=AlertRed,fg=white}
-\setbeamercolor{block body alerted}{bg=AlertRed!10,fg=black}
+\setbeamercolor{block body alerted}{bg=AlertRedLight,fg=black}
 \setbeamercolor{block title example}{bg=ClinicalTeal,fg=white}
-\setbeamercolor{block body example}{bg=ClinicalTeal!10,fg=black}
+\setbeamercolor{block body example}{bg=ClinicalTealLight,fg=black}
 
 % Remove default navigation symbols
 \setbeamertemplate{navigation symbols}{}
 
 % Title configuration
-\title[Hospital AI Model Gateway]{Hospital AI Model Gateway}
+\title[Hospital AI Model Gateway]{\textbf{Hospital AI Model Gateway}}
 \subtitle{Privacy-Preserving Clinical Routing \& Task-Conditioned Context Minimization}
-\author[Ishaan Karan]{Ishaan Karan}
+\author[Ishaan Karan]{\textbf{Ishaan Karan}}
 \institute[IIIT Hyderabad]{Center for Data-Intensive Tele-Healthcare (CDiTH)\\IIIT Hyderabad}
 \date[October 2026]{Project Update --- October 2026}
 
@@ -55,49 +64,52 @@
 \begin{columns}[T]
 
   % Column 1: Problem & Dataset
-  \begin{column}{0.48\textwidth}
-    \begin{block}{1. Clinical Problem \& Privacy Bottleneck}
-      \begin{itemize}\setlength{\itemsep}{2pt}
-        \item \textbf{PHI Leakage Risk}: Deploying generative LLMs in hospital infrastructure exposes patient identifiers; raw clinical notes leak synthetic identifiers in \alert{\textbf{54.0\%}} of generated outputs.
-        \item \textbf{Context Bloat \& Clutter}: Uncurated EHR notes contain extensive administrative overhead, increasing compute latency by \textbf{$\sim$20\%} and inducing clinical hallucinations.
+  \begin{column}{0.49\textwidth}
+    \begin{block}{1. Clinical Problem \& Privacy Bottlenecks}
+      \begin{itemize}\setlength{\itemsep}{1pt}\scriptsize
+        \item \textbf{Contextual PHI Leakage}: LLMs in hospital infrastructure risk exposing patient identities; raw notes leak identifiers in \alert{\textbf{54.0\%}} of outputs.
+        \item \textbf{Context Bloat \& Clutter}: Administrative notes increase compute latency by \textbf{$\sim$20\%} and induce factual hallucinations.
       \end{itemize}
     \end{block}
 
-    \begin{block}{2. Input Clinical Dataset}
-      \begin{itemize}\setlength{\itemsep}{2pt}
-        \item \textbf{Asclepius Benchmark}: 158,114 audited clinical encounters across Question Answering, Relation Extraction, and Temporal Extraction.
-        \item \textbf{Strict Patient Partitioning}: Partitioned strictly by unique \texttt{patient\_id} (3,000 train / 300 val / 300 held-out test records) with \textbf{0 cross-partition overlap}.
-        \item \textbf{Synthetic PHI Injection}: Realistic synthetic MRNs, physician names, and contacts woven into narratives to benchmark leakage defense.
+    \begin{block}{2. Input Clinical Dataset (Asclepius)}
+      \begin{itemize}\setlength{\itemsep}{1pt}\scriptsize
+        \item \textbf{Audited Benchmark}: 158,114 encounters across QA, Relation Extraction, and Temporal Information Extraction.
+        \item \textbf{Patient Partitioning}: 3,000 train / 300 val / 300 test encounters strictly partitioned by unique \texttt{patient\_id} (\textbf{0 overlap}).
+        \item \textbf{Synthetic PHI Injection}: Realistic MRNs, doctor names, and contacts injected to benchmark de-identification defense.
       \end{itemize}
     \end{block}
   \end{column}
 
   % Column 2: Architecture Pipeline
-  \begin{column}{0.48\textwidth}
+  \begin{column}{0.49\textwidth}
     \begin{block}{3. Dual-Execution Gateway Pipeline}
       \centering
+      \vspace{1pt}
+      \resizebox{0.95\linewidth}{!}{
       \begin{tikzpicture}[
-        node distance=0.6cm,
+        node distance=0.32cm,
         box/.style={rectangle, draw=ClinicalNavy, fill=white, rounded corners=2pt, font=\scriptsize, align=center, thick, inner sep=3pt},
-        route/.style={rectangle, draw=ClinicalTeal, fill=ClinicalLight, rounded corners=2pt, font=\tiny, align=center, thick, inner sep=3pt},
+        route/.style={rectangle, draw=ClinicalTeal, fill=white, rounded corners=2pt, font=\tiny, align=center, thick, inner sep=3pt},
         arr/.style={-{Stealth[scale=0.8]}, thick, ClinicalNavy}
       ]
-        \node[box] (input) {Raw Clinical Note + Task Query};
-        \node[box, below=0.4cm of input] (sel) {\textbf{Task-Conditioned Text Selector}\\(PubMedBERT Token Head + Stride Pool)};
-        \node[box, below=0.4cm of sel] (redact) {\textbf{Contextual HIPAA Redactor}\\(Strict PHI De-identification)};
+        \node[box] (input) {Raw EHR Note + Clinical Task Query};
+        \node[box, below=0.28cm of input] (sel) {\textbf{Task Selector (PubMedBERT)}\\Overlapping-Window Evidence Scorer};
+        \node[box, below=0.28cm of sel] (redact) {\textbf{HIPAA Entity Redactor}\\Contextual PHI De-identification};
         
-        \node[route, below left=0.45cm and -0.4cm of redact] (local) {\textbf{Local GPU Cluster}\\\scriptsize Sensitive / Full Notes};
-        \node[route, below right=0.45cm and -0.4cm of redact] (cloud) {\textbf{Secure Cloud Gateway}\\\scriptsize Verified Sanitized (0\% PHI)};
+        \node[route, below left=0.32cm and -0.4cm of redact] (local) {\textbf{Local GPU Tier}\\Sensitive / Raw Notes};
+        \node[route, below right=0.32cm and -0.4cm of redact] (cloud) {\textbf{Cloud Gateway}\\Sanitized (0\% PHI)};
         
         \draw[arr] (input) -- (sel);
         \draw[arr] (sel) -- (redact);
         \draw[arr] (redact) -| (local);
         \draw[arr] (redact) -| (cloud);
       \end{tikzpicture}
+      }
       \vspace{2pt}
       \begin{itemize}\setlength{\itemsep}{1pt}\scriptsize
-        \item \textbf{Evidence Extraction}: Retains only task-supporting sentences.
-        \item \textbf{Dual Routing}: Sanitized notes qualify for zero-cost cloud execution; complex/raw notes remain on local GPUs.
+        \item \textbf{Evidence Extraction}: Retains only task-relevant clinical sentences ($\sim$70\% context reduction).
+        \item \textbf{Joint Policy}: Sanitized notes route to zero-cost cloud endpoints; complex/raw notes remain on local GPUs.
       \end{itemize}
     \end{block}
   \end{column}
@@ -112,14 +124,14 @@
 \begin{columns}[T]
 
   % Column 1: Experiment 1
-  \begin{column}{0.48\textwidth}
-    \begin{exampleblock}{Exp 1: Factual Safety \& De-identification (N=400)}
+  \begin{column}{0.49\textwidth}
+    \begin{exampleblock}{Exp 1: Factual Safety \& Privacy (N=400)}
       \scriptsize
       Evaluated across 4 experimental conditions:
-      \vspace{2pt}
+      \vspace{1pt}
       \begin{table}[h]
         \centering\scriptsize
-        \begin{tabular}{lcccc}
+        \begin{tabular}{lccc}
           \toprule
           \textbf{Condition} & \textbf{Leakage} & \textbf{Dosage} & \textbf{Fact. Score} \\
           \midrule
@@ -129,22 +141,23 @@
           \bottomrule
         \end{tabular}
       \end{table}
-      \vspace{-4pt}
-      \begin{itemize}\setlength{\itemsep}{2pt}
-        \item \textbf{Zero-Leakage Defense}: Combining minimization and redaction completely eliminates PHI leakage (\textbf{0.0\%}).
-        \item \textbf{Safety & Dosage}: Preserves \textbf{98.0\% dosage recall} with 0 negation conflicts; factual consistency rises from 56 to \textbf{85.0} by stripping misleading non-clinical clutter.
+      \vspace{-3pt}
+      \begin{itemize}\setlength{\itemsep}{1pt}\scriptsize
+        \item \textbf{Zero-Leakage Defense}: Minimization + redaction eliminates detected PHI leakage completely (\textbf{0.0\%}).
+        \item \textbf{Fact Preservation}: Maintains \textbf{98.0\% dosage recall} with 0 negation conflicts; factual consistency improves from 56.0 $\rightarrow$ \textbf{85.0} by removing clutter.
       \end{itemize}
     \end{exampleblock}
   \end{column}
 
   % Column 2: Experiment 2
-  \begin{column}{0.48\textwidth}
-    \begin{exampleblock}{Exp 2: Overlapping-Window Selector (N=300 Spans, 100 QA)}
+  \begin{column}{0.49\textwidth}
+    \begin{exampleblock}{Exp 2: Overlapping-Window Selector (N=300)}
       \scriptsize
-      Evaluated on held-out test cohort on Ada GPU Cluster:
-      \vspace{2pt}
+      Held-out test set evaluated on Ada GPU cluster:
+      \vspace{1pt}
       \begin{table}[h]
         \centering\scriptsize
+        \resizebox{\linewidth}{!}{
         \begin{tabular}{lcccc}
           \toprule
           \textbf{Method} & \textbf{Tokens} & \textbf{Reduction} & \textbf{Recall} & \textbf{QA F1} \\
@@ -154,12 +167,13 @@
           \textbf{Trained Selector} & \textbf{112.4} & \textbf{68.57\%} & \textbf{63.37\%} & \textbf{0.5478} \\
           \bottomrule
         \end{tabular}
+        }
       \end{table}
-      \vspace{-4pt}
-      \begin{itemize}\setlength{\itemsep}{2pt}
-        \item \textbf{Long-Note Retrieval}: Overlapping windows (50\% stride) overcome the 512-token ceiling, raising Span Recall to \textbf{77.19\%} (+4.21\% over baseline).
-        \item \textbf{Downstream QA Gains}: Clinical entity recall reaches \textbf{63.37\%} (+3.87\% over full notes) with \textbf{0.5501 ROUGE-L} and \textbf{0\% empty selection failures}.
-        \item \textbf{Distant Facts Recovered}: Successfully captured tumor dimensions at offset 2,473 (Patient 7018).
+      \vspace{-3pt}
+      \begin{itemize}\setlength{\itemsep}{1pt}\scriptsize
+        \item \textbf{Long-Note Retrieval}: Overlapping windows (50\% stride) overcome 512-token cutoff; Span Recall reaches \textbf{77.19\%} (+4.21\% over baseline).
+        \item \textbf{Downstream QA Utility}: Entity recall reaches \textbf{63.37\%} (+3.87\% over baseline) with \textbf{0.5501 ROUGE-L}.
+        \item \textbf{Distant Facts Captured}: Preserved tumor dimensions at char offset 2,473 (Patient 7018).
       \end{itemize}
     \end{exampleblock}
   \end{column}
@@ -174,43 +188,42 @@
 \begin{columns}[T]
 
   % Column 1: Pipeline Improvements
-  \begin{column}{0.48\textwidth}
+  \begin{column}{0.49\textwidth}
     \begin{block}{1. Pipeline Improvements}
-      \begin{itemize}\setlength{\itemsep}{4pt}
+      \begin{itemize}\setlength{\itemsep}{2pt}\scriptsize
         \item \textbf{Task-Specific Evidence Coverage}:
-          \begin{itemize}\scriptsize
-            \item Augment pure score ranking with explicit entity, numerical, and checklist coverage guarantees.
-            \item Avoid missing multi-item symptom lists on exhaustive questions (e.g. Cockayne syndrome clinical presentation).
+          \begin{itemize}\tiny
+            \item Augment probability ranking with explicit entity, numerical, and checklist coverage guarantees.
+            \item Prevent omitting items in multi-symptom queries (e.g. Cockayne syndrome clinical presentation).
           \end{itemize}
-        \item \textbf{Budget \& Threshold Calibration}:
-          \begin{itemize}\scriptsize
-            \item Evaluate confidence thresholds ($0.10 \le \tau \le 0.50$) and token budgets (64 to 256 tokens) strictly on validation data.
-            \item Establish optimal Pareto frontier balancing compression with clinical fact preservation.
+        \item \textbf{Threshold \& Budget Calibration}:
+          \begin{itemize}\tiny
+            \item Calibrate sentence thresholds ($0.10 \le \tau \le 0.50$) and token budgets (64--256 tokens) strictly on validation data.
+            \item Establish Pareto frontier balancing compression with clinical fact preservation.
           \end{itemize}
       \end{itemize}
     \end{block}
   \end{column}
 
   % Column 2: Planned Experiments & Analysis
-  \begin{column}{0.48\textwidth}
+  \begin{column}{0.49\textwidth}
     \begin{block}{2. Planned Experiments \& Analysis}
-      \begin{itemize}\setlength{\itemsep}{4pt}
+      \begin{itemize}\setlength{\itemsep}{2pt}\scriptsize
         \item \textbf{Statistical Validation}:
-          \begin{itemize}\scriptsize
-            \item Run paired bootstrap resampling (95\% confidence intervals) across all 300 test encounters.
-            \item Quantify uncertainty across Question Answering, Relation Extraction, and Temporal Extraction.
+          \begin{itemize}\tiny
+            \item Run paired bootstrap resampling (95\% CI) across all 300 test encounters for QA, Relation, and Temporal tasks.
           \end{itemize}
-        \item \textbf{Multi-Model Architecture Generalization}:
-          \begin{itemize}\scriptsize
-            \item Benchmark selected contexts against larger open-weight clinical backbones (e.g., Llama-3-8B, Mistral-7B).
+        \item \textbf{Cross-Model Generalization}:
+          \begin{itemize}\tiny
+            \item Benchmark selected contexts against larger backbones (e.g., Llama-3-8B, Mistral-7B).
           \end{itemize}
       \end{itemize}
     \end{block}
 
-    \begin{alertblock}{3. Specific Next Steps by Next Week}
-      \begin{itemize}\setlength{\itemsep}{2pt}\scriptsize
-        \item Finalize evidence coverage reranker and threshold operating points.
-        \item Package automated evaluation pipeline and generate CI reports.
+    \begin{alertblock}{3. Specific Next Steps Deliverables}
+      \begin{itemize}\setlength{\itemsep}{1pt}\scriptsize
+        \item Finalize evidence coverage reranker and threshold points.
+        \item Package automated evaluation pipeline with audit logging.
       \end{itemize}
     \end{alertblock}
   \end{column}
