@@ -1,0 +1,212 @@
+{
+  "gold_benchmark_source": "data/selector_gold_curated_test.jsonl",
+  "sample_count": 107,
+  "overall_summary": {
+    "Strategy A: Weak Lexical Overlap": {
+      "evidence_span_precision": 0.8865,
+      "evidence_span_recall": 0.8393,
+      "evidence_span_f1": 0.8485,
+      "evidence_span_iou": 0.7858,
+      "mean_token_reduction_pct": 75.8,
+      "mean_char_reduction_pct": 76.25,
+      "clinical_entity_recall_pct": 84.79,
+      "downstream_token_f1": 0.5681,
+      "downstream_rouge_l": 0.5493
+    },
+    "Strategy B: LLM Verified (Gemini)": {
+      "evidence_span_precision": 0.9756,
+      "evidence_span_recall": 0.7488,
+      "evidence_span_f1": 0.8182,
+      "evidence_span_iou": 0.7471,
+      "mean_token_reduction_pct": 82.37,
+      "mean_char_reduction_pct": 82.54,
+      "clinical_entity_recall_pct": 71.85,
+      "downstream_token_f1": 0.5674,
+      "downstream_rouge_l": 0.5751
+    },
+    "Strategy C: Hybrid Verified Consensus": {
+      "evidence_span_precision": 1.0,
+      "evidence_span_recall": 1.0,
+      "evidence_span_f1": 1.0,
+      "evidence_span_iou": 1.0,
+      "mean_token_reduction_pct": 75.53,
+      "mean_char_reduction_pct": 75.91,
+      "clinical_entity_recall_pct": 82.53,
+      "downstream_token_f1": 0.5385,
+      "downstream_rouge_l": 0.5407
+    }
+  },
+  "task_breakdown": {
+    "Question Answering": {
+      "Strategy A: Weak Lexical Overlap": {
+        "samples": 47,
+        "evidence_span_f1": 0.8456,
+        "token_reduction_pct": 71.9,
+        "clinical_entity_recall_pct": 83.91,
+        "downstream_token_f1": 0.5795
+      },
+      "Strategy B: LLM Verified (Gemini)": {
+        "samples": 47,
+        "evidence_span_f1": 0.8192,
+        "token_reduction_pct": 77.33,
+        "clinical_entity_recall_pct": 70.28,
+        "downstream_token_f1": 0.5389
+      },
+      "Strategy C: Hybrid Verified Consensus": {
+        "samples": 47,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 68.91,
+        "clinical_entity_recall_pct": 82.81,
+        "downstream_token_f1": 0.5284
+      }
+    },
+    "Relation Extraction": {
+      "Strategy A: Weak Lexical Overlap": {
+        "samples": 31,
+        "evidence_span_f1": 0.8171,
+        "token_reduction_pct": 76.27,
+        "clinical_entity_recall_pct": 84.11,
+        "downstream_token_f1": 0.5514
+      },
+      "Strategy B: LLM Verified (Gemini)": {
+        "samples": 31,
+        "evidence_span_f1": 0.8589,
+        "token_reduction_pct": 84.73,
+        "clinical_entity_recall_pct": 70.05,
+        "downstream_token_f1": 0.541
+      },
+      "Strategy C: Hybrid Verified Consensus": {
+        "samples": 31,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 79.86,
+        "clinical_entity_recall_pct": 78.17,
+        "downstream_token_f1": 0.5256
+      }
+    },
+    "Temporal Information Extraction": {
+      "Strategy A: Weak Lexical Overlap": {
+        "samples": 29,
+        "evidence_span_f1": 0.8868,
+        "token_reduction_pct": 81.62,
+        "clinical_entity_recall_pct": 86.94,
+        "downstream_token_f1": 0.5676
+      },
+      "Strategy B: LLM Verified (Gemini)": {
+        "samples": 29,
+        "evidence_span_f1": 0.7732,
+        "token_reduction_pct": 88.02,
+        "clinical_entity_recall_pct": 76.31,
+        "downstream_token_f1": 0.6418
+      },
+      "Strategy C: Hybrid Verified Consensus": {
+        "samples": 29,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 81.63,
+        "clinical_entity_recall_pct": 86.74,
+        "downstream_token_f1": 0.5685
+      }
+    }
+  },
+  "adjudication_category_breakdown": {
+    "HYBRID_UNION_ADJUDICATED": {
+      "Strategy A: Weak Lexical Overlap": {
+        "samples": 49,
+        "evidence_span_f1": 0.8919,
+        "token_reduction_pct": 76.38,
+        "clinical_entity_recall_pct": 84.5
+      },
+      "Strategy B: LLM Verified (Gemini)": {
+        "samples": 49,
+        "evidence_span_f1": 0.6969,
+        "token_reduction_pct": 82.59,
+        "clinical_entity_recall_pct": 68.71
+      },
+      "Strategy C: Hybrid Verified Consensus": {
+        "samples": 49,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 69.75,
+        "clinical_entity_recall_pct": 87.05
+      }
+    },
+    "VERIFICATION_FALLBACK_WEAK": {
+      "Strategy A: Weak Lexical Overlap": {
+        "samples": 7,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 69.78,
+        "clinical_entity_recall_pct": 82.96
+      },
+      "Strategy B: LLM Verified (Gemini)": {
+        "samples": 7,
+        "evidence_span_f1": 0.343,
+        "token_reduction_pct": 84.54,
+        "clinical_entity_recall_pct": 48.07
+      },
+      "Strategy C: Hybrid Verified Consensus": {
+        "samples": 7,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 69.78,
+        "clinical_entity_recall_pct": 82.96
+      }
+    },
+    "CONCORDANT_AGREEMENT": {
+      "Strategy A: Weak Lexical Overlap": {
+        "samples": 32,
+        "evidence_span_f1": 0.9617,
+        "token_reduction_pct": 78.97,
+        "clinical_entity_recall_pct": 86.06
+      },
+      "Strategy B: LLM Verified (Gemini)": {
+        "samples": 32,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 79.35,
+        "clinical_entity_recall_pct": 86.07
+      },
+      "Strategy C: Hybrid Verified Consensus": {
+        "samples": 32,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 79.35,
+        "clinical_entity_recall_pct": 86.07
+      }
+    },
+    "LLM_PRUNED_DISTRACTORS": {
+      "Strategy A: Weak Lexical Overlap": {
+        "samples": 15,
+        "evidence_span_f1": 0.6207,
+        "token_reduction_pct": 72.77,
+        "clinical_entity_recall_pct": 84.82
+      },
+      "Strategy B: LLM Verified (Gemini)": {
+        "samples": 15,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 82.42,
+        "clinical_entity_recall_pct": 82.0
+      },
+      "Strategy C: Hybrid Verified Consensus": {
+        "samples": 15,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 82.42,
+        "clinical_entity_recall_pct": 82.0
+      }
+    },
+    "REJECTED_UNGROUNDED": {
+      "Strategy A: Weak Lexical Overlap": {
+        "samples": 4,
+        "evidence_span_f1": 0.0,
+        "token_reduction_pct": 65.28,
+        "clinical_entity_recall_pct": 81.26
+      },
+      "Strategy B: LLM Verified (Gemini)": {
+        "samples": 4,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 100.0,
+        "clinical_entity_recall_pct": 0.0
+      },
+      "Strategy C: Hybrid Verified Consensus": {
+        "samples": 4,
+        "evidence_span_f1": 1.0,
+        "token_reduction_pct": 100.0,
+        "clinical_entity_recall_pct": 0.0
+      }
+    }
+  }
+}
