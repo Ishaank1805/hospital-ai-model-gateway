@@ -35,3 +35,12 @@ def file_hashes(directory):
     base = Path(directory)
     return {str(path.relative_to(base)): hashlib.sha256(path.read_bytes()).hexdigest()
             for path in sorted(base.rglob("*")) if path.is_file() and path.suffix in (".json", ".txt", ".jinja")}
+
+
+def record_thermal_stop(output, error):
+    """Record a stopped run separately, preserving any partial measurements."""
+    target = Path(output)
+    status = target.with_name(target.stem + "_status.json")
+    write_report(status, {"complete": False, "status": "stopped_cpu_temperature",
+                          "error": str(error)})
+    return status

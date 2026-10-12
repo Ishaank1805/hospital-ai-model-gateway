@@ -35,6 +35,8 @@ class ThermalGuard:
     def before_step(self):
         temperature = self.reader()
         self.peak = max(self.peak, temperature)
+        if temperature >= 85:
+            raise ThermalError(f"CPU reached {temperature:.1f} C (85 C hard stop); benchmark stopped")
         if temperature >= self.pause_c:
             self.cooling_events += 1
             waited = 0
@@ -46,6 +48,8 @@ class ThermalGuard:
                 self.cooling_seconds += 5
                 temperature = self.reader()
                 self.peak = max(self.peak, temperature)
+                if temperature >= 85:
+                    raise ThermalError(f"CPU reached {temperature:.1f} C (85 C hard stop); benchmark stopped")
             self.active_since = self.clock()
             print(f"CPU cooled to {temperature:.1f} C; resuming", flush=True)
         elif self.clock() - self.active_since >= self.max_active_seconds:

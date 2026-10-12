@@ -1,0 +1,2189 @@
+{
+  "manifest": {
+    "created_utc": "2026-10-11T18:54:28.302717+00:00",
+    "dataset": "data/selector_test.jsonl",
+    "dataset_sha256": "96840ce02c138146631a37065486b80c083be789b3b3914cd064aa914a0f63a4",
+    "python": "3.12.11",
+    "platform": "Linux-7.1.3-arch1-2-x86_64-with-glibc2.43",
+    "packages": {
+      "presidio-analyzer": "2.2.364",
+      "presidio-anonymizer": "2.2.364",
+      "spacy": "3.7.5",
+      "en-core-web-sm": "3.7.1",
+      "pyDeid": "1.0.1",
+      "laya": "0.3.7",
+      "torch": "2.14.1+cpu",
+      "transformers": "4.57.6"
+    },
+    "settings": {
+      "dataset": "data/selector_test.jsonl",
+      "output": "reports/selection_test.json",
+      "methods": [
+        "full_note",
+        "lexical",
+        "laya"
+      ],
+      "laya_path": ".cache/huggingface/hub/models--convaiinnovations--laya/snapshots/7b928d828b7b0e022f929d9bd2e44165aa270148",
+      "checkpoint": "checkpoints/task_selector",
+      "tokenizer": ".cache/qa_tokenizer",
+      "threshold": 0.4,
+      "token_budget": 256,
+      "threads": 1,
+      "limit": 12
+    },
+    "requested_patients": 12,
+    "tokenizer": {
+      "path": ".cache/qa_tokenizer",
+      "class": "Qwen2TokenizerFast",
+      "files": {
+        "added_tokens.json": "58b54bbe36fc752f79a24a271ef66a0a0830054b4dfad94bde757d851968060b",
+        "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+        "merges.txt": "8831e4f1a044471340f7c0a83d7bd71306a5b867e95fd870f74d0c5308a904d5",
+        "special_tokens_map.json": "76862e765266b85aa9459767e33cbaf13970f327a0e88d1c65846c2ddd3a1ecd",
+        "tokenizer.json": "9c5ae00e602b8860cbd784ba82a8aa14e8feecec692e7076590d014d7b7fdafa",
+        "tokenizer_config.json": "0a04a9d7d4a62b28482bdfe726c122756de85714fb64166ace92ae75b8f57614",
+        "vocab.json": "ca10d7e9fb3ed18575dd1e277a2579c16d108e32f27439684afa0e10b1440910"
+      }
+    },
+    "laya_weights_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+    "laya_configuration_files": {
+      "encoder/config.json": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+      "rl_agent_config.json": "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd",
+      "tokenizer/tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+      "tokenizer/tokenizer_config.json": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12"
+    }
+  },
+  "initialization_ms": {
+    "full_note": 0.0029959992389194667,
+    "lexical": 0.003065999408136122,
+    "laya": 1574.4584869999017
+  },
+  "summary": {
+    "full_note": {
+      "precision": 0.26058591385786367,
+      "recall": 1.0,
+      "f1": 0.398757759190307,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "latency_ms": 0.9114892498776802,
+      "empty": 0,
+      "budget_exceeded": 1,
+      "patients": 12,
+      "by_task": {
+        "Question Answering": {
+          "precision": 0.3040937285887779,
+          "recall": 1.0,
+          "f1": 0.4402017078500467,
+          "char_reduction_pct": 0.0,
+          "token_reduction_pct": 0.0,
+          "latency_ms": 0.9344604998204886,
+          "empty": 0,
+          "budget_exceeded": 1
+        },
+        "Relation Extraction": {
+          "precision": 0.2704108724682609,
+          "recall": 1.0,
+          "f1": 0.4178306643549821,
+          "char_reduction_pct": 0.0,
+          "token_reduction_pct": 0.0,
+          "latency_ms": 1.0541014999034815,
+          "empty": 0,
+          "budget_exceeded": 1
+        },
+        "Temporal Information Extraction": {
+          "precision": 0.20725314051655222,
+          "recall": 1.0,
+          "f1": 0.33824090536589213,
+          "char_reduction_pct": 0.0,
+          "token_reduction_pct": 0.0,
+          "latency_ms": 0.7459057499090704,
+          "empty": 0,
+          "budget_exceeded": 1
+        }
+      }
+    },
+    "laya": {
+      "precision": 0.39661861436054985,
+      "recall": 0.3363776795861848,
+      "f1": 0.34144119682969915,
+      "char_reduction_pct": 75.97492589947325,
+      "token_reduction_pct": 76.68117569737356,
+      "latency_ms": 330210.7041929997,
+      "empty": 0,
+      "budget_exceeded": 0,
+      "patients": 3,
+      "by_task": {
+        "Question Answering": {
+          "precision": 0.2227342549923195,
+          "recall": 0.4166666666666667,
+          "f1": 0.29029029029029024,
+          "char_reduction_pct": 60.56422569027611,
+          "token_reduction_pct": 62.0,
+          "latency_ms": 203862.7532139999,
+          "empty": 0,
+          "budget_exceeded": 0
+        },
+        "Relation Extraction": {
+          "precision": 0.71712158808933,
+          "recall": 0.4218978102189781,
+          "f1": 0.53125,
+          "char_reduction_pct": 78.85416666666667,
+          "token_reduction_pct": 79.6116504854369,
+          "latency_ms": 471228.04796499986,
+          "empty": 0,
+          "budget_exceeded": 0
+        },
+        "Temporal Information Extraction": {
+          "precision": 0.25,
+          "recall": 0.1705685618729097,
+          "f1": 0.20278330019880716,
+          "char_reduction_pct": 88.50638534147696,
+          "token_reduction_pct": 88.4318766066838,
+          "latency_ms": 315541.31139999937,
+          "empty": 0,
+          "budget_exceeded": 0
+        }
+      }
+    },
+    "lexical": {
+      "precision": 0.33455504517459644,
+      "recall": 0.8020734000897619,
+      "f1": 0.458062256169895,
+      "char_reduction_pct": 40.136761482236594,
+      "token_reduction_pct": 39.57565737785242,
+      "latency_ms": 2.9376794999886138,
+      "empty": 0,
+      "budget_exceeded": 0,
+      "patients": 12,
+      "by_task": {
+        "Question Answering": {
+          "precision": 0.3782874222961116,
+          "recall": 0.824148590733383,
+          "f1": 0.49715321454565464,
+          "char_reduction_pct": 37.608252034710205,
+          "token_reduction_pct": 37.12662133592366,
+          "latency_ms": 3.836878999891269,
+          "empty": 0,
+          "budget_exceeded": 0
+        },
+        "Relation Extraction": {
+          "precision": 0.3303192739209011,
+          "recall": 0.6738576538981947,
+          "f1": 0.43669815660377065,
+          "char_reduction_pct": 44.476638100735315,
+          "token_reduction_pct": 43.11806706617366,
+          "latency_ms": 2.7908722502161254,
+          "empty": 0,
+          "budget_exceeded": 0
+        },
+        "Temporal Information Extraction": {
+          "precision": 0.29505843930677667,
+          "recall": 0.908213955637708,
+          "f1": 0.4403353973602596,
+          "char_reduction_pct": 38.325394311264255,
+          "token_reduction_pct": 38.48228373145996,
+          "latency_ms": 2.1852872498584475,
+          "empty": 0,
+          "budget_exceeded": 0
+        }
+      }
+    }
+  },
+  "failures": [],
+  "rows": [
+    {
+      "patient_id": 20150,
+      "task": "Question Answering",
+      "method": "full_note",
+      "precision": 0.20888355342136855,
+      "recall": 1.0,
+      "f1": 0.34558093346573987,
+      "tp_chars": 348,
+      "fp_chars": 1318,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 400,
+      "selected_tokens": 400,
+      "latency_ms": 1.2390040001264424,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Discharge Summary:\n\nPatient Name: [Name]\nMedical Record Number: [Number]\nDate of Admission: [Date]\nDate of Discharge: [Date]\n\nChief Complaint:\nPainless reduction in visual acuity in right eye.\n\nHistory of Present Illness:\nA 38-year-old male presented with a painless reduction in visual acuity in his right eye, commencing 15 days prior to initial assessment. The patient's medical and ophthalmic history was unremarkable.\n\nHospital Course:\nThe best-corrected visual acuity (BCVA) in the right eye was 20/30, and 20/20 in the left eye, the anterior segments were clear, and the intraocular pressure was normal in both eyes. The diagnosis of Coats disease was made upon fundus examination, which revealed scattered exudate in the macula of the right eye. Retinal laser photocoagulation was performed in the nonperfused areas over 4 sessions, at 7-day intervals, with minimal improvement seen after 3 months. After 15 months, the BCVA was reduced to 20/125, and fundus examination revealed exudation in the temporal macula of the right eye. \nSD-OCT revealed that the exudative retinal detachment and macular edema seen at 3 months, remained. The patient was then treated with an intravitreal slow-release dexamethasone implant, which resulted in the resolution of exudative retinal detachment and macular edema, and improvement of BCVA to 20/30. \n\nSummary:\nThe patient was diagnosed with Coats disease and treated with retinal laser photocoagulation and intravitreal slow-release dexamethasone implant. The treatment resulted in the resolution of exudative retinal detachment and macular edema, as well as improved BCVA. The patient was discharged in stable condition.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1666,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 400,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 19736,
+      "task": "Relation Extraction",
+      "method": "full_note",
+      "precision": 0.3567708333333333,
+      "recall": 1.0,
+      "f1": 0.525911708253359,
+      "tp_chars": 685,
+      "fp_chars": 1235,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 412,
+      "selected_tokens": 412,
+      "latency_ms": 0.9624969998185406,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Discharge Summary:\n\nPatient Name: [Name]\nMedical Record Number: [Number]\nAge: 90 years\nGender: Male\n\nHospital Course:\n\nAdmission Date: [Date] \nDischarge Date: [Date]\n\nReason for Admission:\n\nThe patient was admitted to the hospital due to shortness of breath and fatigue for several days.\n\nMedical History:\n\nThe patient had a history of hypertension, high cholesterol, high uric acid, a prostatic cancer, and stenosis of mitral and aortic valves. No cases of SCD were reported.\n\nCurrent Therapies:\n\nThe patient was receiving treatment with simvastatin, allopurinol, lansoprazole, silodosin, and leuprolide (3.75 mg/mo) for an unspecified period.\n\nHospital Course:\n\nUpon admission, the patient was diagnosed with third-degree atrioventricular block with low-rate ventricular escape, QTc prolongation, and frequent self-terminating runs of TdP. ECG monitoring indicated stenosis of mitral and aortic valves, left ventricular hypertrophy, diastolic dysfunction, left atrial enlargement, pulmonary hypertension, and right ventricular dilatation. Blood tests showed increased levels of BNP and inflammatory markers.\n\nDuring hospitalization, the patient was treated with intravenous diuretics, and a VDD-R pacemaker was implanted. Following pacemaker implantation, the patient experienced a rapid improvement in dyspnea and fatigue. ECG monitoring showed no recurrence of ventricular arrhythmias and clinical conditions normalized.\n\nDischarge Summary:\n\nUpon discharge, the patient was advised to continue treatment as prescribed. After a year of follow-up, the patient did not report any recurrence of TdP. The patient was discharged in stable condition with no specific recommendations. \n\nInstructions were given to follow up with the medical provider(s) as needed for follow-up care. The patient was also advised to contact the healthcare provider or seek medical attention if any concerning symptoms or side effects develop.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1920,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 412,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 13558,
+      "task": "Temporal Information Extraction",
+      "method": "full_note",
+      "precision": 0.1660188784008884,
+      "recall": 1.0,
+      "f1": 0.2847619047619047,
+      "tp_chars": 299,
+      "fp_chars": 1502,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 389,
+      "selected_tokens": 389,
+      "latency_ms": 0.8302440000989009,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Discharge Summary:\n\nPatient Name: [Name]\nMedical Record Number: [Number]\n\nAdmission Date: [Date]\nDischarge Date: [Date]\n\nHospital Course:\n\nThe patient was a 67-year-old woman with a history of thyroid cancer surgery who presented with elevated serum calcium and intact PTH levels. Chest CT showed a 10-mm nodule in the anterior mediastinum, and 99mTc-MIBI scintigraphy confirmed the diagnosis of primary hyperparathyroidism caused by ectopic mediastinal parathyroid adenoma.\n\nDue to the inability to perform surgical resection by the cervical approach, she was referred to our department for further evaluation and management. Following preoperative assessment, a right lateral decubitus position was taken, and a mini-thoracotomy was performed at the fourth intercostal space.\n\nThe tumor was visualized, a small 15-mm-diameter dark red nodule located in front of the ascending aorta and inside the thymus. After careful tissue removal, the pathology report confirmed the diagnosis of parathyroid adenoma.\n\nPostoperatively, she had an immediate decrease in serum PTH levels, her serum calcium levels stabilized, and her recovery was uneventful. She was discharged on the fourth postoperative day. Follow-up imaging post-surgery showed no recurrence of primary hyperparathyroidism.\n\nDischarge Diagnosis:\n\nPrimary hyperparathyroidism caused by ectopic mediastinal parathyroid adenoma\n\nSummary:\n\nThis 67-year-old woman with a history of thyroid cancer surgery was diagnosed with primary hyperparathyroidism due to an ectopic mediastinal parathyroid adenoma. The surgical resection of the adenoma resulted in immediate normalization of serum PTH levels and stabilization of serum calcium levels. She was discharged on the fourth postoperative day and had no recurrence of the disease on follow-up imaging.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1801,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 389,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 14851,
+      "task": "Question Answering",
+      "method": "full_note",
+      "precision": 0.616530156366344,
+      "recall": 1.0,
+      "f1": 0.7627821280515892,
+      "tp_chars": 828,
+      "fp_chars": 515,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 296,
+      "selected_tokens": 296,
+      "latency_ms": 0.6857779999336344,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Discharge Summary:\n\nPatient Name:\n\nHospital Day:\n\nPatient was admitted to the emergency department for syncope and shortness of breath on exertion. Upon examination, distended neck veins and tachycardia were noted. ECG showed atrial fibrillation with a rapid ventricular response. The patient was diagnosed with paroxysmal atrial fibrillation and was given a stat dose of amiodarone and started on amiodarone drip.\n\nBedside TTE showed severely dilated right atrium, moderately dilated RV, moderate tricuspid regurgitation, hypokinesia of basal and mid-RV free wall and normal contraction of the RV apex (McConnell's sign). Further investigations were carried out for a possible pulmonary embolism (PE). D-dimer was equivocal and the Pulmonary Embolism Rule-out Criteria (PERC) rule score was 1 (cannot rule out PE) and the Wells score was 1.5 (low-risk group; 1.3% of PE). CT pulmonary angiogram confirmed a saddle pulmonary embolus within the main pulmonary artery extending into the right and left pulmonary arteries with near-complete occlusion of the right and left secondary branches of pulmonary arteries.\n\nThe patient was diagnosed with submassive PE and was anticoagulated with heparin and switched to oral anticoagulation. The patient's condition improved and was discharged with a recommendation for further follow-up and management.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1343,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 296,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 12152,
+      "task": "Relation Extraction",
+      "method": "full_note",
+      "precision": 0.3110236220472441,
+      "recall": 1.0,
+      "f1": 0.4744744744744745,
+      "tp_chars": 553,
+      "fp_chars": 1225,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 368,
+      "selected_tokens": 368,
+      "latency_ms": 0.8142139995470643,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Hospital Course:\n\nThe patient was admitted to the hospital with a 1-month history of progressive vertigo, severe ataxia, oscillopsia, apathy, and psychomotor slowing. She was abstaining from food for religious reasons. Upon examination, the patient showed alert mentality but slight disorientation, perceptual disturbance, and impaired memory. The patient was found to have spontaneous upbeating nystagmus, horizontal gaze-evoked nystagmus, horizontal saccades that were slow and limited, and bilateral catch-up saccades.\n\nDiagnosis and Treatment:\n\nUpon further examination, the patient was diagnosed with thiamine deficiency with bilateral limb dysmetria and severe truncal ataxia. The patient received a week of thiamine treatment which resulted in normalization of the follow-up vestibulo-ocular reflex (vHIT) test. Additionally, the patient showed a slow but steady recovery of mental status, ocular signs, and ataxia after the thiamine treatment.\n\nTest Results:\n\nBithermal caloric irrigation revealed no response. The sinusoidal rotation chair test showed significantly reduced gain and an increased vestibulo-ocular reflex (VOR) lead phase. Time constants for pre- and post-rotatory nystagmus also decreased markedly.\n\nImaging:\n\nBrain MRI revealed signal intensities in the medial thalami and periaqueductal gray matter.\n\nFollow-up:\n\nVisuospatial memory decreased during the acute phase of the disease but improved after treatment.\n\nOverall:\n\nThe patient had a successful course of thiamine treatment which resulted in the normalization of vestibular testing and gradual improvement in mental status, ocular signs, and ataxia. On discharge, the patient was advised to continue thiamine supplementation and to follow-up with a primary care physician for further evaluation.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1778,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 368,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 16990,
+      "task": "Temporal Information Extraction",
+      "method": "full_note",
+      "precision": 0.1735985533453888,
+      "recall": 1.0,
+      "f1": 0.29583975346687214,
+      "tp_chars": 288,
+      "fp_chars": 1371,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 358,
+      "selected_tokens": 358,
+      "latency_ms": 0.8067899998422945,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Discharge Summary:\nPatient Name: [Patient's Name]\nDOB: [Patient's Date of Birth]\nMRN: [Medical Record Number]\nAdmission Date: [Admission Date]\nDischarge Date: [Discharge Date]\n\nHospital Course:\nThe patient, a 69-year-old female, was admitted to the hospital due to critical stenosis of the bioprosthetic valve. Further evaluation revealed that she had undergone elective aortic valve replacement 20 months ago for severe degenerative aortic valve stenosis. During the postoperative follow-up, echocardiography documented an increase in the mean gradient across the bioprosthetic valve and a decrease in the effective valve orifice area, leading to worsened shortness of breath. Hence, the patient underwent a redo surgery, and the bioprosthetic valve was replaced with a size 21 mm St. Jude Medical mechanical prosthesis.\n\nDiagnosis:\nDegenerative aortic valve stenosis; critical stenosis of the bioprosthetic valve\n\nTreatment:\nThe patient underwent aortic valve replacement with a size 21 mm St. Jude Medical mechanical prosthesis. Postoperative recovery was uneventful, and echocardiography confirmed satisfactory mechanical valve function.\n\nDischarge Instructions:\nThe patient is advised to follow up with her primary care provider regularly for routine check-ups and medication management. The patient is to limit salt intake, follow a low-fat diet, and exercise regularly as per her physician's advice to maintain her heart health. She is advised to report any signs of chest pain, shortness of breath, or leg swelling immediately.\n\nFollow-up:\nThe patient is to follow up with the cardiothoracic surgery team in 6 months for echocardiography surveillance.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1659,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 358,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 15278,
+      "task": "Question Answering",
+      "method": "full_note",
+      "precision": 0.2217920353982301,
+      "recall": 1.0,
+      "f1": 0.3630602082390222,
+      "tp_chars": 401,
+      "fp_chars": 1407,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 385,
+      "selected_tokens": 385,
+      "latency_ms": 0.8435599993390497,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Discharge Summary:\n\nPatient Name: Confidential \nAge: 48 \nGender: Female \n\nMedical History: \n- Rheumatoid arthritis \n- Secondary amyloidosis \n- Colonic diverticula \n- Terminal renal failure \n\nPresenting Complaint: Goiter grade 2, progressive dysphagia \n\nHospital Course Summary: \nThe patient was admitted to the Endocrinology department in July 2018 with a complaint of goiter grade 2 which was causing progressive dysphagia for two to three years. She had a medical history that included rheumatoid arthritis, secondary amyloidosis, colonic diverticula and terminal renal failure. She was diagnosed with subclinical hyperthyroidism and was on Tiamazol 5mg daily. Thyroid ultrasound showed an enlargement of the thyroid gland with no nodules, and cervical computed tomography revealed an increase in the thyroid gland's size. \n\nAn extensive core needle biopsy revealed intense adipose replacement of normal tissue and interstitial deposits of positive eosinophilic substance for Congo Red staining, with green birefringence in polarized light and positivity for Thioflavin with UV light, which was diagnosed as amyloid deposits. As a result, the patient underwent a total thyroidectomy, during which a large thyroid mass was discovered. Histologically, a diffuse adipose metaplasia of the thyroid stroma was observed, associated with the deposition of amyloid material in the vascular walls and thyroid interstitium.\n\nThe postoperative course was uneventful, and the patient was discharged in good health. Further follow-up is recommended as per the treating team's advice. \n\nIn conclusion, a diagnosis of amyloid goiter was made based on the patient's history, clinical findings, and core needle biopsy. Subsequent to a total thyroidectomy, the patient's symptoms were managed, and she was discharged safely.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1808,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 385,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 7978,
+      "task": "Relation Extraction",
+      "method": "full_note",
+      "precision": 0.2875457875457875,
+      "recall": 1.0,
+      "f1": 0.4466571834992888,
+      "tp_chars": 471,
+      "fp_chars": 1167,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 341,
+      "selected_tokens": 341,
+      "latency_ms": 0.6787150005038711,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Hospital Course:\nA 9-month-old Caucasian girl presented to our pediatric unit with fever, pallor, bilateral non-secreting conjunctivitis, and rash. Hematological parameters revealed severe anemia. After positive IgM testing for parvovirus, the patient was treated with clarithromycin and later with IVIG and ASA for coronary artery aneurysms. Methylprednisolone was administered to treat worsening CAL, which eventually improved with anakinra treatment.\n\nCase number 2, a 7-year-old Caucasian boy and sibling of the first patient, presented with symptoms of fever, abdominal pain, tachycardia, and hypotension, and was found to have myocarditis. After excluding other viral and bacterial infections, the patient tested positive for IgM anti-parvovirus. The patient received appropriate medical management resulting in a progressive improvement of symptoms.\n\nDischarge Summary:\nThe 9-month-old female patient presented with severe anemia, fever, pallor, bilateral non-secreting conjunctivitis, pharyngitis, cervical adenopathy, diarrhea, and vomiting. Positive IgM testing confirmed parvovirus infection. She received clarithromycin followed by IVIG and ASA for coronary artery aneurysms, which were successfully treated with methylprednisolone and anakinra.\n\nThe 7-year-old male patient, a sibling of the first patient, presented with myocarditis and was found to be IgM positive for parvovirus after excluding other viral and bacterial infections. Appropriate medical management resulted in a progressive improvement of symptoms.\n\nBoth patients were eventually discharged from the hospital after successful treatment of their conditions.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1638,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 341,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 18609,
+      "task": "Temporal Information Extraction",
+      "method": "full_note",
+      "precision": 0.16270430906389302,
+      "recall": 1.0,
+      "f1": 0.27987220447284344,
+      "tp_chars": 219,
+      "fp_chars": 1127,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 277,
+      "selected_tokens": 277,
+      "latency_ms": 0.6035809992681607,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Hospital Course:\nThe patient, a 41-year-old pregnant woman with stage IIA Hodgkin's Lymphoma, was admitted to the hematology department at 27 weeks gestation. Diagnosis was confirmed by lymph node biopsy and treatment began with a course of corticosteroids. The patient underwent two cycles of chemotherapy while receiving various medications and presented with premature rupture of membranes at 32 weeks and 4 days. She delivered two healthy neonates via cesarean section at 33 weeks gestation.\n\nHospital Course for Neonate 1:\nThe first twin was a boy delivered at 2030 g (50th percentile) with a normal blood count. Four days after delivery, he presented with minor left cardiac dysfunction that resolved one month later. Neurological investigation was normal and the infant was discharged in good condition.\n\nHospital Course for Neonate 2:\nThe second twin was a girl delivered at 1785 g (25th percentile) with a normal blood count and echocardiography results. Further neurological investigation was also normal and the infant was discharged in good condition.\n\nDischarge Condition:\nBoth neonates were discharged in good physical condition.\n\nFollow-up:\nThe mother was treated with 6 additional ABVD cycles for consolidation and achieved complete metabolic remission. Follow-up examinations will be scheduled as recommended by her medical team.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1346,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 277,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 5802,
+      "task": "Question Answering",
+      "method": "full_note",
+      "precision": 0.16916916916916916,
+      "recall": 1.0,
+      "f1": 0.2893835616438356,
+      "tp_chars": 338,
+      "fp_chars": 1660,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 473,
+      "selected_tokens": 473,
+      "latency_ms": 0.969499999882828,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Hospital Course Summary:\n\nPatient Information:\n- Name: [redacted]\n- Age: 15\n- Gender: Male\n- Chief Complaint: Excessive sleepiness, muscular weakness, hallucinations\n\nHistory of Present Illness:\nThe 15-year-old male patient presented with a history of excessive sleepiness, sudden muscular weakness, visual and auditory hallucinations while falling asleep, and sleep paralysis since the age of 12. He had an Epworth Sleepiness Scale score of 15 and could not attend school regularly as a result of his symptoms. The patient had no previous treatments before presenting to our hospital.\n\nPhysical Examination & Laboratory Findings:\nThe patient's physical examination was mostly normal, and routine laboratory tests did not indicate any abnormalities. Brain magnetic resonance imaging (MRI) findings also appeared normal.\n\nDiagnostic Tests:\nThe patient underwent a polysomnographic examination that showed a sleep efficiency of 95.5%. The patient's sleep was composed of 11.5% Non-rapid eye movement 1 (NREM1), 34.9% NREM2, 27.8% NREM3, and 25.9% Rapid Eye Movement (REM). The apnea hypopnea index (AHI) was 1.3/h, the periodic limb movement disorder index (PLMDI) was 2.1/h, and REM sleep without atonia (RSWA) was observed. A multiple sleep latency test (MSLT) showed a mean sleep latency of 3.5 min, <8 min, and the presence of 5 REM sleep-onset periods.\n\nDiagnosis:\nThe patient was diagnosed with narcolepsy type 1.\n\nTreatment:\nThe patient was administered venlafaxine (75 mg/day) once a day in the morning, which led to significant improvement in the patient's clinical symptoms after only one month of treatment. However, when the patient discontinued the medication six months later, his cataplexy symptoms reappeared, and so he resumed taking venlafaxine again.\n\nDischarge Recommendations:\nThe patient was asymptomatic at the time of discharge with an Epworth sleepiness scale score of 9. It was recommended that the patient continue to take venlafaxine (75 mg/day) to alleviate his symptoms.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1998,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 473,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 4431,
+      "task": "Relation Extraction",
+      "method": "full_note",
+      "precision": 0.12630324694667858,
+      "recall": 1.0,
+      "f1": 0.22427929119280615,
+      "tp_chars": 424,
+      "fp_chars": 2933,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 713,
+      "selected_tokens": 713,
+      "latency_ms": 1.7609799997444497,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Discharge Summary:\n\nHospital Course:\nThe patient was admitted for evaluation of gait abnormality and chronic headaches. The patient had a history of gross motor delay and was receiving physical and occupational therapy. Prior laboratory evaluation, including CPK, ANA, and Acetylcholine receptor antibodies, was normal. On examination, the patient had subtle choreiform movements, increased spasticity in the lower extremities, and gaze-evoked nystagmus. Brain MRI revealed asymmetric volume loss within the superior and middle aspects of the cerebellar vermis relative to the inferior aspect and faint linear T2 signal hypointensities within the pons. Fundoscopic photography and Optical Coherence Tomography showed hypertrophy of the retinal nerve fiber layer and other retinal layers, findings also observed in ARSACS. Electromyography performed was abnormal for both sensory and motor components in multiple nerves tested, providing electrophysiological evidence for a sensory greater than motor axonal polyneuropathy. Initial chromosome microarray then showed a 1.422 megabase loss in the 13q12.12 region, of which three genes have autosomal recessive genetic conditions associated with them including ARSACS. Subsequent Next Generation Sequencing of these genes revealed that the patient had hemizygous, likely pathogenic variant in the SACS gene (c.11824dup), which was predicted to result in a frameshift mutation with premature protein termination (p.Met3942Asnfs*4). \n\nHospital Course Summary:\nAn 11-year-old African-American male was admitted to the pediatric neuromuscular clinic for evaluation of gait abnormality and chronic headaches. Prior laboratory evaluations, including CPK, ANA and Acetylcholine receptor antibodies, was normal. On examination, the patient had subtle choreiform movements, increased spasticity in the lower extremities, and gaze-evoked nystagmus. Brain MRI revealed asymmetric volume loss within the superior and middle aspects of the cerebellar vermis relative to the inferior aspect and faint linear T2 signal hypointensities within the pons. Fundoscopic photography and Optical Coherence Tomography showed hypertrophy of the retinal nerve fiber layer and other retinal layers, findings also observed in ARSACS. Electromyography performed was abnormal for both sensory and motor components in multiple nerves tested, providing electrophysiological evidence for a sensory greater than motor axonal polyneuropathy. Initial chromosome microarray then showed a 1.422 megabase loss in the 13q12.12 region, of which three genes have autosomal recessive genetic conditions associated with them including ARSACS. Subsequent Next Generation Sequencing of these genes revealed that the patient had hemizygous, likely pathogenic variant in the SACS gene (c.11824dup), which was predicted to result in a frameshift mutation with premature protein termination (p.Met3942Asnfs*4). \n\nDiagnosis:\nThe patient was diagnosed with ARSACS, an autosomal recessive genetic condition associated with a mutation in the SACS gene.\n\nTreatment:\nCurrent treatment is focused on symptomatic management and improvement of daily life. Gait stabilization with the wearing of ankle foot orthoses has been observed, and the patient has been receiving scheduled botox injections to the bilateral hamstrings every 90 days with improvement in flexibility.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 3357,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 713,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 8167,
+      "task": "Temporal Information Extraction",
+      "method": "full_note",
+      "precision": 0.32669082125603865,
+      "recall": 1.0,
+      "f1": 0.4924897587619481,
+      "tp_chars": 541,
+      "fp_chars": 1115,
+      "fn_chars": 0,
+      "char_reduction_pct": 0.0,
+      "token_reduction_pct": 0.0,
+      "input_tokens": 342,
+      "selected_tokens": 342,
+      "latency_ms": 0.7430080004269257,
+      "empty": false,
+      "budget_exceeded": true,
+      "selection": {
+        "text": "Discharge Summary:\n\nPatient Name: [REDACTED]\nAge: 5 years\nGender: Female\nAdmission Date: [REDACTED]\nDischarge Date: [REDACTED]\n\nHospital Course:\nThe patient, a 5-year-old female, was admitted to the hospital for the evaluation of intermittent convulsions that had been occurring for two years along with delayed psychomotor development. The patient had a history of staring eyes, hands rubbing and hypokinesis of the head (10 times per day), severely associated with lip and face cyanosis (1 time per day). EEG recordings from a specific hospital at three years of age showed abnormality. Her seizures were not adequately controlled after one year of Chinese medicine therapy, and medication was not started afterwords. In the last year, the patient exhibited stereotyped hand movements including clapping and tapping, as well as a new behavior of tapping her lips and bed during the day which stopped only when she fell asleep at night. In the last month leading up to admission, the frequency of the patient's seizures had significantly increased with more serious symptoms.\nAfter comprehensive examination, the patient was diagnosed with Rett syndrome (RTT) from her history and clinical findings. Further mutation analysis of MECP2 revealed a mutation as well. A cerebral magnetic resonance (MR) image indicated no abnormalities. She was treated with valproate, and the frequency of seizures reduced after a year.\n\nDiagnosis:\nRett syndrome (RTT)\n\nFollow-Up:\nThe patient will be closely monitored by her primary care physician and neurologist. Follow-up visits and EEG recordings will be scheduled at regular intervals to assess the patient's condition.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 1656,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          1.0
+        ],
+        "method": "full_note",
+        "token_count": 342,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": true
+        }
+      }
+    },
+    {
+      "patient_id": 20150,
+      "task": "Question Answering",
+      "method": "lexical",
+      "precision": 0.34017595307917886,
+      "recall": 1.0,
+      "f1": 0.5076586433260394,
+      "tp_chars": 348,
+      "fp_chars": 675,
+      "fn_chars": 0,
+      "char_reduction_pct": 38.175270108043215,
+      "token_reduction_pct": 37.0,
+      "input_tokens": 400,
+      "selected_tokens": 252,
+      "latency_ms": 4.2288489994462,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Painless reduction in visual acuity in right eye.\nA 38-year-old male presented with a painless reduction in visual acuity in his right eye, commencing 15 days prior to initial assessment.\nThe best-corrected visual acuity (BCVA) in the right eye was 20/30, and 20/20 in the left eye, the anterior segments were clear, and the intraocular pressure was normal in both eyes.\nThe diagnosis of Coats disease was made upon fundus examination, which revealed scattered exudate in the macula of the right eye.\nAfter 15 months, the BCVA was reduced to 20/125, and fundus examination revealed exudation in the temporal macula of the right eye.\nThe patient was then treated with an intravitreal slow-release dexamethasone implant, which resulted in the resolution of exudative retinal detachment and macular edema, and improvement of BCVA to 20/30.\nThe patient was diagnosed with Coats disease and treated with retinal laser photocoagulation and intravitreal slow-release dexamethasone implant.\nThe patient was discharged in stable condition.",
+        "spans": [
+          {
+            "start": 143,
+            "end": 192,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 222,
+            "end": 359,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 441,
+            "end": 623,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 624,
+            "end": 753,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 907,
+            "end": 1038,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1140,
+            "end": 1343,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1355,
+            "end": 1500,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1619,
+            "end": 1666,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.2727272727272727,
+          0.3181818181818182,
+          0.3181818181818182,
+          0.22727272727272727,
+          0.22727272727272727,
+          0.22727272727272727,
+          0.22727272727272727,
+          0.13636363636363635
+        ],
+        "method": "lexical",
+        "token_count": 252,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 21,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 19736,
+      "task": "Relation Extraction",
+      "method": "lexical",
+      "precision": 0.42071197411003236,
+      "recall": 0.5693430656934306,
+      "f1": 0.4838709677419355,
+      "tp_chars": 390,
+      "fp_chars": 537,
+      "fn_chars": 295,
+      "char_reduction_pct": 51.354166666666664,
+      "token_reduction_pct": 50.0,
+      "input_tokens": 412,
+      "selected_tokens": 206,
+      "latency_ms": 2.210908000051859,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient was admitted to the hospital due to shortness of breath and fatigue for several days.\nThe patient had a history of hypertension, high cholesterol, high uric acid, a prostatic cancer, and stenosis of mitral and aortic valves.\nThe patient was receiving treatment with simvastatin, allopurinol, lansoprazole, silodosin, and leuprolide (3.75 mg/mo) for an unspecified period.\nUpon admission, the patient was diagnosed with third-degree atrioventricular block with low-rate ventricular escape, QTc prolongation, and frequent self-terminating runs of TdP.\nDuring hospitalization, the patient was treated with intravenous diuretics, and a VDD-R pacemaker was implanted.\nFollowing pacemaker implantation, the patient experienced a rapid improvement in dyspnea and fatigue.\nUpon discharge, the patient was advised to continue treatment as prescribed.\nThe patient was discharged in stable condition with no specific recommendations.",
+        "spans": [
+          {
+            "start": 190,
+            "end": 287,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 307,
+            "end": 445,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 498,
+            "end": 644,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 664,
+            "end": 841,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1111,
+            "end": 1223,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1224,
+            "end": 1325,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1446,
+            "end": 1522,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1600,
+            "end": 1680,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.1,
+          0.1,
+          0.16666666666666666,
+          0.4,
+          0.26666666666666666,
+          0.16666666666666666,
+          0.13333333333333333,
+          0.1
+        ],
+        "method": "lexical",
+        "token_count": 206,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 28,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 13558,
+      "task": "Temporal Information Extraction",
+      "method": "lexical",
+      "precision": 0.287776708373436,
+      "recall": 1.0,
+      "f1": 0.4469357249626308,
+      "tp_chars": 299,
+      "fp_chars": 740,
+      "fn_chars": 0,
+      "char_reduction_pct": 41.9211549139367,
+      "token_reduction_pct": 43.444730077120816,
+      "input_tokens": 389,
+      "selected_tokens": 220,
+      "latency_ms": 2.1816219996253494,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient was a 67-year-old woman with a history of thyroid cancer surgery who presented with elevated serum calcium and intact PTH levels.\nChest CT showed a 10-mm nodule in the anterior mediastinum, and 99mTc-MIBI scintigraphy confirmed the diagnosis of primary hyperparathyroidism caused by ectopic mediastinal parathyroid adenoma.\nDue to the inability to perform surgical resection by the cervical approach, she was referred to our department for further evaluation and management.\nAfter careful tissue removal, the pathology report confirmed the diagnosis of parathyroid adenoma.\nShe was discharged on the fourth postoperative day.\nThis 67-year-old woman with a history of thyroid cancer surgery was diagnosed with primary hyperparathyroidism due to an ectopic mediastinal parathyroid adenoma.\nThe surgical resection of the adenoma resulted in immediate normalization of serum PTH levels and stabilization of serum calcium levels.\nShe was discharged on the fourth postoperative day and had no recurrence of the disease on follow-up imaging.",
+        "spans": [
+          {
+            "start": 139,
+            "end": 280,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 281,
+            "end": 474,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 476,
+            "end": 626,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 907,
+            "end": 1005,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1145,
+            "end": 1196,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1393,
+            "end": 1554,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1555,
+            "end": 1691,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1692,
+            "end": 1801,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.3,
+          0.3,
+          0.4,
+          0.4,
+          0.3,
+          0.3,
+          0.4,
+          0.3
+        ],
+        "method": "lexical",
+        "token_count": 220,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 21,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 14851,
+      "task": "Question Answering",
+      "method": "lexical",
+      "precision": 0.6438213914849429,
+      "recall": 0.748792270531401,
+      "f1": 0.6923506420993858,
+      "tp_chars": 620,
+      "fp_chars": 343,
+      "fn_chars": 208,
+      "char_reduction_pct": 27.773641102010426,
+      "token_reduction_pct": 29.054054054054056,
+      "input_tokens": 296,
+      "selected_tokens": 210,
+      "latency_ms": 2.0854999993389356,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Discharge Summary:\nPatient was admitted to the emergency department for syncope and shortness of breath on exertion.\nThe patient was diagnosed with paroxysmal atrial fibrillation and was given a stat dose of amiodarone and started on amiodarone drip.\nFurther investigations were carried out for a possible pulmonary embolism (PE).\nD-dimer was equivocal and the Pulmonary Embolism Rule-out Criteria (PERC) rule score was 1 (cannot rule out PE) and the Wells score was 1.5 (low-risk group; 1.3% of PE).\nCT pulmonary angiogram confirmed a saddle pulmonary embolus within the main pulmonary artery extending into the right and left pulmonary arteries with near-complete occlusion of the right and left secondary branches of pulmonary arteries.\nThe patient was diagnosed with submassive PE and was anticoagulated with heparin and switched to oral anticoagulation.\nThe patient's condition improved and was discharged with a recommendation for further follow-up and management.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 18,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 50,
+            "end": 147,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 281,
+            "end": 414,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 623,
+            "end": 702,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 703,
+            "end": 872,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 873,
+            "end": 1111,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1113,
+            "end": 1231,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1232,
+            "end": 1343,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.1111111111111111,
+          0.2222222222222222,
+          0.16666666666666666,
+          0.3333333333333333,
+          0.2777777777777778,
+          0.16666666666666666,
+          0.2222222222222222,
+          0.2222222222222222
+        ],
+        "method": "lexical",
+        "token_count": 210,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 13,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 12152,
+      "task": "Relation Extraction",
+      "method": "lexical",
+      "precision": 0.39167374681393374,
+      "recall": 0.833634719710669,
+      "f1": 0.5329479768786127,
+      "tp_chars": 461,
+      "fp_chars": 716,
+      "fn_chars": 92,
+      "char_reduction_pct": 33.40832395950506,
+      "token_reduction_pct": 32.608695652173914,
+      "input_tokens": 368,
+      "selected_tokens": 248,
+      "latency_ms": 2.461456000673934,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient was admitted to the hospital with a 1-month history of progressive vertigo, severe ataxia, oscillopsia, apathy, and psychomotor slowing.\nUpon examination, the patient showed alert mentality but slight disorientation, perceptual disturbance, and impaired memory.\nThe patient was found to have spontaneous upbeating nystagmus, horizontal gaze-evoked nystagmus, horizontal saccades that were slow and limited, and bilateral catch-up saccades.\nUpon further examination, the patient was diagnosed with thiamine deficiency with bilateral limb dysmetria and severe truncal ataxia.\nThe patient received a week of thiamine treatment which resulted in normalization of the follow-up vestibulo-ocular reflex (vHIT) test.\nAdditionally, the patient showed a slow but steady recovery of mental status, ocular signs, and ataxia after the thiamine treatment.\nThe patient had a successful course of thiamine treatment which resulted in the normalization of vestibular testing and gradual improvement in mental status, ocular signs, and ataxia.\nOn discharge, the patient was advised to continue thiamine supplementation and to follow-up with a primary care physician for further evaluation.",
+        "spans": [
+          {
+            "start": 18,
+            "end": 166,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 219,
+            "end": 343,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 344,
+            "end": 521,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 549,
+            "end": 682,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 683,
+            "end": 818,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 819,
+            "end": 951,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1449,
+            "end": 1632,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1633,
+            "end": 1778,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.17857142857142858,
+          0.10714285714285714,
+          0.17857142857142858,
+          0.17857142857142858,
+          0.21428571428571427,
+          0.32142857142857145,
+          0.5357142857142857,
+          0.17857142857142858
+        ],
+        "method": "lexical",
+        "token_count": 248,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 20,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 16990,
+      "task": "Temporal Information Extraction",
+      "method": "lexical",
+      "precision": 0.25925925925925924,
+      "recall": 0.875,
+      "f1": 0.39999999999999997,
+      "tp_chars": 252,
+      "fp_chars": 720,
+      "fn_chars": 36,
+      "char_reduction_pct": 40.98854731766124,
+      "token_reduction_pct": 40.22346368715084,
+      "input_tokens": 358,
+      "selected_tokens": 214,
+      "latency_ms": 2.13962299949344,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient, a 69-year-old female, was admitted to the hospital due to critical stenosis of the bioprosthetic valve.\nFurther evaluation revealed that she had undergone elective aortic valve replacement 20 months ago for severe degenerative aortic valve stenosis.\nDuring the postoperative follow-up, echocardiography documented an increase in the mean gradient across the bioprosthetic valve and a decrease in the effective valve orifice area, leading to worsened shortness of breath.\nHence, the patient underwent a redo surgery, and the bioprosthetic valve was replaced with a size 21 mm St.\nDegenerative aortic valve stenosis; critical stenosis of the bioprosthetic valve\nThe patient underwent aortic valve replacement with a size 21 mm St.\nThe patient is advised to follow up with her primary care provider regularly for routine check-ups and medication management.\nThe patient is to follow up with the cardiothoracic surgery team in 6 months for echocardiography surveillance.",
+        "spans": [
+          {
+            "start": 194,
+            "end": 310,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 311,
+            "end": 456,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 457,
+            "end": 677,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 678,
+            "end": 785,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 834,
+            "end": 914,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 927,
+            "end": 995,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1167,
+            "end": 1292,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1548,
+            "end": 1659,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.29411764705882354,
+          0.17647058823529413,
+          0.23529411764705882,
+          0.47058823529411764,
+          0.17647058823529413,
+          0.23529411764705882,
+          0.23529411764705882,
+          0.23529411764705882
+        ],
+        "method": "lexical",
+        "token_count": 214,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 24,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 15278,
+      "task": "Question Answering",
+      "method": "lexical",
+      "precision": 0.3466204506065858,
+      "recall": 0.9975062344139651,
+      "f1": 0.5144694533762059,
+      "tp_chars": 400,
+      "fp_chars": 754,
+      "fn_chars": 1,
+      "char_reduction_pct": 35.7853982300885,
+      "token_reduction_pct": 36.36363636363637,
+      "input_tokens": 385,
+      "selected_tokens": 245,
+      "latency_ms": 2.4671580003996496,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient was admitted to the Endocrinology department in July 2018 with a complaint of goiter grade 2 which was causing progressive dysphagia for two to three years.\nShe was diagnosed with subclinical hyperthyroidism and was on Tiamazol 5mg daily.\nAn extensive core needle biopsy revealed intense adipose replacement of normal tissue and interstitial deposits of positive eosinophilic substance for Congo Red staining, with green birefringence in polarized light and positivity for Thioflavin with UV light, which was diagnosed as amyloid deposits.\nAs a result, the patient underwent a total thyroidectomy, during which a large thyroid mass was discovered.\nHistologically, a diffuse adipose metaplasia of the thyroid stroma was observed, associated with the deposition of amyloid material in the vascular walls and thyroid interstitium.\nThe postoperative course was uneventful, and the patient was discharged in good health.\nIn conclusion, a diagnosis of amyloid goiter was made based on the patient's history, clinical findings, and core needle biopsy.\nSubsequent to a total thyroidectomy, the patient's symptoms were managed, and she was discharged safely.",
+        "spans": [
+          {
+            "start": 279,
+            "end": 447,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 581,
+            "end": 662,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 827,
+            "end": 1127,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1128,
+            "end": 1235,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1236,
+            "end": 1415,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1417,
+            "end": 1504,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1575,
+            "end": 1703,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1704,
+            "end": 1808,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.45454545454545453,
+          0.18181818181818182,
+          0.2727272727272727,
+          0.2727272727272727,
+          0.2727272727272727,
+          0.36363636363636365,
+          0.5454545454545454,
+          0.36363636363636365
+        ],
+        "method": "lexical",
+        "token_count": 245,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 22,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 7978,
+      "task": "Relation Extraction",
+      "method": "lexical",
+      "precision": 0.40290846877673225,
+      "recall": 1.0,
+      "f1": 0.5743902439024391,
+      "tp_chars": 471,
+      "fp_chars": 698,
+      "fn_chars": 0,
+      "char_reduction_pct": 28.205128205128204,
+      "token_reduction_pct": 24.926686217008797,
+      "input_tokens": 341,
+      "selected_tokens": 256,
+      "latency_ms": 3.309994999654009,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "After positive IgM testing for parvovirus, the patient was treated with clarithromycin and later with IVIG and ASA for coronary artery aneurysms.\nMethylprednisolone was administered to treat worsening CAL, which eventually improved with anakinra treatment.\nCase number 2, a 7-year-old Caucasian boy and sibling of the first patient, presented with symptoms of fever, abdominal pain, tachycardia, and hypotension, and was found to have myocarditis.\nAfter excluding other viral and bacterial infections, the patient tested positive for IgM anti-parvovirus.\nThe patient received appropriate medical management resulting in a progressive improvement of symptoms.\nThe 9-month-old female patient presented with severe anemia, fever, pallor, bilateral non-secreting conjunctivitis, pharyngitis, cervical adenopathy, diarrhea, and vomiting.\nShe received clarithromycin followed by IVIG and ASA for coronary artery aneurysms, which were successfully treated with methylprednisolone and anakinra.\nThe 7-year-old male patient, a sibling of the first patient, presented with myocarditis and was found to be IgM positive for parvovirus after excluding other viral and bacterial infections.",
+        "spans": [
+          {
+            "start": 197,
+            "end": 342,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 343,
+            "end": 453,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 455,
+            "end": 645,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 646,
+            "end": 752,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 753,
+            "end": 856,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 877,
+            "end": 1050,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1104,
+            "end": 1257,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1259,
+            "end": 1448,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.3333333333333333,
+          0.14285714285714285,
+          0.19047619047619047,
+          0.14285714285714285,
+          0.09523809523809523,
+          0.23809523809523808,
+          0.19047619047619047,
+          0.23809523809523808
+        ],
+        "method": "lexical",
+        "token_count": 256,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 15,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 18609,
+      "task": "Temporal Information Extraction",
+      "method": "lexical",
+      "precision": 0.2644927536231884,
+      "recall": 1.0,
+      "f1": 0.4183381088825215,
+      "tp_chars": 219,
+      "fp_chars": 609,
+      "fn_chars": 0,
+      "char_reduction_pct": 37.96433878157504,
+      "token_reduction_pct": 34.29602888086642,
+      "input_tokens": 277,
+      "selected_tokens": 182,
+      "latency_ms": 1.8654599998626509,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient, a 41-year-old pregnant woman with stage IIA Hodgkin's Lymphoma, was admitted to the hematology department at 27 weeks gestation.\nThe patient underwent two cycles of chemotherapy while receiving various medications and presented with premature rupture of membranes at 32 weeks and 4 days.\nShe delivered two healthy neonates via cesarean section at 33 weeks gestation.\nThe first twin was a boy delivered at 2030 g (50th percentile) with a normal blood count.\nNeurological investigation was normal and the infant was discharged in good condition.\nThe second twin was a girl delivered at 1785 g (25th percentile) with a normal blood count and echocardiography results.\nFurther neurological investigation was also normal and the infant was discharged in good condition.\nBoth neonates were discharged in good physical condition.",
+        "spans": [
+          {
+            "start": 17,
+            "end": 158,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 258,
+            "end": 416,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 417,
+            "end": 495,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 528,
+            "end": 617,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 724,
+            "end": 810,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 843,
+            "end": 963,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 964,
+            "end": 1063,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1086,
+            "end": 1143,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.07692307692307693,
+          0.07692307692307693,
+          0.38461538461538464,
+          0.15384615384615385,
+          0.07692307692307693,
+          0.15384615384615385,
+          0.07692307692307693,
+          0.15384615384615385
+        ],
+        "method": "lexical",
+        "token_count": 182,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 17,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 5802,
+      "task": "Question Answering",
+      "method": "lexical",
+      "precision": 0.18253189401373895,
+      "recall": 0.5502958579881657,
+      "f1": 0.2741341193809875,
+      "tp_chars": 186,
+      "fp_chars": 833,
+      "fn_chars": 152,
+      "char_reduction_pct": 48.69869869869869,
+      "token_reduction_pct": 46.088794926004226,
+      "input_tokens": 473,
+      "selected_tokens": 255,
+      "latency_ms": 6.566009000380291,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "- Chief Complaint: Excessive sleepiness, muscular weakness, hallucinations\nThe 15-year-old male patient presented with a history of excessive sleepiness, sudden muscular weakness, visual and auditory hallucinations while falling asleep, and sleep paralysis since the age of 12.\nThe patient's physical examination was mostly normal, and routine laboratory tests did not indicate any abnormalities.\nThe patient's sleep was composed of 11.5% Non-rapid eye movement 1 (NREM1), 34.9% NREM2, 27.8% NREM3, and 25.9% Rapid Eye Movement (REM).\nThe apnea hypopnea index (AHI) was 1.3/h, the periodic limb movement disorder index (PLMDI) was 2.1/h, and REM sleep without atonia (RSWA) was observed.\nThe patient was administered venlafaxine (75 mg/day) once a day in the morning, which led to significant improvement in the patient's clinical symptoms after only one month of treatment.\nHowever, when the patient discontinued the medication six months later, his cataplexy symptoms reappeared, and so he resumed taking venlafaxine again.",
+        "spans": [
+          {
+            "start": 91,
+            "end": 165,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 195,
+            "end": 397,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 631,
+            "end": 749,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 933,
+            "end": 1070,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1071,
+            "end": 1223,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1430,
+            "end": 1616,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1617,
+            "end": 1767,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.23809523809523808,
+          0.7142857142857143,
+          0.19047619047619047,
+          0.23809523809523808,
+          0.19047619047619047,
+          0.23809523809523808,
+          0.19047619047619047
+        ],
+        "method": "lexical",
+        "token_count": 255,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 26,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 4431,
+      "task": "Relation Extraction",
+      "method": "lexical",
+      "precision": 0.10598290598290598,
+      "recall": 0.29245283018867924,
+      "f1": 0.15558343789209536,
+      "tp_chars": 124,
+      "fp_chars": 1046,
+      "fn_chars": 300,
+      "char_reduction_pct": 64.93893357164134,
+      "token_reduction_pct": 64.93688639551192,
+      "input_tokens": 713,
+      "selected_tokens": 250,
+      "latency_ms": 3.1811300004847,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient was admitted for evaluation of gait abnormality and chronic headaches.\nThe patient had a history of gross motor delay and was receiving physical and occupational therapy.\nOn examination, the patient had subtle choreiform movements, increased spasticity in the lower extremities, and gaze-evoked nystagmus.\nFundoscopic photography and Optical Coherence Tomography showed hypertrophy of the retinal nerve fiber layer and other retinal layers, findings also observed in ARSACS.\nSubsequent Next Generation Sequencing of these genes revealed that the patient had hemizygous, likely pathogenic variant in the SACS gene (c.11824dup), which was predicted to result in a frameshift mutation with premature protein termination (p.Met3942Asnfs*4).\nOn examination, the patient had subtle choreiform movements, increased spasticity in the lower extremities, and gaze-evoked nystagmus.\nFundoscopic photography and Optical Coherence Tomography showed hypertrophy of the retinal nerve fiber layer and other retinal layers, findings also observed in ARSACS.\nThe patient was diagnosed with ARSACS, an autosomal recessive genetic condition associated with a mutation in the SACS gene.",
+        "spans": [
+          {
+            "start": 37,
+            "end": 119,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 120,
+            "end": 219,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 320,
+            "end": 454,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 653,
+            "end": 821,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1215,
+            "end": 1476,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1750,
+            "end": 1884,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2083,
+            "end": 2251,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 2920,
+            "end": 3044,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666,
+          0.16666666666666666
+        ],
+        "method": "lexical",
+        "token_count": 250,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 25,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 8167,
+      "task": "Temporal Information Extraction",
+      "method": "lexical",
+      "precision": 0.368705035971223,
+      "recall": 0.7578558225508318,
+      "f1": 0.4960677555958863,
+      "tp_chars": 410,
+      "fp_chars": 702,
+      "fn_chars": 131,
+      "char_reduction_pct": 32.427536231884055,
+      "token_reduction_pct": 35.96491228070175,
+      "input_tokens": 342,
+      "selected_tokens": 219,
+      "latency_ms": 2.5544440004523494,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "The patient, a 5-year-old female, was admitted to the hospital for the evaluation of intermittent convulsions that had been occurring for two years along with delayed psychomotor development.\nThe patient had a history of staring eyes, hands rubbing and hypokinesis of the head (10 times per day), severely associated with lip and face cyanosis (1 time per day).\nEEG recordings from a specific hospital at three years of age showed abnormality.\nIn the last year, the patient exhibited stereotyped hand movements including clapping and tapping, as well as a new behavior of tapping her lips and bed during the day which stopped only when she fell asleep at night.\nIn the last month leading up to admission, the frequency of the patient's seizures had significantly increased with more serious symptoms.\nAfter comprehensive examination, the patient was diagnosed with Rett syndrome (RTT) from her history and clinical findings.\nThe patient will be closely monitored by her primary care physician and neurologist.\nFollow-up visits and EEG recordings will be scheduled at regular intervals to assess the patient's condition.",
+        "spans": [
+          {
+            "start": 145,
+            "end": 336,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 337,
+            "end": 506,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 507,
+            "end": 588,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 720,
+            "end": 937,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 938,
+            "end": 1076,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1077,
+            "end": 1200,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1462,
+            "end": 1546,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1547,
+            "end": 1656,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.47619047619047616,
+          0.19047619047619047,
+          0.09523809523809523,
+          0.14285714285714285,
+          0.14285714285714285,
+          0.14285714285714285,
+          0.14285714285714285,
+          0.19047619047619047
+        ],
+        "method": "lexical",
+        "token_count": 219,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 22,
+          "threshold": 0.01
+        }
+      }
+    },
+    {
+      "patient_id": 20150,
+      "task": "Question Answering",
+      "method": "laya",
+      "precision": 0.2227342549923195,
+      "recall": 0.4166666666666667,
+      "f1": 0.29029029029029024,
+      "tp_chars": 145,
+      "fp_chars": 506,
+      "fn_chars": 203,
+      "char_reduction_pct": 60.56422569027611,
+      "token_reduction_pct": 62.0,
+      "input_tokens": 400,
+      "selected_tokens": 152,
+      "latency_ms": 203862.7532139999,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Discharge Summary:\nPainless reduction in visual acuity in right eye.\nThe patient's medical and ophthalmic history was unremarkable.\nThe diagnosis of Coats disease was made upon fundus examination, which revealed scattered exudate in the macula of the right eye.\nAfter 15 months, the BCVA was reduced to 20/125, and fundus examination revealed exudation in the temporal macula of the right eye.\nThe patient was diagnosed with Coats disease and treated with retinal laser photocoagulation and intravitreal slow-release dexamethasone implant.\nThe treatment resulted in the resolution of exudative retinal detachment and macular edema, as well as improved BCVA.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 18,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 143,
+            "end": 192,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 360,
+            "end": 422,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 624,
+            "end": 753,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 907,
+            "end": 1038,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1355,
+            "end": 1500,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1501,
+            "end": 1618,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.5469,
+          0.9246,
+          0.6294,
+          0.4304,
+          0.4867,
+          0.6875,
+          0.4199
+        ],
+        "method": "laya",
+        "token_count": 152,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 21,
+          "threshold": 0.4,
+          "scoring_input_tokens": 2379,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              41,
+              72
+            ],
+            [
+              73,
+              98
+            ],
+            [
+              99,
+              124
+            ],
+            [
+              126,
+              142
+            ],
+            [
+              143,
+              192
+            ],
+            [
+              194,
+              221
+            ],
+            [
+              222,
+              359
+            ],
+            [
+              360,
+              422
+            ],
+            [
+              424,
+              440
+            ],
+            [
+              441,
+              623
+            ],
+            [
+              624,
+              753
+            ],
+            [
+              754,
+              906
+            ],
+            [
+              907,
+              1038
+            ],
+            [
+              1040,
+              1139
+            ],
+            [
+              1140,
+              1343
+            ],
+            [
+              1346,
+              1354
+            ],
+            [
+              1355,
+              1500
+            ],
+            [
+              1501,
+              1618
+            ],
+            [
+              1619,
+              1666
+            ]
+          ],
+          "all_scores": [
+            0.5469,
+            0.1155,
+            0.07,
+            0.078,
+            0.1006,
+            0.3704,
+            0.9246,
+            0.1765,
+            0.1301,
+            0.6294,
+            0.3392,
+            0.3728,
+            0.4304,
+            0.365,
+            0.4867,
+            0.2104,
+            0.3975,
+            0.3697,
+            0.6875,
+            0.4199,
+            0.1959
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 19736,
+      "task": "Relation Extraction",
+      "method": "laya",
+      "precision": 0.71712158808933,
+      "recall": 0.4218978102189781,
+      "f1": 0.53125,
+      "tp_chars": 289,
+      "fp_chars": 114,
+      "fn_chars": 396,
+      "char_reduction_pct": 78.85416666666667,
+      "token_reduction_pct": 79.6116504854369,
+      "input_tokens": 412,
+      "selected_tokens": 84,
+      "latency_ms": 471228.04796499986,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Medical History:\nUpon admission, the patient was diagnosed with third-degree atrioventricular block with low-rate ventricular escape, QTc prolongation, and frequent self-terminating runs of TdP.\nDuring hospitalization, the patient was treated with intravenous diuretics, and a VDD-R pacemaker was implanted.\nECG monitoring showed no recurrence of ventricular arrhythmias and clinical conditions normalized.",
+        "spans": [
+          {
+            "start": 289,
+            "end": 305,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 664,
+            "end": 841,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1111,
+            "end": 1223,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1326,
+            "end": 1424,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.4862,
+          0.5934,
+          0.8839,
+          0.5417
+        ],
+        "method": "laya",
+        "token_count": 84,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 28,
+          "threshold": 0.4,
+          "scoring_input_tokens": 3697,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              41,
+              72
+            ],
+            [
+              73,
+              86
+            ],
+            [
+              87,
+              99
+            ],
+            [
+              101,
+              117
+            ],
+            [
+              119,
+              141
+            ],
+            [
+              143,
+              165
+            ],
+            [
+              167,
+              188
+            ],
+            [
+              190,
+              287
+            ],
+            [
+              289,
+              305
+            ],
+            [
+              307,
+              445
+            ],
+            [
+              446,
+              476
+            ],
+            [
+              478,
+              496
+            ],
+            [
+              498,
+              644
+            ],
+            [
+              646,
+              662
+            ],
+            [
+              664,
+              841
+            ],
+            [
+              842,
+              1040
+            ],
+            [
+              1041,
+              1109
+            ],
+            [
+              1111,
+              1223
+            ],
+            [
+              1224,
+              1325
+            ],
+            [
+              1326,
+              1424
+            ],
+            [
+              1426,
+              1444
+            ],
+            [
+              1446,
+              1522
+            ],
+            [
+              1523,
+              1599
+            ],
+            [
+              1600,
+              1680
+            ],
+            [
+              1683,
+              1778
+            ],
+            [
+              1779,
+              1920
+            ]
+          ],
+          "all_scores": [
+            0.2847,
+            0.0504,
+            0.0315,
+            0.0378,
+            0.0568,
+            0.2623,
+            0.1685,
+            0.2197,
+            0.3078,
+            0.0897,
+            0.4862,
+            0.0886,
+            0.0759,
+            0.1143,
+            0.1966,
+            0.2623,
+            0.5934,
+            0.2634,
+            0.1307,
+            0.8839,
+            0.1244,
+            0.5417,
+            0.2847,
+            0.1081,
+            0.322,
+            0.2239,
+            0.12,
+            0.0791
+          ],
+          "max_len": 1024
+        }
+      }
+    },
+    {
+      "patient_id": 13558,
+      "task": "Temporal Information Extraction",
+      "method": "laya",
+      "precision": 0.25,
+      "recall": 0.1705685618729097,
+      "f1": 0.20278330019880716,
+      "tp_chars": 51,
+      "fp_chars": 153,
+      "fn_chars": 248,
+      "char_reduction_pct": 88.50638534147696,
+      "token_reduction_pct": 88.4318766066838,
+      "input_tokens": 389,
+      "selected_tokens": 45,
+      "latency_ms": 315541.31139999937,
+      "empty": false,
+      "budget_exceeded": false,
+      "selection": {
+        "text": "Admission Date: [Date]\nDischarge Date: [Date]\nShe was discharged on the fourth postoperative day.\nShe was discharged on the fourth postoperative day and had no recurrence of the disease on follow-up imaging.",
+        "spans": [
+          {
+            "start": 74,
+            "end": 96,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 97,
+            "end": 119,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1145,
+            "end": 1196,
+            "label": "EVIDENCE"
+          },
+          {
+            "start": 1692,
+            "end": 1801,
+            "label": "EVIDENCE"
+          }
+        ],
+        "scores": [
+          0.5675,
+          0.7968,
+          0.4652,
+          0.5627
+        ],
+        "method": "laya",
+        "token_count": 45,
+        "metadata": {
+          "is_empty": false,
+          "budget_exceeded": false,
+          "candidates": 21,
+          "threshold": 0.4,
+          "scoring_input_tokens": 2073,
+          "all_spans": [
+            [
+              0,
+              18
+            ],
+            [
+              20,
+              40
+            ],
+            [
+              41,
+              72
+            ],
+            [
+              74,
+              96
+            ],
+            [
+              97,
+              119
+            ],
+            [
+              121,
+              137
+            ],
+            [
+              139,
+              280
+            ],
+            [
+              281,
+              474
+            ],
+            [
+              476,
+              626
+            ],
+            [
+              627,
+              777
+            ],
+            [
+              779,
+              906
+            ],
+            [
+              907,
+              1005
+            ],
+            [
+              1007,
+              1144
+            ],
+            [
+              1145,
+              1196
+            ],
+            [
+              1197,
+              1280
+            ],
+            [
+              1282,
+              1302
+            ],
+            [
+              1304,
+              1381
+            ],
+            [
+              1383,
+              1391
+            ],
+            [
+              1393,
+              1554
+            ],
+            [
+              1555,
+              1691
+            ],
+            [
+              1692,
+              1801
+            ]
+          ],
+          "all_scores": [
+            0.1384,
+            0.066,
+            0.1572,
+            0.5675,
+            0.7968,
+            0.3401,
+            0.0352,
+            0.0995,
+            0.0739,
+            0.0526,
+            0.056,
+            0.0752,
+            0.0272,
+            0.4652,
+            0.0633,
+            0.2965,
+            0.2092,
+            0.1187,
+            0.0632,
+            0.0611,
+            0.5627
+          ],
+          "max_len": 1024
+        }
+      }
+    }
+  ],
+  "thermal": {
+    "max_observed_cpu_c": 87.0,
+    "cooling_events": 63,
+    "cooling_seconds": 875,
+    "pause_c": 75,
+    "resume_c": 65,
+    "max_active_seconds": 30
+  },
+  "complete": false,
+  "historical_comparison": {
+    "status": "historical_predictions_only_not_fresh_inference",
+    "matched_patients": 3,
+    "archive_sha256": "0876b54d176f976c6d8869c3d88507b6c72cf032ffcd442ed75dd3b2fbed0566",
+    "pubmedbert": {
+      "precision": 0.6098666666666667,
+      "recall": 0.5799666666666666,
+      "f1": 0.5515,
+      "reduction_pct": 77.21666666666667
+    },
+    "laya": {
+      "precision": 0.39661861436054985,
+      "recall": 0.3363776795861848,
+      "f1": 0.34144119682969915,
+      "char_reduction_pct": 75.97492589947325
+    },
+    "limitations": "Original trained weights unavailable; archived baseline has different token-budget behavior and no reproducible latency measurement."
+  }
+}

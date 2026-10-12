@@ -1,4 +1,6 @@
 from clinical_gateway.thermal import ThermalGuard
+import pytest
+from clinical_gateway.thermal import ThermalError
 
 
 def test_hot_cpu_cools_before_more_inference():
@@ -17,3 +19,9 @@ def test_periodic_rest_limits_sustained_cpu_work():
     guard = ThermalGuard(reader=lambda: 60, sleeper=pauses.append, clock=lambda: next(times), max_active_seconds=30)
     guard.before_step()
     assert pauses == [15]
+
+
+def test_excessive_temperature_stops_inference():
+    guard = ThermalGuard(reader=lambda: 86, sleeper=lambda seconds: None)
+    with pytest.raises(ThermalError, match="85"):
+        guard.before_step()

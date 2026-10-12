@@ -123,7 +123,7 @@ def main():
                 if isinstance(error, ThermalError):
                     raise
                 failures.append({"patient_id": record["patient_id"], "method": name, "error": str(error)})
-            if (index + 1) % 10 == 0 or index + 1 == len(records):
+            if name == "laya" or (index + 1) % 10 == 0 or index + 1 == len(records):
                 payload = {"manifest": run_manifest, "initialization_ms": cold, "summary": summarize(rows),
                            "failures": failures, "rows": rows,
                            "thermal": guard.stats(),
