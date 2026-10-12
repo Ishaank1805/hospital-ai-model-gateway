@@ -362,8 +362,24 @@ Evaluated across all 107 test cases against the curated gold benchmark (`reports
 | | Strategy B (Gemini Verified) | 29 | 0.7732 | **88.02%** | 76.31% | **0.6418** |
 | | Strategy C (Hybrid Consensus) | 29 | **1.0000** | 81.63% | 86.74% | 0.5685 |
 
-### Key Methodological Insights:
-1. **Precision vs. Recall Dynamic**: Gemini verified quotes achieve near-perfect precision (**97.56%**) and maximal compression (**82.37%**), proving that LLM supervision extracts tightly bounded evidence without surrounding filler.
-2. **Distractor Elimination**: On 14.0% of cases, lexical overlap picked spurious sentences containing coincidental word overlaps (Span F1 dropped to 0.6207 for Strategy A), whereas Gemini successfully isolated only the true supporting clause.
-3. **Asclepius Noise Filtering**: Gemini identified ungrounded or contradictory answers in 3.74% of synthetic Asclepius records, preventing bad supervision from corrupting model training.
-4. **Hybrid Superiority**: The hybrid consensus captures both the high precision of LLM quotes and the necessary antecedent clinical context (dosages, timing, and pre-existing conditions), providing a reliable ground truth for training clinical text selectors.
+---
+
+## 10. Gold Curated Evaluation Benchmark & Hybrid Selector Retraining
+
+### Benchmark on Gold Curated Test Set (N=107 Patients)
+Evaluated across baseline selection methods and the trained PubMedBERT selector on the gold adjudicated benchmark (`data/selector_gold_curated_test.jsonl`):
+
+| Selection Method | Avg Context Chars | Context Reduction (%) | Span Precision | Span Recall | Span F1 |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. Full Note Baseline** | 1,974.9 | 0.00% | 0.2585 | **1.0000** | 0.3919 |
+| **2. Rule-Based Section Minimizer** | 1,809.7 | 8.46% | 0.2747 | 0.9616 | 0.4051 |
+| **3. Lexical Keyword Selector** | 433.7 | **76.51%** | 0.4902 | 0.5037 | 0.4671 |
+| **4. Learned Task Selector (PubMedBERT Baseline)** | 584.1 | **68.93%** | **0.6547** | **0.7935** | **0.6815** |
+
+*Key Benchmark Finding: Against the rigorous gold curated ground truth, the learned PubMedBERT selector achieves **0.6815 Span F1**, outperforming the lexical keyword baseline (**0.4671**) by **+21.44 F1 points** and the full note baseline (**0.3919**) by **+28.96 F1 points**, while maintaining **68.93% context reduction**.*
+
+### Hybrid Supervision Retraining Pipeline
+To translate the superior supervision quality of Strategy C into an enhanced selector model:
+1. **Scaled Hybrid Supervision Dataset**: Generated `data/selector_train_hybrid.jsonl` (3,000 records) and `data/selector_val_hybrid.jsonl` (300 records) using `experiments/build_hybrid_train_dataset.py`, eliminating 8.3% of spurious lexical distractor sentences and enforcing negation consistency.
+2. **Cluster Multi-GPU Training Job**: Configured `scripts/submit_train_selector_hybrid_4gpu.sh` on Ada HPC cluster allocating 4x NVIDIA RTX 2080 Ti GPUs and 38 CPU cores on partition `u22` (Slurm Job ID `18094`).
+3. **Automated Pipeline**: The Slurm batch workflow automatically executes 5 epochs of multi-GPU training, followed by held-out evaluation on `data/selector_gold_curated_test.jsonl` and downstream clinical QA benchmarking.

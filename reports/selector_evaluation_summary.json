@@ -1,34 +1,34 @@
 [
   {
     "method": "1_Full_Note",
-    "avg_context_chars": 2015.0633333333333,
+    "avg_context_chars": 1974.8785046728972,
     "avg_reduction_pct": 0.0,
-    "span_precision": 0.21996500000000002,
+    "span_precision": 0.2584981308411215,
     "span_recall": 1.0,
-    "span_f1": 0.34981
+    "span_f1": 0.39190093457943925
   },
   {
     "method": "2_Section_Minimizer",
-    "avg_context_chars": 1833.7866666666666,
-    "avg_reduction_pct": 9.0577,
-    "span_precision": 0.22926000000000002,
-    "span_recall": 0.9481283333333332,
-    "span_f1": 0.35708233333333333
+    "avg_context_chars": 1809.7196261682243,
+    "avg_reduction_pct": 8.45570093457944,
+    "span_precision": 0.2746738317757009,
+    "span_recall": 0.9615822429906543,
+    "span_f1": 0.4051130841121495
   },
   {
     "method": "3_Lexical_Keyword_Selector",
-    "avg_context_chars": 426.43333333333334,
-    "avg_reduction_pct": 77.44539999999999,
-    "span_precision": 0.4985276666666667,
-    "span_recall": 0.5507513333333334,
-    "span_f1": 0.503396
+    "avg_context_chars": 433.6542056074766,
+    "avg_reduction_pct": 76.50710280373832,
+    "span_precision": 0.4902355140186916,
+    "span_recall": 0.5037177570093457,
+    "span_f1": 0.4670943925233645
   },
   {
     "method": "4_Learned_Task_Selector",
-    "avg_context_chars": 552.08,
-    "avg_reduction_pct": 71.16063333333332,
-    "span_precision": 0.6097013333333333,
-    "span_recall": 0.7718743333333333,
-    "span_f1": 0.6509256666666667
+    "avg_context_chars": 584.1028037383178,
+    "avg_reduction_pct": 68.93233644859814,
+    "span_precision": 0.6546672897196262,
+    "span_recall": 0.7934897196261683,
+    "span_f1": 0.6814971962616821
   }
 ]
