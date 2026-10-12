@@ -74,7 +74,7 @@ class OpenRouterClient:
                 if response.status_code == 200:
                     data = response.json()
                     choice = data["choices"][0]["message"]
-                    content = choice.get("content", "").strip()
+                    content = (choice.get("content") or choice.get("reasoning") or "").strip()
                     usage = data.get("usage", {})
                     routed_model = data.get("model", selected_model)
                     cost = usage.get("cost", 0.0)

@@ -55,7 +55,9 @@ class JointRoutingPolicy:
         task_query: str,
         patient_profile: Optional[Dict[str, Any]] = None,
         prefer_cloud: bool = True,
-        use_selector: bool = False
+        use_selector: Optional[bool] = None,
+        task_category: str = "Question Answering",
+        token_budget: Optional[int] = None
     ) -> Dict[str, Any]:
         """
         Executes the joint minimization and routing decision.
@@ -66,15 +68,47 @@ class JointRoutingPolicy:
         orig_chars = len(clinical_note)
         orig_tokens = estimate_tokens(clinical_note)
 
+        # Default use_selector to True whenever a selector is available
+        if use_selector is None:
+            use_selector = (self.selector is not None)
+
         # Step 1: Pre-flight audit of raw clinical note
         raw_audit = self.auditor.audit_summary(clinical_note, profile, use_llm=False)
 
         # Step 2: Extract task-relevant content using selector or section extractor
+        sel_meta = {}
         if use_selector and self.selector is not None:
-            minimized_text, _ = self.selector.select_spans(clinical_note, task_query)
+            if hasattr(self.selector, "minimize_for_task"):
+                minimized_text, sel_meta = self.selector.minimize_for_task(
+                    clinical_note=clinical_note,
+                    task_query=task_query,
+                    task_category=task_category,
+                    token_budget=token_budget
+                )
+            elif hasattr(self.selector, "select_evidence"):
+                res = self.selector.select_evidence(
+                    note=clinical_note,
+                    question=task_query,
+                    task=task_category,
+                    token_budget=token_budget
+                )
+                minimized_text = res.get("selected_context", "")
+                sel_meta = res
+            elif hasattr(self.selector, "select_spans"):
+                minimized_text, spans = self.selector.select_spans(
+                    note=clinical_note,
+                    question=task_query,
+                    task=task_category
+                )
+                sel_meta = {"selected_spans": spans}
+            elif callable(self.selector):
+                minimized_text = str(self.selector(clinical_note, task_query))
+                sel_meta = {"selector_type": "callable"}
+            else:
+                minimized_text, sel_meta = extract_clinical_sections(clinical_note)
             active_strategy = MinimizationStrategy.TASK_CONDITIONED_SELECTOR
         else:
-            minimized_text, meta = extract_clinical_sections(clinical_note)
+            minimized_text, sel_meta = extract_clinical_sections(clinical_note)
             active_strategy = MinimizationStrategy.COMBINED if prefer_cloud else MinimizationStrategy.SECTION_MINIMIZATION
 
         # Step 3: Determine Candidate Transformation & Target Tier
@@ -103,6 +137,7 @@ class JointRoutingPolicy:
                     "token_reduction_pct": round(token_reduct, 2),
                     "char_reduction_pct": round(char_reduct, 2),
                     "privacy_audit": pre_flight_audit,
+                    "selector_metadata": sel_meta,
                     "cost_estimate": 0.0,
                     "routing_rationale": f"Verified sanitized note ({active_strategy.value}) routed to OpenRouter Free tier at $0 cost."
                 }
@@ -123,6 +158,7 @@ class JointRoutingPolicy:
                         "token_reduction_pct": round(token_reduct, 2),
                         "char_reduction_pct": round(char_reduct, 2),
                         "privacy_audit": pre_flight_audit,
+                        "selector_metadata": sel_meta,
                         "cost_estimate": 0.0,
                         "routing_rationale": "Residual PHI detected: cloud egress blocked; routed safely to on-premise GPU."
                     }
@@ -138,6 +174,7 @@ class JointRoutingPolicy:
                         "token_reduction_pct": 0.0,
                         "char_reduction_pct": 0.0,
                         "privacy_audit": pre_flight_audit,
+                        "selector_metadata": sel_meta,
                         "cost_estimate": 0.0,
                         "routing_rationale": "Policy violation: PHI detected and local fallback disabled. Request rejected."
                     }
@@ -158,6 +195,7 @@ class JointRoutingPolicy:
                 "token_reduction_pct": round(token_reduct, 2),
                 "char_reduction_pct": round(char_reduct, 2),
                 "privacy_audit": raw_audit,
+                "selector_metadata": sel_meta,
                 "cost_estimate": 0.0,
                 "routing_rationale": "Direct on-premise GPU allocation with task-conditioned evidence selection." if use_selector else "Direct on-premise GPU allocation with section minimization for local efficiency."
             }
