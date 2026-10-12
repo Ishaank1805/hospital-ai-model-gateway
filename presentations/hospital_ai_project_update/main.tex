@@ -1,0 +1,137 @@
+\documentclass[10pt,aspectratio=169]{beamer}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs,tabularx,array}
+\usetheme{Madrid}
+\usecolortheme{default}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setlength{\leftmargini}{1.2em}
+\title[Hospital AI Gateway]{Privacy-Aware Clinical LLM Gateway}
+\subtitle{Project Update}
+\author{Ishaan Karan}
+\institute{Hospital AI Suite / CDiTH}
+\date{12 October 2026}
+\begin{document}
+
+\begin{frame}[t]{Final Project Proposal}
+\small
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\begin{block}{Clinical problem}
+Clinical LLM requests must balance \textbf{clinical utility}, \textbf{privacy}, and \textbf{inference cost}. Sending full notes to external models can expose identifiers; aggressive minimization can remove facts needed for safe answers.
+\end{block}
+\begin{block}{Input data}
+\begin{itemize}
+  \item \textbf{Asclepius} synthetic clinical notes: 158,114 examples with note, question, answer, and task.
+  \item Selector split: 3,000 train / 300 validation / 300 held-out test records.
+  \item Separate summarization pilot: 100 synthetic-identifier-injected notes for 4 input conditions.
+\end{itemize}
+\end{block}
+\column{0.49\textwidth}
+\begin{block}{Initial pipeline}
+\centering
+\fbox{\parbox{0.88\linewidth}{\centering Clinical note + task/query}}\\[2pt]
+$\downarrow$\\[-1pt]
+\fbox{\parbox{0.88\linewidth}{\centering Privacy / risk audit}}\\[2pt]
+$\downarrow$\\[-1pt]
+\fbox{\parbox{0.88\linewidth}{\centering Minimize context: sections, redaction, or learned selector}}\\[2pt]
+$\downarrow$\\[-1pt]
+\fbox{\parbox{0.88\linewidth}{\centering Route to local model or approved cloud route}}\\[2pt]
+$\downarrow$\\[-1pt]
+\fbox{\parbox{0.88\linewidth}{\centering Output privacy / clinical checks + audit record}}
+\end{block}
+\end{columns}
+\vspace{1mm}
+\footnotesize\textit{Research question: Can risk-aware routing and task-conditioned information minimization improve the privacy--utility--cost trade-off?}
+\end{frame}
+
+\begin{frame}[t]{Baseline Experiments and Initial Analysis}
+\small
+\vspace{-1mm}
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\begin{block}{\normalsize 1. Privacy--utility pilot}
+\footnotesize
+\textit{Qwen2.5-3B-Instruct} $\;\vert\;$ 100 synthetic notes $\;\vert\;$ 400 evaluations
+\vspace{1.5mm}
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}Xrrr@{}}
+\toprule
+\textbf{Input condition} & \textbf{Tokens} & \textbf{Leak} & \textbf{ROUGE-L}\\
+\midrule
+Full note & 537.5 & 54\% & .444\\
+Section minimization & 340.4 & 42\% & .408\\
+Entity redaction & 550.6 & \textbf{0\%} & \textbf{.448}\\
+Combined protection & 352.6 & \textbf{0\%} & .415\\
+\bottomrule
+\end{tabularx}
+\vspace{2mm}
+\footnotesize
+\textbf{Finding}\quad Redaction removed detected identifier leakage in this pilot. Section pruning cut tokens by 36.8\%, but leakage remained.
+\end{block}
+
+\column{0.49\textwidth}
+\begin{block}{\normalsize 2. Learned evidence selector}
+\footnotesize
+PubMedBERT $\;\vert\;$ span benchmark $N=300$ $\;\vert\;$ downstream QA $N=100$
+\vspace{1.5mm}
+\scriptsize
+\renewcommand{\arraystretch}{1.22}
+\begin{tabularx}{\linewidth}{@{}Xrr@{}}
+\toprule
+\textbf{Metric} & \textbf{Full note} & \textbf{Selector}\\
+\midrule
+Context reduction & 0\% & \textbf{71.16\%}\\
+Span F1 & .3498 & \textbf{.6509}\\
+Entity recall (QA) & 59.50\% & \textbf{63.37\%}\\
+Downstream token F1 & .5375 & \textbf{.5478}\\
+Input tokens & 377.2 & \textbf{112.4}\\
+\bottomrule
+\end{tabularx}
+\vspace{2mm}
+\footnotesize
+\textbf{Finding}\quad Task-conditioned selection improved span F1 and reduced input length; downstream gains were smaller and need further validation.
+\end{block}
+\end{columns}
+\vspace{1mm}
+\begin{alertblock}{\small Interpretation}
+\footnotesize
+Promising trade-offs on synthetic data, not evidence of clinical readiness. Next: evaluate privacy and answer quality together, inspect missed evidence, and validate on paired held-out cases.
+\end{alertblock}
+\end{frame}
+
+\begin{frame}[t]{Plan for the Next Week}
+\footnotesize
+\begin{columns}[T,onlytextwidth]
+\column{0.49\textwidth}
+\begin{block}{Pipeline improvements}
+\begin{itemize}
+  \item Integrate the learned selector into gateway routing; test end to end.
+  \item Improve long-note coverage of dosages, decimals, units, negation, and time.
+  \item Enforce fail-closed cloud routing; test redaction and output checks.
+  \item Audit what data may leave the local environment.
+\end{itemize}
+\end{block}
+\begin{block}{Quality improvements}
+\begin{itemize}
+  \item Use \textbf{Jev as a RAG source} for relevant clinical evidence and context.
+  \item Develop a \textbf{task- and risk-aware router} for local vs. cloud execution and minimization strategy.
+\end{itemize}
+\end{block}
+\column{0.49\textwidth}
+\begin{block}{Planned experiments and analysis}
+\begin{itemize}
+  \item Compare all five input conditions on the same held-out cases.
+  \item Track clinical / dosage recall, answer F1, ROUGE, leakage, tokens, and latency.
+  \item Test selector, Jev-RAG, and routing incrementally with ablations.
+  \item Inspect omitted evidence and residual sensitive data.
+  \item Add paired uncertainty estimates; keep test data out of tuning.
+\end{itemize}
+\end{block}
+\begin{block}{Privacy workstream}
+Privacy approaches have been explored; next, encode them as routing constraints and evaluate privacy alongside utility.
+\end{block}
+\end{columns}
+\end{frame}
+\end{document}
