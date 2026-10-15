@@ -60,6 +60,7 @@ def main():
     parser.add_argument("--output", required=True)
     parser.add_argument("--methods", nargs="+", default=["full_note", "lexical", "laya"])
     parser.add_argument("--laya-path")
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
     parser.add_argument("--checkpoint", default="checkpoints/task_selector")
     parser.add_argument("--tokenizer", default=".cache/qa_tokenizer")
     parser.add_argument("--threshold", type=float, default=0.5)
@@ -76,7 +77,8 @@ def main():
     torch.set_num_threads(args.threads)
     torch.set_num_interop_threads(1)
     from .thermal import ThermalGuard
-    guard = ThermalGuard()
+    from .gpu_runtime import GPUExecutionGuard
+    guard = ThermalGuard() if args.device == "cpu" else GPUExecutionGuard()
     tokenizer = AutoTokenizer.from_pretrained(args.tokenizer, local_files_only=True)
     counter = lambda text: len(tokenizer.encode(text, add_special_tokens=False))
     records = stratified_limit(read_jsonl(args.dataset), args.limit)
@@ -97,7 +99,7 @@ def main():
             selector = LexicalSelector(counter)
         elif name == "laya":
             guard.before_step()
-            selector = LayaSelector(counter, model_path=args.laya_path, threshold=args.threshold, thermal_guard=guard)
+            selector = LayaSelector(counter, model_path=args.laya_path, threshold=args.threshold, thermal_guard=guard, device=args.device)
         elif name == "pubmedbert_fresh":
             selector = PubMedBertSelector(args.checkpoint, counter)
         else:
@@ -127,7 +129,9 @@ def main():
                 payload = {"manifest": run_manifest, "initialization_ms": cold, "summary": summarize(rows),
                            "failures": failures, "rows": rows,
                            "thermal": guard.stats(),
-                           "complete": name == args.methods[-1] and index + 1 == len(records)}
+                           "requested": len(records) * len(args.methods), "succeeded": len(rows), "failed": len(failures),
+                           "finished": name == args.methods[-1] and index + 1 == len(records),
+                           "complete": name == args.methods[-1] and index + 1 == len(records) and not failures}
                 if Path(args.dataset).name == "selector_test.jsonl":
                     payload["historical_comparison"] = historical_comparison(rows, "baselines/reports/selector_evaluation_results.csv")
                 write_report(args.output, payload)

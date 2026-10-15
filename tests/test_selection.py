@@ -51,8 +51,9 @@ class TinyTokenizer:
     cls_token_id = 1
     sep_token_id = 2
 
-    def __call__(self, text, add_special_tokens=False):
-        return {"input_ids": list(range(len(text.split())))}
+    def __call__(self, text, add_special_tokens=False, truncation=False, max_length=None):
+        ids = list(range(len(text.split())))
+        return {"input_ids": ids[:max_length] if truncation and max_length is not None else ids}
 
 
 class TruncatingAgent:

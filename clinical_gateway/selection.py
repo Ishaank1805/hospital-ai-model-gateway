@@ -74,18 +74,21 @@ class LexicalSelector:
 class LayaSelector:
     name = "laya"
 
-    def __init__(self, token_counter, agent=None, model_path=None, threshold=0.5, max_len=1024, thermal_guard=None):
+    def __init__(self, token_counter, agent=None, model_path=None, threshold=0.5, max_len=1024, thermal_guard=None, device="cpu"):
         self.token_counter = token_counter
         self.threshold = threshold
         self.max_len = max_len
         self.thermal_guard = thermal_guard
+        self.require_cuda = device == "cuda"
         if agent is None:
             import laya
             if model_path is None:
                 raise ValueError("Supply a pinned local Laya checkpoint path")
-            agent = laya.load(str(model_path), device="cpu")
+            agent = laya.load(str(model_path), device=device)
             agent.cfg["max_len"] = max_len
         self.agent = agent
+        if self.require_cuda and hasattr(agent, "device") and str(agent.device) != "cuda" and not str(agent.device).startswith("cuda:"):
+            raise RuntimeError("Laya failed to load on the requested CUDA device")
         self.max_len = min(max_len, getattr(agent, "cfg", {}).get("max_len", max_len))
 
     def _score(self, state):
@@ -103,6 +106,8 @@ class LayaSelector:
             if len(sequence) > self.max_len:
                 raise ValueError(f"Laya state would truncate ({len(sequence)} > {self.max_len})")
         result = self.agent.predict(state, {"relevant": question})
+        if self.require_cuda and getattr(self.agent, "cpu_fallback_count", 0):
+            raise RuntimeError("GPU out of memory caused CPU fallback; refusing a GPU benchmark measurement")
         answer = result.get("answers", {}).get("relevant", {})
         score = answer.get("noul")
         if not isinstance(score, (int, float)) or not math.isfinite(score) or not 0 <= score <= 1:

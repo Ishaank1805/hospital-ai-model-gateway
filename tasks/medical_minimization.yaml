@@ -1,0 +1,18 @@
+name: medical_minimization
+fields:
+  task: {}
+  question: {}
+  candidate: {}
+state:
+  task: '{task}'
+  question: '{question}'
+  candidate: '{candidate}'
+questions:
+  relevant:
+    type: noul
+    instructions: Does the candidate sentence provide clinical evidence needed to answer the task question?
+    criteria:
+      'true': The candidate supports the requested clinical answer.
+      'false': The candidate is unrelated or only administrative information.
+data:
+  test: ../data/laya_generated/calibration.jsonl
