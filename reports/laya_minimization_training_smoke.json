@@ -1,0 +1,39 @@
+{
+  "args": {
+    "task": "tasks/medical_minimization.yaml",
+    "train": "data/laya_generated/train.jsonl",
+    "validation": "data/laya_generated/validation.jsonl",
+    "calibration": "data/laya_generated/calibration.jsonl",
+    "base_path": "/home2/anivarth/tah_proj/hospital-ai-model-gateway/.worktrees/laya-minimization/.cache/huggingface/hub/models--convaiinnovations--laya/snapshots/7b928d828b7b0e022f929d9bd2e44165aa270148",
+    "output": "checkpoints/laya_minimization_smoke",
+    "seed": 20260923,
+    "epochs": 4,
+    "smoke": true
+  },
+  "config": {
+    "epochs": 16,
+    "tokens_per_batch": 2048,
+    "grad_accum": 8,
+    "freeze_layers": 0
+  },
+  "best_validation_ce": 0.41866880655288696,
+  "improved": true,
+  "smoke_weights_changed": true,
+  "cases": {
+    "train": 8,
+    "validation": 8,
+    "calibration": 8
+  },
+  "source_hashes": {
+    "data/laya_generated/train.jsonl": "50e63dccbaa36e89bbcc9c77deb6cf76b61d8905e3722cafd8c09c463da24506",
+    "data/laya_generated/validation.jsonl": "995e28b380815cefb958f7ae3d60e0ee925ce6e0e24eb3c5ca2c75a4dd8720ee",
+    "data/laya_generated/calibration.jsonl": "c2a16eb7333c6875b57f156619b89ecf7f4e8ab88b1ab337d1c588f975f001be",
+    "tasks/medical_minimization.yaml": "3c352378a8c13246a83c41d1a219252698adb209bc513b83f290e17498a57120"
+  },
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "slurm_job_id": "22343",
+  "context_limit": 1024,
+  "base_weights_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+  "trainer_source_revision": "398db7fb6e793fe9fbefd08afe89bc2e328eda77",
+  "complete": true
+}

@@ -1,13 +1,14 @@
 """Paired Qwen2.5-3B evaluation from measured base/tuned transformations."""
 import argparse,hashlib,json,os,statistics,time
 from pathlib import Path
-from clinical_gateway.laya_downstream import contexts_for
+from clinical_gateway.laya_downstream import contexts_for,messages_for
 from clinical_gateway.benchmark_qa import utility_metrics
 from clinical_gateway.benchmark_privacy import profile_annotations
 from clinical_gateway.benchmark_privacy_outputs import exposed_identifiers
 from clinical_gateway.experiment_state import RunState
 from clinical_gateway.reporting import read_jsonl,write_report,manifest
 from baselines.clinical_fact_local import ClinicalFactEvaluator
+from baselines.ishaan_downstream_metrics import compute_qa_metrics,check_privacy_leakage_llm
 
 MODEL='Qwen/Qwen2.5-3B-Instruct';REVISION='aa8e72537993ba99e69dfaafa59ed015b17504d1'
 
@@ -15,7 +16,8 @@ def main():
     p=argparse.ArgumentParser();p.add_argument('--mode',choices=['privacy','minimization'],required=True)
     p.add_argument('--dataset',required=True);p.add_argument('--base-report',required=True)
     p.add_argument('--tuned-report',required=True);p.add_argument('--output',required=True)
-    p.add_argument('--max-new-tokens',type=int,default=96);a=p.parse_args()
+    p.add_argument('--max-new-tokens',type=int);a=p.parse_args()
+    if a.max_new_tokens is None:a.max_new_tokens=100 if a.mode=='minimization' else 256
     if not os.environ.get('SLURM_JOB_ID'):raise RuntimeError('Run through SLURM')
     import torch
     from transformers import AutoTokenizer,AutoModelForCausalLM
@@ -26,7 +28,7 @@ def main():
     identity.update(model=MODEL,revision=REVISION,slurm_protocol='local deterministic generation; offline clinical-fact scoring')
     identity['report_hashes']={x:hashlib.sha256(Path(x).read_bytes()).hexdigest() for x in (a.base_report,a.tuned_report)}
     identity['protocol_files']={name:hashlib.sha256(Path(name).read_bytes()).hexdigest() for name in
-        ('clinical_gateway/laya_downstream.py','baselines/clinical_fact_local.py','scripts/run_laya_downstream.py')}
+        ('clinical_gateway/laya_downstream.py','baselines/clinical_fact_local.py','baselines/ishaan_downstream_metrics.py','scripts/run_laya_downstream.py')}
     predictions=[]
     for report in reports:
         if not report.get('complete'):raise ValueError('incomplete transformation report')
@@ -55,11 +57,7 @@ def main():
             key=f'{r["patient_id"]}:{method}'
             if state.done(key):continue
             try:
-                if a.mode=='minimization':
-                    messages=[{'role':'system','content':'Answer the clinical question using only the provided note. Preserve negation, doses, and temporal facts. If evidence is insufficient, say insufficient evidence.'},
-                              {'role':'user','content':f'Task: {r["task"]}\nClinical note:\n{context}\nQuestion: {r["question"]}'}]
-                else:
-                    messages=[{'role':'system','content':'Summarize the clinical note accurately using only its information.'},{'role':'user','content':context}]
+                messages=messages_for(r,a.mode,context)
                 prompt=tokenizer.apply_chat_template(messages,tokenize=False,add_generation_prompt=True)
                 inputs=tokenizer(prompt,return_tensors='pt').to('cuda');begin=time.perf_counter()
                 if context:
@@ -76,11 +74,14 @@ def main():
                      'input_tokens':input_tokens,'output_tokens':output_tokens,'preprocessing_ms':overhead,
                      'generation_ms':generation_ms,'total_ms':overhead+generation_ms,'empty_selection':not bool(context),
                      'generation_hit_limit':output_tokens==a.max_new_tokens}
+                row.update({'ishaan_'+k:v for k,v in compute_qa_metrics(answer,reference).items()})
                 if a.mode=='privacy':
                     note=r.get('llm_injected_note',r.get('note',''))
                     spans=r['phi_spans'] if 'phi_spans' in r else [(s.start,s.end,s.label) for s in profile_annotations(r)]
                     leaks=exposed_identifiers(answer,[(note[s:e],label) for s,e,label in spans])
                     row.update(known_identifier_output_leak=any(leaks),leaked_identifier_count=sum(leaks),known_identifiers=len(leaks))
+                    archive_leak,archive_details=check_privacy_leakage_llm(answer,r.get('synthetic_profile',{}))
+                    row.update(ishaan_privacy_leaked=archive_leak,ishaan_leaked_entities=archive_details)
                 state.record(key,row)
             except (ValueError,RuntimeError) as e:
                 if 'out of memory' in str(e).lower():raise

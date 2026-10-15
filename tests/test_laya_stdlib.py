@@ -29,3 +29,9 @@ class ExperimentTests(unittest.TestCase):
             state.retry_errors()
             self.assertTrue(state.done('a'));self.assertFalse(state.done('b'))
             state.record('b',{'ok':True});self.assertTrue(state.payload()['complete'])
+    def test_original_ishaan_prompt_is_preserved(self):
+        from clinical_gateway.laya_downstream import messages_for
+        r={'question':'Which drug?'}
+        messages=messages_for(r,'privacy','Takes aspirin.')
+        self.assertEqual(messages[1]['content'],'Clinical Note:\nTakes aspirin.\n\nTask: Which drug?')
+        self.assertIn('clinical decision support assistant',messages[0]['content'])
