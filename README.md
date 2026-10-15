@@ -90,3 +90,7 @@ The matched 100-note input benchmark measured 93.8% known PHI character removal 
 The completed held-out Laya pilot contains only three patients, one per task, extracted from an interrupted 12-patient run. Laya evidence F1 was 0.341 versus historical PubMedBERT 0.552 on those same patients. Laya reduced tokens by 76.7%. This tiny comparison uses archived PubMedBERT results with different budgets and cannot establish a general winner. [Pilot results](reports/selection_pilot.json) contain the matched subset; [interrupted run](reports/selection_test.json) is explicitly incomplete.
 
 The Qwen output privacy pilot stopped at a sampled 88.1°C during its first generation, without completed output metrics. Downstream QA was not started. No further model workloads will be run on this laptop under these conditions. The commands above are for future runs on suitable hardware, not evidence of completed experiments. See [output stop status](reports/privacy_output_pilot_status.json) and [QA status](reports/qa_pilot_status.json). The full original 3B output leakage and clinical-fact benchmark remains outstanding. No AMD GPU stack was installed.
+
+## SLURM base/fine-tuned Laya privacy experiments (2026-10-15)
+
+See [EXPERIMENTS.md](EXPERIMENTS.md) for profile-free Laya candidate classification, medical fine-tuning, full benchmark cohorts and SLURM execution. The earlier CPU reports above remain historical results. This task's code and results remain on `anivarth/laya-privacy-redaction`.

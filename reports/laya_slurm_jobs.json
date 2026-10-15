@@ -1,0 +1,12 @@
+{
+  "task": "medical_privacy_redaction",
+  "branch": "anivarth/laya-privacy-redaction",
+  "shared_setup_job": 22219,
+  "smoke_job": 22253,
+  "base_full_job": 22268,
+  "finetune_and_evaluation_job": 22272,
+  "regression_job": 22298,
+  "regression_result": {"passed": 48, "deselected_integration": 3},
+  "experiment_complete": false,
+  "note": "Job IDs are submission records; read scheduler state and actual reports for completion."
+}

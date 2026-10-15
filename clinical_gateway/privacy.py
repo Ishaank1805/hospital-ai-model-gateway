@@ -129,7 +129,10 @@ class PyDeidPrivacy:
         return PrivacyResult(replace_spans(text, spans), spans, self.name, {"profile_assisted": False})
 
 
-def make_privacy(name: str):
+def make_privacy(name: str, **kwargs):
+    if name == "laya":
+        from .laya_privacy import LayaPrivacy
+        return LayaPrivacy(**kwargs)
     factories = {"original_profile_assisted": BaselinePrivacy,
                  "original_regex_only": lambda: BaselinePrivacy(False),
                  "presidio_stock": PresidioPrivacy,

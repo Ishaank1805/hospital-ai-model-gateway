@@ -1,0 +1,15 @@
+# Laya medical privacy redaction experiment
+
+This independent branch extends `anivarth` at 9749092. The existing gateway supplies source-offset privacy contracts, original/Presidio/pyDeid comparisons and exact versus silver-label metrics. Laya has no generated redaction output: the new adapter classifies source-text candidates and masks accepted PHI spans locally.
+
+Inference is profile-free. Candidates include all one-to-four lexical-token spans within sentences, with 32 context tokens on either side; the evaluator alone reads synthetic profiles. Candidate coverage is reported independently from end-to-end recall. The approach is an experiment, and four-word candidate limits, overlapping decisions and synthetic-data transfer must be evaluated rather than assumed safe.
+
+Train data is generated from the existing medical selector training notes, removing all patients shared with the privacy benchmarks. Patient partitions and synthetic identities/templates are separate across train, validation and calibration. Partial identifiers receive PHI labels; Email and international telephone identifiers are included. 40 randomly sampled negative candidates per note and all positive candidates enter training. The original English checkpoint and pinned Laya-Finetune trainer are used with explicit supplied splits. Acceptance threshold is fixed at 0.5 for both base and tuned checkpoints; model temperature is calibrated using held-out synthetic validation cases.
+
+All workloads run through SLURM. `privacy_smoke.sh` uses the minimization worktree's installed environment and model cache read-only, with this worktree first on PYTHONPATH. It runs unit tests, real inference, dataset generation and one training update. `privacy_base.sh` evaluates all 36 exact fixtures and 100 injected notes. `privacy_tuned.sh` fine-tunes, repeats both input benchmarks and runs paired Qwen2.5-3B output privacy and offline clinical-fact comparisons. Submit from this worktree with dependency-linked `sbatch` jobs and separate logs.
+
+Injected silver annotations support known-PHI recall and residual identifiers, but precision/F1 remain null. Controlled exact fixtures additionally support precision/F1 and protected-clinical-text preservation. Output leakage is evaluated on the same known identifier aliases as the existing benchmark. The original profile-assisted redactor has an explicit naming label because it has information unavailable to Laya.
+
+Incomplete/failed runs never appear complete. Resumable state includes requested/succeeded/failed counts and rejects model/dataset/configuration mismatches. Actual comparisons are emitted only after paired complete results exist. No hosted clinical inference or external judging occurs; the pinned ishaan clinical evaluator uses an inert client and `use_llm=False`.
+
+Model revisions: original English Laya `7b928d828b7b0e022f929d9bd2e44165aa270148`; Qwen2.5-3B `aa8e72537993ba99e69dfaafa59ed015b17504d1`; Laya-Finetune source `398db7fb6e793fe9fbefd08afe89bc2e328eda77`. Code and reports are committed only on `anivarth/laya-privacy-redaction`; weights, logs and generated training files remain ignored.

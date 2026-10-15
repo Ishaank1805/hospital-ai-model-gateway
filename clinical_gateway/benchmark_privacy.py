@@ -77,6 +77,9 @@ def main():
     parser.add_argument("--methods", nargs="+", default=["original_profile_assisted", "original_regex_only", "presidio_stock", "presidio_clinical", "pydeid"])
     parser.add_argument("--output", required=True)
     parser.add_argument("--limit", type=int)
+    parser.add_argument("--laya-path")
+    parser.add_argument("--device", choices=["cpu", "cuda"], default="cpu")
+    parser.add_argument("--threshold", type=float, default=0.5)
     args = parser.parse_args()
     records = read_jsonl(args.dataset)
     if args.limit is not None:
@@ -88,7 +91,7 @@ def main():
     rows, summaries = [], {}
     for name in args.methods:
         start = time.perf_counter()
-        adapter = make_privacy(name)
+        adapter = make_privacy(name, model_path=args.laya_path, device=args.device, threshold=args.threshold) if name == "laya" else make_privacy(name)
         cold_ms = (time.perf_counter() - start) * 1000
         adapter.redact("Warmup: no fever. Takes 0.5 mg daily.")
         current, failures = [], []

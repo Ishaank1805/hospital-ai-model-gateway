@@ -1,0 +1,22 @@
+name: medical_privacy
+fields:
+  before: {}
+  candidate: {}
+  after: {}
+state:
+  before: '{before}'
+  candidate: '{candidate}'
+  after: '{after}'
+questions:
+  phi:
+    type: choice
+    instructions: 'Classify only the candidate text as a private identifier in this clinical context. Clinical diagnoses, medications, doses, vital signs, ages and relative times are NONE.'
+    options:
+      PERSON: A patient, clinician, relative or other individual name.
+      MRN: A medical record number or patient identifying code.
+      PHONE: A personal telephone or fax number.
+      LOCATION: An identifying hospital ward, address or personal location.
+      EMAIL: A personal email address.
+      NONE: 'Not a private identifier: clinical information or ordinary text.'
+data:
+  test: ../data/laya_generated/calibration.jsonl
