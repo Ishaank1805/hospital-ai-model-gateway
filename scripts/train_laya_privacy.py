@@ -31,7 +31,9 @@ def main():
     if not str(agent.device).startswith('cuda'):raise RuntimeError('Training checkpoint did not load on CUDA')
     # The historical selection adapter uses 1024 even though this checkpoint ships max_len=512.
     if task.name=='medical_minimization':agent.cfg['max_len']=1024
-    cfg={'epochs':1 if a.smoke else a.epochs,'tokens_per_batch':2048,'grad_accum':8,'freeze_layers':0}
+    # CUDA FP16 GradScaler may skip initial updates while lowering its scale.
+    # Multiple tiny epochs let the smoke check require an actual changed weight.
+    cfg={'epochs':16 if a.smoke else a.epochs,'tokens_per_batch':2048,'grad_accum':8,'freeze_layers':0}
     # 2080 Ti has 11 GB; token budget 2048 bounds padded activation memory.
     rejected=[]
     for split in splits:

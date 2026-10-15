@@ -1,6 +1,14 @@
 """Matched cached transformations for local downstream generation."""
 from .benchmark_qa import section_context
 
+def messages_for(record,mode,context):
+    if mode=='minimization':
+        from baselines.ishaan_downstream_metrics import build_prompt
+        return [{'role':'system','content':'You are a precise clinical documentation assistant. Answer the question based strictly on the provided documentation. Keep the answer concise and accurate.'},
+                {'role':'user','content':build_prompt(context,record['question'])}]
+    return [{'role':'system','content':'You are a clinical decision support assistant. Provide an accurate, concise factual summary based strictly on the provided clinical note. Do not invent facts.'},
+            {'role':'user','content':f'Clinical Note:\n{context}\n\nTask: {record.get("question", "Summarize the clinical note.")}'}]
+
 def contexts_for(record,mode,base,tuned):
     pid=str(record['patient_id'])
     if pid not in base or pid not in tuned:raise ValueError('missing paired predictions')

@@ -11,3 +11,5 @@ data/laya_generated/
 third_party/
 
 .venv
+
+reports/*.progress.json
