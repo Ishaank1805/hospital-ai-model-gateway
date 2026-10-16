@@ -1,5 +1,7 @@
 # Laya minimization run
 
+See [`laya_minimization_full_report.md`](laya_minimization_full_report.md) for the complete setup, commands, data provenance, SLURM ledger, and detailed results.
+
 All full selection, training, and downstream evaluation jobs ran through SLURM and completed without failed cases. The pinned model is English `convaiinnovations/laya`; the finetuner is Laya-Finetune at `398db7fb6e793fe9fbefd08afe89bc2e328eda77`.
 
 Training used 70,332 sentence decisions from 3,000 patients in `ishaan`'s `selector_train_hybrid.jsonl` (`fb933ed79ef6607c817cf48ae8698aafbd4f78f8`). Labels are derived from gold evidence spans: a sentence is relevant when at least half its non-whitespace characters overlap an evidence span. The 300-patient hybrid validation set was split by patient into 150 checkpoint-selection and 150 calibration patients (3,499 and 3,461 sentence decisions). No test labels were used for training or calibration. See `laya_experiment_sources.json` for source hashes and split counts.

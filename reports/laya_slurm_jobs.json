@@ -9,6 +9,8 @@
   "smoke_complete": true,
   "base_full_job": 22267,
   "finetune_and_evaluation_job": 22270,
+  "data_preparation_job": 22284,
+  "token_preflight_job": 22307,
   "qa_download_job": 22351,
   "superseded_qa_download_jobs": [22303],
   "regression_job": 22334,
