@@ -1,0 +1,13 @@
+{
+  "states": 160,
+  "precision": "fp32",
+  "max_absolute_probability_difference": 0.00010000000000000286,
+  "choice_agreement": 1.0,
+  "single_seconds": 5.628682811977342,
+  "batch_seconds": 2.9301914158277214,
+  "batch_size": 16,
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "slurm_job_id": "22364",
+  "weights_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+  "complete": true
+}

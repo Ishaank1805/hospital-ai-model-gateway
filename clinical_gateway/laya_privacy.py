@@ -39,18 +39,25 @@ def candidate_state(text,span):
 
 class LayaPrivacy:
     name='laya'
-    def __init__(self,model_path=None,agent=None,device='cpu',threshold=.5):
+    def __init__(self,model_path=None,agent=None,device='cpu',threshold=.5,batch_size=None,precision='fp32'):
         if not math.isfinite(threshold) or not 0<=threshold<=1:raise ValueError('invalid threshold')
         if agent is None:
             if not model_path:raise ValueError('pinned model_path required')
             import laya
             agent=laya.load(str(model_path),device=device)
         self.agent=agent;self.threshold=threshold
+        self.batch_size=(16 if device=='cuda' else 1) if batch_size is None else batch_size
+        if type(self.batch_size) is not int or self.batch_size<1:raise ValueError('invalid batch size')
         self.require_cuda=device=='cuda'
+        if precision not in ('fp32','fp16'):raise ValueError('invalid inference precision')
+        self.precision=precision
+        if self.require_cuda and precision=='fp32':
+            # FP32 avoids shape-dependent FP16 probability shifts between batching modes.
+            self.agent.amp_enabled=False
         if self.require_cuda and hasattr(agent,'device') and not str(agent.device).startswith('cuda'):
             raise RuntimeError('Laya failed to load on the requested CUDA device')
     def redact(self,text,profile=None):
-        positives=[];candidates=candidate_spans(text)
+        positives=[];candidates=candidate_spans(text);states=[]
         for span in candidates:
             state=candidate_state(text,span)
             if hasattr(self.agent,'tok'):
@@ -58,9 +65,16 @@ class LayaPrivacy:
                 ids,_=build_sequence(self.agent.tok,state,self.agent._to_internal(PHI_QUESTION),
                         max_len=1000000,head_max_len=self.agent.cfg['head_max_len'])
                 if len(ids)>self.agent.cfg['max_len']:raise ValueError('privacy candidate would truncate')
-            ans=self.agent.predict(state,{'phi':PHI_QUESTION}).get('answers',{}).get('phi',{})
-            if self.require_cuda and getattr(self.agent,'cpu_fallback_count',0):
-                raise RuntimeError('GPU out of memory caused CPU fallback; refusing a GPU benchmark measurement')
+            states.append(state)
+        if not states:predictions=[]
+        elif self.batch_size>1 and hasattr(self.agent,'predict_batch'):
+            predictions=self.agent.predict_batch(states,{'phi':PHI_QUESTION},batch_size=self.batch_size)
+        else:predictions=[self.agent.predict(state,{'phi':PHI_QUESTION}) for state in states]
+        if len(predictions)!=len(candidates):raise ValueError('missing Laya candidate decisions')
+        if self.require_cuda and getattr(self.agent,'cpu_fallback_count',0):
+            raise RuntimeError('GPU out of memory caused CPU fallback; refusing a GPU benchmark measurement')
+        for span,prediction in zip(candidates,predictions):
+            ans=prediction.get('answers',{}).get('phi',{})
             label=ans.get('choice')
             # Upstream choice confidence is entropy-based; use chosen-option probability.
             score=(ans.get('probabilities') or {}).get(label,ans.get('confidence'))
@@ -76,4 +90,4 @@ class LayaPrivacy:
         for s in selected:
             chunks.extend([text[start:s.start],f'[{s.label}]']);start=s.end
         chunks.append(text[start:])
-        return PrivacyResult(''.join(chunks),selected,self.name,{'candidates':len(candidates),'threshold':self.threshold})
+        return PrivacyResult(''.join(chunks),selected,self.name,{'candidates':len(candidates),'threshold':self.threshold,'batch_size':self.batch_size,'precision':self.precision})

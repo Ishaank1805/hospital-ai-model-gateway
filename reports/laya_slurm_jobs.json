@@ -6,11 +6,14 @@
   "smoke_job": 22345,
   "superseded_smoke_jobs": [22253],
   "smoke_complete": true,
-  "base_full_job": 22268,
+  "base_full_job": 22365,
+  "superseded_base_jobs": [22268],
   "finetune_and_evaluation_job": 22331,
   "superseded_tuned_job": 22272,
+  "batch_precision_verification_job": 22364,
   "regression_job": 22332,
-  "regression_result": {"passed": 48, "deselected_integration": 3},
-  "experiment_complete": false,
-  "note": "Job IDs are submission records; read scheduler state and actual reports for completion."
+  "final_regression_job": 24196,
+  "regression_result": {"passed": 52, "deselected_integration": 3},
+  "experiment_complete": true,
+  "note": "All full redaction, training, downstream, and regression reports completed; see laya_run_summary.md."
 }

@@ -27,3 +27,12 @@ class PrivacyTests(unittest.TestCase):
         spans={note[s.start:s.end] for s in candidate_spans(note)}
         self.assertIn('alex@example.org',spans)
         self.assertIn('+44 7700 900123',spans)
+    def test_batched_candidates_preserve_order_and_mask(self):
+        class Agent:
+            def predict_batch(self,states,questions,batch_size):
+                self.batch_size=batch_size
+                return [{'answers':{'phi':{'choice':'PERSON' if s['candidate']=='Alistair Finch' else 'NONE','confidence':.99}}} for s in states]
+        agent=Agent()
+        result=LayaPrivacy(agent=agent,batch_size=16).redact('Alistair Finch takes aspirin.')
+        self.assertEqual(agent.batch_size,16)
+        self.assertEqual(result.text,'[PERSON] takes aspirin.')

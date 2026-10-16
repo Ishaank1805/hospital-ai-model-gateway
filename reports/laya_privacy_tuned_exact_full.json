@@ -1,0 +1,2104 @@
+{
+  "manifest": {
+    "dataset": "data/privacy_fixtures.jsonl",
+    "dataset_sha256": "f28438a79696c88cf8a4745f73d8d7bfffb0a5410f803996e2de4c2632b4b46d",
+    "python": "3.12.4",
+    "platform": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+    "packages": {
+      "laya": "0.3.21",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0"
+    },
+    "settings": {
+      "dataset": "data/privacy_fixtures.jsonl",
+      "model_path": "checkpoints/laya_privacy",
+      "output": "reports/laya_privacy_tuned_exact_full.json",
+      "threshold": 0.5,
+      "limit": null
+    },
+    "model_sha256": "59f3eade2b519808b00f4bb48123c131592f08a98a6c10e7d73c83189556704d",
+    "model_configuration_files": {
+      "encoder/config.json": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+      "rl_agent_config.json": "27d2dd9309ce1b429cfc077749ad8db8328f9c343443c7210978175280680e24",
+      "tokenizer/tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+      "tokenizer/tokenizer_config.json": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12",
+      "training.json": "b7db6cd64ebe6567a84bfd1090388961c4a00d80412207d10262f7cc67786eb8"
+    },
+    "protocol_files": {
+      "clinical_gateway/laya_privacy.py": "a51e8efabe557d4fde0e560bc31f48a1c53abca9c3a4d56b9134ee35e00fcd8f",
+      "clinical_gateway/benchmark_privacy.py": "be8031d86a00fc9ef05f1688018b4612dc815f68be59994e78e70bea54c6b8f3",
+      "scripts/run_laya_privacy.py": "8a33e7bf3dbed9dab0a5816a274560987daa413492d7ca549e087cb5517746b0"
+    }
+  },
+  "summary": {
+    "laya": {
+      "precision": 0.9444444444444444,
+      "recall": 0.8880740481286094,
+      "f1": 0.8811063801351792,
+      "exact_entity_recall": 0.8796296296296297,
+      "known_identifier_residual_rate": 0.18981481481481483,
+      "partially_unredacted_identifier_rate": 0.12037037037037036,
+      "clinical_text_preservation": 0.9444444444444444,
+      "latency_ms": 1106.5318805437225,
+      "candidate_exact_entity_recall": 1.0
+    }
+  },
+  "rows": [
+    {
+      "patient_id": "synthetic-0",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1091.0197449848056,
+      "input_chars": 189,
+      "output_chars": 162,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 63,
+            "label": "PERSON"
+          },
+          {
+            "start": 72,
+            "end": 86,
+            "label": "PHONE"
+          },
+          {
+            "start": 95,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-1",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.863013698630137,
+      "f1": 0.9264705882352942,
+      "exact_entity_recall": 0.8333333333333334,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.9090909090909091,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.16666666666666666,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1397.7910890243948,
+      "input_chars": 231,
+      "output_chars": 205,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.6774193548387096,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact John Smith for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 64,
+            "label": "PERSON"
+          },
+          {
+            "start": 73,
+            "end": 85,
+            "label": "PHONE"
+          },
+          {
+            "start": 94,
+            "end": 114,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-2",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.7794117647058824,
+      "f1": 0.8760330578512397,
+      "exact_entity_recall": 0.8,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.888888888888889,
+      "known_identifier_residual_rate": 0.2,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 1,
+      "partially_unredacted_identifier_rate": 0.2,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1026.8390690907836,
+      "input_chars": 193,
+      "output_chars": 170,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: +44 7700 900123. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 66,
+            "label": "PERSON"
+          },
+          {
+            "start": 99,
+            "end": 119,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-3",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.8648648648648649,
+      "f1": 0.927536231884058,
+      "exact_entity_recall": 0.8333333333333334,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.9090909090909091,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.16666666666666666,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1432.4870819691569,
+      "input_chars": 232,
+      "output_chars": 205,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.6666666666666666,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact Amit Verma for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 63,
+            "label": "PERSON"
+          },
+          {
+            "start": 72,
+            "end": 86,
+            "label": "PHONE"
+          },
+          {
+            "start": 95,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-4",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1006.2299100682139,
+      "input_chars": 188,
+      "output_chars": 162,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 64,
+            "label": "PERSON"
+          },
+          {
+            "start": 73,
+            "end": 85,
+            "label": "PHONE"
+          },
+          {
+            "start": 94,
+            "end": 114,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-5",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.6794871794871795,
+      "f1": 0.8091603053435115,
+      "exact_entity_recall": 0.6666666666666666,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.8,
+      "known_identifier_residual_rate": 0.5,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 3,
+      "partially_unredacted_identifier_rate": 0.3333333333333333,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1429.188844980672,
+      "input_chars": 236,
+      "output_chars": 213,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.696969696969697,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: +44 7700 900123. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact Priya Nair for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 66,
+            "label": "PERSON"
+          },
+          {
+            "start": 99,
+            "end": 119,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-6",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1068.6558480374515,
+      "input_chars": 189,
+      "output_chars": 162,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 63,
+            "label": "PERSON"
+          },
+          {
+            "start": 72,
+            "end": 86,
+            "label": "PHONE"
+          },
+          {
+            "start": 95,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-7",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.863013698630137,
+      "f1": 0.9264705882352942,
+      "exact_entity_recall": 0.8333333333333334,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.9090909090909091,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.16666666666666666,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1408.2129809539765,
+      "input_chars": 231,
+      "output_chars": 205,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.6774193548387096,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact John Smith for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 64,
+            "label": "PERSON"
+          },
+          {
+            "start": 73,
+            "end": 85,
+            "label": "PHONE"
+          },
+          {
+            "start": 94,
+            "end": 114,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-8",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.7794117647058824,
+      "f1": 0.8760330578512397,
+      "exact_entity_recall": 0.8,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.888888888888889,
+      "known_identifier_residual_rate": 0.2,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 1,
+      "partially_unredacted_identifier_rate": 0.2,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1038.1242581643164,
+      "input_chars": 193,
+      "output_chars": 170,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: +44 7700 900123. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 66,
+            "label": "PERSON"
+          },
+          {
+            "start": 99,
+            "end": 119,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-9",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.8648648648648649,
+      "f1": 0.927536231884058,
+      "exact_entity_recall": 0.8333333333333334,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.9090909090909091,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.16666666666666666,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1450.9595150593668,
+      "input_chars": 232,
+      "output_chars": 205,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.6666666666666666,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact Amit Verma for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 63,
+            "label": "PERSON"
+          },
+          {
+            "start": 72,
+            "end": 86,
+            "label": "PHONE"
+          },
+          {
+            "start": 95,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-10",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1011.8214609101415,
+      "input_chars": 189,
+      "output_chars": 162,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 64,
+            "label": "PERSON"
+          },
+          {
+            "start": 73,
+            "end": 85,
+            "label": "PHONE"
+          },
+          {
+            "start": 94,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-11",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.6835443037974683,
+      "f1": 0.8120300751879699,
+      "exact_entity_recall": 0.6666666666666666,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.8,
+      "known_identifier_residual_rate": 0.5,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 3,
+      "partially_unredacted_identifier_rate": 0.3333333333333333,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1438.6201759334654,
+      "input_chars": 237,
+      "output_chars": 213,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.696969696969697,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: +44 7700 900123. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact Priya Nair for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 66,
+            "label": "PERSON"
+          },
+          {
+            "start": 99,
+            "end": 120,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-12",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1080.322277965024,
+      "input_chars": 190,
+      "output_chars": 162,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 63,
+            "label": "PERSON"
+          },
+          {
+            "start": 72,
+            "end": 86,
+            "label": "PHONE"
+          },
+          {
+            "start": 95,
+            "end": 116,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-13",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.8648648648648649,
+      "f1": 0.927536231884058,
+      "exact_entity_recall": 0.8333333333333334,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.9090909090909091,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.16666666666666666,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1425.3615620546043,
+      "input_chars": 232,
+      "output_chars": 205,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.6774193548387096,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact John Smith for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 64,
+            "label": "PERSON"
+          },
+          {
+            "start": 73,
+            "end": 85,
+            "label": "PHONE"
+          },
+          {
+            "start": 94,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-14",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.782608695652174,
+      "f1": 0.878048780487805,
+      "exact_entity_recall": 0.8,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.888888888888889,
+      "known_identifier_residual_rate": 0.2,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 1,
+      "partially_unredacted_identifier_rate": 0.2,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1049.7205390129238,
+      "input_chars": 194,
+      "output_chars": 170,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: +44 7700 900123. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 66,
+            "label": "PERSON"
+          },
+          {
+            "start": 99,
+            "end": 120,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-15",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.8666666666666667,
+      "f1": 0.9285714285714286,
+      "exact_entity_recall": 0.8333333333333334,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.9090909090909091,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.16666666666666666,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1464.8266229778528,
+      "input_chars": 233,
+      "output_chars": 205,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.6666666666666666,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact Amit Verma for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 63,
+            "label": "PERSON"
+          },
+          {
+            "start": 72,
+            "end": 86,
+            "label": "PHONE"
+          },
+          {
+            "start": 95,
+            "end": 116,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-16",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1037.1767769102007,
+      "input_chars": 189,
+      "output_chars": 162,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 64,
+            "label": "PERSON"
+          },
+          {
+            "start": 73,
+            "end": 85,
+            "label": "PHONE"
+          },
+          {
+            "start": 94,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-17",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.6835443037974683,
+      "f1": 0.8120300751879699,
+      "exact_entity_recall": 0.6666666666666666,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.8,
+      "known_identifier_residual_rate": 0.5,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 3,
+      "partially_unredacted_identifier_rate": 0.3333333333333333,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1465.9560781437904,
+      "input_chars": 237,
+      "output_chars": 213,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.696969696969697,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: +44 7700 900123. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact Priya Nair for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 66,
+            "label": "PERSON"
+          },
+          {
+            "start": 99,
+            "end": 120,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-18",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1093.1140719912946,
+      "input_chars": 190,
+      "output_chars": 162,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 63,
+            "label": "PERSON"
+          },
+          {
+            "start": 72,
+            "end": 86,
+            "label": "PHONE"
+          },
+          {
+            "start": 95,
+            "end": 116,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-19",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.8648648648648649,
+      "f1": 0.927536231884058,
+      "exact_entity_recall": 0.8333333333333334,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.9090909090909091,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.16666666666666666,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1437.8428561612964,
+      "input_chars": 232,
+      "output_chars": 205,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.6774193548387096,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact John Smith for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 64,
+            "label": "PERSON"
+          },
+          {
+            "start": 73,
+            "end": 85,
+            "label": "PHONE"
+          },
+          {
+            "start": 94,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-20",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.782608695652174,
+      "f1": 0.878048780487805,
+      "exact_entity_recall": 0.8,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.888888888888889,
+      "known_identifier_residual_rate": 0.2,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 1,
+      "partially_unredacted_identifier_rate": 0.2,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1059.1814380604774,
+      "input_chars": 194,
+      "output_chars": 170,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: +44 7700 900123. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 66,
+            "label": "PERSON"
+          },
+          {
+            "start": 99,
+            "end": 120,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-21",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.8666666666666667,
+      "f1": 0.9285714285714286,
+      "exact_entity_recall": 0.8333333333333334,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.9090909090909091,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.16666666666666666,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1474.37909594737,
+      "input_chars": 233,
+      "output_chars": 205,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.6666666666666666,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact Amit Verma for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 63,
+            "label": "PERSON"
+          },
+          {
+            "start": 72,
+            "end": 86,
+            "label": "PHONE"
+          },
+          {
+            "start": 95,
+            "end": 116,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-22",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1043.3338310103863,
+      "input_chars": 189,
+      "output_chars": 162,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 64,
+            "label": "PERSON"
+          },
+          {
+            "start": 73,
+            "end": 85,
+            "label": "PHONE"
+          },
+          {
+            "start": 94,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-23",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.6835443037974683,
+      "f1": 0.8120300751879699,
+      "exact_entity_recall": 0.6666666666666666,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.8,
+      "known_identifier_residual_rate": 0.5,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 3,
+      "partially_unredacted_identifier_rate": 0.3333333333333333,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1479.2150289285928,
+      "input_chars": 237,
+      "output_chars": 213,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.696969696969697,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: +44 7700 900123. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact Priya Nair for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 66,
+            "label": "PERSON"
+          },
+          {
+            "start": 99,
+            "end": 120,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-24",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1105.7304830756038,
+      "input_chars": 190,
+      "output_chars": 162,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 63,
+            "label": "PERSON"
+          },
+          {
+            "start": 72,
+            "end": 86,
+            "label": "PHONE"
+          },
+          {
+            "start": 95,
+            "end": 116,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-25",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.8648648648648649,
+      "f1": 0.927536231884058,
+      "exact_entity_recall": 0.8333333333333334,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.9090909090909091,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.16666666666666666,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1459.892852930352,
+      "input_chars": 232,
+      "output_chars": 205,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.6774193548387096,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact John Smith for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 64,
+            "label": "PERSON"
+          },
+          {
+            "start": 73,
+            "end": 85,
+            "label": "PHONE"
+          },
+          {
+            "start": 94,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-26",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.782608695652174,
+      "f1": 0.878048780487805,
+      "exact_entity_recall": 0.8,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.888888888888889,
+      "known_identifier_residual_rate": 0.2,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 1,
+      "partially_unredacted_identifier_rate": 0.2,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1073.6949821002781,
+      "input_chars": 194,
+      "output_chars": 170,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: +44 7700 900123. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 66,
+            "label": "PERSON"
+          },
+          {
+            "start": 99,
+            "end": 120,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-27",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.8666666666666667,
+      "f1": 0.9285714285714286,
+      "exact_entity_recall": 0.8333333333333334,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.9090909090909091,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.16666666666666666,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1495.5559419468045,
+      "input_chars": 233,
+      "output_chars": 205,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.6666666666666666,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact Amit Verma for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 63,
+            "label": "PERSON"
+          },
+          {
+            "start": 72,
+            "end": 86,
+            "label": "PHONE"
+          },
+          {
+            "start": 95,
+            "end": 116,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-28",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1059.0872359462082,
+      "input_chars": 189,
+      "output_chars": 162,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 1.0,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: [PHONE]. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 64,
+            "label": "PERSON"
+          },
+          {
+            "start": 73,
+            "end": 85,
+            "label": "PHONE"
+          },
+          {
+            "start": 94,
+            "end": 115,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "synthetic-29",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 0.6835443037974683,
+      "f1": 0.8120300751879699,
+      "exact_entity_recall": 0.6666666666666666,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 0.8,
+      "known_identifier_residual_rate": 0.5,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 3,
+      "partially_unredacted_identifier_rate": 0.3333333333333333,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 1493.736837990582,
+      "input_chars": 237,
+      "output_chars": 213,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.696969696969697,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: +44 7700 900123. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days. Contact Priya Nair for discharge planning.",
+        "spans": [
+          {
+            "start": 9,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 26,
+            "end": 36,
+            "label": "EMAIL"
+          },
+          {
+            "start": 53,
+            "end": 66,
+            "label": "PERSON"
+          },
+          {
+            "start": 99,
+            "end": 120,
+            "label": "EMAIL"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 80,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": "negative-0",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0,
+      "known_identifier_count": 0,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 531.2949190847576,
+      "input_chars": 72,
+      "output_chars": 72,
+      "per_type_recall": {},
+      "redaction": {
+        "text": "No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.",
+        "spans": [],
+        "method": "laya",
+        "metadata": {
+          "candidates": 37,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1
+    },
+    {
+      "patient_id": "negative-1",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 0.0,
+      "recall": 1.0,
+      "f1": 0.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 0.0,
+      "exact_entity_f1": 0.0,
+      "known_identifier_residual_rate": 0,
+      "known_identifier_count": 0,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0,
+      "clinical_text_preservation": 0.0,
+      "latency_ms": 300.48371595330536,
+      "input_chars": 74,
+      "output_chars": 75,
+      "per_type_recall": {},
+      "redaction": {
+        "text": "History of [PERSON] disease. Negative [PERSON] sign. No penicillin allergy.",
+        "spans": [
+          {
+            "start": 11,
+            "end": 20,
+            "label": "PERSON"
+          },
+          {
+            "start": 39,
+            "end": 45,
+            "label": "PERSON"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 22,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1
+    },
+    {
+      "patient_id": "negative-2",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0,
+      "known_identifier_count": 0,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 360.83044204860926,
+      "input_chars": 69,
+      "output_chars": 69,
+      "per_type_recall": {},
+      "redaction": {
+        "text": "Creatinine 1.42 mg/dL. INR 3.6. Oxygen saturation 98%. No chest pain.",
+        "spans": [],
+        "method": "laya",
+        "metadata": {
+          "candidates": 25,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1
+    },
+    {
+      "patient_id": "negative-3",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0,
+      "known_identifier_count": 0,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 406.30961395800114,
+      "input_chars": 77,
+      "output_chars": 77,
+      "per_type_recall": {},
+      "redaction": {
+        "text": "Coats disease treated with dexamethasone. BCVA 20/30. Follow-up in 15 months.",
+        "spans": [],
+        "method": "laya",
+        "metadata": {
+          "candidates": 30,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1
+    },
+    {
+      "patient_id": "negative-4",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 0.0,
+      "recall": 1.0,
+      "f1": 0.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 0.0,
+      "exact_entity_f1": 0.0,
+      "known_identifier_residual_rate": 0,
+      "known_identifier_count": 0,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0,
+      "clinical_text_preservation": 0.0,
+      "latency_ms": 378.2608730252832,
+      "input_chars": 75,
+      "output_chars": 74,
+      "per_type_recall": {},
+      "redaction": {
+        "text": "Dose 1000 mg twice daily. Platelets [MRN] per microliter. MRN unavailable.",
+        "spans": [
+          {
+            "start": 36,
+            "end": 42,
+            "label": "MRN"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 27,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1
+    },
+    {
+      "patient_id": "negative-5",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 1.0,
+      "recall": 1.0,
+      "f1": 1.0,
+      "exact_entity_recall": 1.0,
+      "exact_entity_precision": 1.0,
+      "exact_entity_f1": 1.0,
+      "known_identifier_residual_rate": 0,
+      "known_identifier_count": 0,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0,
+      "clinical_text_preservation": 1.0,
+      "latency_ms": 259.8896431736648,
+      "input_chars": 74,
+      "output_chars": 74,
+      "per_type_recall": {},
+      "redaction": {
+        "text": "No atrioventricular block. VDD-R pacemaker implanted. Stable at discharge.",
+        "spans": [],
+        "method": "laya",
+        "metadata": {
+          "candidates": 18,
+          "threshold": 0.5,
+          "batch_size": 16,
+          "precision": "fp32"
+        }
+      },
+      "candidate_exact_entity_recall": 1
+    }
+  ],
+  "initialization_ms": 13269.69207613729,
+  "complete": true,
+  "finished": true,
+  "requested": 36,
+  "succeeded": 36,
+  "failed": 0,
+  "failures": {}
+}
