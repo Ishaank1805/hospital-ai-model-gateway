@@ -1,5 +1,7 @@
 # Laya privacy redaction run
 
+See [`laya_privacy_full_report.md`](laya_privacy_full_report.md) for the complete setup, commands, data provenance, SLURM ledger, and detailed results.
+
 All full redaction, training, and downstream evaluation jobs ran through SLURM and completed without failed cases. The pinned model is English `convaiinnovations/laya`; the finetuner is Laya-Finetune at `398db7fb6e793fe9fbefd08afe89bc2e328eda77`.
 
 Training used 140,400 candidate-span decisions from 2,700 `ishaan` medical training patients. Synthetic person, MRN, phone, location, and email values were inserted into notes; examples contain candidate text and nearby context, with a PHI category or NONE label. Validation and calibration each contain 7,800 decisions from separate 150-patient cohorts. Benchmark patient IDs were excluded from training. Validation cross-entropy fell from 1.8122 to 0.4880, 0.4873, 0.4871, and 0.4869 across four epochs. The final checkpoint was calibrated on the separate calibration cohort. Training metadata is in `laya_privacy_training_full.json`.

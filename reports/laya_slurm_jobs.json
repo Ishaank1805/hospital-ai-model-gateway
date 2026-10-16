@@ -9,6 +9,8 @@
   "base_full_job": 22365,
   "superseded_base_jobs": [22268],
   "finetune_and_evaluation_job": 22331,
+  "data_preparation_job": 22300,
+  "token_preflight_job": 22307,
   "superseded_tuned_job": 22272,
   "batch_precision_verification_job": 22364,
   "regression_job": 22332,
