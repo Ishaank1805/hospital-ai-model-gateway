@@ -9,9 +9,11 @@
   "smoke_complete": true,
   "base_full_job": 22267,
   "finetune_and_evaluation_job": 22270,
-  "qa_download_job": 22303,
+  "qa_download_job": 22351,
+  "superseded_qa_download_jobs": [22303],
   "regression_job": 22334,
-  "regression_result": {"passed": 48, "deselected_integration": 3},
-  "experiment_complete": false,
-  "note": "Job IDs are submission records; read scheduler state and actual reports for completion."
+  "final_regression_job": 24195,
+  "regression_result": {"passed": 51, "deselected_integration": 3},
+  "experiment_complete": true,
+  "note": "All full selection, training, downstream, and regression reports completed; see laya_run_summary.md."
 }

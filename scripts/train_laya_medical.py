@@ -20,6 +20,14 @@ def main():
     from laya.common import build_sequence
     from safetensors.torch import save_file
     from clinical_gateway.reporting import write_report
+    class RecordedTrainer(Trainer):
+        def __init__(self,*args,**kwargs):
+            super().__init__(*args,**kwargs)
+            self.validation_history=[]
+        def val_loss(self,items):
+            value=super().val_loss(items)
+            self.validation_history.append(float(value))
+            return value
     random.seed(a.seed);np.random.seed(a.seed);torch.manual_seed(a.seed)
     task=Task.load(a.task)
     splits=[task.read_cases(x) for x in (a.train,a.validation,a.calibration)]
@@ -43,7 +51,7 @@ def main():
                                      head_max_len=agent.cfg['head_max_len'])
                 if len(ids)>agent.cfg['max_len']:rejected.append(c['id'])
     if rejected:raise ValueError(f'Training would truncate {len(rejected)} cases: {rejected[:8]}')
-    trainer=Trainer(agent,cfg,a.seed)
+    trainer=RecordedTrainer(agent,cfg,a.seed)
     items=[trainer.items(s,task,{}) for s in splits]
     before=trainer.snapshot() if a.smoke else None
     loss,improved=trainer.train(items[0],items[1])
@@ -56,6 +64,7 @@ def main():
     report['context_limit']=agent.cfg['max_len']
     report['base_weights_sha256']=hashlib.sha256((Path(a.base_path)/'model.safetensors').read_bytes()).hexdigest()
     report['trainer_source_revision']='398db7fb6e793fe9fbefd08afe89bc2e328eda77'
+    report['validation_history']=trainer.validation_history
     if a.smoke:
         report['complete']=bool(changed)
         write_report(out/'training.json',report)

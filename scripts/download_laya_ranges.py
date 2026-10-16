@@ -10,12 +10,12 @@ from huggingface_hub import get_hf_file_metadata,hf_hub_url
 
 REPO='convaiinnovations/laya';REVISION='7b928d828b7b0e022f929d9bd2e44165aa270148'
 
-def main():
+def download(repo=REPO,revision=REVISION,filename='model.safetensors'):
     if not os.environ.get('SLURM_JOB_ID'):raise RuntimeError('Run through SLURM')
-    meta=get_hf_file_metadata(hf_hub_url(REPO,'model.safetensors',revision=REVISION))
+    meta=get_hf_file_metadata(hf_hub_url(repo,filename,revision=revision))
     expected=meta.etag
     if len(expected)!=64 or not all(c in '0123456789abcdef' for c in expected):raise ValueError('Expected immutable SHA-256 LFS digest')
-    cache=Path(os.environ['HF_HOME'])/'hub'/'models--convaiinnovations--laya'/'blobs';cache.mkdir(parents=True,exist_ok=True)
+    cache=Path(os.environ['HF_HOME'])/'hub'/('models--'+repo.replace('/','--'))/'blobs';cache.mkdir(parents=True,exist_ok=True)
     target=cache/expected
     if target.exists():return
     parts=Path('.cache/laya_ranges')/expected;parts.mkdir(parents=True,exist_ok=True)
@@ -50,5 +50,6 @@ def main():
         assembled.unlink(missing_ok=True);shutil.rmtree(parts)
         raise ValueError('Pinned model SHA-256 verification failed')
     assembled.replace(target);shutil.rmtree(parts)
-    print('Pinned Laya artifact SHA-256 verified:',expected,flush=True)
+    print('Pinned artifact SHA-256 verified:',filename,expected,flush=True)
+def main():download()
 if __name__=='__main__':main()

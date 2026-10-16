@@ -62,7 +62,9 @@ def main():
                 inputs=tokenizer(prompt,return_tensors='pt').to('cuda');begin=time.perf_counter()
                 if context:
                     with torch.inference_mode():
-                        output=model.generate(**inputs,max_new_tokens=a.max_new_tokens,do_sample=False,pad_token_id=tokenizer.eos_token_id)
+                        output=model.generate(**inputs,max_new_tokens=a.max_new_tokens,do_sample=False,
+                            pad_token_id=tokenizer.pad_token_id if tokenizer.pad_token_id is not None else tokenizer.eos_token_id,
+                            eos_token_id=tokenizer.eos_token_id)
                     new=output[0,inputs['input_ids'].shape[1]:];answer=tokenizer.decode(new,skip_special_tokens=True)
                     output_tokens=len(new);input_tokens=inputs['input_ids'].shape[1]
                 else:answer='Insufficient evidence.';input_tokens=output_tokens=0
