@@ -1,0 +1,89 @@
+{
+  "n": 500,
+  "conditions": {
+    "cot": {
+      "seconds": 12.6,
+      "tasks": {
+        "medqa": {
+          "n": 100,
+          "correct": 52,
+          "unparsed": 0,
+          "truncated": 0,
+          "accuracy": 0.52
+        },
+        "medmcqa": {
+          "n": 100,
+          "correct": 44,
+          "unparsed": 1,
+          "truncated": 0,
+          "accuracy": 0.44
+        },
+        "pubmedqa": {
+          "n": 100,
+          "correct": 41,
+          "unparsed": 0,
+          "truncated": 0,
+          "accuracy": 0.41
+        },
+        "bioasq": {
+          "n": 100,
+          "correct": 75,
+          "unparsed": 0,
+          "truncated": 0,
+          "accuracy": 0.75
+        },
+        "mmlu": {
+          "n": 100,
+          "correct": 67,
+          "unparsed": 0,
+          "truncated": 0,
+          "accuracy": 0.67
+        }
+      },
+      "average": 0.558,
+      "mean_prompt_tokens": 204.02
+    },
+    "medrag_bm25_k32": {
+      "seconds": 228.6,
+      "tasks": {
+        "medqa": {
+          "n": 100,
+          "correct": 39,
+          "unparsed": 6,
+          "truncated": 0,
+          "accuracy": 0.39
+        },
+        "medmcqa": {
+          "n": 100,
+          "correct": 48,
+          "unparsed": 7,
+          "truncated": 1,
+          "accuracy": 0.48
+        },
+        "pubmedqa": {
+          "n": 100,
+          "correct": 27,
+          "unparsed": 3,
+          "truncated": 0,
+          "accuracy": 0.27
+        },
+        "bioasq": {
+          "n": 100,
+          "correct": 63,
+          "unparsed": 4,
+          "truncated": 2,
+          "accuracy": 0.63
+        },
+        "mmlu": {
+          "n": 100,
+          "correct": 60,
+          "unparsed": 7,
+          "truncated": 1,
+          "accuracy": 0.6
+        }
+      },
+      "average": 0.47400000000000003,
+      "mean_prompt_tokens": 6391.976
+    }
+  }
+}
