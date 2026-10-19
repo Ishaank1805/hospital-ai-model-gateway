@@ -1,0 +1,4 @@
+# Runtime resolved and frozen by the SLURM setup job.
+sentence-transformers>=5.1,<6
+faiss-cpu>=1.12,<2
+pyarrow>=20,<25

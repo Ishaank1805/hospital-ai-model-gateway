@@ -1,0 +1,304 @@
+{
+  "complete": true,
+  "scope": "public BioASQ11-derived reduced-corpus pilot; NOT official full PubMed evaluation",
+  "split": "development",
+  "limited_cohort": true,
+  "requested": 3,
+  "succeeded": 3,
+  "failed": 0,
+  "candidate_failures": {},
+  "reranking_failures": {},
+  "summary": {
+    "baseline": {
+      "recall@10": 0.12857142857142856,
+      "precision@10": 0.3666666666666667,
+      "recall@50": 0.319047619047619,
+      "precision@50": 0.14,
+      "recall@100": 0.32857142857142857,
+      "precision@100": 0.07333333333333333,
+      "ap@10_capped": 0.34444444444444444,
+      "ap@10_all_gold": 0.10634920634920635,
+      "ndcg@10": 0.37001529438301334
+    },
+    "laya": {
+      "recall@10": 0.08571428571428572,
+      "precision@10": 0.13333333333333333,
+      "recall@50": 0.30952380952380953,
+      "precision@50": 0.13333333333333333,
+      "recall@100": 0.32857142857142857,
+      "precision@100": 0.07333333333333333,
+      "ap@10_capped": 0.040634920634920635,
+      "ap@10_all_gold": 0.029070294784580498,
+      "ndcg@10": 0.11789868017721403
+    }
+  },
+  "paired_differences": {
+    "recall@10": {
+      "difference": -0.04285714285714285,
+      "ci95": [
+        -0.22857142857142856,
+        0.1
+      ],
+      "queries": 3,
+      "bootstrap_samples": 2000,
+      "seed": 20261018
+    },
+    "precision@10": {
+      "difference": -0.23333333333333334,
+      "ci95": [
+        -0.8,
+        0.1
+      ],
+      "queries": 3,
+      "bootstrap_samples": 2000,
+      "seed": 20261018
+    },
+    "recall@50": {
+      "difference": -0.009523809523809526,
+      "ci95": [
+        -0.02857142857142858,
+        0.0
+      ],
+      "queries": 3,
+      "bootstrap_samples": 2000,
+      "seed": 20261018
+    },
+    "precision@50": {
+      "difference": -0.006666666666666672,
+      "ci95": [
+        -0.020000000000000018,
+        0.0
+      ],
+      "queries": 3,
+      "bootstrap_samples": 2000,
+      "seed": 20261018
+    },
+    "recall@100": {
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "queries": 3,
+      "bootstrap_samples": 2000,
+      "seed": 20261018
+    },
+    "precision@100": {
+      "difference": 0.0,
+      "ci95": [
+        0.0,
+        0.0
+      ],
+      "queries": 3,
+      "bootstrap_samples": 2000,
+      "seed": 20261018
+    },
+    "ap@10_capped": {
+      "difference": -0.3038095238095238,
+      "ci95": [
+        -0.9514285714285714,
+        0.04
+      ],
+      "queries": 3,
+      "bootstrap_samples": 2000,
+      "seed": 20261018
+    },
+    "ap@10_all_gold": {
+      "difference": -0.07727891156462585,
+      "ci95": [
+        -0.27183673469387754,
+        0.04
+      ],
+      "queries": 3,
+      "bootstrap_samples": 2000,
+      "seed": 20261018
+    },
+    "ndcg@10": {
+      "difference": -0.25211661420579934,
+      "ci95": [
+        -0.841492960259019,
+        0.08514311764162098
+      ],
+      "queries": 3,
+      "bootstrap_samples": 2000,
+      "seed": 20261018
+    }
+  },
+  "timing": {
+    "retrieval_ms": {
+      "mean": 35.197860949362315,
+      "median": 26.381389936432242
+    },
+    "rerank_ms": {
+      "mean": 6039.397593742858,
+      "median": 5997.083195019513
+    },
+    "scoring_input_tokens": {
+      "mean": 58638.666666666664,
+      "median": 58497
+    }
+  },
+  "manifest": {
+    "settings": {
+      "split": "development",
+      "limit": 3,
+      "candidate_k": 100,
+      "output": "reports/retrieval/smoke.json"
+    },
+    "identity": {
+      "models": {
+        "ncbi/MedCPT-Query-Encoder": {
+          "revision": "d83a36cc6b8e3a5c5e9d9d6ba156808c1643dcbc",
+          "path": ".cache/retrieval/models/MedCPT-Query-Encoder",
+          "sha256": "19d78c0d5eaee2f81e6c47c5425bbadcc0c6af016cbb5da4a000d64e59d6e342"
+        },
+        "ncbi/MedCPT-Article-Encoder": {
+          "revision": "d05a736da4bb84ee4057b7f7999485be6ed85465",
+          "path": ".cache/retrieval/models/MedCPT-Article-Encoder",
+          "sha256": "a5d5ffe4d8666c1d0aa15f371b94fc3492ca8f927e5621abd4b3ee9fc845b0f3"
+        },
+        "convaiinnovations/laya": {
+          "path": "/home2/anivarth/tah_proj/hospital-ai-model-gateway/.worktrees/laya-minimization/.cache/huggingface/hub/models--convaiinnovations--laya/snapshots/7b928d828b7b0e022f929d9bd2e44165aa270148",
+          "revision": "7b928d828b7b0e022f929d9bd2e44165aa270148",
+          "sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c"
+        }
+      },
+      "medrag_revision": "7599a728a28789fd601728c08d313b1148051f41",
+      "corpus_sha256": "f8b78040acc5526c8158eaebb6ff6784354dacec69726eba2df52ea89a15dcc1",
+      "queries_sha256": "006a0b4df63a3ab55cc9bf84a2f541e3f0578985e6dcba727d403cf2f76dff32",
+      "candidate_k": 100,
+      "protocol": {
+        "scripts/run_retrieval_benchmark.py": "23f339cc07d1fbbf4cdafe4cee2b530fe13c5bfb248d693f8df7cdc0b6070d68",
+        "clinical_gateway/retrieval_laya.py": "5e49640ffe3533646bd9077964ce7d1d37eec0b635447947a60945854e3ae709",
+        "clinical_gateway/retrieval_metrics.py": "35c3c98791a86ad213f48d5925fa2e24411e6ebb285949c09a5b8a6dc89222df",
+        "clinical_gateway/retrieval_state.py": "a648571fb16df3966440dea95165b307c02d2906c6415cd49919d8203de1406b",
+        "third_party/MedRAG/src/utils.py": "d38d7e18b4e9806ccf395aab829b13856b02ba18ca21685fe913c7a59a859d39"
+      },
+      "split": "development",
+      "laya": {
+        "precision": "fp32",
+        "batch_size": 16,
+        "max_window_tokens": 256,
+        "window_overlap_tokens": 32,
+        "aggregation": "max",
+        "threshold": null
+      }
+    },
+    "gold_sha256": "95a652d7e1070c35fcc6dd35c47706cdc64f5b3a02cb3fd9340cf3f0fb7a0101",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "slurm_job_id": "26955",
+    "preparation_sha256": "a0d745a1fd1419eb05b6925f2a527c769c03bef096694a20f6653fe4549ece50",
+    "initialization": {
+      "initialization_and_index_seconds": 224.3770123689901,
+      "ntotal": 40221,
+      "faiss_version": "1.15.1",
+      "index_identity": {
+        "corpus_sha256": "f8b78040acc5526c8158eaebb6ff6784354dacec69726eba2df52ea89a15dcc1",
+        "medrag_revision": "7599a728a28789fd601728c08d313b1148051f41",
+        "article_model": {
+          "revision": "d05a736da4bb84ee4057b7f7999485be6ed85465",
+          "path": ".cache/retrieval/models/MedCPT-Article-Encoder",
+          "sha256": "a5d5ffe4d8666c1d0aa15f371b94fc3492ca8f927e5621abd4b3ee9fc845b0f3"
+        },
+        "source_sha256": "d38d7e18b4e9806ccf395aab829b13856b02ba18ca21685fe913c7a59a859d39",
+        "method": "upstream CLS vectors; unnormalized exact inner product"
+      },
+      "laya_loading_seconds": 1.9163546559866518
+    }
+  },
+  "predictions": {
+    "path": "reports/retrieval/smoke.predictions.jsonl.gz",
+    "sha256": "d586c7dc0726eb73d6fdcac594eb38132b7e4112a195af7c963391b2ad6e8fb5"
+  },
+  "snippets": {
+    "available": false,
+    "reason": "derived dataset lacks official section/offset gold snippets"
+  },
+  "metric_note": "Gold-relative document relevance. ap@10_capped uses min(10, all gold count); unjudged is not proven irrelevant.",
+  "rows": [
+    {
+      "id": "bioasq-derived-4",
+      "baseline": {
+        "recall@10": 0.1,
+        "precision@10": 0.1,
+        "recall@50": 0.5,
+        "precision@50": 0.1,
+        "recall@100": 0.5,
+        "precision@100": 0.05,
+        "ap@10_capped": 0.03333333333333333,
+        "ap@10_all_gold": 0.03333333333333333,
+        "ndcg@10": 0.11004588314904008
+      },
+      "laya": {
+        "recall@10": 0.2,
+        "precision@10": 0.2,
+        "recall@50": 0.5,
+        "precision@50": 0.1,
+        "recall@100": 0.5,
+        "precision@100": 0.05,
+        "ap@10_capped": 0.07333333333333333,
+        "ap@10_all_gold": 0.07333333333333333,
+        "ndcg@10": 0.19518900079066107
+      },
+      "retrieval_ms": 57.485644007101655,
+      "rerank_ms": 5931.680983165279,
+      "scoring_input_tokens": 55881
+    },
+    {
+      "id": "bioasq-derived-5",
+      "baseline": {
+        "recall@10": 0.0,
+        "precision@10": 0.0,
+        "recall@50": 0.0,
+        "precision@50": 0.0,
+        "recall@100": 0.0,
+        "precision@100": 0.0,
+        "ap@10_capped": 0.0,
+        "ap@10_all_gold": 0.0,
+        "ndcg@10": 0.0
+      },
+      "laya": {
+        "recall@10": 0.0,
+        "precision@10": 0.0,
+        "recall@50": 0.0,
+        "precision@50": 0.0,
+        "recall@100": 0.0,
+        "precision@100": 0.0,
+        "ap@10_capped": 0.0,
+        "ap@10_all_gold": 0.0,
+        "ndcg@10": 0.0
+      },
+      "retrieval_ms": 21.726548904553056,
+      "rerank_ms": 5997.083195019513,
+      "scoring_input_tokens": 58497
+    },
+    {
+      "id": "bioasq-derived-15",
+      "baseline": {
+        "recall@10": 0.2857142857142857,
+        "precision@10": 1.0,
+        "recall@50": 0.45714285714285713,
+        "precision@50": 0.32,
+        "recall@100": 0.4857142857142857,
+        "precision@100": 0.17,
+        "ap@10_capped": 1.0,
+        "ap@10_all_gold": 0.2857142857142857,
+        "ndcg@10": 1.0
+      },
+      "laya": {
+        "recall@10": 0.05714285714285714,
+        "precision@10": 0.2,
+        "recall@50": 0.42857142857142855,
+        "precision@50": 0.3,
+        "recall@100": 0.4857142857142857,
+        "precision@100": 0.17,
+        "ap@10_capped": 0.04857142857142857,
+        "ap@10_all_gold": 0.013877551020408163,
+        "ndcg@10": 0.15850703974098102
+      },
+      "retrieval_ms": 26.381389936432242,
+      "rerank_ms": 6189.42860304378,
+      "scoring_input_tokens": 61538
+    }
+  ]
+}

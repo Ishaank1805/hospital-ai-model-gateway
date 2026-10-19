@@ -13,3 +13,5 @@ third_party/
 .venv
 
 reports/*.progress.json
+reports/retrieval/*.progress.json
+data/retrieval_generated/

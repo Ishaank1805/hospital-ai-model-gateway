@@ -7,7 +7,10 @@ from datetime import datetime, timezone
 
 
 def read_jsonl(path):
-    return [json.loads(line) for line in Path(path).read_text().splitlines() if line.strip()]
+    # Unicode paragraph/line separators can occur inside valid JSON strings.
+    # Iterate physical records rather than splitting on every Unicode separator.
+    with Path(path).open(encoding="utf-8") as stream:
+        return [json.loads(line) for line in stream if line.strip()]
 
 
 def manifest(dataset, settings):
