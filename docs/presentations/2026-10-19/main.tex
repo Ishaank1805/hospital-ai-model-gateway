@@ -1,0 +1,437 @@
+% Source-only Beamer presentation. No compilation was performed.
+% Open this directory as the TeX project root; main.tex inputs the other two files.
+\documentclass[aspectratio=169,11pt]{beamer}
+\usetheme{Boadilla}
+\usecolortheme{dolphin}
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs,amsmath,graphicx}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[circle]
+\definecolor{hospitalblue}{RGB}{22,66,103}
+\setbeamercolor{structure}{fg=hospitalblue}
+\newcommand{\sources}[1]{\par\vspace{0.5em}{\tiny Source: #1\par}}
+\newsavebox{\resultbox}
+\newcommand{\resulttable}[1]{\begin{center}%
+  \sbox{\resultbox}{\small #1}%
+  \ifdim\wd\resultbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\resultbox}}%
+  \else
+    \usebox{\resultbox}%
+  \fi
+\end{center}}
+\input{results.tex}
+\title{Hospital model gateway: weekly experiment review}
+\subtitle{Laya for context minimization, privacy redaction, and medical retrieval}
+\author{Hospital AI model gateway project}
+\date{12--19 October 2026}
+
+\begin{document}
+\begin{frame}
+  \titlepage
+\end{frame}
+
+\begin{frame}{What the completed experiments show}
+\begin{itemize}
+  \item Medical minimization fine-tuning improves evidence F1 from 0.487 to 0.605 on 300 test patients. Downstream answer gains are small.
+  \item Privacy fine-tuning improves controlled-fixture F1 but increases identifier residuals and answer leakage on injected notes.
+  \item Pretrained Laya lowers MAP@10 from 0.428 to 0.297 in our BioASQ-derived retrieval pilot.
+  \item The separately fine-tuned retrieval model also underperforms its BM25 and MedCPT baselines on MIRAGE answer accuracy.
+\end{itemize}
+\begin{block}{Current decision}
+Keep minimization as a candidate optimization. Keep the current privacy and retrieval Laya models out of the routing path until their failure modes are addressed.
+\end{block}
+\sources{\MinSource; \PrivacySource; \RetrievalSource; \UtilitySource.}
+\end{frame}
+
+\begin{frame}{Four experiments, four distinct evaluation questions}
+\small
+\begin{tabular}{p{0.23\linewidth}p{0.33\linewidth}p{0.33\linewidth}}
+\toprule
+Experiment & Laya decision & What we measure \\
+\midrule
+Minimization & Does this sentence support the task? & Gold evidence overlap, context reduction, downstream QA \\
+Privacy & Is this candidate span PHI? Which type? & Known-PHI coverage, remaining identifiers, answer leakage \\
+Pretrained retrieval & Does this passage help answer the query? & Gold article ranking in a public BioASQ-derived pilot \\
+Fine-tuned retrieval & Does this passage raise Qwen's correct-answer probability? & Held-out usefulness ranking and MIRAGE answer accuracy \\
+\bottomrule
+\end{tabular}
+\vspace{1em}
+
+Retrieval ranking and generated-answer accuracy are separate outcomes. Their scores cannot be pooled into a single leaderboard.
+\end{frame}
+
+\begin{frame}{Scope of this review and branch ownership}
+\begin{itemize}
+  \item New runs covered here were completed on 15--19 October. Earlier 11 October benchmarks supply historical comparisons.
+  \item Minimization: \texttt{anivarth/laya-minimization}, commit \texttt{6060835}.
+  \item Privacy: \texttt{anivarth/laya-privacy-redaction}, commit \texttt{b1a96ba}.
+  \item Retrieval pilot: \texttt{anivarth/expeirment/benchmarking-retreival}, result commit \texttt{c846230}.
+  \item Retrieval fine-tune: \texttt{vikesh/exp/laya-rag-utility}, commit \texttt{b1adf06}.
+\end{itemize}
+\small
+The presentation reads the other experiments' pinned Git objects. Their branches are not modified or merged.
+\sources{\MinSource; \PrivacySource; \RetrievalSource; \UtilitySource.}
+\end{frame}
+
+\begin{frame}{Shared model and fine-tuning setup}
+\begin{itemize}
+  \item Base model: \texttt{convaiinnovations/laya}, 421M parameters; revision \texttt{7b928d8}. All three fine-tunes start from this same checkpoint.
+  \item Fine-tuner: \texttt{zamax14/Laya-Finetune}, pinned RLCD trainer commit \texttt{398db7f}. Explicit train, validation, and calibration files.
+  \item Four epochs, seed 20260923, FP16 training, 2,048 tokens per microbatch, gradient accumulation 8, no frozen encoder layers.
+  \item Encoder learning rate $2.5\times10^{-5}$; head learning rate $10^{-4}$. Best validation checkpoint exported, followed by separate temperature calibration.
+  \item Downstream reader, where used: \texttt{Qwen/Qwen2.5-3B-Instruct}, revision \texttt{aa8e725}. Each experiment has its own prompt and generation limits.
+\end{itemize}
+\sources{\MinSource; \PrivacySource; \UtilitySource.}
+\end{frame}
+
+\section{Context minimization}
+\begin{frame}{Minimization selects original evidence sentences}
+\begin{center}
+Task + question + note $\longrightarrow$ sentence candidates\\[0.6em]
+$\longrightarrow$ Laya relevance scores $\longrightarrow$ budgeted extractive context\\[0.6em]
+$\longrightarrow$ local Qwen answer
+\end{center}
+\begin{itemize}
+  \item Laya reads the task, question, and one candidate sentence. It does not see reference answers or gold spans at inference.
+  \item Original sentences and source order are preserved. Clinical facts are not rewritten.
+  \item Base and tuned comparison uses threshold 0.20, at most eight sentences, and a 256-token common-tokenizer budget.
+  \item The base threshold was selected on validation. The same threshold is used for the tuned comparison.
+\end{itemize}
+\sources{\MinSource, \texttt{reports/laya\_minimization\_full\_report.md}.}
+\end{frame}
+
+\begin{frame}{Exact minimization fine-tuning data}
+\small
+\begin{tabular}{lrrr}
+\toprule
+Split & Patients & Sentence decisions & Positive \\
+\midrule
+Train: \texttt{selector\_train\_hybrid.jsonl} & 3,000 & 70,332 & 9,396 \\
+Checkpoint validation & 150 & 3,499 & 503 \\
+Temperature calibration & 150 & 3,461 & 472 \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+  \item Sources are ishaan assets at commit \texttt{fb933ed}. The 300 hybrid validation patients are split into disjoint halves by patient-ID hash order.
+  \item Positive label: at least 50\% of a sentence's non-whitespace characters overlap gold evidence.
+  \item Training fields are \texttt{task}, \texttt{question}, and \texttt{candidate}. This is task-conditioned clinical evidence supervision.
+  \item Test: 300 held-out patients. The 107-patient curated cohort is a subset, not an independent replication.
+\end{itemize}
+\sources{\MinSource; \IshaanSource.}
+\end{frame}
+
+\begin{frame}{Minimization training and verification}
+\begin{itemize}
+  \item Configured sequence limit: 1,024 tokens. Token preflight found no overlength serialized cases.
+  \item Validation CE: $0.7504 \rightarrow 0.4551 \rightarrow 0.4744 \rightarrow 0.4876 \rightarrow 0.5100$.
+  \item Epoch 1 was retained. Later epochs increased validation loss.
+  \item Initial smoke runs exposed skipped FP16 optimizer updates. The corrected smoke verified a real model-weight change.
+  \item SLURM jobs: base 22267; training, tuned evaluation, and QA 22270. Final regression suite: 51 passed.
+\end{itemize}
+\sources{\MinSource, training report and full experiment report.}
+\end{frame}
+
+\begin{frame}{Minimization improves evidence selection on 300 patients}
+\resulttable{\MinMainTable}
+\begin{itemize}
+  \item Evidence F1 improves by 0.118; recall improves by 0.099.
+  \item Token reduction improves by 3.53 percentage points at the same budget.
+  \item Mean selector latency is about 960 ms for base and 942 ms for tuned Laya on the recorded GPU setup.
+  \item Zero failed patients and zero budget overruns. Evidence overlap alone does not establish clinical safety.
+\end{itemize}
+\sources{\MinSource, base/tuned test reports. All P/R/F1 values are patient-macro averages.}
+\end{frame}
+
+\begin{frame}{Comparison with the earlier minimization models}
+\resulttable{\MinOtherTable}
+\small
+The hybrid PubMedBERT selector has higher archived F1 than tuned Laya on the 107-patient curated cohort. Laya improves substantially over its own pretrained checkpoint.
+\begin{alertblock}{Historical comparison}
+The full-note, section, lexical, and PubMedBERT rows are archived ishaan results. PubMedBERT weights were unavailable for a fresh run. Cohort is matched; implementations and selector budgets/protocols differ. Full-note context is unconstrained. This is not a fresh controlled head-to-head run.
+\end{alertblock}
+\sources{\IshaanSource, \texttt{reports/eval\_hybrid/selector\_evaluation\_summary.json}; \MinSource, curated reports.}
+\end{frame}
+
+\begin{frame}{Better selection gives a small downstream QA gain}
+\resulttable{\MinQATable}
+\begin{itemize}
+  \item Same 300 patients and local Qwen reader; greedy decoding, maximum 100 new tokens.
+  \item Fine-tuning raises ishaan-protocol token F1 by about 0.006 over base selection. Full-note context still scores higher.
+  \item Tuned context reduces mean Qwen input from about 533 to 234 tokens.
+  \item Selector overhead matters: lower reader input does not automatically mean lower total latency.
+\end{itemize}
+\sources{\MinSource, \texttt{reports/laya\_downstream\_qa\_full.json}. Token F1 here uses the ishaan scoring implementation.}
+\end{frame}
+
+\section{Privacy redaction}
+\begin{frame}{Privacy is a candidate-span classifier plus a masker}
+\begin{center}
+Note $\longrightarrow$ profile-free span proposals\\[0.5em]
+$\longrightarrow$ Laya PHI-type decision $\longrightarrow$ overlap resolution $\longrightarrow$ masked note
+\end{center}
+\begin{itemize}
+  \item Candidates are contiguous one-to-four-token spans within sentences.
+  \item Laya sees the candidate and at most 32 lexical tokens of left/right context, not the entire note in one decision.
+  \item Classes: PERSON, MRN, PHONE, LOCATION, EMAIL, NONE. Positive confidence threshold: 0.50.
+  \item Masking preserves original text outside chosen spans. Missing a candidate creates a hard limit on redaction recall.
+\end{itemize}
+\sources{\PrivacySource, full report and privacy adapter.}
+\end{frame}
+
+\begin{frame}{The 140,400 examples are synthetic candidate decisions}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Split & Source patients & Decisions & PHI positive & NONE \\
+\midrule
+Train & 2,700 & 140,400 & 32,400 & 108,000 \\
+Validation & 150 & 7,800 & 1,800 & 6,000 \\
+Calibration & 150 & 7,800 & 1,800 & 6,000 \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+  \item Start with ishaan \texttt{selector\_train.jsonl}; exclude patients in both privacy evaluation cohorts.
+  \item Inject synthetic identities into clinical notes and retain exact PHI offsets. Identity and template pools are disjoint across splits.
+  \item Keep all PHI-positive candidates and at most 40 deterministic NONE candidates per patient.
+  \item These are 140,400 local classification examples, not 140,400 complete de-identified notes or a downloaded PHI corpus.
+\end{itemize}
+\sources{\PrivacySource, \texttt{reports/laya\_privacy\_training\_sources.json}.}
+\end{frame}
+
+\begin{frame}{Privacy evaluation uses two different label regimes}
+\begin{itemize}
+  \item \textbf{36 controlled fixtures}: exhaustive synthetic PHI spans and protected clinical phrases. Precision, recall, F1, and preservation are defined.
+  \item \textbf{100 injected medical notes}: silver spans located from known synthetic profiles. Unknown PHI may be unannotated, so exhaustive precision and F1 are not reported.
+  \item Profiles supply evaluation labels. Laya candidate generation and classification do not receive those profiles.
+  \item The profile-assisted redactor receives extra identity information and is an auxiliary comparison.
+  \item Training CE improves from 1.8122 to 0.4869 over four epochs; epoch 4 is retained. Sequence limit stays 512.
+\end{itemize}
+\sources{\PrivacySource, training and evaluation reports.}
+\end{frame}
+
+\begin{frame}{What the privacy metrics actually count}
+\begin{itemize}
+  \item \textbf{Known-PHI character recall}: fraction of annotated PHI characters covered by predicted redaction spans. It can be high even when span boundaries are wrong.
+  \item \textbf{Exact-entity recall}: fraction of annotated spans whose start/end boundaries exactly match a predicted span; the implementation compares offsets without requiring the same type.
+  \item \textbf{Identifier residual rate}: fraction of known identifier occurrences whose full original string still appears anywhere in the masked text, case-insensitively.
+  \item \textbf{Partial exposure rate}: fraction of gold spans with any non-whitespace character left unmasked. This catches fragments that full-string matching misses.
+  \item \textbf{Answer leakage}: fraction of generated answers that contain a known identifier. Scores are macro-averaged unless stated otherwise.
+\end{itemize}
+\sources{\PrivacySource, \texttt{clinical\_gateway/benchmark\_privacy.py}, \texttt{metrics.py}, and downstream scoring.}
+\end{frame}
+
+\begin{frame}{Controlled privacy fixtures: better F1, mixed protection}
+\resulttable{\PrivacyExactTable}
+\small
+Tuned Laya F1 rises from 0.593 to 0.881; archived pyDeid scores 0.900. Laya's protected-phrase preservation rises from 13.9\% to 94.4\%, but its residual rate also rises.
+\vspace{0.4em}
+
+Presidio, pyDeid, regex, and profile-assisted rows are archived results on the same 36 fixtures. They were not rerun alongside Laya; no cross-hardware latency ranking is claimed.
+\sources{\PrivacySource, \texttt{privacy\_exact.json} and base/tuned exact reports. Lower residual is better; higher recall/F1 is better.}
+\end{frame}
+
+\begin{frame}{Injected notes: fine-tuning does not transfer}
+\resulttable{\PrivacyInjectedTable}
+\begin{itemize}
+  \item Known-PHI character recall falls from 60.0\% to 30.2\%; identifier residual rises from 60.1\% to 76.1\%.
+  \item Partial exposure rises from 50.6\% to 72.4\%. Candidate exact-entity coverage is only 88.2\% for either Laya model.
+  \item Archived Presidio clinical has higher recall and lower residual than either Laya model on these notes.
+  \item The 100-note results do not support this fine-tune as a reliable de-identification model.
+\end{itemize}
+\sources{\PrivacySource, injected reports. Other systems are archived comparisons; profile-assisted uses extra information.}
+\end{frame}
+
+\begin{frame}{The privacy regression reaches generated answers}
+\resulttable{\PrivacyLeakTable}
+\begin{itemize}
+  \item Same local Qwen reader, greedy generation, maximum 256 new tokens.
+  \item On injected notes, fine-tuned redaction increases answer leakage from 28\% to 48\%.
+  \item Narrow synthetic identities, local span decisions, candidate coverage, and preserving too much text are plausible contributors. Their causal contributions have not been isolated.
+  \item Next training target: whole-note span supervision, broader PHI types, stronger candidate coverage, and evaluation on unseen templates and note styles.
+\end{itemize}
+\sources{\PrivacySource, downstream exact/injected reports.}
+\end{frame}
+
+\section{Pretrained medical retrieval}
+\begin{frame}{The downloaded retrieval data is a public pilot}
+\begin{itemize}
+  \item Source: \href{https://huggingface.co/datasets/rag-datasets/rag-mini-bioasq}{\texttt{rag-datasets/rag-mini-bioasq}}, revision \texttt{224a87f}.
+  \item Public third-party dataset derived from BioASQ11; downloaded without using the account-gated official BioASQ portal.
+  \item 40,221 articles; 4,719 original question rows; 4,714 after merging duplicate question text and unioning relevant article IDs.
+  \item Deterministic development/test assignment: 878 / 3,836 questions. These are our derived splits, not an official challenge partition.
+  \item All labeled relevant articles are present. Reference answers are excluded from retrieval inputs. Official snippet offsets are unavailable.
+\end{itemize}
+\begin{alertblock}{Claim boundary}
+This is a reduced-corpus retrieval pilot, not an official BioASQ submission or a full-PubMed evaluation.
+\end{alertblock}
+\sources{\RetrievalSource, preparation manifest.}
+\end{frame}
+
+\begin{frame}{Two retrieval arms use the identical top-100 pool}
+\begin{itemize}
+  \item \textbf{Arm A}: pinned upstream MedRAG with MedCPT query/article encoders, CLS embeddings, and exact FAISS inner-product search.
+  \item \textbf{Arm B}: original pretrained Laya reranks those same 100 articles using a typed passage-relevance question.
+  \item Laya uses overlapping windows of at most 256 tokenizer tokens, 32-token overlap, and a maximum window score per article. Windows shrink to fit the checkpoint's serialized 512-token limit.
+  \item FP32, batch 16, stable original-order ties, no filtering threshold. No answer-generating SLM is required.
+  \item MedCPT uses upstream truncation; Laya scores all passage windows. This difference and max-window length bias are protocol limitations.
+\end{itemize}
+\sources{\RetrievalSource, runner and Laya adapter; MedRAG commit \texttt{7599a72}.}
+\end{frame}
+
+\begin{frame}{Retrieval metrics and execution checks}
+\begin{itemize}
+  \item Recall@10/50/100 uses the full relevant-article denominator. Precision@10 uses ten ranks.
+  \item MAP@10 uses AP denominator $\min(10, |G_q|)$, checked against the pinned official BioASQ Java evaluator on hand-computed fixtures.
+  \item nDCG@10 uses binary article relevance. Unjudged articles are not proven irrelevant.
+  \item Query-paired bootstrap: 2,000 samples, seed 20261018, 95\% percentile intervals for Laya-minus-baseline differences.
+  \item Smoke 26955 builds the index; array 26957 uses four GPUs and disjoint 959-question shards; aggregation 26958 verifies the complete cohort.
+  \item All 3,836 questions succeeded; candidate-pool parity holds. Seven integrity tests passed.
+\end{itemize}
+\sources{\RetrievalSource, final test report and official-metric verification.}
+\end{frame}
+
+\begin{frame}{Pretrained Laya worsens retrieval ranking}
+\resulttable{\RetrievalTable}
+\begin{itemize}
+  \item MAP@10 falls by 13.06 percentage points; the paired 95\% interval excludes zero.
+  \item Recall@100 is identical by construction because both arms retain the same 100 articles.
+  \item This result concerns this pretrained relevance task and adapter. It does not test the usefulness fine-tune from the other branch.
+\end{itemize}
+\sources{\RetrievalSource, \texttt{reports/retrieval/test.json}. Percentages are scaled metric values; pp means percentage points.}
+\end{frame}
+
+\section{Fine-tuned medical retrieval}
+\begin{frame}{The other branch trains downstream usefulness}
+\begin{itemize}
+  \item Branch \texttt{vikesh/exp/laya-rag-utility}, final commit \texttt{b1adf06}; reported runs use one RTX 4090.
+  \item Corpus: MedRAG MedText, 125,847 textbook snippets plus 384,068 StatPearls snippets, 509,915 total. This is a different corpus from our retrieval pilot.
+  \item Retrieve BM25 top 50 with Anserini 0.22.1, $k_1=0.9$, $b=0.4$. Use question-only queries and pool per-corpus results by score.
+  \item Train Laya to predict whether one passage increases Qwen's probability of the correct MedQA answer.
+  \item Evaluate on MIRAGE with Qwen answers, alongside BM25 and a MedCPT cross-encoder reranker. This MedCPT model is different from the pilot's first-stage dual encoders.
+\end{itemize}
+\sources{\UtilitySource, full evaluation report, source manifest, and evaluation script.}
+\end{frame}
+
+\begin{frame}{How the usefulness labels are generated}
+\begin{enumerate}
+  \item Score all 10,178 MedQA-USMLE four-option training questions without retrieval. Qwen baseline accuracy is 49.44\%.
+  \item Skip 4,497 questions with $p_0(\text{correct})\geq0.95$; label the remaining 5,681 questions.
+  \item Score each question with each of its 50 BM25 passages, using a single next-token distribution restricted to the answer letters.
+  \item Compute $\Delta(q,p)=p(\text{correct}\mid q,p)-p_0(\text{correct}\mid q)$ for 284,050 question--passage pairs.
+  \item Positive: $\Delta\geq0.1$. Harmful: $\Delta\leq-0.1$. About 14.0\% of passages are positive and 7.7\% harmful.
+\end{enumerate}
+\small
+Qwen sees answer options during labeling. Laya later sees only the question and passage, which is an additional input mismatch.
+\sources{\UtilitySource, label summary and \texttt{scripts/rag\_label.py}, \texttt{rag\_laya\_data.py}.}
+\end{frame}
+
+\begin{frame}{Exact retrieval fine-tuning splits and outcome}
+\small
+\begin{tabular}{lrrrr}
+\toprule
+Split & Questions & Retained cases & Positive & Overlength dropped \\
+\midrule
+Train & 5,113 & 92,557 & 36,385 & 33 \\
+Validation & 284 & 14,148 & 1,641 & 52 \\
+Calibration & 284 & 14,196 & 1,831 & 4 \\
+\bottomrule
+\end{tabular}
+\begin{itemize}
+  \item Split by question, in SHA-256 order. Training retains useful and harmful cases plus a sample of neutral cases; validation/calibration retain all fitting candidates.
+  \item Four epochs and the shared RLCD settings; 1,024-token limit. All 89 overlength cases are counted and dropped.
+  \item Validation CE: $0.9363\rightarrow0.6046\rightarrow0.6736\rightarrow0.6787\rightarrow0.7056$. Export epoch 1; calibrated temperature 0.5.
+  \item Training positivity is about 39\%, versus 11.6\% on validation. Better CE alone does not establish better passage ranking.
+\end{itemize}
+\sources{\UtilitySource, data and training reports.}
+\end{frame}
+
+\begin{frame}{MIRAGE compares answer accuracy, not article recall}
+\begin{itemize}
+  \item 7,663 questions: MedQA 1,273; MedMCQA 4,183; PubMedQA 500; BioASQ yes/no 618; MMLU-Med 1,089.
+  \item Shared BM25 top-50 candidate pool for passage conditions. Compare BM25 top 5/top 32, MedCPT rerank top 5, tuned Laya top 5, and Laya selection.
+  \item Laya selection uses $P\geq0.5$, maximum five passages; average retained passages 4.05.
+  \item Reader: Qwen2.5-3B-Instruct through vLLM 0.32.0; MedRAG prompts, greedy decoding, maximum 1,024 new tokens.
+  \item Unparsed answers count as wrong. The reported average is the unweighted mean of the five task accuracies.
+\end{itemize}
+\sources{\UtilitySource, \texttt{reports/rag\_mirage\_eval.json} and reproduction-check report.}
+\end{frame}
+
+\begin{frame}{Fine-tuned Laya also underperforms the retrieval baselines}
+\resulttable{\UtilityTable}
+\small
+All values are answer accuracy percentages. The BioASQ column is 618 MIRAGE yes/no questions, not our 3,836-query article-ranking pilot.
+\begin{itemize}
+  \item Tuned Laya top 5 scores 45.8\% macro accuracy, versus 48.3\% for BM25 top 5 and 50.4\% for MedCPT.
+  \item No-retrieval Qwen scores highest overall, 53.7\%, under this model, corpus, and prompt setup.
+  \item The threshold-selection variant is lower again at 45.5\%. These data do not show a downstream benefit from this fine-tune.
+\end{itemize}
+\sources{\UtilitySource, full MIRAGE evaluation.}
+\end{frame}
+
+\begin{frame}{Held-out diagnosis finds little useful learning signal}
+\resulttable{\UtilityDiagnosticTable}
+\begin{itemize}
+  \item 284 validation questions, 14,200 original candidate pairs; useful-label base rate 11.56\%.
+  \item Laya usefulness AUC is 0.511. Its top-five useful share is 12.25\%, close to the base rate.
+  \item Noise control on 300 questions: unrelated passages cross the positive-label threshold 13.03\% of the time, versus 14.99\% for retrieved candidates.
+  \item Similar positive-label rates support a weak, noisy supervision signal. The rate ratio alone does not prove that 87\% of individual positive labels are false.
+  \item Single-passage forced-choice labels also differ from multi-passage free-form answer generation, where refusals can occur.
+\end{itemize}
+\sources{\UtilitySource, \texttt{reports/rag\_diagnose.json}.}
+\end{frame}
+
+\section{Reproducibility and next experiments}
+\begin{frame}{Execution records and important differences}
+\small
+\begin{tabular}{p{0.24\linewidth}p{0.31\linewidth}p{0.34\linewidth}}
+\toprule
+Workstream & Execution & Verification \\
+\midrule
+Minimization & SLURM, one RTX 2080 Ti & Weight-update smoke, token preflight, 51 regression tests \\
+Privacy & SLURM, one RTX 2080 Ti & FP32 batch equivalence; FP16 batch rejected; 52 regression tests \\
+Retrieval pilot & SLURM, four RTX 2080 Ti tasks & Seven integrity tests, official MAP fixture parity, complete shard merge \\
+Retrieval usefulness & Other branch, one RTX 4090 & Training export/reload check, held-out ranking and noise diagnostics \\
+\bottomrule
+\end{tabular}
+\vspace{0.7em}
+
+The other branch records \texttt{slurm\_job\_id: null} and a direct-host runner. Its historical run is not represented here as a SLURM job. No training or benchmark was rerun to make these slides.
+\sources{\MinSource; \PrivacySource; \RetrievalSource; \UtilitySource.}
+\end{frame}
+
+\begin{frame}{What the week establishes, and what remains untested}
+\begin{itemize}
+  \item Minimization has a useful efficiency/quality trade-off, but it still needs answer-level and task-specific acceptance gates.
+  \item Controlled-fixture privacy success does not transfer to longer medical notes. Candidate generation and training distribution both need revision.
+  \item General passage relevance and model-specific answer usefulness are different training targets. Neither current Laya retrieval configuration improves its measured outcome.
+  \item The two retrieval studies use different corpora, questions, readers, and metrics. A single three-arm BioASQ run with base and tuned Laya has not been done.
+  \item Official BioASQ gold, valid snippet offsets, persistent full-corpus storage, and independent medical review remain outstanding.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Next steps for the hospital router}
+\begin{enumerate}
+  \item Freeze one corpus and candidate generator; evaluate baseline, pretrained Laya, and tuned Laya on the same held-out queries and metrics.
+  \item Obtain official BioASQ gold through registered access; verify corpus coverage and snippet section/offset compatibility before claiming official evaluation.
+  \item Improve retrieval supervision with gold evidence and randomized-passage controls. Match reader, prompt, and passage count when measuring downstream utility.
+  \item Retrain privacy on whole-note span labels and broader PHI, with unseen-template and note-style tests. Gate on residual exposure and generated-answer leakage.
+  \item Define router evidence requirements and abstention criteria per task. Only then test decomposition into SLM stages and end-to-end accuracy, leakage, and latency.
+\end{enumerate}
+\end{frame}
+
+\appendix
+\begin{frame}{Source-only delivery and regeneration}
+\begin{itemize}
+  \item \texttt{main.tex}: presentation narrative and layouts.
+  \item \texttt{results.tex}: nine tables generated directly from pinned machine-readable reports.
+  \item \texttt{sources.tex}: clickable report paths, source commits, and SHA-256 hashes.
+  \item Generator: \texttt{scripts/build\_weekly\_presentation.py}. It reads Git objects and writes TeX; it does not compile the deck.
+  \item Retrieval result commit \texttt{c846230} is pushed to remote branch \texttt{anivarth-expeirment-benchmarking-retreival}.
+\end{itemize}
+\small
+The following appendix links every report used to generate the tables. Historical results are retained with their original experiment scope.
+\end{frame}
+\input{sources.tex}
+\end{document}
