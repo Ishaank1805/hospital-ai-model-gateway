@@ -5,6 +5,7 @@ import os
 from pathlib import Path
 import re
 import subprocess
+import zipfile
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -50,6 +51,8 @@ def table(name, headers, rows):
 def main():
     if not os.environ.get('SLURM_JOB_ID'):
         raise RuntimeError('Generate and validate through SLURM')
+    from build_presentation_examples import main as build_examples
+    build_examples()
     tables = []
     min_base = load('Min', 'reports/laya_base_test_full.json')['summary']['laya']
     min_tuned = load('Min', 'reports/laya_tuned_test_full.json')['summary']['laya']
@@ -133,7 +136,8 @@ def main():
         source_lines += [f'% {kind}: {urls}/blob/{revision}/{path}', f'% SHA-256: {digest}']
     (OUT / 'sources.tex').write_text('\n'.join(source_lines) + '\n')
     # Static source checks only. Never invoke a TeX engine.
-    for name in ('main.tex', 'results.tex', 'sources.tex'):
+    tex_files = ('main.tex', 'results.tex', 'sources.tex', 'examples.tex')
+    for name in tex_files:
         text = (OUT / name).read_text()
         environments = []
         for match in re.finditer(r'\\(begin|end)\{([^}]+)\}', text):
@@ -157,9 +161,12 @@ def main():
             raise ValueError(f'{name}: unbalanced braces')
     main_text = (OUT / 'main.tex').read_text()
     frame_count = sum(len(re.findall(r'\\begin\{frame\}', (OUT / name).read_text()))
-                      for name in ('main.tex', 'results.tex', 'sources.tex'))
-    if frame_count != 5:
-        raise ValueError(f'Expected exactly five slides, got {frame_count}')
+                      for name in tex_files)
+    if frame_count != 10:
+        raise ValueError(f'Expected five corrected slides and five examples, got {frame_count}')
+    expected_examples = ['MinExample', 'PrivacyExample', 'RetrievalExample', 'UtilityExample', 'RouterExample']
+    if re.findall(r'\\end\{frame\}\s*\\([A-Za-z]+Example)', main_text) != expected_examples:
+        raise ValueError('Each corrected slide must be followed by its example')
     for included in re.findall(r'\\input\{([^}]+)\}', main_text):
         if not (OUT / included).is_file():
             raise ValueError(f'missing input {included}')
@@ -167,9 +174,17 @@ def main():
     used = set(re.findall(r'\\([A-Za-z]+(?:Table|Source))\b', main_text))
     if used - definitions:
         raise ValueError(f'missing generated macros: {used - definitions}')
+    archive = OUT / 'laya_slides_with_examples.zip'
+    with zipfile.ZipFile(archive, 'w', compression=zipfile.ZIP_DEFLATED) as bundle:
+        for name in tex_files:
+            bundle.write(OUT / name, arcname=name)
+    with zipfile.ZipFile(archive) as bundle:
+        if set(bundle.namelist()) != set(tex_files) or bundle.testzip() is not None:
+            raise ValueError('Overleaf archive is incomplete or corrupt')
     print(f'Generated {len(SOURCES)} source references and {len(tables) - len(REFS)} tables; no TeX compilation.')
     print('Static checks passed: environments, braces, included files, and result macros.')
-    print(f'Frame limit verified: {frame_count} slides; provenance adds no appendix slides.')
+    print(f'Frame count verified: {frame_count}, five corrected slides alternating with five examples.')
+    print('Overleaf ZIP verified: main.tex, results.tex, sources.tex, examples.tex.')
 
 
 if __name__ == '__main__':

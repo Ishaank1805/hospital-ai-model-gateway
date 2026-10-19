@@ -1,5 +1,6 @@
-% Five-slide source-only deck. Open this directory as the TeX project root.
-% Tables come from pinned reports. sources.tex contains provenance comments only.
+% Corrected five-slide content transcribed from the supplied PDF.
+% One simple example follows each original slide. Ten slides total.
+% Source-only delivery: no TeX compilation was performed.
 \documentclass[aspectratio=169,10pt]{beamer}
 \usetheme{Boadilla}
 \usecolortheme{dolphin}
@@ -19,6 +20,7 @@
 \end{center}}
 \input{results.tex}
 \input{sources.tex}
+\input{examples.tex}
 \title{Hospital gateway: Laya experiment review}
 \date{12--19 October 2026}
 \begin{document}
@@ -31,10 +33,8 @@
   \item \textbf{300-patient test:} evidence F1 $0.487\to0.605$; recall $0.673\to0.772$; tokens saved $64.23\%\to67.76\%$.
 \end{itemize}
 \resulttable{\MinOtherTable}
-\footnotesize
-The 107 curated patients are a test subset. Other selector rows are archived ishaan results with different budgets/protocols; PubMedBERT was not rerun. On all 300 patients, Qwen answer token F1 improves only $0.501\to0.507$; full note scores $0.529$.
-\sources{\MinSource; \IshaanSource. P/R/F1 are patient-macro averages.}
 \end{frame}
+\MinExample
 
 \begin{frame}{2. Privacy: fixture gains fail to transfer to medical notes}
 \small
@@ -46,8 +46,8 @@ The 107 curated patients are a test subset. Other selector rows are archived ish
 \resulttable{\PrivacyInjectedTable}
 \footnotesize
 Table: 100 injected notes, silver labels; exhaustive precision/F1 unavailable. Residual means the full known identifier remains in output; lower is better. Qwen answer leakage worsens $28\%\to48\%$. Other systems are archived; profile-assisted receives extra identity information.
-\sources{\PrivacySource. \textbf{Decision: current fine-tune is unsuitable for privacy use.}}
 \end{frame}
+\PrivacyExample
 
 \begin{frame}{3. Pretrained Laya retrieval: worse than MedRAG ranking}
 \small
@@ -57,14 +57,12 @@ Table: 100 injected notes, silver labels; exhaustive precision/F1 unavailable. R
   \item \textbf{Arm B:} same 100 articles reranked by original pretrained Laya; overlapping 256-token windows, maximum window score, FP32, no filtering.
 \end{itemize}
 \resulttable{\RetrievalTable}
-\footnotesize
-All 3,836 questions completed on four SLURM GPUs, zero failures. Capped MAP@10 checked against official evaluator fixtures; 2,000 query-paired bootstrap samples. Recall@100 must match because the candidate pool is fixed. This reduced-corpus pilot has no official snippet-offset evaluation.
-\sources{\RetrievalSource. \textbf{Decision: retain baseline MedRAG for this retrieval setup.}}
 \end{frame}
+\RetrievalExample
 
 \begin{frame}{4. Fine-tuned retrieval: usefulness labels do not generalize}
 \small
-\textbf{Other branch:} \texttt{vikesh/exp/laya-rag-utility}, \texttt{b1adf06}. BM25 top 50 over MedText: 125,847 textbook + 384,068 StatPearls snippets. Qwen2.5-3B labels passage usefulness by $\Delta p(\mathrm{correct})\geq0.1$.
+BM25 top 50 over MedText: 125,847 textbook + 384,068 StatPearls snippets. Qwen2.5-3B labels passage usefulness by $\Delta p(\mathrm{correct})\geq0.1$.
 \begin{itemize}
   \item 10,178 MedQA train questions; skip 4,497 high-confidence cases; 5,681 remaining questions yield 284,050 passage labels.
   \item Question-disjoint train/validation/calibration: 5,113/284/284 questions; 92,557/14,148/14,196 retained decisions. Four epochs; best checkpoint is epoch 1.
@@ -72,8 +70,8 @@ All 3,836 questions completed on four SLURM GPUs, zero failures. Capped MAP@10 c
 \resulttable{\UtilityTable}
 \footnotesize
 MIRAGE: 7,663 questions; table is Qwen answer accuracy in percent, macro average across five tasks. This BioASQ column is 618 yes/no questions, separate from slide 3. Held-out Laya usefulness AUC is 0.511; unrelated passages trigger positive labels 13.03\% versus 14.99\% for retrieved passages, indicating weak supervision.
-\sources{\UtilitySource. \textbf{Decision: redesign labels before further usefulness fine-tuning.}}
 \end{frame}
+\UtilityExample
 
 \begin{frame}{5. What to keep and what the hospital router needs next}
 \small
@@ -81,19 +79,12 @@ MIRAGE: 7,663 questions; table is Qwen answer accuracy in percent, macro average
 \toprule
 Workstream & Evidence and next action \\
 \midrule
-Minimization & Keep as a candidate optimization. Gate on answer quality and total latency; retain full-context fallback. \\
-Privacy & Retrain with whole-note span supervision, broader PHI, and unseen-template tests. Gate on residual exposure and answer leakage. \\
+Minimization & Keep the PubMedBERT, fine-tuned Laya setup. Test on more generalised tasks to see which performs better. \\
+Privacy & Keep the Presidio implementation as that has the best benchmarked values. \\
 Retrieval & Keep the baseline. Compare pretrained and tuned Laya on one frozen corpus, identical candidates, and the same held-out metrics. \\
 Routing & Define evidence requirements and abstention per task, then test SLM decomposition with end-to-end quality, privacy, and latency. \\
 \bottomrule
 \end{tabular}
-\vspace{0.6em}
-
-\footnotesize
-\textbf{Shared fine-tuning:} pretrained Laya revision \texttt{7b928d8}; RLCD trainer \texttt{398db7f}; four epochs, seed 20260923, FP16, 2,048 tokens/microbatch, accumulation 8, encoder/head LR $2.5\times10^{-5}/10^{-4}$; best validation checkpoint plus separate calibration. Limits: minimization/retrieval fine-tune 1,024 tokens, privacy 512.
-
-\medskip
-\textbf{Execution and limits:} minimization/privacy used SLURM RTX 2080 Ti jobs; retrieval pilot used four GPUs. The other branch records RTX 4090 and \texttt{slurm\_job\_id: null}. Archived baselines were not rerun. Official BioASQ gold/snippet access and full-corpus storage remain outstanding; no current result establishes clinical safety.
-\sources{\MinSource; \PrivacySource; \RetrievalSource; \UtilitySource. Full report paths/hashes are retained as comments in \texttt{sources.tex}.}
 \end{frame}
+\RouterExample
 \end{document}

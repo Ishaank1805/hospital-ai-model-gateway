@@ -1,0 +1,95 @@
+% Generated from recorded examples; no new model inference.
+\newcommand{\MinExample}{%
+\begin{frame}{Example: keep the diagnosis and treatment}
+\small
+\begin{block}{Dataset question}
+What was the diagnosis and treatment plan for a patient presenting with a painless reduction in visual acuity in their right eye, as indicated in the given discharge summary?
+\end{block}
+\begin{block}{One sentence from the actual fine-tuned Laya output}
+The patient was diagnosed with Coats disease and treated with retinal laser photocoagulation and intravitreal slow-release dexamethasone implant.
+\end{block}
+\begin{itemize}
+\item Kept this sentence: score 0.7789.
+\item Dropped: ``The patient's medical and ophthalmic history was unremarkable.'' Score 0.0481.
+\item Full case: 400 input tokens $\to$ 175 selected tokens. The box shows one selected sentence, not the entire output.
+\end{itemize}
+\sources{\MinSource, test patient 20150; selector test data and tuned test report.}
+\end{frame}%
+}
+
+\newcommand{\PrivacyExample}{%
+\begin{frame}{Example: a missed phone number}
+\small
+\begin{block}{Synthetic dataset note}
+Patient: Priya Nair. MRN: KMC-123458. Attending: Dr. Michael Brown. Phone: +44 7700 900123. Email: patient2@example.com. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.
+\end{block}
+\begin{block}{Actual fine-tuned Laya output}
+Patient: [PERSON]. MRN: [EMAIL]. Attending: Dr. [PERSON]. Phone: \alert{+44 7700 900123}. Email: [EMAIL]. No fever. Takes warfarin 0.5 mg daily. BP 120/80 mmHg. Review in 7 days.
+\end{block}
+\begin{itemize}
+\item Names and email are masked, but the phone number remains visible.
+\item The MRN is masked with the wrong tag, \texttt{[EMAIL]}. Both mistakes are preserved from the recorded output.
+\item Clinical text such as ``No fever and ``warfarin 0.5 mg is preserved.
+\end{itemize}
+\sources{\PrivacySource, controlled fixture synthetic-2. All identifiers here are synthetic.}
+\end{frame}%
+}
+
+\newcommand{\RetrievalExample}{%
+\begin{frame}{Example: relevant evidence moves down the ranking}
+\small
+\begin{block}{Actual BioASQ-derived question}
+What is MRSA?
+\end{block}
+\begin{block}{A gold-relevant article, PMID 15884297: first sentence}
+This article explains what methicillin-resistant Staphylococcus aureus (MRSA) is, how it is spread and what the real challenges are in healthcare settings in the UK.
+\end{block}
+\begin{center}\begin{tabular}{lr}\toprule
+Recorded result for this article & Value \\ \midrule
+MedRAG rank & 1 \\
+Rank after pretrained Laya & 24 \\
+Laya relevance score & 0.3669 \\
+\bottomrule\end{tabular}\end{center}
+The article moves out of the top ten. This is one concrete failure case, not the average score.
+\sources{\RetrievalSource, query bioasq-derived-1911 and saved shard predictions.}
+\end{frame}%
+}
+
+\newcommand{\UtilityExample}{%
+\begin{frame}{Example: a usefulness label and a saved model output}
+\small
+\begin{block}{An actual MedQA training question}
+Red-green color blindness, an X-linked recessive disorder, has an incidence of 1/200 in males in a certain population. What is the probability of a phenotypically normal male and female having a child with red-green color blindness?
+\end{block}
+Dataset answer: \textbf{D: 1/400}. A passage gets a positive training label if it increases Qwen's probability of the correct option by at least 0.10.
+\begin{block}{Separately recorded Laya validation output}
+\texttt{useful.noul = 0.214}\qquad \texttt{confidence = 0.786}
+
+At a 0.5 selection threshold: \textbf{do not select this passage}.
+\end{block}
+\footnotesize The logged output is from a different validation case. Its question/passage was not exported, so this slide does not claim that Laya produced that score for the question above.
+\sources{\UtilitySource, training reload check; pinned MedQA train record 92 (zero-based).}
+\end{frame}%
+}
+
+% MedQA input: https://huggingface.co/datasets/GBaker/MedQA-USMLE-4-options/resolve/0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18/phrases_no_exclude_train.jsonl
+% MedQA record SHA-256: fc80d66d379214290830548fd55035af4296595dff8bf2729d63f6fc2fea4ae4
+\newcommand{\RouterExample}{%
+\begin{frame}{Example: turn one question into smaller stages}
+\small
+\begin{block}{Use the same real note as the minimization example}
+The patient was diagnosed with Coats disease and treated with retinal laser photocoagulation and intravitreal slow-release dexamethasone implant.
+\end{block}
+\textbf{Proposed routing stages; this pipeline has not been benchmarked.}
+\begin{enumerate}
+\item Run Presidio before sending patient-containing text onward.
+\item Compare PubMedBERT and fine-tuned Laya for selecting the relevant note evidence.
+\item Let one SLM extract the diagnosis and another extract the treatment.
+\item Check the combined answer against the evidence; abstain if the required evidence is missing.
+\end{enumerate}
+The quoted note supports Coats disease and the listed treatments. Outputs for the proposed SLM stages have not been run.
+\sources{\MinSource, patient 20150. Note text is recorded; routing stages are a proposal.}
+\end{frame}%
+}
+
+% Corrected source PDF SHA-256: 2348edee1eb4b1ad69ba16750cd9e10a745de6c62b9ac7459e21ac343d0c7f38
