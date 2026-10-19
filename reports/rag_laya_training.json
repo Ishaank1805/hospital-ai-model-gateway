@@ -1,0 +1,70 @@
+{
+  "args": {
+    "task": "src/tasks/rag_usefulness.yaml",
+    "train": "rag/laya/train.jsonl",
+    "validation": "rag/laya/validation.jsonl",
+    "calibration": "rag/laya/calibration.jsonl",
+    "base_path": "rag/models/laya",
+    "output": "rag/checkpoints/laya_rag_usefulness",
+    "seed": 20260923,
+    "epochs": 4,
+    "smoke": false
+  },
+  "config": {
+    "epochs": 4,
+    "tokens_per_batch": 2048,
+    "grad_accum": 8,
+    "freeze_layers": 0
+  },
+  "best_validation_ce": 0.6045950150250512,
+  "improved": true,
+  "smoke_weights_changed": null,
+  "cases": {
+    "train": 92557,
+    "validation": 14148,
+    "calibration": 14196
+  },
+  "source_hashes": {
+    "rag/laya/train.jsonl": "07c86b10ebe3cef5e152c83fe4083e43e63589a014c5d64a9e06370cda3437ea",
+    "rag/laya/validation.jsonl": "1828faed5f376e89d6e28143aeba83272b5d415b4a30268a832dac200baf315b",
+    "rag/laya/calibration.jsonl": "b4fc3e28831a4b8c30ba320f0984175e7d1a425c77af1b38aeb88a18ca8f6c73",
+    "src/tasks/rag_usefulness.yaml": "d894085de6ffb9ed3423096b74fbf079282cfb0cd38d17f95f25b3d5739962c4"
+  },
+  "gpu": "NVIDIA GeForce RTX 4090",
+  "slurm_job_id": null,
+  "context_limit": 1024,
+  "base_weights_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+  "trainer_source_revision": "398db7fb6e793fe9fbefd08afe89bc2e328eda77",
+  "validation_history": [
+    0.936299962940309,
+    0.6045950150250512,
+    0.6736217065824099,
+    0.6786765943973591,
+    0.7055799066472734
+  ],
+  "reload_check": {
+    "expected": {
+      "useful": {
+        "type": "noul",
+        "noul": 0.214,
+        "confidence": 0.786,
+        "answer_confidence": 0.786,
+        "action": {
+          "act_probability": 1.0
+        }
+      }
+    },
+    "actual": {
+      "useful": {
+        "type": "noul",
+        "noul": 0.214,
+        "confidence": 0.786,
+        "answer_confidence": 0.786,
+        "action": {
+          "act_probability": 1.0
+        }
+      }
+    }
+  },
+  "complete": true
+}

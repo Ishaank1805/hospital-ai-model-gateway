@@ -13,5 +13,8 @@ for n in 1:3.10 2:3.13; do
   sp=$(echo "$e"/lib/python*/site-packages)
   find rag/env${n%%:*} -mindepth 1 -maxdepth 1 -exec mv -t "$sp" {} + && rmdir rag/env${n%%:*}  # move, not copy: no second copy on the shared disk
 done
-PYTHONPATH=src .e1/bin/python -c 'import sys; sys.path.insert(0, "src/scripts"); import rag_bm25; rag_bm25.anserini(); print("e1 ok")'
+# Laya training reuses .e2's torch/transformers: rag/envx holds only laya, Laya-Finetune and ollama, installed with
+#   uv pip install --target rag/envx --python-platform x86_64-manylinux_2_35 --python-version 3.13 --no-deps -r scripts/rag_requirements_laya.txt
+if [ -d rag/envx ]; then cp -a rag/envx/. .e2/lib/python3.13/site-packages/ && rm -rf rag/envx; fi
+PYTHONPATH=src .e1/bin/python -c 'from clinical_gateway.rag import MedTextBM25; MedTextBM25("rag"); print("e1 ok")'
 .e2/bin/python -c 'import vllm, liquid; print("e2 ok", vllm.__version__)'

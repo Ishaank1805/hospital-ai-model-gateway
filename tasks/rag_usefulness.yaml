@@ -1,0 +1,16 @@
+name: rag_usefulness
+fields:
+  question: {}
+  passage: {}
+state:
+  question: '{question}'
+  passage: '{passage}'
+questions:
+  useful:
+    type: noul
+    instructions: Does the passage contain medical information that helps answer the question?
+    criteria:
+      'true': Reading the passage makes the correct answer more likely.
+      'false': The passage is unrelated, too general, or could mislead.
+data:
+  test: ../rag/laya/calibration.jsonl

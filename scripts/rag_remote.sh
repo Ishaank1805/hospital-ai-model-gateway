@@ -11,13 +11,13 @@ HOST=${RAG_HOST:-rtx}; DIR=${RAG_DIR:-/data/vikesh/w}
 case "$1" in
 wait) exec ssh "$HOST" "cd $DIR && while [ -e pid ] && kill -0 \$(cat pid) 2>/dev/null; do sleep 20; done; tail -n 40 o.log";;
 push) ssh "$HOST" "mkdir -p $DIR/d && chmod 700 $DIR && ln -sfn d $DIR/rag"
-      exec rsync -a --partial --info=progress2 --exclude .tmp/ rag/ "$HOST:$DIR/d/";;
+      exec rsync -a --partial --info=progress2 --exclude .tmp/ --exclude 'env*/' rag/ "$HOST:$DIR/d/";;
 fetch) exec rsync -a "$HOST:$DIR/$2" "$3";;
 esac
 script=$1; envname=${2:-e1}; shift $(( $# > 1 ? 2 : 1 ))
 ssh "$HOST" "mkdir -p $DIR && chmod 700 $DIR && ! { [ -e $DIR/pid ] && kill -0 \$(cat $DIR/pid) 2>/dev/null; }" \
   || { echo "a job is still running on $HOST" >&2; exit 1; }
-rsync -a --delete -R clinical_gateway/ scripts/ pyproject.toml "$HOST:$DIR/src/"
+rsync -a --delete -R clinical_gateway/ scripts/ tasks/ pyproject.toml "$HOST:$DIR/src/"
 printf '%s\n' "PYTHONPATH=$DIR/src" "HF_HOME=$DIR/.hf" "JAVA_HOME=/usr/lib/jvm/java-11-openjdk-amd64" "$@" | ssh "$HOST" "umask 077; cat > $DIR/.env"
 case "$script" in
 *.sh) main=main.sh; run="exec bash main.sh";;

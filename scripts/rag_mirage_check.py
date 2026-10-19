@@ -1,4 +1,4 @@
-"""Sanity-check the MedRAG setup with Qwen2.5-3B: CoT without retrieval vs MedRAG (BM25 MedText, k=32) on a MIRAGE sample.
+"""Sanity-check the MedRAG setup with Qwen2.5-3B: CoT without retrieval vs MedRAG (BM25 MedText, k=5 and k=32) on a MIRAGE sample.
 
 Prompts are MedRAG's own templates. Retrieval output comes from scripts/rag_bm25.py. Refuses to start if someone
 else is using the GPU, and only claims part of its memory.
@@ -6,14 +6,12 @@ else is using the GPU, and only claims part of its memory.
 import json,os,sys,time
 from collections import defaultdict
 from pathlib import Path
-from clinical_gateway.rag import format_context,format_options,parse_choice
+from clinical_gateway.rag import format_context,format_options,parse_choice,require_idle_gpu
 
 ROOT=Path('rag');CONTEXT_TOKENS=28000  # MedRAG truncates context to ~30k tokens for 32k-context models
 
 def main():
-    import torch
-    free,total=torch.cuda.mem_get_info()
-    if total-free>2<<30:raise SystemExit(f'GPU busy ({(total-free)>>20} MiB used by others); not starting')
+    require_idle_gpu()
     os.environ.setdefault('VLLM_ENABLE_V1_MULTIPROCESSING','0')
     os.environ.setdefault('VLLM_USE_FLASHINFER_SAMPLER','0')  # its JIT build needs a newer nvcc than the host's; decoding is greedy anyway
     from vllm import LLM,SamplingParams
@@ -22,11 +20,13 @@ def main():
     llm=LLM(model=str(ROOT/'models/qwen'),gpu_memory_utilization=0.6,max_model_len=32768,seed=0)
     tok=llm.get_tokenizer();params=SamplingParams(temperature=0,max_tokens=1024)
     def context(snips):return tok.decode(tok.encode(format_context(snips),add_special_tokens=False)[:CONTEXT_TOKENS])
+    def medrag(k):  # MedRAG pools per-corpus top-k by score, so the first k of the pooled top 32 equal a top-k retrieval
+        return lambda r:[{'role':'system','content':T.general_medrag_system},
+                         {'role':'user','content':T.general_medrag.render(context=context(r['snippets'][:k]),question=r['question'],options=format_options(r['options']))}]
     conditions={
         'cot':lambda r:[{'role':'system','content':T.general_cot_system},
                         {'role':'user','content':T.general_cot.render(question=r['question'],options=format_options(r['options']))}],
-        'medrag_bm25_k32':lambda r:[{'role':'system','content':T.general_medrag_system},
-                        {'role':'user','content':T.general_medrag.render(context=context(r['snippets']),question=r['question'],options=format_options(r['options']))}]}
+        'medrag_bm25_k5':medrag(5),'medrag_bm25_k32':medrag(32)}
     report={'n':len(rows),'conditions':{}};preds=[]
     for name,build in conditions.items():
         start=time.time();outs=llm.chat([build(r) for r in rows],params,use_tqdm=False);elapsed=time.time()-start

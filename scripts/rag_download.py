@@ -1,4 +1,4 @@
-"""Fetch pinned RAG inputs into rag/: MedRAG Textbooks + StatPearls chunks, MedQA, BioASQ, MIRAGE and Qwen2.5-3B."""
+"""Fetch pinned RAG inputs into rag/: MedRAG Textbooks + StatPearls chunks, MedQA, BioASQ, MIRAGE, Qwen2.5-3B and Laya."""
 import hashlib,importlib.util,json,shutil,socket,tarfile,urllib.request
 from pathlib import Path
 from huggingface_hub import snapshot_download
@@ -12,6 +12,8 @@ HF=[ # repo, type, revision, local dir, files
     ('GBaker/MedQA-USMLE-4-options','dataset','0fb93dd23a7339b6dcd27e241cb9b5eca62d4d18','datasets/medqa',['phrases_no_exclude_*.jsonl']),
     ('jmhb/BioASQ','dataset','8eb56db5f3f43ce7c4102169b24158ad2dc53a74','datasets/bioasq',['data/yesno-*','data/factoid-*']),
     ('Qwen/Qwen2.5-3B-Instruct','model','aa8e72537993ba99e69dfaafa59ed015b17504d1','models/qwen',None),
+    ('ncbi/MedCPT-Cross-Encoder','model','71caf65d4927987813984f54c284405a13fcca49','models/medcpt_ce',None),  # baseline reranker
+    ('convaiinnovations/laya','model','7b928d828b7b0e022f929d9bd2e44165aa270148','models/laya',None),  # anivarth's base checkpoint
 ]
 
 socket.setdefaulttimeout(60)  # urlretrieve has no timeout; a stalled connection otherwise hangs forever

@@ -43,46 +43,88 @@
       "average": 0.558,
       "mean_prompt_tokens": 204.02
     },
-    "medrag_bm25_k32": {
-      "seconds": 228.6,
+    "medrag_bm25_k5": {
+      "seconds": 47.5,
       "tasks": {
         "medqa": {
           "n": 100,
-          "correct": 39,
-          "unparsed": 6,
+          "correct": 35,
+          "unparsed": 8,
           "truncated": 0,
-          "accuracy": 0.39
+          "accuracy": 0.35
         },
         "medmcqa": {
           "n": 100,
-          "correct": 48,
-          "unparsed": 7,
-          "truncated": 1,
-          "accuracy": 0.48
+          "correct": 49,
+          "unparsed": 8,
+          "truncated": 0,
+          "accuracy": 0.49
         },
         "pubmedqa": {
           "n": 100,
-          "correct": 27,
-          "unparsed": 3,
+          "correct": 37,
+          "unparsed": 2,
           "truncated": 0,
-          "accuracy": 0.27
+          "accuracy": 0.37
+        },
+        "bioasq": {
+          "n": 100,
+          "correct": 60,
+          "unparsed": 1,
+          "truncated": 0,
+          "accuracy": 0.6
+        },
+        "mmlu": {
+          "n": 100,
+          "correct": 59,
+          "unparsed": 5,
+          "truncated": 0,
+          "accuracy": 0.59
+        }
+      },
+      "average": 0.48,
+      "mean_prompt_tokens": 1200.094
+    },
+    "medrag_bm25_k32": {
+      "seconds": 230.6,
+      "tasks": {
+        "medqa": {
+          "n": 100,
+          "correct": 43,
+          "unparsed": 3,
+          "truncated": 2,
+          "accuracy": 0.43
+        },
+        "medmcqa": {
+          "n": 100,
+          "correct": 54,
+          "unparsed": 3,
+          "truncated": 1,
+          "accuracy": 0.54
+        },
+        "pubmedqa": {
+          "n": 100,
+          "correct": 32,
+          "unparsed": 6,
+          "truncated": 0,
+          "accuracy": 0.32
         },
         "bioasq": {
           "n": 100,
           "correct": 63,
-          "unparsed": 4,
+          "unparsed": 1,
           "truncated": 2,
           "accuracy": 0.63
         },
         "mmlu": {
           "n": 100,
-          "correct": 60,
-          "unparsed": 7,
-          "truncated": 1,
-          "accuracy": 0.6
+          "correct": 57,
+          "unparsed": 4,
+          "truncated": 3,
+          "accuracy": 0.57
         }
       },
-      "average": 0.47400000000000003,
+      "average": 0.49800000000000005,
       "mean_prompt_tokens": 6391.976
     }
   }

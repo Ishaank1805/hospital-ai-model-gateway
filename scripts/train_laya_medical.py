@@ -12,7 +12,7 @@ def main():
     p.add_argument('--seed',type=int,default=20260923);p.add_argument('--epochs',type=int,default=4)
     p.add_argument('--smoke',action='store_true')
     a=p.parse_args()
-    if not os.environ.get('SLURM_JOB_ID'):raise RuntimeError('Run through SLURM')
+    if not (os.environ.get('SLURM_JOB_ID') or a.task.endswith('rag_usefulness.yaml')):raise RuntimeError('Run through SLURM')  # rag_usefulness runs on the shared 4090 host
     import torch,numpy as np,laya
     from layaft.task import Task
     from layaft.train.rlcd import Trainer
@@ -38,7 +38,7 @@ def main():
     agent=laya.load(a.base_path,device='cuda')
     if not str(agent.device).startswith('cuda'):raise RuntimeError('Training checkpoint did not load on CUDA')
     # The historical selection adapter uses 1024 even though this checkpoint ships max_len=512.
-    if task.name=='medical_minimization':agent.cfg['max_len']=1024
+    if task.name in ('medical_minimization','rag_usefulness'):agent.cfg['max_len']=1024
     # CUDA FP16 GradScaler may skip initial updates while lowering its scale.
     # Multiple tiny epochs let the smoke check require an actual changed weight.
     cfg={'epochs':16 if a.smoke else a.epochs,'tokens_per_batch':2048,'grad_accum':8,'freeze_layers':0}
@@ -60,7 +60,7 @@ def main():
     report={'args':vars(a),'config':cfg,'best_validation_ce':loss,'improved':improved,'smoke_weights_changed':changed,
             'cases':dict(zip(('train','validation','calibration'),map(len,splits))),
             'source_hashes':{x:hashlib.sha256(Path(x).read_bytes()).hexdigest() for x in (a.train,a.validation,a.calibration,a.task)},
-            'gpu':torch.cuda.get_device_name(),'slurm_job_id':os.environ['SLURM_JOB_ID']}
+            'gpu':torch.cuda.get_device_name(),'slurm_job_id':os.environ.get('SLURM_JOB_ID')}
     report['context_limit']=agent.cfg['max_len']
     report['base_weights_sha256']=hashlib.sha256((Path(a.base_path)/'model.safetensors').read_bytes()).hexdigest()
     report['trainer_source_revision']='398db7fb6e793fe9fbefd08afe89bc2e328eda77'

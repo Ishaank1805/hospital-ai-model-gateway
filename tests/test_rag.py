@@ -1,4 +1,11 @@
-from clinical_gateway.rag import merge_hits,format_context,format_options,parse_choice,mirage_sample
+import math
+from types import SimpleNamespace
+from clinical_gateway.rag import merge_hits,format_context,format_options,parse_choice,mirage_sample,option_probs
+
+def test_option_probs_renormalise_over_letters():
+    lp={7:SimpleNamespace(logprob=math.log(.3)),8:SimpleNamespace(logprob=math.log(.1))}
+    p=option_probs(lp,{'A':7,'B':8})
+    assert abs(p['A']-.75)<1e-9 and abs(sum(p.values())-1)<1e-9
 
 def test_merge_pools_corpora_by_score():
     a=[{'id':'a0','score':5.0},{'id':'a1','score':1.0}];b=[{'id':'b0','score':3.0}]
