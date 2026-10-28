@@ -1,0 +1,393 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Hospital AI model gateway: what we have done</title>
+<style>
+.viz-root {
+  color-scheme: light;
+  --surface-0: #f5f4f1; --surface-1: #fcfcfb; --border: #e2e1dc;
+  --text-primary: #0b0b0b; --text-secondary: #52514e; --text-muted: #7a7974;
+  --grid: #e8e7e3; --axis: #b9b8b2;
+  --series-1: #2a78d6; --series-2: #e34948;
+  --good: #0ca30c; --warning: #fab219; --critical: #d03b3b; --neutral: #8a8984;
+  --badge-ink: #0b0b0b;
+}
+@media (prefers-color-scheme: dark) {
+  :root:where(:not([data-theme="light"])) .viz-root {
+    color-scheme: dark;
+    --surface-0: #121211; --surface-1: #1a1a19; --border: #2e2e2b;
+    --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958d;
+    --grid: #2b2b28; --axis: #55544f;
+    --series-1: #3987e5; --series-2: #e66767; --neutral: #77766f;
+  }
+}
+:root[data-theme="dark"] .viz-root {
+  color-scheme: dark;
+  --surface-0: #121211; --surface-1: #1a1a19; --border: #2e2e2b;
+  --text-primary: #f0efec; --text-secondary: #c3c2b7; --text-muted: #96958d;
+  --grid: #2b2b28; --axis: #55544f;
+  --series-1: #3987e5; --series-2: #e66767; --neutral: #77766f;
+}
+* { box-sizing: border-box; }
+body { margin: 0; }
+.viz-root { background: var(--surface-0); color: var(--text-primary);
+  font: 15px/1.55 system-ui, -apple-system, "Segoe UI", Roboto, sans-serif; }
+main { max-width: 1040px; margin: 0 auto; padding: 32px 20px 64px; }
+h1 { font-size: 28px; margin: 0 0 6px; letter-spacing: -0.01em; }
+h2 { font-size: 20px; margin: 40px 0 10px; }
+h3 { font-size: 16px; margin: 22px 0 8px; }
+p { margin: 8px 0; color: var(--text-secondary); }
+p.lead { color: var(--text-primary); font-size: 16px; }
+.muted { color: var(--text-muted); font-size: 13px; }
+code { font: 12.5px ui-monospace, SFMono-Regular, Menlo, monospace; background: var(--surface-1);
+  border: 1px solid var(--border); border-radius: 4px; padding: 0 4px; color: var(--text-primary); }
+.card { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 16px 18px; margin: 12px 0; }
+nav { display: flex; flex-wrap: wrap; gap: 6px 14px; margin: 14px 0 0; font-size: 14px; }
+nav a { color: var(--series-1); text-decoration: none; }
+nav a:hover { text-decoration: underline; }
+.tiles { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; margin: 18px 0; }
+.tile { background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; padding: 14px 16px; }
+.tile .big { font-size: 30px; font-weight: 650; line-height: 1.1; }
+.tile .lbl { color: var(--text-secondary); font-size: 13.5px; margin-top: 4px; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th, td { text-align: left; padding: 7px 10px; border-bottom: 1px solid var(--border); vertical-align: top; }
+th { color: var(--text-secondary); font-weight: 600; font-size: 13px; }
+td.num, th.num { text-align: right; font-variant-numeric: tabular-nums; white-space: nowrap; }
+.tablewrap { overflow-x: auto; background: var(--surface-1); border: 1px solid var(--border); border-radius: 10px; margin: 12px 0; }
+.tablewrap table tr:last-child td { border-bottom: 0; }
+.badge { display: inline-flex; align-items: center; gap: 5px; font-size: 12.5px; font-weight: 600; white-space: nowrap; color: var(--text-primary); }
+.badge .ico { width: 16px; height: 16px; border-radius: 50%; display: inline-grid; place-items: center;
+  font-size: 11px; line-height: 1; color: #fff; font-weight: 800; }
+.b-holds .ico { background: var(--good); }
+.b-neg .ico { background: var(--series-1); }
+.b-weak .ico { background: var(--warning); color: #0b0b0b; }
+.b-bad .ico { background: var(--critical); }
+.b-none .ico { background: var(--neutral); }
+.legend { display: flex; flex-wrap: wrap; gap: 8px 18px; margin: 10px 0 4px; }
+ul.claims { padding-left: 18px; margin: 8px 0; }
+ul.claims li { margin: 6px 0; color: var(--text-secondary); }
+ul.claims li b { color: var(--text-primary); }
+.chart { position: relative; }
+.chart svg { display: block; width: 100%; height: auto; overflow: visible; }
+.chart text { fill: var(--text-secondary); font-size: 12px; }
+.chart .lab { fill: var(--text-primary); font-size: 12.5px; }
+.chart .val { fill: var(--text-primary); font-size: 12px; font-variant-numeric: tabular-nums; }
+.chart .grid { stroke: var(--grid); stroke-width: 1; }
+.chart .zero { stroke: var(--axis); stroke-width: 1.5; }
+.chart .hit { fill: transparent; cursor: default; }
+.chart .hit:hover { fill: color-mix(in srgb, var(--text-primary) 5%, transparent); }
+.key { display: inline-flex; align-items: center; gap: 6px; font-size: 13px; color: var(--text-secondary); }
+.key i { width: 12px; height: 12px; border-radius: 3px; display: inline-block; }
+#tip { position: fixed; pointer-events: none; background: var(--surface-1); color: var(--text-primary);
+  border: 1px solid var(--border); border-radius: 8px; padding: 7px 10px; font-size: 12.5px;
+  box-shadow: 0 4px 16px rgb(0 0 0 / 0.12); opacity: 0; transition: opacity .08s; max-width: 280px; z-index: 10; }
+.two { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; }
+@media (max-width: 760px) { .two { grid-template-columns: 1fr; } }
+.theme-toggle { float: right; background: var(--surface-1); color: var(--text-secondary); border: 1px solid var(--border);
+  border-radius: 8px; padding: 5px 10px; font: inherit; font-size: 13px; cursor: pointer; }
+</style>
+</head>
+<body>
+<div class="viz-root">
+<main>
+<button class="theme-toggle" id="themeBtn" type="button">Toggle theme</button>
+<h1>Hospital AI model gateway: what we have done</h1>
+<p class="muted">Audit of every branch as of 28 Oct 2026. Every number was read from a results file on the named branch; the serious claims were re-checked by hand. "Our CI" = paired 95% interval recomputed during the audit, not by the original author.</p>
+<nav>
+  <a href="#summary">Summary</a><a href="#branches">Branches</a><a href="#data">Data</a>
+  <a href="#gateway">Gateway</a><a href="#privacy">Redaction</a><a href="#selection">Selection</a>
+  <a href="#qa">Downstream QA</a><a href="#rag">RAG</a><a href="#claims">Claims to drop</a><a href="#gaps">Never done</a>
+</nav>
+
+<h2 id="summary">Summary</h2>
+<p class="lead">The project set out to show that a gateway which <em>jointly</em> picks a model and minimizes what it discloses beats plain routing or plain de-identification on privacy, utility and cost. That comparison was planned (systems A–E) and dropped; it was never run. What exists is four separate component studies, all on synthetic notes, with no human-checked labels anywhere.</p>
+<div class="tiles">
+  <div class="tile"><div class="big">0 of 5</div><div class="lbl">planned systems (A–E) in the joint-routing comparison that were ever run</div></div>
+  <div class="tile"><div class="big">~68%</div><div class="lbl">of each note removed by a learned evidence selector, at a cost of 0–2 pts of downstream QA token F1</div></div>
+  <div class="tile"><div class="big">5 of 5</div><div class="lbl">retrieval / reranking experiments that came out negative</div></div>
+  <div class="tile"><div class="big">7</div><div class="lbl">headline claims in READMEs and slides that the result files don't support</div></div>
+</div>
+<div class="legend">
+  <span class="badge b-holds"><span class="ico">✓</span>Holds</span>
+  <span class="badge b-neg"><span class="ico">−</span>Holds (negative result)</span>
+  <span class="badge b-weak"><span class="ico">!</span>Weak: small n, no CI, or circular</span>
+  <span class="badge b-bad"><span class="ico">✕</span>Not supported by the files</span>
+  <span class="badge b-none"><span class="ico">○</span>Never run</span>
+</div>
+
+<h2 id="branches">Branches</h2>
+<p><code>main</code> is empty (<code>6a71097</code>); everything lives on side branches that re-import each other's files at different commits.</p>
+<div class="tablewrap"><table>
+<tr><th>Branch</th><th>Author</th><th>Dates</th><th>What it adds</th></tr>
+<tr><td><code>ishaan</code></td><td>Ishaan</td><td>Oct 11–12</td><td>Gateway, joint routing policy, redactor, privacy auditor, PubMedBERT evidence selector, Gemini/hybrid labels, leakage and QA benchmarks, slides</td></tr>
+<tr><td><code>anivarth</code></td><td>Anivarth</td><td>Oct 11–12</td><td>Benchmark spec, Presidio and pyDeid redaction adapters, base Laya selection pilot, CPU thermal guard</td></tr>
+<tr><td><code>anivarth-laya-minimization</code></td><td>Anivarth</td><td>Oct 15–16</td><td>Laya fine-tuned as an evidence selector, downstream QA</td></tr>
+<tr><td><code>anivarth-laya-privacy-redaction</code></td><td>Anivarth</td><td>Oct 15–16</td><td>Laya fine-tuned as a PHI redactor</td></tr>
+<tr><td><code>anivarth-expeirment-benchmarking-retreival</code></td><td>Anivarth</td><td>Oct 19</td><td>Pretrained Laya reranking MedCPT on a BioASQ-derived set, weekly slides</td></tr>
+<tr><td><code>vikesh/exp/laya-rag-utility</code></td><td>Vikesh</td><td>Oct 19</td><td>MedRAG reproduction; Laya trained on Qwen passage-"usefulness" labels</td></tr>
+<tr><td><code>vikesh/exp/rag-reader-fix</code> (local, uncommitted)</td><td>Vikesh</td><td>Oct 25</td><td>Does textbook RAG help Qwen3.5-4B once the prompt is fixed?</td></tr>
+</table></div>
+
+<h2 id="data">Data</h2>
+<p>Splits are patient-disjoint everywhere we checked; Asclepius has one note per patient ID, so "patient-partitioned" means per note.</p>
+<div class="tablewrap"><table>
+<tr><th>Data</th><th class="num">Size</th><th>Origin</th><th>Labels and their quality</th></tr>
+<tr><td><code>selector_{train,val,test}</code></td><td class="num">3,000 / 300 / 300</td><td>Asclepius synthetic notes (QA, RE, TIE tasks)</td><td>Lexical alignment to the answer. Weak: an audit found 49.5% of spans fully supported, 50.5% partial</td></tr>
+<tr><td><code>selector_{train,val}_hybrid</code></td><td class="num">3,000 / 300</td><td>Same records</td><td>Weak spans pruned by heuristics (249 of 3,000 changed). Called "verified", but no LLM or human check</td></tr>
+<tr><td><code>selector_gold_curated_test</code></td><td class="num">107</td><td>Subset of the 300 test notes</td><td>Gemini quotes + lexical union. Called "gold"; LLM-labelled, not human-checked</td></tr>
+<tr><td><code>summarization_pilot_500</code></td><td class="num">500</td><td>Asclepius + template identifiers</td><td>Synthetic profile, exact by construction</td></tr>
+<tr><td><code>summarization_pilot_llm_injected</code></td><td class="num">100</td><td>Notes rewritten by Qwen2.5-3B with invented identifiers</td><td>Synthetic profile; silver (string matching)</td></tr>
+<tr><td><code>privacy_fixtures</code></td><td class="num">36 notes</td><td>Hand-built generator</td><td>Exact PHI spans (165); tiny</td></tr>
+<tr><td>MIRAGE</td><td class="num">7,663</td><td>Public benchmark (MedQA, MedMCQA, PubMedQA, BioASQ, MMLU-Med)</td><td>Real answer keys</td></tr>
+<tr><td><code>rag-mini-bioasq</code></td><td class="num">4,714 q · 40,221 docs</td><td>Public, BioASQ 11-derived</td><td>Real gold article IDs</td></tr>
+</table></div>
+
+<h2 id="gateway">1. Gateway and joint routing</h2>
+<div class="tablewrap"><table>
+<tr><th>Claim</th><th>What the files show</th><th>Status</th></tr>
+<tr><td>Gateway built: redact → select → route local/cloud, post-audit, hash-chained log</td><td><code>src/gateway/gateway.py</code>; 10 demo entries in <code>gateway_audit_trail.jsonl</code></td><td><span class="badge b-weak"><span class="ico">!</span>Demo only</span></td></tr>
+<tr><td>"Fail-closed" post-generation audit</td><td>2 of 5 cloud entries failed the audit and the text was returned anyway; 3 of 5 local entries are a placeholder string, not generations</td><td><span class="badge b-bad"><span class="ico">✕</span>Not supported</span></td></tr>
+<tr><td>Joint routing beats routing or de-identification alone</td><td>No A–E systems run, no cost analysis</td><td><span class="badge b-none"><span class="ico">○</span>Never run</span></td></tr>
+</table></div>
+
+<h2 id="privacy">2. Redaction</h2>
+<div class="two">
+  <div class="card">
+    <h3 style="margin-top:0">Redactor recall, 36 exact fixtures</h3>
+    <div class="chart" id="chart-priv"></div>
+    <p class="muted">Anivarth, <code>privacy_exact.json</code>. Presidio+clinical alters protected clinical text (preservation 0.889); pyDeid has precision 1.0.</p>
+  </div>
+  <div class="card">
+    <h3 style="margin-top:0">Laya fine-tuned as a redactor</h3>
+    <div class="chart" id="chart-layapriv"></div>
+    <p class="muted">Recall rises on the 36 hand-built fixtures, then halves on the 100 notes an LLM rewrote. The author concludes it's unsafe for privacy use.</p>
+  </div>
+</div>
+<div class="tablewrap"><table>
+<tr><th>Experiment</th><th>Key numbers</th><th>Status</th></tr>
+<tr><td>Ishaan: Qwen2.5-3B summaries of 100 LLM-injected notes; leakage for full / section / redact / both</td><td>54% / 42% / 0% / 0%. A sibling run on template notes (unreported) gave 15% / 2% / 0% / 0%</td><td><span class="badge b-weak"><span class="ico">!</span>Circular</span><br><span class="muted">leak check uses the redactor's own identifier list</span></td></tr>
+<tr><td>Anivarth: five redactors on 36 exact fixtures</td><td>Recall: Presidio+clinical 0.985 · Presidio 0.837 · pyDeid 0.821 · profile 0.662 · regex 0.342</td><td><span class="badge b-holds"><span class="ico">✓</span>Holds</span> <span class="muted">small n</span></td></tr>
+<tr><td>Same, 100 injected notes (recall only)</td><td>Presidio+clinical 0.938 · profile 0.878 · Presidio 0.875 · pyDeid 0.559</td><td><span class="badge b-weak"><span class="ico">!</span>Weak</span><br><span class="muted">clinical patterns match the generator's format; no held-out split</span></td></tr>
+<tr><td>Anivarth: output-leak pilot</td><td>Stopped at 88.1 °C CPU before any output</td><td><span class="badge b-none"><span class="ico">○</span>Never run</span></td></tr>
+<tr><td>Anivarth: Laya fine-tuned as a redactor</td><td>Fixture F1 0.593 → 0.881; injected recall 0.600 → 0.302; residual identifiers 0.601 → 0.761</td><td><span class="badge b-neg"><span class="ico">−</span>Negative</span><br><span class="muted">threshold never calibrated; no Presidio/pyDeid comparison</span></td></tr>
+</table></div>
+
+<h2 id="selection">3. Evidence selection (minimization)</h2>
+<p>Span F1 against the weak lexical labels. Higher is better; all selectors use the same notes.</p>
+<div class="card">
+  <div class="chart" id="chart-sel"></div>
+  <div class="legend"><span class="key"><i style="background:var(--series-1)"></i>Measured (results file)</span>
+  <span class="key"><i style="border:2px dashed var(--series-2);background:transparent"></i>README claim with no results file</span></div>
+</div>
+<div class="tablewrap"><table>
+<tr><th>Selector</th><th class="num">F1</th><th class="num">Recall</th><th class="num">Reduction</th><th>Source</th><th>Status</th></tr>
+<tr><td>Full note</td><td class="num">0.350</td><td class="num">1.0</td><td class="num">0%</td><td><code>ishaan@ebcef30</code></td><td><span class="badge b-holds"><span class="ico">✓</span>Holds</span></td></tr>
+<tr><td>Lexical keyword</td><td class="num">0.503</td><td class="num"></td><td class="num"></td><td><code>ishaan@ebcef30</code></td><td><span class="badge b-holds"><span class="ico">✓</span>Holds</span></td></tr>
+<tr><td>PubMedBERT selector (Ishaan)</td><td class="num">0.651</td><td class="num">0.772</td><td class="num">71.2%</td><td><code>ishaan@ebcef30</code>, overwritten later</td><td><span class="badge b-holds"><span class="ico">✓</span>Holds</span><br><span class="muted">only in git history</span></td></tr>
+<tr><td>Laya base (Anivarth)</td><td class="num">0.487</td><td class="num">0.673</td><td class="num">64.2%</td><td><code>laya_minimization_comparison.md</code></td><td><span class="badge b-holds"><span class="ico">✓</span>Holds</span></td></tr>
+<tr><td>Laya fine-tuned</td><td class="num">0.605</td><td class="num">0.772</td><td class="num">67.8%</td><td>same</td><td><span class="badge b-holds"><span class="ico">✓</span>Holds</span><br><span class="muted">still below PubMedBERT (unreported)</span></td></tr>
+<tr><td>PubMedBERT hybrid retrain (107 curated)</td><td class="num">0.672<br><span class="muted">claimed 0.706</span></td><td class="num">0.776<br><span class="muted">claimed 0.825</span></td><td class="num">69.2%</td><td><code>eval_hybrid/selector_evaluation_summary.json</code></td><td><span class="badge b-bad"><span class="ico">✕</span>Claim not supported</span><br><span class="muted">original selector: 0.6815 on the same 107; our CI −0.036 to +0.016</span></td></tr>
+</table></div>
+<ul class="claims">
+  <li><b>"Hybrid consensus is the best supervision"</b> scores strategy C against itself: C is the gold set, so F1 = 1.0 by construction.</li>
+  <li><b>Span-alignment table (README §5, "N=400")</b> doesn't match its files (600 samples, different columns).</li>
+  <li><b>Laya thresholds</b> fell back to max-F1 because none reached the 0.75 recall target; the fine-tune used batch 2,048, not the planned 4,096. Neither is reported.</li>
+  <li><b>Laya report</b> says base and tuned "each produced one empty selection"; the file shows 0 and 3.</li>
+</ul>
+
+<h2 id="qa">4. Downstream QA on minimized notes</h2>
+<p>Does trimming the note lose the answer? Qwen2.5-3B answers from each context; token F1 against the reference answer. 300 test patients (Anivarth).</p>
+<div class="card">
+  <div class="chart" id="chart-qa"></div>
+  <p class="muted"><code>laya_downstream_qa_full.json</code>. Tuned vs base Laya: +0.006 (our CI −0.009 to +0.021). Tuned Laya scores below the rule-based section minimizer, which the report omits.</p>
+</div>
+<div class="tablewrap"><table>
+<tr><th>Experiment</th><th>Token F1</th><th>Status</th></tr>
+<tr><td>Ishaan, first 100 test patients</td><td>Full 0.5375 · section 0.5336 · PubMedBERT selector 0.5478 (68.6% fewer tokens)</td><td><span class="badge b-holds"><span class="ico">✓</span>Holds</span><br><span class="muted">selector ≈ full note (our CI −0.015 to +0.035)</span></td></tr>
+<tr><td>Anivarth, 300 test patients</td><td>Full 0.5289 · section 0.5202 · Laya tuned 0.5071 · Laya base 0.5012</td><td><span class="badge b-holds"><span class="ico">✓</span>Holds</span><br><span class="muted">no selector beats the full note</span></td></tr>
+<tr><td>Ishaan: hybrid selector, N=30 (README §10)</td><td>no results file</td><td><span class="badge b-bad"><span class="ico">✕</span>Not supported</span></td></tr>
+<tr><td>Ishaan: "98% dosage recall"</td><td>98 of 100 notes have no dosages and score 1.0 by default</td><td><span class="badge b-bad"><span class="ico">✕</span>Not supported</span></td></tr>
+</table></div>
+
+<h2 id="rag">5. Retrieval / RAG</h2>
+<p>Qwen3.5-4B on all 7,663 MIRAGE questions (Vikesh, Oct 25). Change in primary accuracy (MedQA, MedMCQA, MMLU-Med) against the same prompt without documents, with 95% paired-bootstrap intervals. Pre-registered verdict: clear negative in both question orders.</p>
+<div class="card">
+  <div class="chart" id="chart-rag"></div>
+  <div class="legend"><span class="key"><i style="background:var(--series-1);border-radius:50%"></i>Realistic retrieval</span>
+  <span class="key"><i style="background:var(--series-2);border-radius:50%"></i>Uses the answer (diagnostic, not a method)</span></div>
+</div>
+<div class="tablewrap"><table>
+<tr><th>Experiment</th><th>Key numbers</th><th>Status</th></tr>
+<tr><td>Vikesh: MedRAG reproduction, Qwen2.5-3B, 500 MIRAGE questions</td><td>No retrieval 0.558 · BM25 k=5 0.480 · k=32 0.498</td><td><span class="badge b-holds"><span class="ico">✓</span>Holds</span></td></tr>
+<tr><td>Vikesh: Laya trained on Qwen "usefulness" labels, all MIRAGE</td><td>Laya rerank 0.458 · BM25 0.483 · no retrieval 0.537; held-out AUC 0.511. Unrelated passages scored "useful" 13% vs 15% for real candidates</td><td><span class="badge b-neg"><span class="ico">−</span>Negative</span><br><span class="muted">labels were noise</span></td></tr>
+<tr><td>Anivarth: pretrained Laya reranking MedCPT top 100, 3,836 questions</td><td>Recall@10 0.442 → 0.355 · AP@10 0.428 → 0.297</td><td><span class="badge b-neg"><span class="ico">−</span>Negative</span><br><span class="muted">one prompt; corpus likely built around gold docs</span></td></tr>
+<tr><td>Vikesh: repaired prompt, Qwen3.5-4B, two orders (uncommitted)</td><td>BM25 −0.4 pts; best cheating rerank +0.5; wrong-answer passages −3.2</td><td><span class="badge b-neg"><span class="ico">−</span>Negative</span><br><span class="muted">pre-registered</span></td></tr>
+</table></div>
+
+<h2>What is actually established</h2>
+<ol>
+  <li>A learned evidence selector (PubMedBERT, or Laya after fine-tuning) beats rules on overlap with the weak labels and cuts about 65–70% of the note.</li>
+  <li>That cut barely changes downstream QA with Qwen2.5-3B: no significant gain, no large loss.</li>
+  <li>Presidio with clinical patterns has the highest redaction recall on our synthetic data; pyDeid is the most precise.</li>
+  <li>Laya fine-tuned for redaction doesn't transfer to LLM-written notes.</li>
+  <li>Textbook RAG doesn't help small local readers, and Laya reranking makes it worse in every setup tried.</li>
+</ol>
+
+<h2 id="claims">Claims to stop citing</h2>
+<div class="tablewrap"><table>
+<tr><th>Claim (README / slides)</th><th>Why</th></tr>
+<tr><td>"Verifiable zero leakage"</td><td>The leak check and the redactor use the same identifier list, so it can't fail</td></tr>
+<tr><td>"98% dosage recall"</td><td>98 of 100 notes have no dosages; each scores 1.0 by default</td></tr>
+<tr><td>Hybrid selector F1 0.7062 / recall 0.8252</td><td>No results file; the actual file gives 0.6716 / 0.7764, no better than the original selector</td></tr>
+<tr><td>"Hybrid consensus is the best supervision"</td><td>Strategy C is the gold set, scored against itself</td></tr>
+<tr><td>Gateway is "fail-closed"</td><td>The post-generation audit doesn't block output</td></tr>
+<tr><td>Slide "Exp 2 (N=300)"</td><td>Shows the N=100 numbers</td></tr>
+<tr><td>"Keep Presidio: best benchmarked values"</td><td>Depends on the metric; pyDeid has the higher F1 on the fixtures</td></tr>
+</table></div>
+
+<h2 id="gaps">Never done</h2>
+<ul class="claims">
+  <li><b>The project's hypothesis:</b> the A–E systems comparison, cost and latency trade-off, joint routing evaluation.</li>
+  <li><b>External validation on real notes</b> (n2c2 2018 was planned).</li>
+  <li><b>Human-checked labels</b> for evidence or PHI.</li>
+  <li><b>Anivarth's output-leak and CPU QA runs</b> (thermal stops), and the promised <code>reports/comparison.md</code>.</li>
+  <li><b>Downstream QA with a stronger or cloud reader:</b> every QA run used Qwen2.5-3B.</li>
+</ul>
+
+<h2>Recurring problems</h2>
+<ul class="claims">
+  <li><b>Unbacked numbers:</b> README and slide figures with no results file, and result files overwritten by later runs.</li>
+  <li><b>Metrics that can't fail:</b> leak checks sharing the redactor's dictionary, gold sets scored against themselves, default 1.0 scores.</li>
+  <li><b>Single runs without intervals:</b> greedy vLLM output changes about 10% of answers from batch order alone.</li>
+  <li><b>Not reproducible elsewhere:</b> hard-coded personal paths; selector weights, hybrid checkpoint and Gemini cache are not in git.</li>
+  <li><b>No shared main:</b> each branch re-imports the others' files at different commits.</li>
+</ul>
+<p class="muted" style="margin-top:28px">Source: <code>PROJECT_MAP.md</code> in the repo; numbers from the branch files cited above.</p>
+</main>
+<div id="tip" role="tooltip"></div>
+</div>
+
+<script>
+const NS = 'http://www.w3.org/2000/svg';
+const tip = document.getElementById('tip');
+function el(tag, attrs, parent, text) {
+  const e = document.createElementNS(NS, tag);
+  for (const k in attrs) e.setAttribute(k, attrs[k]);
+  if (text != null) e.textContent = text;
+  if (parent) parent.appendChild(e);
+  return e;
+}
+function hover(node, html) {
+  node.addEventListener('mousemove', ev => {
+    tip.innerHTML = html; tip.style.opacity = 1;
+    const x = Math.min(ev.clientX + 14, innerWidth - tip.offsetWidth - 8);
+    tip.style.left = x + 'px'; tip.style.top = (ev.clientY + 14) + 'px';
+  });
+  node.addEventListener('mouseleave', () => tip.style.opacity = 0);
+}
+function roundedBar(x, y, w, h, r) {
+  // flat at the baseline (left), 4px rounded at the data end (right)
+  r = Math.min(r, w, h / 2);
+  return `M${x},${y}H${x + w - r}Q${x + w},${y} ${x + w},${y + r}V${y + h - r}Q${x + w},${y + h} ${x + w - r},${y + h}H${x}Z`;
+}
+// Horizontal bar chart. rows: {label, value, fmt, note, claim}
+function hbar(id, rows, opt) {
+  const host = document.getElementById(id);
+  const W = 640, labW = opt.labW || 190, right = 56, rowH = 30, barH = 14, top = 8;
+  const H = top + rows.length * rowH + 24;
+  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': opt.title}, host);
+  const x0 = labW, x1 = W - right, sx = v => x0 + (v - opt.min) / (opt.max - opt.min) * (x1 - x0);
+  for (const t of opt.ticks) {
+    el('line', {x1: sx(t), x2: sx(t), y1: top - 4, y2: H - 22, class: t === opt.min ? 'zero' : 'grid'}, svg);
+    el('text', {x: sx(t), y: H - 6, 'text-anchor': 'middle'}, svg, opt.tickFmt ? opt.tickFmt(t) : t);
+  }
+  rows.forEach((r, i) => {
+    const y = top + i * rowH, by = y + (rowH - barH) / 2;
+    el('text', {x: labW - 10, y: y + rowH / 2 + 4, 'text-anchor': 'end', class: 'lab'}, svg, r.label);
+    if (r.claim != null) {
+      el('rect', {x: x0, y: by - 1, width: sx(r.claim) - x0, height: barH + 2, rx: 4, fill: 'none',
+        stroke: 'var(--series-2)', 'stroke-width': 2, 'stroke-dasharray': '4 3'}, svg);
+    }
+    el('path', {d: roundedBar(x0, by + (r.claim != null ? 2 : 0), sx(r.value) - x0, barH - (r.claim != null ? 4 : 0), 4),
+      fill: r.color || 'var(--series-1)'}, svg);
+    const end = Math.max(sx(r.value), r.claim != null ? sx(r.claim) : 0);
+    el('text', {x: end + 6, y: y + rowH / 2 + 4, class: 'val'}, svg, r.fmt);
+    const hit = el('rect', {x: 0, y, width: W, height: rowH, class: 'hit'}, svg);
+    hover(hit, `<b>${r.label}</b><br>${r.note || r.fmt}`);
+  });
+}
+// Forest plot: rows {label, d, lo, hi, cheat}
+function forest(id, rows) {
+  const host = document.getElementById(id);
+  const W = 640, labW = 250, right = 70, rowH = 30, top = 8, min = -5, max = 6;
+  const H = top + rows.length * rowH + 40;
+  const svg = el('svg', {viewBox: `0 0 ${W} ${H}`, role: 'img', 'aria-label': 'Change in primary accuracy vs no retrieval'}, host);
+  const x0 = labW, x1 = W - right, sx = v => x0 + (v - min) / (max - min) * (x1 - x0);
+  for (let t = -4; t <= 6; t += 2) {
+    el('line', {x1: sx(t), x2: sx(t), y1: top - 4, y2: H - 38, class: t === 0 ? 'zero' : 'grid'}, svg);
+    el('text', {x: sx(t), y: H - 22, 'text-anchor': 'middle'}, svg, (t > 0 ? '+' : '') + t);
+  }
+  el('text', {x: (x0 + x1) / 2, y: H - 4, 'text-anchor': 'middle'}, svg, 'points of primary accuracy vs no retrieval');
+  rows.forEach((r, i) => {
+    const y = top + i * rowH + rowH / 2, c = r.cheat ? 'var(--series-2)' : 'var(--series-1)';
+    el('text', {x: labW - 10, y: y + 4, 'text-anchor': 'end', class: 'lab'}, svg, r.label);
+    el('line', {x1: sx(r.lo), x2: sx(r.hi), y1: y, y2: y, stroke: c, 'stroke-width': 2, 'stroke-linecap': 'round'}, svg);
+    el('circle', {cx: sx(r.d), cy: y, r: 5, fill: c, stroke: 'var(--surface-1)', 'stroke-width': 2}, svg);
+    el('text', {x: sx(r.hi) + 8, y: y + 4, class: 'val'}, svg, (r.d > 0 ? '+' : '') + r.d.toFixed(2));
+    const hit = el('rect', {x: 0, y: y - rowH / 2, width: W, height: rowH, class: 'hit'}, svg);
+    hover(hit, `<b>${r.label}</b><br>${(r.d > 0 ? '+' : '') + r.d.toFixed(2)} pts (95% CI ${r.lo.toFixed(2)} to ${r.hi > 0 ? '+' : ''}${r.hi.toFixed(2)})${r.cheat ? '<br>Uses the gold answer: diagnostic only' : ''}`);
+  });
+}
+
+hbar('chart-priv', [
+  {label: 'Presidio + clinical patterns', value: 0.9849, fmt: '0.985', note: 'Recall 0.985 · precision 0.860 · preservation 0.889'},
+  {label: 'Presidio (stock)', value: 0.8365, fmt: '0.837', note: 'Recall 0.837 · precision 0.621'},
+  {label: 'pyDeid', value: 0.8209, fmt: '0.821', note: 'Recall 0.821 · precision 1.000'},
+  {label: 'Profile-assisted (original)', value: 0.6624, fmt: '0.662', note: 'Recall 0.662 · precision 0.911'},
+  {label: 'Regex only', value: 0.3415, fmt: '0.342', note: 'Recall 0.342 · precision 0.938'},
+], {title: 'Redactor recall on 36 fixtures', min: 0, max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], labW: 200});
+
+hbar('chart-layapriv', [
+  {label: 'Fixtures (36): base', value: 0.94619, fmt: '0.946', note: 'Recall 0.946, but precision 0.459 (F1 0.593)'},
+  {label: 'Fixtures (36): fine-tuned', value: 0.88807, fmt: '0.888', note: 'Recall 0.888 · precision 0.944 (F1 0.881)'},
+  {label: 'Injected (100): base', value: 0.60013, fmt: '0.600', note: 'Recall 0.600 on LLM-rewritten notes'},
+  {label: 'Injected (100): fine-tuned', value: 0.30171, fmt: '0.302', note: 'Recall 0.302; residual identifiers 0.761'},
+], {title: 'Laya redaction recall', min: 0, max: 1, ticks: [0, 0.25, 0.5, 0.75, 1], labW: 200});
+
+hbar('chart-sel', [
+  {label: 'Full note', value: 0.350, fmt: '0.350', note: 'Recall 1.0 · 0% reduction · 300 test patients'},
+  {label: 'Laya base', value: 0.487, fmt: '0.487', note: 'Recall 0.673 · 64.2% fewer tokens · 300 patients'},
+  {label: 'Lexical keyword', value: 0.503, fmt: '0.503', note: '300 test patients'},
+  {label: 'Laya fine-tuned', value: 0.605, fmt: '0.605', note: 'Recall 0.772 · 67.8% fewer tokens · 300 patients'},
+  {label: 'PubMedBERT selector', value: 0.651, fmt: '0.651', note: 'Recall 0.772 · 71.2% fewer chars · 300 patients (commit ebcef30)'},
+  {label: 'PubMedBERT, 107 curated', value: 0.6815, fmt: '0.682', note: 'Original selector on the 107-patient curated set'},
+  {label: 'Hybrid retrain, 107 curated', value: 0.6716, claim: 0.7062, fmt: '0.672 (claimed 0.706)', note: 'Measured 0.672 in eval_hybrid; the README claims 0.7062 with no results file'},
+], {title: 'Evidence selector span F1', min: 0, max: 0.9, ticks: [0, 0.2, 0.4, 0.6, 0.8], labW: 190});
+
+hbar('chart-qa', [
+  {label: 'Full note', value: 0.5289, fmt: '0.529', note: 'Mean input 533 tokens'},
+  {label: 'Section minimizer (rules)', value: 0.5202, fmt: '0.520', note: 'Rule-based section extraction'},
+  {label: 'Laya fine-tuned', value: 0.5071, fmt: '0.507', note: 'Mean input 234 tokens; 3 empty selections'},
+  {label: 'Laya base', value: 0.5012, fmt: '0.501', note: 'Mean input 249 tokens'},
+], {title: 'Downstream QA token F1, 300 patients', min: 0, max: 0.6, ticks: [0, 0.2, 0.4, 0.6], labW: 200});
+
+forest('chart-rag', [
+  {label: 'BM25 top 5', d: -0.39, lo: -1.50, hi: 0.72},
+  {label: 'Passages from another question', d: -0.43, lo: -1.49, hi: 0.61},
+  {label: 'BM25, query = question + options', d: 0.47, lo: -0.59, hi: 1.56},
+  {label: 'MedCPT rerank of BM25 top 50', d: 0.07, lo: -1.02, hi: 1.17},
+  {label: 'Top 50 reranked toward the gold option', d: 0.54, lo: -0.51, hi: 1.58, cheat: true},
+  {label: 'Query built from the gold option', d: 4.14, lo: 3.06, hi: 5.22, cheat: true},
+  {label: 'Query built from a wrong option', d: -3.23, lo: -4.39, hi: -2.03, cheat: true},
+]);
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const r = document.documentElement;
+  const dark = r.dataset.theme ? r.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  r.dataset.theme = dark ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>
