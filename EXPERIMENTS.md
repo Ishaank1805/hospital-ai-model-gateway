@@ -13,3 +13,32 @@ Model revisions: original Laya `7b928d828b7b0e022f929d9bd2e44165aa270148`; Qwen2
 Clinical-fact evaluation is copied from the pinned ishaan evaluator with only the hosted-client import replaced by a typing alias; the evaluator is explicitly supplied an inert client and always called with `use_llm=False`. No hosted clinical inference or judging occurs. Lexical evidence, dosage and negation metrics are research proxies, not clinical validation.
 
 Downstream inference now reproduces the pinned ishaan prompts and generation limits (100 tokens for QA, 256 for injected clinical tasks). `baselines/ishaan_downstream_metrics.py` retains the historical set-overlap metric under `ishaan_*` report names; standard Counter-based token F1 remains separate. The original deterministic identifier-presence checks are also reported, with the hosted auditor excluded. Smoke training uses multiple tiny epochs to let FP16 GradScaler settle and requires a measured weight change; full fine-tuning remains four epochs.
+
+# RAG experiments (vikesh, 2026-10)
+
+Does retrieving textbook passages help a small local reader on medical multiple-choice questions, and can Laya,
+fine-tuned on the reader's own usefulness labels, pick better passages than BM25?
+
+## 1. MedRAG reproduction check (`reports/rag_mirage_check.md`)
+
+MedRAG's BM25 over Textbooks + StatPearls with MedRAG's own prompts, Qwen2.5-3B, 100 questions per MIRAGE task.
+Retrieval lowered average accuracy from 0.558 (no retrieval) to 0.480 at k=5 and 0.498 at k=32. Most of the MedQA
+loss at k=5 was refusals: Qwen answered "None of the above" when the passages were off-target. MedMCQA was the
+only task where passages helped. Code: `scripts/rag_download.py`, `rag_bm25.py`, `rag_mirage_check.py`.
+
+## 2. Laya trained on Qwen usefulness labels (`reports/rag_laya_eval.md`)
+
+Labels: for 5,681 MedQA train questions, BM25 top 50 each (284,050 passages), label = change in Qwen2.5-3B's
+p(correct) when the passage is added. Laya fine-tuned on these with the Laya-Finetune RLCD script, then evaluated
+on all 7,663 MIRAGE questions.
+
+| No retrieval | BM25 top 5 | BM25 top 32 | MedCPT top 5 | Laya top 5 | Laya select |
+|---:|---:|---:|---:|---:|---:|
+| 0.537 | 0.483 | 0.512 | 0.504 | 0.458 | 0.455 |
+
+Laya was the worst condition. Diagnosis (`reports/rag_diagnose.json`): Laya ranks held-out labels at chance (AUC
+0.511), and unrelated passages from other questions are labelled useful 13% of the time against 15% for real
+candidates, so the labels were mostly noise. Code: `scripts/rag_candidates.py`, `rag_label.py`, `rag_laya_data.py`,
+`rag_train_laya.py`, `rag_mirage_eval.py`, `rag_diagnose.py`.
+
+Result: negative. The follow-up with a repaired prompt and Qwen3.5-4B is on `vikesh/exp/rag-reader-fix`.
