@@ -1,0 +1,65 @@
+#!/bin/bash
+# Direction 3 on the cluster: score, a sharded sweep on every GPU of the node, then certify.
+# Pre-registration: docs/prereg_calibrated_minimization.md. Submit from the root of a clean checkout:
+#
+#   mkdir -p logs && LIMIT=20 sbatch scripts/calib_slurm.sh                 # smoke test first
+#   mkdir -p logs && sbatch scripts/calib_slurm.sh                          # full run
+#   RUN_DIR=reports/calib/<run_id> sbatch scripts/calib_slurm.sh            # resume sweep + certify
+#
+# Overrides: CALIBRATION (default data/calibration_asclepius.jsonl), SHARDS (default: GPUs allocated),
+# CONDA_BASE, CONDA_ENV, SELECTOR_CKPT, READER_PATH (as in scripts/selqa_slurm.sh).
+#SBATCH --job-name=calib
+#SBATCH -A research
+#SBATCH -p u22
+#SBATCH -q medium
+#SBATCH --gres=gpu:4
+#SBATCH -c 16
+#SBATCH --mem=64G
+#SBATCH --time=04:00:00
+#SBATCH --output=logs/calib-%j.out
+#SBATCH --error=logs/calib-%j.err
+
+set -euo pipefail
+cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
+CONDA_BASE="${CONDA_BASE:-$HOME/miniconda3}"
+CONDA_ENV="${CONDA_ENV:-$CONDA_BASE/envs/pyg}"
+SELECTOR_CKPT="${SELECTOR_CKPT:-$HOME/hospital-ai-model-gateway/checkpoints/task_selector}"
+READER_PATH="${READER_PATH:-$HOME/.cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1}"
+CALIBRATION="${CALIBRATION:-data/calibration_asclepius.jsonl}"
+set +u
+# shellcheck disable=SC1091
+source "$CONDA_BASE/bin/activate" "$CONDA_ENV"
+set -u
+export PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
+echo "=== calib job ${SLURM_JOB_ID:-local} on $(hostname) at $(date)"
+
+reader_args=()
+if [ -d "$READER_PATH" ]; then reader_args=(--reader-path "$READER_PATH"); fi
+
+if python -c "import pytest" 2>/dev/null; then python -m pytest -q tests/test_calib.py; fi
+
+if [ -z "${RUN_DIR:-}" ]; then
+  score_args=(--calibration "$CALIBRATION" --selector-checkpoint "$SELECTOR_CKPT")
+  if [ -n "${LIMIT:-}" ]; then score_args+=(--limit "$LIMIT"); fi
+  CUDA_VISIBLE_DEVICES=0 python scripts/calib_run.py score "${score_args[@]}" "${reader_args[@]}" | tee "logs/calib-score-${SLURM_JOB_ID:-local}.log"
+  RUN_DIR=$(grep '^RUN_DIR=' "logs/calib-score-${SLURM_JOB_ID:-local}.log" | tail -1 | cut -d= -f2)
+fi
+echo "RUN_DIR=$RUN_DIR"
+
+gpus=$(nvidia-smi -L 2>/dev/null | grep -c "^GPU" || true)
+if [ "${gpus:-0}" -lt 1 ]; then gpus=1; fi
+SHARDS="${SHARDS:-$gpus}"
+pids=()
+for k in $(seq 0 $((SHARDS - 1))); do
+  CUDA_VISIBLE_DEVICES=$((k % gpus)) python scripts/calib_run.py sweep --run-dir "$RUN_DIR" --shard "$k/$SHARDS" \
+    "${reader_args[@]}" > "logs/calib-sweep-$k-${SLURM_JOB_ID:-local}.log" 2>&1 &
+  pids+=($!)
+done
+failed=0
+for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
+if [ "$failed" -ne 0 ]; then
+  echo "a sweep shard failed or timed out; resubmit with RUN_DIR=$RUN_DIR to resume" >&2
+  exit 1
+fi
+python scripts/calib_run.py certify --run-dir "$RUN_DIR"
+echo "=== done at $(date)"

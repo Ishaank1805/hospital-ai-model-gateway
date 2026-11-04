@@ -18,3 +18,10 @@ Copied byte for byte with `git show` by `scripts/selqa_import.sh` for the selqa3
 | `ported/anivarth_6060835/laya_tuned_test_full.json` | `6060835:reports/laya_tuned_test_full.json` | `5e6216bfbc2f2be24ae07740bb5708485fb6dd201045fbcc5e0d0c18792fc5c1` |
 | `ported/anivarth_6060835/laya_base_test_full.json` | `6060835:reports/laya_base_test_full.json` | `75d22c8a1c977f6d1b56ea6d1edd5072ab465bf1457e55440054909235e770b5` |
 
+
+## Added by scripts/calib_import.sh (Direction 3)
+
+| File | Source | SHA-256 |
+|---|---|---|
+| `data/selector_used_patient_ids.txt` | patient ids from every `data/*.jsonl` at `fb933ed` (8 files) | `206777dfe7cdd48fb07397553dc335b55570ddf2f06accf56dcb3761f2acfc1d` |
+| `ported/ishaan_fb933ed/prepare_selector_dataset.py` | `fb933ed:experiments/prepare_selector_dataset.py` | `72f3fb016b5e9fd27a1828174b2ecdfbfd6c59d681911040f20a2f5e44e96b8f` |
