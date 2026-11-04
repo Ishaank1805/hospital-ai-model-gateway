@@ -359,23 +359,25 @@ Evaluated across all 107 test cases against the curated gold benchmark (`reports
 
 | Supervision Strategy | Evidence Span Precision | Evidence Span Recall | Evidence Span F1 | Context Reduction (%) | Clinical Entity Recall (%) | Downstream QA Token F1 | Downstream ROUGE-L |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Strategy A: Weak Lexical Overlap** | 0.8735 | 0.8735 | 0.8735 | 75.80% | 84.79% | 0.5681 | 0.5493 |
-| **Strategy B: LLM Verified (Gemini)** | **0.9573** | 0.7381 | 0.8126 | **81.52%** | 73.86% | **0.5830** | **0.5751** |
-| **Strategy C: Hybrid Verified Consensus** | **1.0000** | **1.0000** | **1.0000** | 74.30% | **84.96%** | 0.5529 | 0.5407 |
+| **Strategy A: Weak Lexical Overlap** | 0.9133 | 0.8633 | 0.8735 | 75.80% | 84.79% | 0.5681 | 0.5493 |
+| **Strategy B: LLM Verified (Gemini)** | **0.9756** | 0.7403 | 0.8126 | **81.52%** | 73.86% | **0.5830** | **0.5893** |
+| **Strategy C: Hybrid Verified Consensus\*** | 1.0000\* | 1.0000\* | 1.0000\* | 74.30% | **84.96%** | 0.5529 | 0.5549 |
+
+*\*Audit Note on Strategy C: Strategy C (Hybrid Consensus) serves as the reference benchmark annotation in `data/selector_gold_curated_test.jsonl` against which Strategies A and B were compared. Its span precision, recall, and F1 are 1.0000 by construction; empirical downstream QA token F1 and entity recall are evaluated end-to-end.*
 
 ### Task-by-Task Breakdown
 
 | Clinical Task | Strategy | Samples | Evidence Span F1 | Token Reduction (%) | Clinical Entity Recall (%) | Downstream Token F1 |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: |
-| **Question Answering** | Strategy A (Weak) | 47 | 0.8456 | 71.90% | **83.91%** | **0.5795** |
-| | Strategy B (Gemini Verified) | 47 | 0.8192 | **77.33%** | 70.28% | 0.5389 |
-| | Strategy C (Hybrid Consensus) | 47 | **1.0000** | 68.91% | 82.81% | 0.5284 |
-| **Relation Extraction** | Strategy A (Weak) | 31 | 0.8171 | 76.27% | **84.11%** | **0.5514** |
-| | Strategy B (Gemini Verified) | 31 | 0.8589 | **84.73%** | 70.05% | 0.5410 |
-| | Strategy C (Hybrid Consensus) | 31 | **1.0000** | 79.86% | 78.17% | 0.5256 |
+| **Question Answering** | Strategy A (Weak) | 47 | 0.8827 | 71.90% | 83.91% | **0.5795** |
+| | Strategy B (Gemini Verified) | 47 | 0.8064 | **76.27%** | 73.20% | 0.5640 |
+| | Strategy C (Hybrid Consensus\*) | 47 | 1.0000\* | 66.99% | **86.68%** | 0.5509 |
+| **Relation Extraction** | Strategy A (Weak) | 31 | 0.8471 | 76.27% | **84.11%** | 0.5514 |
+| | Strategy B (Gemini Verified) | 31 | 0.8589 | **83.38%** | 72.57% | **0.5569** |
+| | Strategy C (Hybrid Consensus\*) | 31 | 1.0000\* | 78.51% | 80.68% | 0.5415 |
 | **Temporal Info Extraction** | Strategy A (Weak) | 29 | 0.8868 | 81.62% | **86.94%** | 0.5676 |
 | | Strategy B (Gemini Verified) | 29 | 0.7732 | **88.02%** | 76.31% | **0.6418** |
-| | Strategy C (Hybrid Consensus) | 29 | **1.0000** | 81.63% | 86.74% | 0.5685 |
+| | Strategy C (Hybrid Consensus\*) | 29 | 1.0000\* | 81.63% | 86.74% | 0.5685 |
 
 ---
 
