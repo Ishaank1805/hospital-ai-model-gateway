@@ -41,4 +41,22 @@ Laya was the worst condition. Diagnosis (`reports/rag_diagnose.json`): Laya rank
 candidates, so the labels were mostly noise. Code: `scripts/rag_candidates.py`, `rag_label.py`, `rag_laya_data.py`,
 `rag_train_laya.py`, `rag_mirage_eval.py`, `rag_diagnose.py`.
 
-Result: negative. The follow-up with a repaired prompt and Qwen3.5-4B is on `vikesh/exp/rag-reader-fix`.
+Result: negative.
+
+## 3. Repaired prompt, stronger reader (`reports/rag_reader_fix.md`)
+
+Was the loss in 1 and 2 a prompt artifact, and does retrieval help Qwen3.5-4B once the prompt is fixed? All 7,663
+MIRAGE questions, two question orders, decision rule fixed in `scripts/rag_reader_fix_report.py` before any result.
+The repaired prompt says the documents may be irrelevant and constrains output to one option letter.
+
+Primary accuracy (MedQA, MedMCQA, MMLU-Med) against no retrieval with the same prompt (0.781):
+
+- BM25 top 5: −0.39 points (95% CI −1.50 to +0.72). Five passages from another question: −0.43.
+- Question + options as the BM25 query: +0.47. MedCPT rerank of the top 50: +0.07.
+- Top 50 reranked toward the gold option (uses the answer): +0.54, so better reranking has under one point to gain.
+- Query built from the gold option: +4.14; from a fixed wrong option: −3.23. The reader mostly follows whichever
+  option the passages name.
+
+Pre-registered verdict: clear negative in both question orders. Textbook RAG with a learned reranker is not worth
+pursuing for this reader and corpus. Code: `scripts/rag_reader_fix.py`, `rag_query_variants.py`,
+`rag_reader_fix_report.py`, `rag_reader_fix_all.sh`.
