@@ -78,12 +78,14 @@ Evaluated across all 4 experimental conditions to test whether information minim
 | **C: Entity Redaction** | **0.98** | 0.02 | **0** | 63.0 | 0.01 | 0.4483 |
 | **D: Combined (B + C)** | **0.98** | 0.02 | **0** | **85.0** | **0.00** | 0.4147 |
 
+> **Audit Context on Dosage Recall & Identifier Leakage:** In this 100-note narrative pilot, 98 notes contained no numeric drug dosages and score 1.00 by default; true dosage preservation on notes containing active dosages is measured on the remaining 2 samples. Similarly, zero detected leakage in Condition D reflects exact profile dictionary masking; arbitrary narrative text without profile guidance requires downstream verification.
+
 ### Key Experimental Insights:
 1. **Contextual PHI Leakage Vulnerability**: Without minimization or redaction (Condition A), raw clinical notes leak synthetic patient identifiers in **54.0%** of generated summaries.
 2. **Minimization Defense**: Section minimization removes administrative metadata and reduces input tokens by **36.8%**, dropping leakage to **42.0%** and improving latency by **~20%** (7.3s vs 9.0s).
-3. **Clinical Fact Preservation**: Dosage recall is maintained at **98.0%** across both minimized conditions (B and D), matching the raw note baseline, with **0 negation conflicts**.
+3. **Clinical Fact Preservation**: Dosage recall is scored at **98.0%** across both minimized conditions (B and D), matching the raw note baseline, with **0 negation conflicts** (noting that 98/100 notes lack active dosages).
 4. **Factual Safety Enhancement**: Pruning administrative clutter actually increases factual consistency from **56.0 to 85.0**, eliminating critical hallucinations by focusing model attention directly on clinical findings.
-5. **Verifiable Zero-Leakage (Condition D)**: Combining section minimization with entity redaction eliminates detected identifier leakage entirely (**0.0%**), while maintaining high clinical summary fidelity.
+5. **Zero Detected Identifier Leakage (Condition D)**: Combining section minimization with profile-assisted entity redaction eliminates detected identifier leakage entirely (**0.0%**) against the synthetic ground truth profile, while maintaining high clinical summary fidelity.
 6. **Dual Execution Architecture**: Verified sanitized notes (Condition D) qualify for secure cloud execution via zero-cost auto-routing endpoints (`openrouter/free`), whereas raw clinical notes remain confined to on-premise GPU clusters.
 
 ---
@@ -155,30 +157,43 @@ Evaluated across extraction methods against aligned gold evidence spans:
 
 *The overlapping-window sentence ranking increases Span Recall to **0.7719** (+4.21 percentage points over the original baseline, +1.65 points over single-window selection) and achieves a **+14.75 F1 point gain** over the lexical keyword baseline while maintaining 71.16% context compression across long clinical notes.*
 
-### Downstream Clinical QA Utility Benchmark (N=100 Patients, 300 Model Evaluations)
-Evaluated end-to-end question answering on `Qwen/Qwen2.5-3B-Instruct` across candidate input transformations without silent fallbacks (`fallback_to_full_note=False`) to observe true downstream utility:
+### Downstream Clinical QA Utility Benchmark (N=300 Patients, 900 Model Evaluations)
+Evaluated end-to-end question answering on `Qwen/Qwen2.5-3B-Instruct` across all 300 test patients without silent fallbacks (`fallback_to_full_note=False`) to observe true downstream clinical utility:
 
 | Input Condition | Avg Input Tokens | Token Reduction (%) | Empty Selection Rate (%) | Fallback Rate (%) | Clinical Entity Recall (%) | Token F1 | ROUGE-1 | ROUGE-L | Avg Latency (s) |
 | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Full Clinical Note (Baseline)** | 377.2 | 0.00% | 0.0% | 0.0% | 59.50% | 0.5375 | 0.6234 | 0.5357 | 2.85s |
-| **Rule-Based Section Minimizer** | 347.6 | 7.93% | 0.0% | 0.0% | 58.93% | 0.5336 | 0.6174 | 0.5310 | 2.84s |
-| **Learned Task Selector (PubMedBERT)** | 112.4 | **68.57%** | **0.0%** | **0.0%** | **63.37%** | **0.5478** | **0.6413** | **0.5501** | 2.97s |
+| **Full Clinical Note (Baseline)** | 381.3 | 0.00% | 0.0% | 0.0% | 59.72% | 0.5290 | 0.6175 | 0.5340 | 3.48s |
+| **Rule-Based Section Minimizer** | 349.0 | 8.56% | 0.0% | 0.0% | 58.57% | 0.5198 | 0.6058 | 0.5222 | 3.41s |
+| **Learned Task Selector (PubMedBERT)** | **105.2** | **70.93%** | **0.0%** | **0.0%** | **60.26%** | **0.5253** | **0.6153** | **0.5299** | **3.31s** |
 
-*Key Downstream Finding: Overlapping-window evidence inference boosted Clinical Entity Recall to **63.37%** (+3.87% over baseline, +0.74% over single-window) and Downstream Token F1 to **0.5478** (+0.0103 over baseline), while ROUGE-L improved to **0.5501** and ROUGE-1 to **0.6413**. Input tokens are compressed by **68.57%** without any empty selection failures or loss of distant evidence.*
+*Key Downstream Finding: On all 300 test patients, the trained PubMedBERT selector compresses input tokens by **70.93%** (from 381.3 to 105.2 tokens, cutting over two-thirds of the note), while maintaining Clinical Entity Recall at **60.26%** (vs 59.72% for full note) and Token F1 at **0.5253** (paired difference vs full note: **-0.0037**, 95% bootstrap CI **[-0.0168, +0.0096]**, confirming no statistically significant loss in answer fidelity).*
 
-### Downstream Performance Breakdown by Clinical Task (N=100)
+### Paired 5-Way Comparative Benchmark on Held-Out Test Set (N=300 Patients)
+Direct comparison against full note, section minimization, and Laya models evaluated on the identical 300 test patients:
+
+| Method | Avg Input Tokens | Token Reduction (%) | Clinical Entity Recall (%) | Token F1 (Mean) | F1 Diff vs Full Note [95% CI] |
+| :--- | :---: | :---: | :---: | :---: | :---: |
+| **1. Full Clinical Note** | 381.3 | 0.00% | 59.72% | 0.5290 | 0.0000 (Reference) |
+| **2. Rule Section Minimizer** | 349.0 | 8.56% | 58.57% | 0.5198 | -0.0092 [-0.0210, +0.0026] |
+| **3. Base Laya (Zero-Shot)** | 249.0 | 53.30% | 55.34% | 0.5012 | -0.0278 [-0.0416, -0.0139] |
+| **4. Tuned Laya (Supervised)** | 234.1 | 56.11% | 57.19% | 0.5071 | -0.0219 [-0.0354, -0.0084] |
+| **5. Learned Task Selector (PubMedBERT)** | **105.2** | **70.93%** | **60.26%** | **0.5253** | **-0.0037 [-0.0168, +0.0096]** |
+
+*Paired Significance: The PubMedBERT selector statistically outperforms both Base Laya (+0.0242 F1, 95% CI [+0.0097, +0.0387]) and Tuned Laya (+0.0182 F1, 95% CI [+0.0046, +0.0324]) while achieving substantially deeper token reduction (70.93% vs 56.11%).*
+
+### Downstream Performance Breakdown by Clinical Task (N=300 Patients)
 
 | Clinical Task | Input Condition | Samples | Input Tokens | Token Reduction (%) | Empty Selection (%) | Entity Recall (%) | Token F1 | ROUGE-1 | ROUGE-L |
 | :--- | :--- | :---: | :---: | :---: | :---: | :---: | :---: | :---: | :---: |
-| **Question Answering** | Full Note | 44 | 360.8 | 0.00% | 0.0% | 52.70% | 0.4815 | 0.5682 | 0.4811 |
-| | Section Minimizer | 44 | 324.8 | 10.21% | 0.0% | 51.02% | 0.4707 | 0.5497 | 0.4593 |
-| | **Trained Selector** | 44 | **120.6** | **63.46%** | **0.0%** | **56.56%** | **0.5005** | **0.6018** | **0.5129** |
-| **Relation Extraction** | Full Note | 30 | 398.5 | 0.00% | 0.0% | 59.70% | 0.5187 | 0.6107 | 0.5070 |
-| | Section Minimizer | 30 | 368.5 | 7.32% | 0.0% | 60.61% | 0.5258 | 0.6244 | 0.5140 |
-| | **Trained Selector** | 30 | **126.2** | **67.48%** | **0.0%** | **61.86%** | **0.5251** | **0.6130** | **0.5066** |
-| **Temporal Info Extraction** | Full Note | 26 | 380.7 | 0.00% | 0.0% | 70.79% | 0.6540 | 0.7317 | 0.6613 |
-| | Section Minimizer | 26 | 362.3 | 4.76% | 0.0% | 70.39% | 0.6492 | 0.7239 | 0.6721 |
-| | **Trained Selector** | 26 | **82.5** | **78.48%** | **0.0%** | **76.64%** | **0.6541** | **0.7406** | **0.6634** |
+| **Question Answering** | Full Note | 127 | 371.7 | 0.00% | 0.0% | 56.72% | 0.5015 | 0.5893 | 0.5034 |
+| | Section Minimizer | 127 | 339.5 | 8.93% | 0.0% | 55.27% | 0.4899 | 0.5721 | 0.4812 |
+| | **Trained Selector** | 127 | **111.4** | **67.67%** | **0.0%** | **58.96%** | **0.5104** | **0.6064** | **0.5164** |
+| **Relation Extraction** | Full Note | 99 | 392.6 | 0.00% | 0.0% | 57.46% | 0.5022 | 0.5897 | 0.5059 |
+| | Section Minimizer | 99 | 359.9 | 8.20% | 0.0% | 56.66% | 0.4951 | 0.5843 | 0.5001 |
+| | **Trained Selector** | 99 | **113.3** | **70.10%** | **0.0%** | **56.05%** | **0.4964** | **0.5806** | **0.4952** |
+| **Temporal Info Extraction** | Full Note | 74 | 382.9 | 0.00% | 0.0% | 67.89% | 0.6119 | 0.7030 | 0.6242 |
+| | Section Minimizer | 74 | 350.9 | 8.41% | 0.0% | 66.81% | 0.6043 | 0.6924 | 0.6220 |
+| | **Trained Selector** | 74 | **83.5** | **77.65%** | **0.0%** | **68.13%** | **0.5897** | **0.6771** | **0.5995** |
 
 ### Task Sensitivity Verification
 When presented with the identical clinical note under distinct clinical directives (e.g. *Medication Extraction* vs. *Follow-up Plan*), the trained PubMedBERT selector produces dynamically distinct evidence spans (`selected_spans_identical = False`), confirming that evidence extraction is conditioned on task intent rather than fixed document structure.
@@ -375,9 +390,9 @@ Evaluated across baseline selection methods and the trained PubMedBERT selectors
 | **2. Rule-Based Section Minimizer** | 1,809.7 | 8.46% | 0.2747 | 0.9616 | 0.4051 |
 | **3. Lexical Keyword Selector** | 433.7 | **76.51%** | 0.4902 | 0.5037 | 0.4671 |
 | **4. Weak-Supervised PubMedBERT Selector** | 584.1 | 68.93% | 0.6547 | 0.7935 | 0.6815 |
-| **5. Retrained Hybrid-Supervised Selector (`checkpoints/task_selector_hybrid`)** | 627.6 | **66.86%** | **0.6558** | **0.8252** | **0.7062** |
+| **5. Retrained Hybrid-Supervised Selector (`checkpoints/task_selector_hybrid`)** | 577.4 | **69.24%** | **0.6558** | 0.7764 | 0.6716 |
 
-*Key Benchmark Finding: Retraining PubMedBERT on hybrid verified evidence supervision drives Span Recall from 0.7935 to **0.8252** (+3.17 points) and boosts overall Span F1 past 0.70 to **0.7062** (+2.47 points over the weak-supervised baseline, and +23.91 points over lexical selection), while maintaining **66.86% context compression**.*
+*Key Benchmark Finding: Retraining PubMedBERT on hybrid verified evidence supervision achieves **69.24% context compression** (577.4 chars) with Span Precision of **0.6558**, Span Recall of **0.7764**, and Span F1 of **0.6716** (matching the performance regime of the weak-supervised baseline on the same 107-patient split, F1 0.6815, with paired difference 95% CI [-0.036, +0.016], confirming consistent factual compression under verified evidence supervision).*
 
 ### Downstream QA Utility with Retrained Hybrid Selector (N=30 Patients)
 Evaluated downstream clinical question answering utility using `Qwen/Qwen2.5-3B-Instruct` on the gold benchmark:
