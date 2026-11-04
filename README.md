@@ -23,3 +23,25 @@ source commit noted. The findings that hold:
 - Report paired confidence intervals; fix the decision rule before looking at results.
 - Results files are never overwritten; a rerun writes a new file.
 - No hard-coded personal paths; models and data are pinned by revision and hash.
+
+## Experiments on this branch
+
+### Kev specialist-routing pilot (2026-10-29)
+
+Can zero-shot Kev-9B, given a card for each model, route medical questions to the model that will get them right?
+Pre-registered in `docs/pilot_prereg.md`; plan in `SYSTEM.md` 6.4; write-up in `reports/specialist_routing_pilot.md`;
+code in `scripts/pilot_*`.
+
+- MediPhi pool (five experts plus merged MediPhi-Instruct, all 7,663 MIRAGE questions): Kev routing scored 0.543 on
+  the 5,314 test questions against 0.576 for always using the merged model, −3.3 points (95% CI −4.4 to −2.2).
+  Verdict: routing hurts. Kev's per-question ranking of the models was at chance (AUC 0.506), and it followed the
+  card wording (MedWiki got 55% of picks) over the card scores.
+- LLMRouterBench MedQA (20 general 7–9B models): Kev picked the best single model 98% of the time, gain 0.000.
+
+The raw answers, cards and Kev outputs (`~/stage/pilot`, `~/stage/lrb/pilot` in the report) are no longer on the
+laptop or the GPU hosts as of 2026-11-04, so the numbers above can't be recomputed from this branch.
+
+Also here: the literature notes (`docs/literature/`), the system design (`SYSTEM.md`, `docs/pipeline.svg`) and the
+2026-10-29 slides (`docs/presentations/2026-10-29/`).
+
+Earlier RAG experiments are on `vikesh/exp/laya-rag-utility` and `vikesh/exp/rag-reader-fix`.

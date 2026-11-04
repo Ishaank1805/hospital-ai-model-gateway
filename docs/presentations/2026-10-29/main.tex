@@ -1,0 +1,270 @@
+% Hospital gateway: week-2 review (slides 1-7 and the final slide, from docs/presentations/2026-10-19 on
+% anivarth-expeirment-benchmarking-retreival, fact-checked 2026-10-29 with caveats added)
+% plus the work since (slides 8-14). Build: latexmk -pdf main.tex
+\documentclass[aspectratio=169,10pt]{beamer}
+\usetheme{default}
+\setbeamertemplate{blocks}[rounded][shadow=true]
+\usepackage[T1]{fontenc}
+\usepackage[utf8]{inputenc}
+\usepackage{booktabs,amsmath,graphicx,tikz}
+\usetikzlibrary{positioning,shapes.geometric,arrows.meta}
+\setbeamertemplate{navigation symbols}{}
+\setbeamertemplate{footline}[frame number]
+\setbeamertemplate{itemize items}[circle]
+\newcommand{\sources}[1]{\par\vspace{0.3em}{\tiny Source: #1\par}}
+\newcommand{\caveat}[1]{\par\vspace{0.2em}{\scriptsize\textbf{Caveat.} #1\par}}
+\newsavebox{\resultbox}
+\newcommand{\resulttable}[1]{\begin{center}%
+  \sbox{\resultbox}{\footnotesize #1}%
+  \ifdim\wd\resultbox>\linewidth
+    \resizebox{\linewidth}{!}{\usebox{\resultbox}}%
+  \else\usebox{\resultbox}\fi
+\end{center}}
+\input{results.tex}
+\input{sources.tex}
+\input{examples.tex}
+\title{Hospital gateway: experiment review}
+\date{12--29 October 2026}
+\begin{document}
+
+% ---------------------------------------------------------------- week 2 (fact-checked)
+
+\begin{frame}{1. Medical context minimization: selection improves}
+\small
+\textbf{Setup.} Laya 421M scores task/question/sentence relevance; retain original sentences within 256 tokens, eight sentences, threshold 0.20.
+\begin{itemize}
+  \item \textbf{Fine-tuning data:} ishaan hybrid selector assets, 3,000 train patients / 70,332 sentence decisions; 150 validation and 150 calibration patients. Positive means $\geq50\%$ evidence-character overlap.
+  \item \textbf{300-patient test:} evidence F1 $0.487\to0.605$; recall $0.673\to0.772$; tokens saved $64.23\%\to67.76\%$.
+\end{itemize}
+\resulttable{\MinOtherTable}
+\caveat{Evidence labels come from lexical alignment plus Gemini, not clinicians. On these 107 patients the original weak-label PubMedBERT reached F1 0.682. Downstream Qwen QA does not improve (token F1, 300 patients): full note 0.529, section minimizer 0.520, fine-tuned Laya 0.507.}
+\end{frame}
+\MinExample
+
+\begin{frame}{2. Privacy: fixture gains fail to transfer to medical notes}
+\small
+\textbf{Setup.} Propose 1--4-token spans; classify with 32-token context on each side into PERSON/MRN/PHONE/LOCATION/EMAIL/NONE, then mask. Laya receives no identity profile.
+\begin{itemize}
+  \item \textbf{Fine-tuning data:} synthetic PHI injected into ishaan notes; 2,700 train patients, plus 150 validation and 150 calibration patients. These are local decisions, not full-note redaction targets.
+  \item \textbf{36 exact fixtures:} Laya F1 $0.593\to0.881$; archived pyDeid $0.900$, Presidio clinical $0.866$. Protected-text preservation $13.9\%\to94.4\%$.
+\end{itemize}
+\resulttable{\PrivacyInjectedTable}
+\scriptsize
+Table: 100 injected notes, silver labels; exhaustive precision/F1 unavailable. Residual means the full known identifier remains in output; lower is better. Qwen answer leakage worsens $28\%\to48\%$. Other systems are archived; profile-assisted receives extra identity information.
+\caveat{Presidio clinical's custom patterns match this generator's identifier format (e.g.\ \texttt{KMC-} MRNs), so its injected-note recall is measured in-sample.}
+\end{frame}
+\PrivacyExample
+
+\begin{frame}{3. Pretrained Laya retrieval: worse than MedRAG ranking}
+\small
+\textbf{Data.} Public third-party \texttt{rag-datasets/rag-mini-bioasq}: 40,221 articles; 4,714 unique questions; 878 development / 3,836 test. All labeled articles are present; answers are excluded from inference.
+\begin{itemize}
+  \item \textbf{Arm A:} pinned MedRAG + MedCPT dual encoders, exact FAISS inner-product retrieval, top 100.
+  \item \textbf{Arm B:} same 100 articles reranked by original pretrained Laya; overlapping 256-token windows, maximum window score, FP32, no filtering.
+\end{itemize}
+\resulttable{\RetrievalTable}
+\caveat{MAP@10 is AP@10 with denominator $\min(10,\text{gold})$. The corpus contains every gold article, so recall is easier than on full PubMed. Recall@100 is equal by construction: both arms rank the same 100 candidates.}
+\end{frame}
+\RetrievalExample
+
+\begin{frame}{4. Fine-tuned retrieval: usefulness labels do not generalize}
+\small
+BM25 top 50 over MedText: 125,847 textbook + 384,068 StatPearls snippets. Qwen2.5-3B labels passage usefulness by $\Delta p(\mathrm{correct})\geq0.1$.
+\begin{itemize}
+  \item 10,178 MedQA train questions; skip 4,497 high-confidence cases; 5,681 remaining questions yield 284,050 passage labels.
+  \item Question-disjoint train/validation/calibration: 5,113/284/284 questions; 92,557/14,148/14,196 retained decisions. Four epochs; best checkpoint is epoch 1.
+\end{itemize}
+\resulttable{\UtilityTable}
+\scriptsize
+MIRAGE: 7,663 questions; table is Qwen answer accuracy in percent, macro average across five tasks. This BioASQ column is 618 yes/no questions, separate from section 3. Held-out Laya usefulness AUC is 0.511; unrelated passages trigger positive labels 13.03\% versus 14.99\% for retrieved passages, indicating weak supervision.
+\caveat{All conditions use MedRAG's prompt, under which Qwen2.5-3B often refuses. Slide 8 repeats the test with a repaired prompt and a stronger reader.}
+\end{frame}
+
+% ---------------------------------------------------------------- since week 2
+
+\begin{frame}{Textbook RAG with a repaired prompt still does not help}
+\small
+\textbf{Setup.} Qwen3.5-4B (thinking off), all 7,663 MIRAGE questions, BM25/MedCPT over MedText as in section 4. Repaired prompt (``documents may be irrelevant; always choose an option''), output constrained to the option letters. Decision rule fixed before any result; two question orders.
+\resulttable{%
+\begin{tabular}{lrrrrrrr}
+\toprule
+Condition & MedQA & MedMCQA & PubMedQA & BioASQ & MMLU & Primary & vs.\ no retrieval (95\% CI) \\ \midrule
+No retrieval & .817 & .664 & .510 & .806 & .861 & .781 & reference \\
+BM25 top 5 & .808 & .663 & .474 & .770 & .860 & .777 & $-0.39$ ($-1.50$, $+0.72$) \\
+Passages from another question & .811 & .651 & .486 & .765 & .867 & .776 & $-0.43$ ($-1.49$, $+0.61$) \\
+BM25, question + options & .806 & .676 & .462 & .782 & .874 & .785 & $+0.47$ ($-0.59$, $+1.56$) \\
+MedCPT rerank of top 50 & .819 & .668 & .444 & .780 & .857 & .781 & $+0.07$ ($-1.02$, $+1.17$) \\
+Top 50 reranked toward gold$^*$ & .818 & .679 & .450 & .785 & .861 & .786 & $+0.54$ ($-0.51$, $+1.58$) \\
+Query = stem + gold option$^*$ & .879 & .701 & .466 & .778 & .886 & .822 & $+4.14$ ($+3.06$, $+5.22$) \\
+Query = stem + wrong option$^*$ & .746 & .639 & .468 & .773 & .860 & .748 & $-3.23$ ($-4.39$, $-2.03$) \\
+\bottomrule
+\end{tabular}}
+\scriptsize Primary = mean over MedQA, MedMCQA, MMLU (points). $^*$Uses the answer: diagnostic, not a method.
+\begin{itemize}\footnotesize
+  \item \textbf{Verdict (pre-registered): clear negative} in both orders: BM25 top 5 $-0.39$ ($-1.51$, $+0.73$) and $-0.26$ ($-1.30$, $+0.79$); a gain of $\geq$1 point is ruled out.
+  \item MedRAG's own prompt costs 1.8 points ($-2.9$ to $-0.7$); with the repaired prompt the cost shrinks to 0.4 points (a point estimate: the pre-registered rescue test was not met). Passage content does not matter: real vs.\ shuffled passages $+0.04$.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{The reader follows whichever option the passages name}
+\small
+\begin{columns}[T]
+\begin{column}{0.48\linewidth}
+\begin{block}{Steering, not evidence}
+\begin{itemize}
+  \item Passages retrieved with the \textbf{gold} option: $+4.14$ points.
+  \item Same query with a fixed \textbf{wrong} option: $-3.23$ points.
+  \item Split: about $+0.45$ shared benefit, $+3.7$ direction.
+  \item MedQA: wrong-option passages raise picks of that exact option from \textbf{6.0\% to 14.0\%}.
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.48\linewidth}
+\begin{block}{Nothing for a reranker to find}
+\begin{itemize}
+  \item Even reranking BM25's top 50 toward the gold option gains only $+0.54$: the gold text is in the top 5 for only 15\% (MedQA), 26\% (MedMCQA), 18\% (MMLU) of questions.
+  \item A learned reranker (Laya) cannot beat this ceiling.
+\end{itemize}
+\end{block}
+\end{column}
+\end{columns}
+\vspace{0.4em}
+\begin{block}{Run-to-run noise}
+Rerunning the identical no-retrieval condition in another question order changes \textbf{10.8\%} of answers and flips correctness on 508 of 6,545 questions. Single-run labels (as in section 4) carry this noise.
+\end{block}
+\caveat{For a hospital gateway this is a safety issue: retrieved text that names a wrong answer moves the model toward it.}
+\end{frame}
+
+\begin{frame}{What routing research says, and the gap we target}
+\small
+\begin{itemize}
+  \item \textbf{Learned routers barely beat one good model.} LLMRouterBench (20-model pool, 15 datasets): best router 71.9 vs.\ best single model 68.0, hindsight oracle 91.6; several routers, including OpenRouter's, do not beat the best single model.
+  \item \textbf{Task type explains most of the gain.} A fixed model per task type captured 21 of 29 routable questions; 5.4\% of model--question results flip between identical runs.
+  \item \textbf{Medical specialists:} MedRouter (6 medical models) oracle 64.3 vs.\ best per dataset 43.6; its trained router 45.9 (+2.3, one run).
+  \item \textbf{Tools and modalities:} choosing the tool is easy (80--100\% correct in MMedAgent and MMedAgent-Plus); whether its output helps is rarely tested (VILA-M3 experts: $-1$ to $+5$ F1 on classification, none on reports).
+  \item \textbf{Privacy-aware routing is thin:} Privacy-R1 leaks 4.5--25\% of PII by design; PRISM measures no leakage.
+\end{itemize}
+\begin{block}{Gap}
+None of the routing work we reviewed decides, per request, both \emph{which model} answers and \emph{what patient data it may see}; leakage is rarely measured independently, and most results come from a single run.
+\end{block}
+\end{frame}
+
+\begin{frame}{Proposed gateway: who answers and what they see}
+\small
+\begin{center}
+\begin{tikzpicture}[
+  node distance=0.45cm and 0.5cm, font=\scriptsize, >={Stealth[length=1.6mm]},
+  box/.style={draw=green!50!black, fill=green!8, rounded corners, align=center, minimum height=0.9cm, text width=1.9cm},
+  jev/.style={box, draw=violet!70!black, fill=violet!8},
+  stop/.style={box, draw=orange!70!black, fill=orange!10},
+  cloud/.style={box, draw=blue!60!black, fill=blue!8},
+  io/.style={box, draw=black!50, fill=black!5}]
+  \node[io] (doc) {Doctor: question + image / EHR};
+  \node[box, right=of doc] (intake) {Intake (no AI): split, sentences, mark identifiers};
+  \node[jev, right=of intake] (type) {Jev: question type A--F};
+  \node[jev, right=of type] (score) {Jev: ``will model X answer correctly?'' per model card};
+  \node[stop, right=0.95cm of score] (ask) {Unsure: ask the doctor};
+  \node[jev, diamond, aspect=2.4, text width=1.9cm, inner sep=0pt, below=0.45cm of score] (pick) {$P(\text{correct})$ $-\ \lambda\cdot$disclosure};
+  \node[box, left=0.9cm of pick, yshift=0.55cm] (local) {Local model or tool: full input};
+  \node[stop, left=0.9cm of pick, yshift=-0.75cm] (disc) {Never-leave check; remove identifiers; keep needed parts};
+  \node[cloud, left=of disc] (cl) {Cloud model (Gemini, public data)};
+  \node[io, left=of local, yshift=-0.65cm, xshift=-2.65cm] (out) {Answer + source + what was disclosed};
+  \draw[->] (doc) -- (intake); \draw[->] (intake) -- (type); \draw[->] (type) -- (score);
+  \draw[->, dashed] (score) -- node[above]{\tiny unsure} (ask);
+  \draw[->] (score) -- (pick);
+  \draw[->] (pick) -- node[above, sloped]{\tiny local} (local);
+  \draw[->] (pick) -- node[below, sloped]{\tiny cloud} (disc);
+  \draw[->, blue!60!black] (disc) -- (cl);
+  \draw[->] (local) -- (out); \draw[->] (cl) -- (out);
+\end{tikzpicture}
+\end{center}
+\begin{itemize}\footnotesize
+  \item Everything up to the disclosure decision runs on-site; Jev (a System One decision model, e.g.\ Kev) must be local because it reads the full prompt.
+  \item Local models see the original record; cloud models get identifiers removed \emph{and} only the parts the question needs (de-identification alone misses 2--6\% of identifiers on our data).
+  \item Objective: maximise $P(\text{correct}) - \lambda\cdot(\text{share of tokens sent off-site})$, sweeping $\lambda$; a fixed table by question type is the baseline to beat.
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Question types and build stages}
+\small
+\resulttable{%
+\begin{tabular}{llllc}
+\toprule
+ & Type & Example & Data with answers & Stage \\ \midrule
+A & Record lookup & ``Is she on an anticoagulant?'' & EHRNoteQA (MIMIC); Asclepius QA & 1 \\
+B & Clinical calculation & ``CURB-65?'' & MedCalc-Bench & 1 \\
+C & Image finding & ``Pneumothorax?'' & VQA-RAD, SLAKE, PathVQA & 2 \\
+D & General medical knowledge & ``First-line treatment for Y?'' & MedQA, MedMCQA, MMLU-Med; FDARxBench & 1 \\
+E & Diagnostic reasoning & ``Likely diagnosis?'' & MedCaseReasoning; MIMIC-IV-Ext-SDBench & 1 \\
+F & Summary & ``What changed since last visit?'' & MIMIC discharge summaries & 3 \\
+\bottomrule
+\end{tabular}}
+\begin{itemize}\footnotesize
+  \item \textbf{D needs no patient data:} a strong cloud model can answer the de-identified question alone.
+  \item \textbf{Retrieval only where models lack the knowledge:} FDARxBench drug labels, where closed-book accuracy is 0.002 (Llama-8B) to 0.37 (Claude Opus) but 0.78--0.82 with the right passages.
+  \item \textbf{Tested today: type D only} (MIRAGE and MedQA exam questions). Zero-shot routing from model cards did not work (next slides).
+\end{itemize}
+\end{frame}
+
+\begin{frame}{Pilot: Kev routing among MediPhi specialists hurts}
+\small
+\textbf{Setup (pre-registered).} Pool: five MediPhi experts (Phi-3.5-mini 3.8B, each fine-tuned on one medical corpus) and the merged MediPhi-Instruct. Every model answers all 7,663 MIRAGE questions twice; correct only if right both times. Kev-9B (an open System One decision model), zero-shot, asks ``will model X answer this correctly?'' with each model's card (size, training data, specialty, \emph{validation} accuracy per dataset). Test: 5,314 questions.
+\resulttable{%
+\begin{tabular}{lrrrrrr}
+\toprule
+Test split & Pooled & MedQA & MedMCQA & PubMedQA & BioASQ & MMLU \\ \midrule
+\textbf{Kev routing} & \textbf{.543} & .553 & .507 & .223 & .696 & .723 \\
+Best single = merged MediPhi-Instruct & .576 & .569 & .532 & .398 & .740 & .734 \\
+MediPhi-Guidelines & .541 & .560 & .499 & .240 & .717 & .714 \\
+MediPhi-Clinical & .537 & .524 & .503 & .237 & .700 & .715 \\
+MediPhi-MedWiki & .535 & .542 & .493 & .223 & .703 & .726 \\
+MediPhi-MedCode & .529 & .512 & .484 & .326 & .700 & .713 \\
+MediPhi-PubMed & .515 & .566 & .463 & .208 & .691 & .689 \\
+Hindsight best per question (not achievable) & .741 & .775 & .712 & .513 & .843 & .854 \\
+\bottomrule
+\end{tabular}}
+\textbf{Verdict: routing hurts.} Kev $-$ best single $= -3.3$ points (95\% CI $-4.4$ to $-2.2$).
+\end{frame}
+
+\begin{frame}{Why Kev fails, and a second pool}
+\footnotesize
+\begin{columns}[T]
+\begin{column}{0.5\linewidth}
+\begin{block}{MediPhi pool}
+\begin{itemize}
+  \item \textbf{Little to route on:} the merged model is best or near-best on every dataset; the experts sit within 3 points.
+  \item \textbf{Kev cannot pick per question:} its probabilities track difficulty (AUC 0.67 across question--model pairs) but on the 2,161 questions where models disagree its ranking is at chance (AUC 0.506).
+  \item \textbf{It follows card wording, not scores:} 55\% of picks went to MedWiki (``general medical knowledge''); PubMedQA went to the PubMed expert, the worst model there (0.208 vs.\ 0.398).
+  \item \textbf{Noise:} experts change 7--12\% of answers between identical runs (merged 4\%).
+\end{itemize}
+\end{block}
+\end{column}
+\begin{column}{0.46\linewidth}
+\begin{block}{LLMRouterBench pool (20 models, MedQA)}
+\begin{itemize}
+  \item 917 test questions (published single-run answers); Kev sent 98\% to the best model, DeepSeek-R1-0528-Qwen3-8B.
+  \item Kev 0.805 vs.\ best single 0.805: \textbf{no gain}.
+\end{itemize}
+\end{block}
+\begin{block}{Takeaway}
+Zero-shot routing from model cards adds nothing; a router needs training on per-model correctness, and a pool whose models genuinely differ.
+\end{block}
+\end{column}
+\end{columns}
+\end{frame}
+
+\begin{frame}{What to keep and what to do next (updated 29 Oct)}
+\small
+\begin{tabular}{p{0.16\linewidth}p{0.78\linewidth}}
+\toprule
+Workstream & Evidence and next action \\
+\midrule
+Minimization & Keep PubMedBERT and fine-tuned Laya. Neither improves downstream QA yet (full note 0.529 vs fine-tuned Laya 0.507 token F1); test on more generalised tasks. \\
+Privacy & Keep Presidio with clinical patterns: highest recall and lowest residual on injected notes (patterns match the generator). pyDeid is the most precise (fixture F1 0.900 vs 0.866). Check both on unseen identifier formats. \\
+Retrieval & Keep MedRAG's MedCPT ranking over Laya. Textbook RAG does not raise answer accuracy even with a repaired prompt (slide 8); use retrieval only for knowledge models lack (e.g.\ drug labels). \\
+Routing & Zero-shot routing from model cards does not work (slides 13--14). Next: a router trained on per-model correctness labels, a pool with real specialist differences, and the disclosure decisions (slides 11--12). \\
+\bottomrule
+\end{tabular}
+\end{frame}
+
+\end{document}
