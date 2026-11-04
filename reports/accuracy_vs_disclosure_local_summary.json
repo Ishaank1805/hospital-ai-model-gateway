@@ -1,0 +1,146 @@
+[
+  {
+    "Budget":"Full Note",
+    "Policy":"Full Note",
+    "Avg Tokens":373.7,
+    "Disclosure Ratio":1.0,
+    "Token F1":0.5223,
+    "Entity Recall (%)":56.84,
+    "ROUGE-L":0.5318
+  },
+  {
+    "Budget":"Budget-64",
+    "Policy":"Learned Selector",
+    "Avg Tokens":53.7,
+    "Disclosure Ratio":0.1586,
+    "Token F1":0.492,
+    "Entity Recall (%)":52.09,
+    "ROUGE-L":0.4829
+  },
+  {
+    "Budget":"Budget-64",
+    "Policy":"Lead Sentences",
+    "Avg Tokens":34.2,
+    "Disclosure Ratio":0.1031,
+    "Token F1":0.2735,
+    "Entity Recall (%)":31.7,
+    "ROUGE-L":0.2687
+  },
+  {
+    "Budget":"Budget-64",
+    "Policy":"Random Sentences",
+    "Avg Tokens":51.8,
+    "Disclosure Ratio":0.1529,
+    "Token F1":0.3521,
+    "Entity Recall (%)":41.0,
+    "ROUGE-L":0.3361
+  },
+  {
+    "Budget":"Budget-128",
+    "Policy":"Learned Selector",
+    "Avg Tokens":92.9,
+    "Disclosure Ratio":0.2709,
+    "Token F1":0.5042,
+    "Entity Recall (%)":55.44,
+    "ROUGE-L":0.5036
+  },
+  {
+    "Budget":"Budget-128",
+    "Policy":"Lead Sentences",
+    "Avg Tokens":76.2,
+    "Disclosure Ratio":0.2229,
+    "Token F1":0.2898,
+    "Entity Recall (%)":34.76,
+    "ROUGE-L":0.2847
+  },
+  {
+    "Budget":"Budget-128",
+    "Policy":"Random Sentences",
+    "Avg Tokens":91.2,
+    "Disclosure Ratio":0.2655,
+    "Token F1":0.3477,
+    "Entity Recall (%)":40.92,
+    "ROUGE-L":0.3473
+  },
+  {
+    "Budget":"Budget-192",
+    "Policy":"Learned Selector",
+    "Avg Tokens":110.2,
+    "Disclosure Ratio":0.3128,
+    "Token F1":0.5146,
+    "Entity Recall (%)":56.56,
+    "ROUGE-L":0.5096
+  },
+  {
+    "Budget":"Budget-192",
+    "Policy":"Lead Sentences",
+    "Avg Tokens":90.8,
+    "Disclosure Ratio":0.2567,
+    "Token F1":0.2966,
+    "Entity Recall (%)":35.07,
+    "ROUGE-L":0.2921
+  },
+  {
+    "Budget":"Budget-192",
+    "Policy":"Random Sentences",
+    "Avg Tokens":107.7,
+    "Disclosure Ratio":0.3043,
+    "Token F1":0.3746,
+    "Entity Recall (%)":43.53,
+    "ROUGE-L":0.3722
+  },
+  {
+    "Budget":"Budget-256",
+    "Policy":"Learned Selector",
+    "Avg Tokens":113.1,
+    "Disclosure Ratio":0.3189,
+    "Token F1":0.5169,
+    "Entity Recall (%)":56.8,
+    "ROUGE-L":0.5133
+  },
+  {
+    "Budget":"Budget-256",
+    "Policy":"Lead Sentences",
+    "Avg Tokens":92.2,
+    "Disclosure Ratio":0.2591,
+    "Token F1":0.299,
+    "Entity Recall (%)":35.71,
+    "ROUGE-L":0.2933
+  },
+  {
+    "Budget":"Budget-256",
+    "Policy":"Random Sentences",
+    "Avg Tokens":112.7,
+    "Disclosure Ratio":0.3146,
+    "Token F1":0.4169,
+    "Entity Recall (%)":47.21,
+    "ROUGE-L":0.4023
+  },
+  {
+    "Budget":"Budget-384",
+    "Policy":"Learned Selector",
+    "Avg Tokens":113.1,
+    "Disclosure Ratio":0.3189,
+    "Token F1":0.5169,
+    "Entity Recall (%)":56.8,
+    "ROUGE-L":0.5133
+  },
+  {
+    "Budget":"Budget-384",
+    "Policy":"Lead Sentences",
+    "Avg Tokens":92.2,
+    "Disclosure Ratio":0.2591,
+    "Token F1":0.299,
+    "Entity Recall (%)":35.71,
+    "ROUGE-L":0.2933
+  },
+  {
+    "Budget":"Budget-384",
+    "Policy":"Random Sentences",
+    "Avg Tokens":110.8,
+    "Disclosure Ratio":0.3115,
+    "Token F1":0.3584,
+    "Entity Recall (%)":40.21,
+    "ROUGE-L":0.3574
+  }
+]
