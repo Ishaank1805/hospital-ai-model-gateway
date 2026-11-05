@@ -25,3 +25,15 @@ Copied byte for byte with `git show` by `scripts/selqa_import.sh` for the selqa3
 |---|---|---|
 | `data/selector_used_patient_ids.txt` | patient ids from every `data/*.jsonl` at `fb933ed` (8 files) | `206777dfe7cdd48fb07397553dc335b55570ddf2f06accf56dcb3761f2acfc1d` |
 | `ported/ishaan_fb933ed/prepare_selector_dataset.py` | `fb933ed:experiments/prepare_selector_dataset.py` | `72f3fb016b5e9fd27a1828174b2ecdfbfd6c59d681911040f20a2f5e44e96b8f` |
+
+## Added by scripts/retrain_import.sh (retraining)
+
+| File | Source | SHA-256 |
+|---|---|---|
+| `ported/ishaan_fb933ed/train/experiments/train_selector.py` | `fb933ed:experiments/train_selector.py` | `60d7f58891192c55e5c57447dff9e7cffe00ada9f198cee61150ceb96deb6921` |
+| `ported/ishaan_fb933ed/train/src/__init__.py` | `fb933ed:src/__init__.py` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `ported/ishaan_fb933ed/train/src/selector/__init__.py` | `fb933ed:src/selector/__init__.py` | `e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855` |
+| `ported/ishaan_fb933ed/train/src/selector/dataset.py` | `fb933ed:src/selector/dataset.py` | `725fdd1154f283d844b06c9d881044d2cf77b552d719c12d517fd94b3c23880b` |
+| `ported/ishaan_fb933ed/train/src/selector/model.py` | `fb933ed:src/selector/model.py` | `8158cd4dd8305d207707035aedcaf3f1f2a69469a668c130a02f93b3f150e3f3` |
+| `data/selector_train.jsonl` | `fb933ed:data/selector_train.jsonl` | `52bf44bdedbde718ad760daa9a7b77131cad345ca764658184588a0b03c33b0b` |
+| `data/selector_val.jsonl` | `fb933ed:data/selector_val.jsonl` | `706e514d0fa00bee8ec6b04f09c843a50624d2169c43529fdc77defd20ec0fd4` |
