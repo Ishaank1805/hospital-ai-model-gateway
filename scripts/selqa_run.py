@@ -39,6 +39,8 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     p.add_argument("--test-set", choices=C.TEST_SETS, default="original",
                    help="original: the 300 pinned patients; fresh: the set pinned by data/fresh_sets.lock.json")
     p.add_argument("--data", type=Path, help="defaults to the chosen test set's file")
+    p.add_argument("--selector", choices=C.SELECTORS, default="original",
+                   help="which selector checkpoint this is: original (ishaan@fb933ed) or a retrained one")
     p.add_argument("--selector-checkpoint", type=Path,
                    help="trained PubMedBERT selector directory (checkpoints/task_selector in the cluster clone)")
     p.add_argument("--reader-path", type=Path,
@@ -83,7 +85,7 @@ def git_state() -> Dict:
 
 # ---------------------------------------------------------------- selector
 
-def check_selector_checkpoint(ckpt: Optional[Path], allow_mismatch: bool) -> Dict:
+def check_selector_checkpoint(ckpt: Optional[Path], allow_mismatch: bool, variant: str = "original") -> Dict:
     if ckpt is None:
         raise SystemExit("--selector-checkpoint is required for a real run")
     if not ckpt.is_dir():
@@ -92,6 +94,19 @@ def check_selector_checkpoint(ckpt: Optional[Path], allow_mismatch: bool) -> Dic
     if not weights:
         raise SystemExit(f"no weights (*.safetensors or pytorch_model*.bin) in {ckpt}. The original script "
                          "silently fell back to an untrained encoder in this case; this one stops.")
+    if variant != "original":
+        lock_path = C.selector_lock_path(variant)
+        if not lock_path.exists():
+            raise SystemExit(f"missing {lock_path}: train the {variant} selector with scripts/retrain_selector.py "
+                             "and commit its lock file first")
+        lock = json.loads(lock_path.read_text())
+        print(f"selector checkpoint {ckpt}: hashing {len(weights)} weight file(s)", flush=True)
+        hashes = {w.name: C.sha256_file(w) for w in weights}
+        matches = hashes == lock["weights_sha256"]
+        if not matches and not allow_mismatch:
+            raise SystemExit(f"the weights in {ckpt} are not the {variant} selector recorded in {lock_path.name}")
+        return {"variant": variant, "weights_sha256": hashes, "matches_lock": matches,
+                "lock_sha256": C.sha256_file(lock_path)}
     tracked = C.PORTED_ISHAAN / "task_selector_eval_metrics.json"
     local = ckpt / "eval_metrics.json"
     matches = None
@@ -102,7 +117,7 @@ def check_selector_checkpoint(ckpt: Optional[Path], allow_mismatch: bool) -> Dic
                          "be a different checkpoint (the hybrid retrain, say). Point --selector-checkpoint at the "
                          "original one, or pass --allow-checkpoint-mismatch and record why.")
     print(f"selector checkpoint {ckpt}: hashing {len(weights)} weight file(s)", flush=True)
-    return {"weights_sha256": {w.name: C.sha256_file(w) for w in weights},
+    return {"variant": "original", "weights_sha256": {w.name: C.sha256_file(w) for w in weights},
             "eval_metrics_matches_fb933ed": matches}
 
 
@@ -284,9 +299,10 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             laya_identity[cond] = {"sha256": C.sha256_file(path), **check}
 
     if real:
-        selector_identity = check_selector_checkpoint(args.selector_checkpoint, args.allow_checkpoint_mismatch)
+        selector_identity = check_selector_checkpoint(args.selector_checkpoint, args.allow_checkpoint_mismatch,
+                                                      args.selector)
     else:
-        selector_identity = {"stub": True}
+        selector_identity = {"stub": True, "variant": args.selector}
     section_fn = C.load_module("selqa_ported_section_extractor",
                                C.PORTED_ISHAAN / "section_extractor.py").extract_clinical_sections
 
@@ -324,7 +340,8 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
             raise SystemExit(f"--resume: the reader differs from the run in {run_dir}")
     else:
         tag = "dryrun" if args.dry_run else ("smoke" if args.limit else "full")
-        run_dir = args.out_root / f"{now_utc()}-{(git['commit'] or 'nogit')[:7]}-{tag}"
+        suffix = "" if args.selector == "original" else f"-{args.selector}"
+        run_dir = args.out_root / f"{now_utc()}-{(git['commit'] or 'nogit')[:7]}-{tag}{suffix}"
         run_dir.mkdir(parents=True, exist_ok=False)
         C.write_json_new(run_dir / "manifest.json", {"identity": identity, "created_utc": now_utc()})
     C.append_jsonl(run_dir / "sessions.jsonl", {

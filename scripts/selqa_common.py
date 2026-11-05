@@ -80,6 +80,21 @@ def fresh_calibration() -> Dict:
     return {"path": str(REPO_ROOT / lock["path"]), "sha256": lock["sha256"], "patients": lock["patients"]}
 
 
+# Selector checkpoints a run may use (docs/prereg_retrain_wide.md). "original" is the ishaan@fb933ed
+# checkpoint, identified by its committed eval_metrics.json; a retrained one is identified by the weight
+# hashes in data/selector_checkpoint_<variant>.lock.json, written by scripts/retrain_selector.py.
+SELECTORS = ("original", "wide", "narrow")
+WIDE_LOCK = REPO_ROOT / "data" / "wide_sets.lock.json"
+NARROW_TRAIN_SHA256 = "52bf44bdedbde718ad760daa9a7b77131cad345ca764658184588a0b03c33b0b"  # fb933ed data/selector_train.jsonl
+NARROW_VAL_SHA256 = "706e514d0fa00bee8ec6b04f09c843a50624d2169c43529fdc77defd20ec0fd4"    # fb933ed data/selector_val.jsonl
+
+
+def selector_lock_path(variant: str) -> Path:
+    if variant not in SELECTORS or variant == "original":
+        raise SystemExit(f"no lock file for selector {variant!r}")
+    return REPO_ROOT / "data" / f"selector_checkpoint_{variant}.lock.json"
+
+
 # Settings of the original 100-patient run, unchanged.
 MAX_NEW_TOKENS = 100
 SELECTOR_THRESHOLD = 0.5

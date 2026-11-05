@@ -217,7 +217,8 @@ def render(res: Dict) -> str:
     test_set = ident["data"].get("test_set", "original")
     lines = [f"# Selector downstream QA, {test_set} test set: {res['run']}", "",
              f"**{res['status']}**", "",
-             f"Rows: {res['rows']} of {res['expected_rows']}. Commit `{(ident.get('git_commit') or 'none')[:7]}`. "
+             f"Rows: {res['rows']} of {res['expected_rows']}. Selector `{ident['selector'].get('variant', 'original')}`. "
+             f"Commit `{(ident.get('git_commit') or 'none')[:7]}`. "
              f"Reader `{ident['reader']['id']}` at `{(ident['reader'].get('revision') or 'none')[:8]}`. "
              f"Data SHA-256 `{ident['data']['sha256'][:12]}…`, {ident['data']['patients']} patients. "
              f"Primary metric: {res['rule']['primary_metric']}; paired bootstrap within task, "

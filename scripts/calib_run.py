@@ -161,9 +161,11 @@ def cmd_score(args) -> Path:
     disjoint = check_disjoint(calibration, test, args.dry_run, args.test_set)
 
     if args.dry_run:
-        scorer, count_tokens, selector_identity = StubScorer(), (lambda text: len(text.split())), {"stub": True}
+        scorer, count_tokens = StubScorer(), (lambda text: len(text.split()))
+        selector_identity = {"stub": True, "variant": args.selector}
     else:
-        selector_identity = selqa_run.check_selector_checkpoint(args.selector_checkpoint, args.allow_checkpoint_mismatch)
+        selector_identity = selqa_run.check_selector_checkpoint(args.selector_checkpoint, args.allow_checkpoint_mismatch,
+                                                                args.selector)
         scorer = selqa_run.load_selector(args.selector_checkpoint)
         count_tokens = load_tokenizer_counter(args.reader_path)
 
@@ -182,7 +184,8 @@ def cmd_score(args) -> Path:
                      "degradation_drop": K.DEGRADATION_DROP, "shuffle_seed": K.SHUFFLE_SEED},
     }))
     tag = "dryrun" if args.dry_run else ("smoke" if args.limit else "full")
-    run_dir = args.out_root / f"{now_utc()}-{(git['commit'] or 'nogit')[:7]}-{tag}"
+    suffix = "" if args.selector == "original" else f"-{args.selector}"
+    run_dir = args.out_root / f"{now_utc()}-{(git['commit'] or 'nogit')[:7]}-{tag}{suffix}"
     run_dir.mkdir(parents=True, exist_ok=False)
     C.write_json_new(run_dir / "manifest.json", {"identity": identity, "created_utc": now_utc()})
     C.append_jsonl(run_dir / "sessions.jsonl", {"stage": "score", "started_utc": now_utc(), "host": socket.gethostname(),
@@ -439,7 +442,8 @@ def certify_one(name: str, risks: Sequence[str], tables: Dict) -> Dict:
 def render(result: Dict) -> str:
     ident = result["identity"]
     lines = [f"# Minimization certificate: {result['run']}", "", f"**{result['status']}**", "",
-             f"Selector weights `{next(iter(ident['selector'].get('weights_sha256', {'stub': 'stub'}).values()))[:12]}`, "
+             f"Selector `{ident['selector'].get('variant', 'original')}`, weights "
+             f"`{next(iter(ident['selector'].get('weights_sha256', {'stub': 'stub'}).values()))[:12]}`, "
              f"reader `{ident['reader']['id']}`, commit `{(ident['git_commit'] or 'none')[:7]}`. "
              f"Calibration: {ident['data']['calibration']['patients']} patients (`{ident['data']['calibration']['sha256'][:12]}`); "
              f"test: {ident['data']['test']['patients']} patients. Confidence 1 \u2212 \u03b4 = {1 - K.DELTA:.2f}, "
@@ -561,6 +565,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         sp.add_argument("--test-set", choices=C.TEST_SETS, default="original")
         sp.add_argument("--calibration", type=Path, help="required unless --test-set fresh")
         sp.add_argument("--test", type=Path, help="defaults to the chosen test set's file")
+        sp.add_argument("--selector", choices=C.SELECTORS, default="original")
         sp.add_argument("--selector-checkpoint", type=Path)
         sp.add_argument("--out-root", type=Path, default=DEFAULT_OUT_ROOT)
         sp.add_argument("--limit", type=int, help="first N patients of each set: a smoke test, never a certificate")

@@ -10,7 +10,8 @@
 #
 # Overrides: TEST_SET (original or fresh; default original), CALIBRATION (default for original:
 # data/calibration_asclepius.jsonl; for fresh it comes from data/fresh_sets.lock.json), SHARDS (default: GPUs allocated),
-# CONDA_BASE, CONDA_ENV, SELECTOR_CKPT, READER_PATH (as in scripts/selqa_slurm.sh).
+# SELECTOR (original, wide or narrow), CKPT_ROOT, CONDA_BASE, CONDA_ENV, SELECTOR_CKPT, READER_PATH
+# (as in scripts/selqa_slurm.sh).
 #SBATCH --job-name=calib
 #SBATCH -A research
 #SBATCH -p u22
@@ -26,7 +27,10 @@ set -euo pipefail
 cd "${SLURM_SUBMIT_DIR:-$(pwd)}"
 CONDA_BASE="${CONDA_BASE:-$HOME/miniconda3}"
 CONDA_ENV="${CONDA_ENV:-$CONDA_BASE/envs/pyg}"
-SELECTOR_CKPT="${SELECTOR_CKPT:-$HOME/hospital-ai-model-gateway/checkpoints/task_selector}"
+SELECTOR="${SELECTOR:-original}"
+CKPT_ROOT="${CKPT_ROOT:-$HOME/hospital-ai-model-gateway/checkpoints}"
+if [ "$SELECTOR" = original ]; then default_ckpt="$CKPT_ROOT/task_selector"; else default_ckpt="$CKPT_ROOT/task_selector_$SELECTOR"; fi
+SELECTOR_CKPT="${SELECTOR_CKPT:-$default_ckpt}"
 READER_PATH="${READER_PATH:-$HOME/.cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1}"
 TEST_SET="${TEST_SET:-original}"
 CALIBRATION="${CALIBRATION:-}"
@@ -51,7 +55,7 @@ if [ -d "$READER_PATH" ]; then reader_args=(--reader-path "$READER_PATH"); fi
 if python -c "import pytest" 2>/dev/null; then python -m pytest -q tests/test_calib.py; fi
 
 if [ -z "${RUN_DIR:-}" ]; then
-  score_args=(--test-set "$TEST_SET" --selector-checkpoint "$SELECTOR_CKPT")
+  score_args=(--test-set "$TEST_SET" --selector "$SELECTOR" --selector-checkpoint "$SELECTOR_CKPT")
   if [ -n "$CALIBRATION" ]; then score_args+=(--calibration "$CALIBRATION"); fi
   if [ -n "${LIMIT:-}" ]; then score_args+=(--limit "$LIMIT"); fi
   CUDA_VISIBLE_DEVICES=0 python scripts/calib_run.py score "${score_args[@]}" "${reader_args[@]}" | tee "logs/calib-score-${SLURM_JOB_ID:-local}.log"
