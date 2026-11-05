@@ -13,8 +13,8 @@
 #SBATCH -p u22
 #SBATCH -q medium
 #SBATCH --gres=gpu:4
-#SBATCH -c 16
-#SBATCH --mem=64G
+#SBATCH -c 40
+#SBATCH --mem=96G
 #SBATCH --time=04:00:00
 #SBATCH --output=logs/calib-%j.out
 #SBATCH --error=logs/calib-%j.err
@@ -26,6 +26,13 @@ CONDA_ENV="${CONDA_ENV:-$CONDA_BASE/envs/pyg}"
 SELECTOR_CKPT="${SELECTOR_CKPT:-$HOME/hospital-ai-model-gateway/checkpoints/task_selector}"
 READER_PATH="${READER_PATH:-$HOME/.cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1}"
 CALIBRATION="${CALIBRATION:-data/calibration_asclepius.jsonl}"
+
+export HF_HOME="/ssd_scratch/${USER}/hf_cache"
+export TRANSFORMERS_CACHE="/ssd_scratch/${USER}/hf_cache"
+export TORCH_HOME="/ssd_scratch/${USER}/torch_cache"
+mkdir -p "$HF_HOME" "$TORCH_HOME"
+export OMP_NUM_THREADS=10
+
 set +u
 # shellcheck disable=SC1091
 source "$CONDA_BASE/bin/activate" "$CONDA_ENV"
