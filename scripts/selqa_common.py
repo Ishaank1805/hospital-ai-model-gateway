@@ -35,6 +35,51 @@ N_PATIENTS = 300
 READER_ID = "Qwen/Qwen2.5-3B-Instruct"
 READER_REVISION = "aa8e72537993ba99e69dfaafa59ed015b17504d1"
 
+FRESH_LOCK = REPO_ROOT / "data" / "fresh_sets.lock.json"
+USED_IDS = REPO_ROOT / "data" / "selector_used_patient_ids.txt"
+TEST_SETS = ("original", "fresh")
+# Patient-ID bands for the descriptive breakdowns (docs/prereg_fresh_sets.md). 21,096 is the largest
+# patient id in the selector's training, validation and test files at ishaan@fb933ed.
+TRAINING_ID_MAX = 21096
+ID_BANDS: Tuple[Tuple[int, int, str], ...] = (
+    (0, TRAINING_ID_MAX, "IDs up to 21,096 (training range)"),
+    (TRAINING_ID_MAX + 1, 60000, "IDs 21,097 to 60,000"),
+    (60001, 110000, "IDs 60,001 to 110,000"),
+    (110001, 10 ** 12, "IDs above 110,000"),
+)
+
+
+def id_band(patient_id: str) -> str:
+    try:
+        pid = int(patient_id)
+    except (TypeError, ValueError):
+        return "other"
+    for low, high, label in ID_BANDS:
+        if low <= pid <= high:
+            return label
+    return "other"
+
+
+def pinned_test_set(name: str) -> Dict:
+    """The test set a verdict may be given on: the original 300 patients, or the fresh set whose hash
+    the committed lock file records (written by scripts/calib_build_set.py)."""
+    if name == "original":
+        return {"name": "original", "path": str(DEFAULT_DATA), "sha256": DATA_SHA256, "patients": N_PATIENTS}
+    if name == "fresh":
+        if not FRESH_LOCK.exists():
+            raise SystemExit(f"missing {FRESH_LOCK}: build the fresh sets first (scripts/calib_build_set.py ... --lock)")
+        lock = json.loads(FRESH_LOCK.read_text())["sets"]["test"]
+        return {"name": "fresh", "path": str(REPO_ROOT / lock["path"]), "sha256": lock["sha256"], "patients": lock["patients"]}
+    raise SystemExit(f"unknown test set {name!r}; choose from {TEST_SETS}")
+
+
+def fresh_calibration() -> Dict:
+    if not FRESH_LOCK.exists():
+        raise SystemExit(f"missing {FRESH_LOCK}")
+    lock = json.loads(FRESH_LOCK.read_text())["sets"]["calibration"]
+    return {"path": str(REPO_ROOT / lock["path"]), "sha256": lock["sha256"], "patients": lock["patients"]}
+
+
 # Settings of the original 100-patient run, unchanged.
 MAX_NEW_TOKENS = 100
 SELECTOR_THRESHOLD = 0.5

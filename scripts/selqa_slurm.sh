@@ -5,6 +5,8 @@
 #   mkdir -p logs && sbatch scripts/selqa_slurm.sh                                  # full run
 #   mkdir -p logs && LIMIT=5 sbatch scripts/selqa_slurm.sh                          # smoke test first
 #   RESUME=reports/selqa300/<run_id> sbatch scripts/selqa_slurm.sh                  # after a timeout
+#   TEST_SET=fresh sbatch scripts/selqa_slurm.sh       # fresh test set (docs/prereg_fresh_sets.md); resume runs
+#                                                      # live under reports/selqa_fresh/ instead
 #
 # Overrides (defaults match the setup of the original run):
 #   CONDA_BASE     $HOME/miniconda3
@@ -39,7 +41,7 @@ export PYTHONUNBUFFERED=1 TOKENIZERS_PARALLELISM=false
 echo "=== selqa300 job ${SLURM_JOB_ID:-local} on $(hostname) at $(date)"
 nvidia-smi --query-gpu=name,memory.total --format=csv,noheader || true
 
-args=(--selector-checkpoint "$SELECTOR_CKPT")
+args=(--selector-checkpoint "$SELECTOR_CKPT" --test-set "${TEST_SET:-original}")
 if [ -d "$READER_PATH" ]; then
   args+=(--reader-path "$READER_PATH")
 else

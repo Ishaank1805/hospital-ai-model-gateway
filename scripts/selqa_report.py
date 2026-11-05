@@ -96,8 +96,13 @@ def verdict_blockers(manifest: Dict, sessions: Sequence[dict], complete: bool) -
         reasons.append("dry run with stub models")
     if ident.get("limit"):
         reasons.append(f"smoke test on {ident['limit']} patients")
-    if ident["data"]["sha256"] != C.DATA_SHA256 or ident["data"]["patients"] != C.N_PATIENTS:
-        reasons.append("not the pinned 300-patient test set")
+    test_set = ident["data"].get("test_set", "original")
+    try:
+        pinned = C.pinned_test_set(test_set)
+    except SystemExit:
+        pinned = None
+    if pinned is None or ident["data"]["sha256"] != pinned["sha256"] or ident["data"]["patients"] != pinned["patients"]:
+        reasons.append(f"not the pinned {test_set} test set")
     if not complete:
         reasons.append("incomplete run")
     if not ident.get("git_commit"):
@@ -179,7 +184,15 @@ def analyse(run_dir: Path) -> Dict:
                                      "selector_mean": _mean([b for _, b in pairs]),
                                      "above_target_rate": _mean([1.0 if a > b else 0.0 for a, b in pairs])}
 
+    bands = []
+    for _, _, label in C.ID_BANDS:
+        in_band = {pid: conds for pid, conds in by_patient.items() if C.id_band(pid) == label}
+        if in_band:
+            bands.append({"band": label, "n": len(in_band),
+                          **{name: contrast(in_band, a, b, PRIMARY_METRIC) for name, a, b, _ in PRE_REGISTERED}})
+
     repeats = C.read_jsonl(run_dir / "repeat.jsonl")
+    is_original = manifest["identity"]["data"].get("test_set", "original") == "original"
     return {
         "run": run_dir.name, "generated_utc": dt.datetime.now(dt.timezone.utc).strftime("%Y%m%dT%H%M%SZ"),
         "status": "VERDICTS GIVEN" if not blockers else "NO VERDICT: " + "; ".join(blockers),
@@ -192,7 +205,8 @@ def analyse(run_dir: Path) -> Dict:
         "hypotheses": hypotheses, "descriptive": descriptive,
         "by_task": by_task, "task_contrasts": task_contrasts,
         "length_matching": length_matching,
-        "reproduction_first_100": reproduction(preds),
+        "by_id_band": bands,
+        "reproduction_first_100": reproduction(preds) if is_original else [],
         "repeatability": {"pairs": len(repeats), "identical": sum(1 for r in repeats if r["same_as_first"])},
     }
 
@@ -200,7 +214,8 @@ def analyse(run_dir: Path) -> Dict:
 def render(res: Dict) -> str:
     ident = res["identity"]
     conds = ident["conditions"]
-    lines = [f"# Selector downstream QA, all test patients: {res['run']}", "",
+    test_set = ident["data"].get("test_set", "original")
+    lines = [f"# Selector downstream QA, {test_set} test set: {res['run']}", "",
              f"**{res['status']}**", "",
              f"Rows: {res['rows']} of {res['expected_rows']}. Commit `{(ident.get('git_commit') or 'none')[:7]}`. "
              f"Reader `{ident['reader']['id']}` at `{(ident['reader'].get('revision') or 'none')[:8]}`. "
@@ -255,6 +270,15 @@ def render(res: Dict) -> str:
         for c, m in res["length_matching"].items():
             lines.append(f"| {LABELS[c]} | {_fmt(m['mean_diff'], 1, signed=True)} | {_fmt(m['mean_abs_diff'], 1)} | "
                          f"{_fmt(m['selector_mean'], 1)} | {_fmt(100 * m['above_target_rate'], 1)}% |")
+
+    if res.get("by_id_band"):
+        lines += ["", "## By patient-ID band (descriptive)", "",
+                  "The selector was trained on patients with IDs up to 21,096; the bands show whether its effect holds "
+                  "further along the dataset.", "",
+                  "| Band | n | H1 Δ SQuAD F1 (CI) | H2 Δ SQuAD F1 (CI) |", "|---|---:|---|---|"]
+        for b in res["by_id_band"]:
+            cells = [f"{_fmt(b[n] and b[n]['mean_diff'], signed=True)} ({_ci(b[n])})" for n in ("H1", "H2")]
+            lines.append(f"| {b['band']} | {b['n']} | " + " | ".join(cells) + " |")
 
     rep = res["reproduction_first_100"]
     if rep:

@@ -102,34 +102,70 @@ def test_safety_proxy():
 TASKS = ["Question Answering", "Relation Extraction", "Temporal Information Extraction"]
 
 
-def make_rows(start, count, note_len=200):
-    return [{"patient_id": str(start + i), "task": TASKS[i % 3], "question": f"q{i}", "answer": "a",
-             "note": "x" * note_len} for i in range(count)]
+def make_rows(start, count, aligned=True, note_len_words=40):
+    rows = []
+    for i in range(count):
+        sentence = f"The patient number {start + i} received treatment alpha bravo charlie today."
+        filler = " ".join(f"word{j}" for j in range(note_len_words))
+        note = f"{filler}. {sentence} More text follows here for context."
+        answer = sentence if aligned else "zulu yankee xray whiskey victor unrelated answer"
+        rows.append({"patient_id": str(start + i), "task": TASKS[i % 3], "question": f"q{i}", "answer": answer, "note": note})
+    return rows
 
 
-def test_build_set_excludes_used_and_matches_task_mix(tmp_path):
+def test_build_applies_original_filters_id_range_and_joint_splits():
     import calib_build_set as B
 
     test = make_rows(0, 30)
-    pool = make_rows(0, 30) + make_rows(1000, 300) + make_rows(5000, 50, note_len=10_000)
-    chosen, report = B.build(pool, test, used={"1000", "1001"}, n=60, seed=1)
-    ids = {r["patient_id"] for r in chosen}
-    assert len(chosen) == 60 and not ids & ({str(i) for i in range(30)} | {"1000", "1001"})
-    assert all(len(r["note"]) == 200 for r in chosen)  # long notes outside the test range are dropped
-    assert report["task_counts"]["calibration"] == {t: 20 for t in TASKS}
+    pool = (make_rows(0, 30) + make_rows(30000, 300) + make_rows(40000, 90, aligned=False)
+            + make_rows(5000, 60) + make_rows(50000, 30, note_len_words=2000))
+    sets, report = B.build(pool, test, used={"30000", "30001"}, splits={"calibration": 60, "test": 30}, seed=1,
+                           filters="original", min_patient_id=C.TRAINING_ID_MAX + 1)
+    cal, tst = sets["calibration"], sets["test"]
+    ids = [r["patient_id"] for r in cal + tst]
+    assert len(cal) == 60 and len(tst) == 30 and len(set(ids)) == 90
+    assert all(30002 <= int(i) < 30300 for i in ids)  # used, test, low-ID, unaligned and over-long notes all dropped
+    assert report["dropped"]["alignment"] == 90 and report["dropped"]["id_range"] == 60 and report["dropped"]["length"] == 30
+    assert {r["task"] for r in cal} == set(TASKS) and all("gold_spans" in r and r["evidence_recall"] >= 0.8 for r in cal + tst)
+    assert report["splits"]["calibration"]["tasks"] == {t: 20 for t in TASKS}
+    assert report["splits"]["test"]["tasks"] == {t: 10 for t in TASKS}
 
 
-def test_build_set_cli_refuses_to_overwrite(tmp_path):
+def test_build_refuses_a_prepare_script_with_other_filters(tmp_path, monkeypatch):
     import calib_build_set as B
 
-    test_file, used, src, out = tmp_path / "t.jsonl", tmp_path / "u.txt", tmp_path / "s.jsonl", tmp_path / "cal.jsonl"
-    test_file.write_text("".join(json.dumps(r) + "\n" for r in make_rows(0, 30)))
+    fake = tmp_path / "prepare_selector_dataset.py"
+    fake.write_text("ELIGIBLE_TASKS = set()\ndef extract_gold_spans(*a, **k):\n    return None\n")
+    monkeypatch.setattr(B, "PREPARE_SCRIPT", fake)
+    with pytest.raises(SystemExit, match="no longer contains"):
+        B.load_original_pipeline()
+
+
+def write_lock_fixture(tmp_path, monkeypatch, cal_rows, test_rows):
+    import calib_build_set as B
+
+    src, used, orig = tmp_path / "pool.jsonl", tmp_path / "used.txt", tmp_path / "orig.jsonl"
+    src.write_text("".join(json.dumps(r) + "\n" for r in cal_rows + test_rows))
+    orig.write_text("".join(json.dumps(r) + "\n" for r in make_rows(0, 30)))
     used.write_text("")
-    src.write_text("".join(json.dumps(r) + "\n" for r in make_rows(1000, 120)))
-    common = ["file", "--input", str(src), "--test", str(test_file), "--used-ids", str(used), "--n", "30", "--out", str(out)]
-    assert B.main(common) == 0 and out.exists() and (tmp_path / "cal.jsonl.manifest.json").exists()
-    with pytest.raises(SystemExit):
-        B.main(common)
+    lock = tmp_path / "fresh_sets.lock.json"
+    argv = ["file", "--input", str(src), "--test", str(orig), "--used-ids", str(used), "--outside-training-range",
+            "--splits", "calibration=60,test=30", "--prefix", str(tmp_path / "fresh_"), "--lock", "--lock-path", str(lock)]
+    assert B.main(argv) == 0
+    monkeypatch.setattr(C, "FRESH_LOCK", lock)
+    return argv, lock
+
+
+def test_build_cli_writes_lock_and_never_overwrites(tmp_path, monkeypatch):
+    import calib_build_set as B
+
+    argv, lock = write_lock_fixture(tmp_path, monkeypatch, make_rows(30000, 120), [])
+    pinned = C.pinned_test_set("fresh")
+    assert pinned["patients"] == 30 and C.sha256_file(Path(pinned["path"])) == pinned["sha256"]
+    assert C.fresh_calibration()["patients"] == 60
+    assert json.loads(lock.read_text())["sets"]["test"]["sha256"] == pinned["sha256"]
+    with pytest.raises(SystemExit, match="never overwritten"):
+        B.main(argv)
 
 
 # ------------------------------------------------------------------ end to end with stub models
@@ -188,3 +224,38 @@ def test_score_refuses_overlapping_sets(tmp_path):
         path.write_text("".join(json.dumps(r) + "\n" for r in rows))
     with pytest.raises(SystemExit, match="also test patients"):
         R.main(["score", "--dry-run", "--calibration", str(cal), "--test", str(test), "--out-root", str(tmp_path / "o")])
+
+
+def test_certificate_reports_when_calibration_and_test_patients_differ(tmp_path):
+    import calib_run as R
+
+    cal, test = tmp_path / "cal.jsonl", tmp_path / "test.jsonl"
+    cal.write_text("".join(json.dumps(r) + "\n" for r in synthetic_records(100000, 60)))
+    test.write_text("".join(json.dumps(r) + "\n" for r in synthetic_records(1000, 30)))
+    assert R.main(["all", "--dry-run", "--calibration", str(cal), "--test", str(test), "--out-root", str(tmp_path / "o")]) == 0
+    (run_dir,) = (tmp_path / "o").iterdir()
+    text = (run_dir / "certificate.md").read_text()
+    assert "Are calibration and test patients drawn alike?" in text
+    assert "different parts of the dataset" in text and "by patient-ID band" in text and "Differences found" in text
+    result = json.loads((run_dir / "certificate.json").read_text())
+    assert any("different parts of the dataset" in w for w in result["exchangeability"]["warnings"])
+
+
+def test_fresh_sets_flow_through_both_runners(tmp_path, monkeypatch):
+    import calib_run as R
+    import selqa_run
+
+    write_lock_fixture(tmp_path, monkeypatch, make_rows(30000, 150), [])
+    # 300-patient runner on the fresh test set: Laya is left out, the ID-band table appears, no reproduction check.
+    assert selqa_run.main(["--dry-run", "--test-set", "fresh", "--out-root", str(tmp_path / "q")]) == 0
+    (q_dir,) = (tmp_path / "q").iterdir()
+    manifest = json.loads((q_dir / "manifest.json").read_text())["identity"]
+    assert manifest["data"]["test_set"] == "fresh" and not set(C.LAYA_CONDITIONS) & set(manifest["conditions"])
+    report = (q_dir / "report.md").read_text()
+    assert "fresh test set" in report and "By patient-ID band" in report and "Reproduction check" not in report
+    # Direction 3 on the fresh sets: calibration comes from the lock file.
+    assert R.main(["all", "--dry-run", "--test-set", "fresh", "--out-root", str(tmp_path / "c")]) == 0
+    (c_dir,) = (tmp_path / "c").iterdir()
+    ident = json.loads((c_dir / "manifest.json").read_text())["identity"]
+    assert ident["data"]["test"]["test_set"] == "fresh" and ident["data"]["calibration"]["patients"] == 60
+    assert "Differences found" not in (c_dir / "certificate.md").read_text()  # drawn together, so alike

@@ -95,4 +95,21 @@ and applied to another, are the follow-ups.
 
 ## Deviations
 
-None yet. Record here, with date and reason, any change made after this file was committed.
+Record here, with date and reason, any change made after this file was committed.
+
+**2026-11-05, after the first full run.** That run
+(`reports/calib/20261105T052445Z-eca6496-full`) used `data/calibration_asclepius.jsonl`, built before
+the builder could read the original preparation script. It matched the test set's tasks, task mix and
+note-length range, but not the original 80% answer-alignment filter (232 of its 500 patients pass it)
+or the dataset slice: every test patient has an ID up to 21,096, while the calibration patients span
+the dataset. Its certificate is valid for patients drawn like that calibration set, not for the test
+set. Three changes follow, none to the risks, targets, grid, delta or procedure:
+
+- `certify` now compares calibration and test patients (task mix, note length, patient-ID range,
+  alignment-filter pass rate), breaks the F1 loss down by patient-ID band, and labels the certificate
+  as covering the calibration population only when they differ. The first run is re-certified with
+  this report; its original certificate stays.
+- `calib_build_set.py` now applies the original filters by default, using the copied
+  `extract_gold_spans`, and can draw calibration and test sets together from one pool.
+- A follow-up on jointly drawn sets beyond the training range is pre-registered in
+  `docs/prereg_fresh_sets.md`.

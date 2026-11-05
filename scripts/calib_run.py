@@ -37,8 +37,8 @@ import calib_common as K  # noqa: E402
 import selqa_common as C  # noqa: E402
 
 DEFAULT_OUT_ROOT = C.REPO_ROOT / "reports" / "calib"
-USED_IDS = C.REPO_ROOT / "data" / "selector_used_patient_ids.txt"
-IGNORED_DIRTY_PREFIXES = ("reports/calib/", "reports/selqa300/", "logs/")
+USED_IDS = C.USED_IDS
+IGNORED_DIRTY_PREFIXES = ("reports/calib/", "reports/selqa300/", "reports/selqa_fresh/", "logs/")
 
 
 def now_utc() -> str:
@@ -115,7 +115,7 @@ def load_role(path: Path, role: str, limit: Optional[int]) -> List[dict]:
     return records
 
 
-def check_disjoint(calibration: Sequence[dict], test: Sequence[dict], dry_run: bool) -> Dict:
+def check_disjoint(calibration: Sequence[dict], test: Sequence[dict], dry_run: bool, test_set: str = "original") -> Dict:
     cal_ids = {r["patient_id"] for r in calibration}
     overlap = cal_ids & {r["patient_id"] for r in test}
     if overlap:
@@ -124,10 +124,14 @@ def check_disjoint(calibration: Sequence[dict], test: Sequence[dict], dry_run: b
     if USED_IDS.exists():
         used = set(USED_IDS.read_text().split())
         hit = cal_ids & used
-        info = {"used_ids_file": C.sha256_file(USED_IDS), "overlap_with_used": len(hit)}
+        test_hit = {r["patient_id"] for r in test} & used if test_set == "fresh" else set()
+        info = {"used_ids_file": C.sha256_file(USED_IDS), "overlap_with_used": len(hit),
+                "test_overlap_with_used": len(test_hit)}
         if hit and not dry_run:
             raise SystemExit(f"{len(hit)} calibration patients were used to train or select the selector "
                              f"(first: {sorted(hit)[:3]}); rebuild the set with scripts/calib_build_set.py")
+        if test_hit and not dry_run:
+            raise SystemExit(f"{len(test_hit)} fresh test patients were used to train or select the selector")
     elif not dry_run:
         raise SystemExit(f"missing {USED_IDS}: run scripts/calib_import.sh first")
     return info
@@ -138,12 +142,23 @@ def cmd_score(args) -> Path:
 
     git = git_state()
     require_clean(git, args.allow_dirty, args.dry_run)
+    pinned = C.pinned_test_set(args.test_set) if (not args.dry_run or args.test_set == "fresh") else C.pinned_test_set("original")
+    if args.test is None:
+        args.test = Path(pinned["path"])
+    if args.calibration is None:
+        if args.test_set != "fresh":
+            raise SystemExit("--calibration is required unless --test-set fresh, which takes it from the lock file")
+        args.calibration = Path(C.fresh_calibration()["path"])
+    if args.test_set == "fresh" and not args.dry_run:
+        expected = C.fresh_calibration()["sha256"]
+        if C.sha256_file(args.calibration) != expected:
+            raise SystemExit(f"{args.calibration} is not the fresh calibration set pinned in {C.FRESH_LOCK.name}")
     calibration = load_role(args.calibration, "calibration", args.limit)
     test = load_role(args.test, "test", args.limit)
     test_sha = C.sha256_file(args.test)
-    if not args.dry_run and test_sha != C.DATA_SHA256:
-        raise SystemExit(f"{args.test} is not the pinned test set (SHA-256 {test_sha})")
-    disjoint = check_disjoint(calibration, test, args.dry_run)
+    if not args.dry_run and test_sha != pinned["sha256"]:
+        raise SystemExit(f"{args.test} is not the pinned {args.test_set} test set (SHA-256 {test_sha})")
+    disjoint = check_disjoint(calibration, test, args.dry_run, args.test_set)
 
     if args.dry_run:
         scorer, count_tokens, selector_identity = StubScorer(), (lambda text: len(text.split())), {"stub": True}
@@ -157,7 +172,8 @@ def cmd_score(args) -> Path:
         "git_commit": git["commit"], "dry_run": args.dry_run, "limit": args.limit,
         "data": {"calibration": {"path": str(args.calibration), "sha256": C.sha256_file(args.calibration),
                                  "patients": len(calibration)},
-                 "test": {"sha256": test_sha, "patients": len(test)}, "disjoint": disjoint},
+                 "test": {"test_set": args.test_set, "path": str(args.test), "sha256": test_sha, "patients": len(test)},
+                 "disjoint": disjoint},
         "selector": selector_identity,
         "reader": {"id": "stub" if args.dry_run else C.READER_ID,
                    "revision": None if args.dry_run else C.READER_REVISION,
@@ -293,14 +309,96 @@ def loss_tables(run_dir: Path, answers: Dict[str, str]):
     return tables
 
 
+
+# ---- are calibration and test patients drawn alike? ------------------------------------------------
+
+def _resolve(path: Optional[str]) -> Optional[Path]:
+    if not path:
+        return None
+    p = Path(path)
+    return p if p.is_absolute() else C.REPO_ROOT / p
+
+
+def _load_pinned(path: Optional[str], sha: str, fallback: Optional[Path] = None) -> Optional[List[dict]]:
+    for candidate in (_resolve(path), fallback):
+        if candidate is not None and candidate.exists() and C.sha256_file(candidate) == sha:
+            return C.load_records(candidate)
+    return None
+
+
+def exchangeability(identity: Dict) -> Dict:
+    import calib_build_set as B
+
+    cal_info, test_info = identity["data"]["calibration"], identity["data"]["test"]
+    cal = _load_pinned(cal_info.get("path"), cal_info["sha256"])
+    test = _load_pinned(test_info.get("path"), test_info["sha256"], fallback=C.DEFAULT_DATA)
+    if cal is None or test is None:
+        return {"available": False, "warnings": ["the calibration or test file is not available to compare"]}
+    if identity.get("limit"):
+        cal, test = cal[:identity["limit"]], test[:identity["limit"]]
+    tasks = sorted({r["task"] for r in cal} | {r["task"] for r in test})
+    share = lambda rs, t: sum(r["task"] == t for r in rs) / len(rs)
+    ids = lambda rs: sorted(int(r["patient_id"]) for r in rs)
+    cal_ids, test_ids = ids(cal), ids(test)
+    within = lambda xs, ref: sum(ref[0] <= x <= ref[-1] for x in xs) / len(xs)
+    out = {"available": True, "patients": {"calibration": len(cal), "test": len(test)},
+           "task_share": {t: {"calibration": share(cal, t), "test": share(test, t)} for t in tasks},
+           "note_chars_q10_q50_q90": {"calibration": B.quantiles([len(r["note"]) for r in cal]),
+                                      "test": B.quantiles([len(r["note"]) for r in test])},
+           "note_chars_ks": B.ks_two_sample([len(r["note"]) for r in cal], [len(r["note"]) for r in test]),
+           "patient_ids": {"calibration": [cal_ids[0], cal_ids[len(cal_ids) // 2], cal_ids[-1]],
+                           "test": [test_ids[0], test_ids[len(test_ids) // 2], test_ids[-1]]},
+           "within_other_id_range": {"calibration": within(cal_ids, test_ids), "test": within(test_ids, cal_ids)},
+           "alignment_pass_rate": None}
+    if B.PREPARE_SCRIPT.exists():
+        pipeline = B.load_original_pipeline()
+        rate = lambda rs: sum(pipeline.extract_gold_spans(r["note"], r["question"], r["answer"],
+                                                          min_recall=B.ORIGINAL_MIN_RECALL) is not None for r in rs) / len(rs)
+        out["alignment_pass_rate"] = {"calibration": rate(cal), "test": rate(test)}
+    warnings = []
+    for t, v in out["task_share"].items():
+        if abs(v["calibration"] - v["test"]) > 0.05:
+            warnings.append(f"task mix differs ({t}: {v['calibration']:.0%} against {v['test']:.0%})")
+    ks = out["note_chars_ks"]
+    if ks["approx_p"] is not None and ks["approx_p"] < 0.05:
+        warnings.append(f"note lengths differ (KS {ks['statistic']}, p about {ks['approx_p']})")
+    w = out["within_other_id_range"]
+    if min(w.values()) < 0.5:
+        warnings.append(f"patients come from different parts of the dataset (calibration IDs median "
+                        f"{out['patient_ids']['calibration'][1]:,}, test IDs median {out['patient_ids']['test'][1]:,})")
+    a = out["alignment_pass_rate"]
+    if a and abs(a["calibration"] - a["test"]) > 0.10:
+        warnings.append(f"the original 80% answer-alignment filter passes {a['calibration']:.0%} of calibration "
+                        f"patients but {a['test']:.0%} of test patients")
+    out["warnings"] = warnings
+    return out
+
+
+def drop_by_band(tables: Dict, taus=(0.3, 0.5, 0.7)) -> List[Dict]:
+    rows = []
+    for _, _, label in C.ID_BANDS:
+        row = {"band": label}
+        for role in ("calibration", "test"):
+            members = [r for r in tables[role] if C.id_band(r["patient_id"]) == label]
+            row[role] = {"n": len(members), **{str(t): K.mean([r["f1_full"] - r["per_tau"][K.GRID.index(t)]["f1"]
+                                                                for r in members]) for t in taus}}
+        if row["calibration"]["n"] or row["test"]["n"]:
+            rows.append(row)
+    return rows
+
 def verdict_blockers(identity: Dict, sessions: Sequence[dict], complete: bool) -> List[str]:
     reasons = []
     if identity["dry_run"]:
         reasons.append("dry run with stub models")
     if identity["limit"]:
         reasons.append(f"smoke test on {identity['limit']} patients per set")
-    if identity["data"]["test"]["sha256"] != C.DATA_SHA256:
-        reasons.append("not the pinned test set")
+    test_set = identity["data"]["test"].get("test_set", "original")
+    try:
+        pinned = C.pinned_test_set(test_set)
+    except SystemExit:
+        pinned = None
+    if pinned is None or identity["data"]["test"]["sha256"] != pinned["sha256"]:
+        reasons.append(f"not the pinned {test_set} test set")
     if not complete:
         reasons.append("incomplete sweep")
     if not identity["git_commit"]:
@@ -346,6 +444,40 @@ def render(result: Dict) -> str:
              f"Calibration: {ident['data']['calibration']['patients']} patients (`{ident['data']['calibration']['sha256'][:12]}`); "
              f"test: {ident['data']['test']['patients']} patients. Confidence 1 \u2212 \u03b4 = {1 - K.DELTA:.2f}, "
              f"Learn-then-Test with fixed-sequence testing from the most conservative threshold.", ""]
+    alike = result.get("exchangeability") or {}
+    if alike.get("available"):
+        lines += ["## Are calibration and test patients drawn alike?", "",
+                  "The guarantee carries over only to patients drawn like the calibration patients.", "",
+                  "| Measure | Calibration | Test |", "|---|---|---|",
+                  f"| Patients | {alike['patients']['calibration']} | {alike['patients']['test']} |"]
+        for t, v in alike["task_share"].items():
+            lines.append(f"| Share {t} | {v['calibration']:.0%} | {v['test']:.0%} |")
+        q = alike["note_chars_q10_q50_q90"]
+        lines.append(f"| Note characters, 10th/50th/90th percentile | {' / '.join(map(str, q['calibration']))} | "
+                     f"{' / '.join(map(str, q['test']))} |")
+        pid = alike["patient_ids"]
+        lines.append(f"| Patient IDs, min/median/max | {' / '.join(f'{x:,}' for x in pid['calibration'])} | "
+                     f"{' / '.join(f'{x:,}' for x in pid['test'])} |")
+        w = alike["within_other_id_range"]
+        lines.append(f"| Inside the other set's ID range | {w['calibration']:.0%} | {w['test']:.0%} |")
+        if alike["alignment_pass_rate"]:
+            a = alike["alignment_pass_rate"]
+            lines.append(f"| Pass the original 80% answer-alignment filter | {a['calibration']:.0%} | {a['test']:.0%} |")
+        ks = alike["note_chars_ks"]
+        lines += ["", f"Note-length KS statistic {ks['statistic']} (p about {ks['approx_p']}).", ""]
+    if alike.get("warnings"):
+        lines += ["**Differences found:**", ""] + [f"- {w}" for w in alike["warnings"]] + [""]
+    bands = result.get("drop_by_id_band") or []
+    if bands:
+        lines += ["## F1 lost against the full note, by patient-ID band (descriptive)", "",
+                  "| Band | Calibration n | at 0.3 | at 0.5 | at 0.7 | Test n | at 0.3 | at 0.5 | at 0.7 |",
+                  "|---|---:|---:|---:|---:|---:|---:|---:|---:|"]
+        fmt = lambda v: "–" if v is None else f"{v:+.3f}"
+        for b in bands:
+            c, t = b["calibration"], b["test"]
+            lines.append(f"| {b['band']} | {c['n']} | {fmt(c['0.3'])} | {fmt(c['0.5'])} | {fmt(c['0.7'])} | "
+                         f"{t['n']} | {fmt(t['0.3'])} | {fmt(t['0.5'])} | {fmt(t['0.7'])} |")
+        lines.append("")
     for cert in result["certificates"]:
         lines += [f"## {cert['name'].capitalize()} certificate", ""]
         if cert["chosen"] is None:
@@ -376,6 +508,8 @@ def render(result: Dict) -> str:
                              f"{v['ci_low']:.3f} to {v['ci_high']:.3f} | {'yes' if v['within_target'] else 'no'} |")
             lines += ["", "One test set can exceed a target by chance even when the guarantee holds; the guarantee is "
                       "about the expected risk, at the stated confidence."]
+            if alike.get("warnings"):
+                lines += ["", "Calibration and test patients differ (see above), so this check is outside the guarantee."]
         lines.append("")
     lines += ["## Assumptions", "",
               "- Calibration and future patients are exchangeable: drawn the same way. The guarantee does not cover "
@@ -396,8 +530,16 @@ def cmd_certify(args) -> Path:
         raise SystemExit(f"{len(missing)} of {len(needed)} contexts have no answer yet; finish the sweep shards first")
     tables = loss_tables(run_dir, answers)
     blockers = verdict_blockers(identity, sessions, complete=True)
+    alike = exchangeability(identity)
+    if blockers:
+        status = "NOT VALID: " + "; ".join(blockers)
+    elif alike["warnings"]:
+        status = ("VALID ONLY FOR PATIENTS DRAWN LIKE THE CALIBRATION SET: calibration and test patients differ, "
+                  "so the test check is outside the guarantee")
+    else:
+        status = "VALID CERTIFICATE"
     result = {"run": run_dir.name, "generated_utc": now_utc(), "identity": identity, "blockers": blockers,
-              "status": "VALID CERTIFICATE" if not blockers else "NOT VALID: " + "; ".join(blockers),
+              "status": status, "exchangeability": alike, "drop_by_id_band": drop_by_band(tables),
               "certificates": [certify_one(name, risks, tables) for name, risks in K.CERTIFICATES.items()]}
     md, js = run_dir / "certificate.md", run_dir / "certificate.json"
     if md.exists() or js.exists():
@@ -416,8 +558,9 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     sub = p.add_subparsers(dest="stage", required=True)
 
     def score_args(sp):
-        sp.add_argument("--calibration", type=Path, required=True)
-        sp.add_argument("--test", type=Path, default=C.DEFAULT_DATA)
+        sp.add_argument("--test-set", choices=C.TEST_SETS, default="original")
+        sp.add_argument("--calibration", type=Path, help="required unless --test-set fresh")
+        sp.add_argument("--test", type=Path, help="defaults to the chosen test set's file")
         sp.add_argument("--selector-checkpoint", type=Path)
         sp.add_argument("--out-root", type=Path, default=DEFAULT_OUT_ROOT)
         sp.add_argument("--limit", type=int, help="first N patients of each set: a smoke test, never a certificate")

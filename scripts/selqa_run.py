@@ -31,12 +31,14 @@ sys.path.insert(0, str(Path(__file__).resolve().parent))
 import selqa_common as C  # noqa: E402
 import selqa_report  # noqa: E402
 
-IGNORED_DIRTY_PREFIXES = ("reports/selqa300/", "logs/")
+IGNORED_DIRTY_PREFIXES = ("reports/selqa300/", "reports/selqa_fresh/", "reports/calib/", "logs/")
 
 
 def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     p = argparse.ArgumentParser(description="Selector downstream-QA experiment (selqa300).")
-    p.add_argument("--data", type=Path, default=C.DEFAULT_DATA)
+    p.add_argument("--test-set", choices=C.TEST_SETS, default="original",
+                   help="original: the 300 pinned patients; fresh: the set pinned by data/fresh_sets.lock.json")
+    p.add_argument("--data", type=Path, help="defaults to the chosen test set's file")
     p.add_argument("--selector-checkpoint", type=Path,
                    help="trained PubMedBERT selector directory (checkpoints/task_selector in the cluster clone)")
     p.add_argument("--reader-path", type=Path,
@@ -45,7 +47,7 @@ def parse_args(argv: Optional[Sequence[str]] = None) -> argparse.Namespace:
     p.add_argument("--laya-base", type=Path, default=C.PORTED_ANIVARTH / "laya_base_test_full.json")
     p.add_argument("--skip-laya", action="store_true",
                    help="drop both Laya conditions (a deviation: record it in the pre-registration)")
-    p.add_argument("--out-root", type=Path, default=C.DEFAULT_OUT_ROOT)
+    p.add_argument("--out-root", type=Path, help="defaults to reports/selqa300 (original) or reports/selqa_fresh (fresh)")
     p.add_argument("--resume", type=Path, help="existing run directory to continue")
     p.add_argument("--limit", type=int, help="first N patients only: a smoke test, never a result")
     p.add_argument("--dry-run", action="store_true", help="stub selector and reader, no models or GPU")
@@ -249,13 +251,28 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
         raise SystemExit("uncommitted changes:\n  " + "\n  ".join(git["dirty_paths"][:20]) +
                          "\nCommit the code and pre-registration first so the run is tied to a commit, "
                          "or pass --allow-dirty (the report will then withhold verdicts).")
+    pinned = C.pinned_test_set(args.test_set) if (real or args.test_set == "fresh") else C.pinned_test_set("original")
+    if args.data is None:
+        args.data = Path(pinned["path"])
+    if args.out_root is None:
+        args.out_root = C.REPO_ROOT / "reports" / ("selqa300" if args.test_set == "original" else "selqa_fresh")
+    if args.test_set == "fresh" and not args.skip_laya:
+        print("fresh test set: Laya selections exist only for the original patients, so both Laya conditions are "
+              "left out (docs/prereg_fresh_sets.md)", flush=True)
+        args.skip_laya = True
     conditions = [c for c in C.CONDITIONS if not (args.skip_laya and c in C.LAYA_CONDITIONS)]
 
     records = C.load_records(args.data)
     data_sha = C.sha256_file(args.data)
-    if real and data_sha != C.DATA_SHA256:
-        raise SystemExit(f"{args.data} has SHA-256 {data_sha}, expected {C.DATA_SHA256} (ishaan@fb933ed). "
-                         "Run scripts/selqa_import.sh.")
+    if real and data_sha != pinned["sha256"]:
+        raise SystemExit(f"{args.data} has SHA-256 {data_sha}, expected {pinned['sha256']} for the {args.test_set} "
+                         "test set. Run scripts/selqa_import.sh (original) or check data/fresh_sets.lock.json (fresh).")
+    if real and args.test_set == "fresh":
+        if not C.USED_IDS.exists():
+            raise SystemExit(f"missing {C.USED_IDS}: run scripts/calib_import.sh first")
+        seen = {r["patient_id"] for r in records} & set(C.USED_IDS.read_text().split())
+        if seen:
+            raise SystemExit(f"{len(seen)} fresh test patients were used to train or select the selector")
     if args.limit:
         records = records[:args.limit]
 
@@ -276,7 +293,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     identity = json.loads(json.dumps({
         "experiment": "selqa300", "prereg": "docs/prereg_selector_qa_300.md",
         "git_commit": git["commit"], "dry_run": args.dry_run, "limit": args.limit, "conditions": conditions,
-        "data": {"sha256": data_sha, "patients": len(records)},
+        "data": {"test_set": args.test_set, "path": str(args.data), "sha256": data_sha, "patients": len(records)},
         "selector": selector_identity, "laya": laya_identity,
         "settings": {"max_new_tokens": C.MAX_NEW_TOKENS, "selector_threshold": C.SELECTOR_THRESHOLD,
                      "empty_placeholder": C.EMPTY_PLACEHOLDER, "baseline_seed": C.BASELINE_SEED,

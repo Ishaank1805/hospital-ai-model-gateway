@@ -6,7 +6,10 @@
 #   mkdir -p logs && sbatch scripts/calib_slurm.sh                          # full run
 #   RUN_DIR=reports/calib/<run_id> sbatch scripts/calib_slurm.sh            # resume sweep + certify
 #
-# Overrides: CALIBRATION (default data/calibration_asclepius.jsonl), SHARDS (default: GPUs allocated),
+#   TEST_SET=fresh sbatch scripts/calib_slurm.sh                           # fresh sets (docs/prereg_fresh_sets.md)
+#
+# Overrides: TEST_SET (original or fresh; default original), CALIBRATION (default for original:
+# data/calibration_asclepius.jsonl; for fresh it comes from data/fresh_sets.lock.json), SHARDS (default: GPUs allocated),
 # CONDA_BASE, CONDA_ENV, SELECTOR_CKPT, READER_PATH (as in scripts/selqa_slurm.sh).
 #SBATCH --job-name=calib
 #SBATCH -A research
@@ -25,7 +28,9 @@ CONDA_BASE="${CONDA_BASE:-$HOME/miniconda3}"
 CONDA_ENV="${CONDA_ENV:-$CONDA_BASE/envs/pyg}"
 SELECTOR_CKPT="${SELECTOR_CKPT:-$HOME/hospital-ai-model-gateway/checkpoints/task_selector}"
 READER_PATH="${READER_PATH:-$HOME/.cache/huggingface/hub/models--Qwen--Qwen2.5-3B-Instruct/snapshots/aa8e72537993ba99e69dfaafa59ed015b17504d1}"
-CALIBRATION="${CALIBRATION:-data/calibration_asclepius.jsonl}"
+TEST_SET="${TEST_SET:-original}"
+CALIBRATION="${CALIBRATION:-}"
+if [ -z "$CALIBRATION" ] && [ "$TEST_SET" = original ]; then CALIBRATION=data/calibration_asclepius.jsonl; fi
 
 export HF_HOME="/ssd_scratch/${USER}/hf_cache"
 export TRANSFORMERS_CACHE="/ssd_scratch/${USER}/hf_cache"
@@ -46,7 +51,8 @@ if [ -d "$READER_PATH" ]; then reader_args=(--reader-path "$READER_PATH"); fi
 if python -c "import pytest" 2>/dev/null; then python -m pytest -q tests/test_calib.py; fi
 
 if [ -z "${RUN_DIR:-}" ]; then
-  score_args=(--calibration "$CALIBRATION" --selector-checkpoint "$SELECTOR_CKPT")
+  score_args=(--test-set "$TEST_SET" --selector-checkpoint "$SELECTOR_CKPT")
+  if [ -n "$CALIBRATION" ]; then score_args+=(--calibration "$CALIBRATION"); fi
   if [ -n "${LIMIT:-}" ]; then score_args+=(--limit "$LIMIT"); fi
   CUDA_VISIBLE_DEVICES=0 python scripts/calib_run.py score "${score_args[@]}" "${reader_args[@]}" | tee "logs/calib-score-${SLURM_JOB_ID:-local}.log"
   RUN_DIR=$(grep '^RUN_DIR=' "logs/calib-score-${SLURM_JOB_ID:-local}.log" | tail -1 | cut -d= -f2)
