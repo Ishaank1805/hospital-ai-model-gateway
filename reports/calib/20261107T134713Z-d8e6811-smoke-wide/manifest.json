@@ -1,0 +1,89 @@
+{
+  "identity": {
+    "experiment": "calibrated-minimization",
+    "prereg": "docs/prereg_calibrated_minimization.md",
+    "git_commit": "d8e68113c657e8b023b8924c3a359a41d011fc9b",
+    "dry_run": false,
+    "limit": 20,
+    "data": {
+      "calibration": {
+        "path": "/home2/ishaan.karan/hag-retrain/data/fresh_calibration.jsonl",
+        "sha256": "62d460df09a609ac11658dea8cb9b05444b98b00ae846627a47b68efcce2bc22",
+        "patients": 20
+      },
+      "test": {
+        "test_set": "fresh",
+        "path": "/home2/ishaan.karan/hag-retrain/data/fresh_test.jsonl",
+        "sha256": "b93541923d986f356b178811d49a14a1be9fed9a5e0bb125c401ed897e0b537e",
+        "patients": 20
+      },
+      "disjoint": {
+        "used_ids_file": "206777dfe7cdd48fb07397553dc335b55570ddf2f06accf56dcb3761f2acfc1d",
+        "overlap_with_used": 0,
+        "test_overlap_with_used": 0
+      }
+    },
+    "selector": {
+      "variant": "wide",
+      "weights_sha256": {
+        "model.safetensors": "64343c3008a50726d64cf58e873b68daacd3d2146bb489da0189fde86029b5a2"
+      },
+      "matches_lock": true,
+      "lock_sha256": "387c9918365d02d9c0fedf3c356a377f5aec502530f357af386fe781a9b2c04b"
+    },
+    "reader": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "max_new_tokens": 100
+    },
+    "settings": {
+      "grid": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "delta": 0.05,
+      "risks": {
+        "quality_mean": {
+          "target": 0.02,
+          "method": "wsr",
+          "signed": true,
+          "label": "average drop in SQuAD F1 against the full note"
+        },
+        "degradation_rate": {
+          "target": 0.1,
+          "method": "hb",
+          "signed": false,
+          "label": "share of answers whose F1 drops by more than 0.25"
+        },
+        "safety_omission": {
+          "target": 0.05,
+          "method": "wsr",
+          "signed": false,
+          "label": "share of the note's safety sentences left out (lexicon proxy)"
+        }
+      },
+      "certificates": {
+        "primary": [
+          "quality_mean",
+          "degradation_rate"
+        ],
+        "secondary": [
+          "quality_mean",
+          "degradation_rate",
+          "safety_omission"
+        ]
+      },
+      "degradation_drop": 0.25,
+      "shuffle_seed": 20261105
+    }
+  },
+  "created_utc": "20261107T134713Z"
+}

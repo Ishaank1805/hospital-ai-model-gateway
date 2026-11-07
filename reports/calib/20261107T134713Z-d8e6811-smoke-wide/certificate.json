@@ -1,0 +1,549 @@
+{
+  "run": "20261107T134713Z-d8e6811-smoke-wide",
+  "generated_utc": "20261107T135249Z",
+  "identity": {
+    "experiment": "calibrated-minimization",
+    "prereg": "docs/prereg_calibrated_minimization.md",
+    "git_commit": "d8e68113c657e8b023b8924c3a359a41d011fc9b",
+    "dry_run": false,
+    "limit": 20,
+    "data": {
+      "calibration": {
+        "path": "/home2/ishaan.karan/hag-retrain/data/fresh_calibration.jsonl",
+        "sha256": "62d460df09a609ac11658dea8cb9b05444b98b00ae846627a47b68efcce2bc22",
+        "patients": 20
+      },
+      "test": {
+        "test_set": "fresh",
+        "path": "/home2/ishaan.karan/hag-retrain/data/fresh_test.jsonl",
+        "sha256": "b93541923d986f356b178811d49a14a1be9fed9a5e0bb125c401ed897e0b537e",
+        "patients": 20
+      },
+      "disjoint": {
+        "used_ids_file": "206777dfe7cdd48fb07397553dc335b55570ddf2f06accf56dcb3761f2acfc1d",
+        "overlap_with_used": 0,
+        "test_overlap_with_used": 0
+      }
+    },
+    "selector": {
+      "variant": "wide",
+      "weights_sha256": {
+        "model.safetensors": "64343c3008a50726d64cf58e873b68daacd3d2146bb489da0189fde86029b5a2"
+      },
+      "matches_lock": true,
+      "lock_sha256": "387c9918365d02d9c0fedf3c356a377f5aec502530f357af386fe781a9b2c04b"
+    },
+    "reader": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "max_new_tokens": 100
+    },
+    "settings": {
+      "grid": [
+        0.0,
+        0.1,
+        0.2,
+        0.3,
+        0.4,
+        0.5,
+        0.6,
+        0.7,
+        0.8,
+        0.9
+      ],
+      "delta": 0.05,
+      "risks": {
+        "quality_mean": {
+          "target": 0.02,
+          "method": "wsr",
+          "signed": true,
+          "label": "average drop in SQuAD F1 against the full note"
+        },
+        "degradation_rate": {
+          "target": 0.1,
+          "method": "hb",
+          "signed": false,
+          "label": "share of answers whose F1 drops by more than 0.25"
+        },
+        "safety_omission": {
+          "target": 0.05,
+          "method": "wsr",
+          "signed": false,
+          "label": "share of the note's safety sentences left out (lexicon proxy)"
+        }
+      },
+      "certificates": {
+        "primary": [
+          "quality_mean",
+          "degradation_rate"
+        ],
+        "secondary": [
+          "quality_mean",
+          "degradation_rate",
+          "safety_omission"
+        ]
+      },
+      "degradation_drop": 0.25,
+      "shuffle_seed": 20261105
+    }
+  },
+  "blockers": [
+    "smoke test on 20 patients per set"
+  ],
+  "status": "NOT VALID: smoke test on 20 patients per set",
+  "exchangeability": {
+    "available": true,
+    "patients": {
+      "calibration": 20,
+      "test": 20
+    },
+    "task_share": {
+      "Question Answering": {
+        "calibration": 0.55,
+        "test": 0.5
+      },
+      "Relation Extraction": {
+        "calibration": 0.35,
+        "test": 0.35
+      },
+      "Temporal Information Extraction": {
+        "calibration": 0.1,
+        "test": 0.15
+      }
+    },
+    "note_chars_q10_q50_q90": {
+      "calibration": [
+        1420,
+        1728,
+        2736
+      ],
+      "test": [
+        1390,
+        1671,
+        2291
+      ]
+    },
+    "note_chars_ks": {
+      "statistic": 0.2,
+      "approx_p": 0.8987
+    },
+    "patient_ids": {
+      "calibration": [
+        28492,
+        102275,
+        159930
+      ],
+      "test": [
+        21174,
+        106067,
+        163668
+      ]
+    },
+    "within_other_id_range": {
+      "calibration": 1.0,
+      "test": 0.85
+    },
+    "alignment_pass_rate": {
+      "calibration": 1.0,
+      "test": 1.0
+    },
+    "warnings": [
+      "task mix differs (Question Answering: 55% against 50%)"
+    ]
+  },
+  "drop_by_id_band": [
+    {
+      "band": "IDs 21,097 to 60,000",
+      "calibration": {
+        "n": 7,
+        "0.3": 0.05491579197922475,
+        "0.5": 0.025826278347101415,
+        "0.7": 0.028652503257076196
+      },
+      "test": {
+        "n": 5,
+        "0.3": 0.015627845979721368,
+        "0.5": 0.035457829032908394,
+        "0.7": 0.0018343658569222377
+      }
+    },
+    {
+      "band": "IDs 60,001 to 110,000",
+      "calibration": {
+        "n": 4,
+        "0.3": -0.02193549537497272,
+        "0.5": -0.014297232688864875,
+        "0.7": -0.07803733424371717
+      },
+      "test": {
+        "n": 6,
+        "0.3": 0.03603163227115757,
+        "0.5": 0.0825108826058296,
+        "0.7": 0.174903005739612
+      }
+    },
+    {
+      "band": "IDs above 110,000",
+      "calibration": {
+        "n": 9,
+        "0.3": -0.007713935355950417,
+        "0.5": -0.0008686436995726922,
+        "0.7": 0.017355553991774082
+      },
+      "test": {
+        "n": 9,
+        "0.3": 0.06596744942751558,
+        "0.5": 0.0556372615440205,
+        "0.7": 0.07824293164507701
+      }
+    }
+  ],
+  "certificates": [
+    {
+      "name": "primary",
+      "risks": [
+        "quality_mean",
+        "degradation_rate"
+      ],
+      "ltt": {
+        "procedure": "fixed_sequence",
+        "delta": 0.05,
+        "risks": [
+          "quality_mean",
+          "degradation_rate"
+        ],
+        "table": [
+          {
+            "tau": 0.0,
+            "p": {
+              "quality_mean": 0.9546851616525334,
+              "degradation_rate": 0.12157665459056914
+            },
+            "p_max": 0.9546851616525334,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": -0.002605292173575968,
+              "degradation_rate": 0.0
+            },
+            "calibration_disclosure": 0.9934599999999998
+          },
+          {
+            "tau": 0.1,
+            "p": {
+              "quality_mean": 0.8939787998431559,
+              "degradation_rate": 0.12157665459056914
+            },
+            "p_max": 0.8939787998431559,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": -0.010516311972209591,
+              "degradation_rate": 0.0
+            },
+            "calibration_disclosure": 0.56096
+          },
+          {
+            "tau": 0.2,
+            "p": {
+              "quality_mean": 0.8584170985554685,
+              "degradation_rate": 0.12157665459056914
+            },
+            "p_max": 0.8584170985554685,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": -0.017670562006514734,
+              "degradation_rate": 0.0
+            },
+            "calibration_disclosure": 0.46037
+          },
+          {
+            "tau": 0.3,
+            "p": {
+              "quality_mean": 1.0,
+              "degradation_rate": 0.12157665459056914
+            },
+            "p_max": 1.0,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.011362157207556178,
+              "degradation_rate": 0.0
+            },
+            "calibration_disclosure": 0.42353499999999994
+          },
+          {
+            "tau": 0.4,
+            "p": {
+              "quality_mean": 0.990975677327193,
+              "degradation_rate": 0.7159606844069268
+            },
+            "p_max": 0.990975677327193,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.006367010337274381,
+              "degradation_rate": 0.05
+            },
+            "calibration_disclosure": 0.359455
+          },
+          {
+            "tau": 0.5,
+            "p": {
+              "quality_mean": 0.9852267098245288,
+              "degradation_rate": 0.7159606844069268
+            },
+            "p_max": 0.9852267098245288,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.005788861218904984,
+              "degradation_rate": 0.05
+            },
+            "calibration_disclosure": 0.31467500000000004
+          },
+          {
+            "tau": 0.6,
+            "p": {
+              "quality_mean": 0.9985035004361301,
+              "degradation_rate": 0.7159606844069268
+            },
+            "p_max": 0.9985035004361301,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.011411479269202385,
+              "degradation_rate": 0.05
+            },
+            "calibration_disclosure": 0.240205
+          },
+          {
+            "tau": 0.7,
+            "p": {
+              "quality_mean": 0.9799540734344441,
+              "degradation_rate": 0.7159606844069268
+            },
+            "p_max": 0.9799540734344441,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.0022309085875318324,
+              "degradation_rate": 0.05
+            },
+            "calibration_disclosure": 0.211225
+          },
+          {
+            "tau": 0.8,
+            "p": {
+              "quality_mean": 1.0,
+              "degradation_rate": 0.7159606844069268
+            },
+            "p_max": 1.0,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.006876626204332714,
+              "degradation_rate": 0.05
+            },
+            "calibration_disclosure": 0.16926999999999998
+          },
+          {
+            "tau": 0.9,
+            "p": {
+              "quality_mean": 1.0,
+              "degradation_rate": 1.0
+            },
+            "p_max": 1.0,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.05884773914484276,
+              "degradation_rate": 0.1
+            },
+            "calibration_disclosure": 0.128985
+          }
+        ],
+        "certified": []
+      },
+      "chosen": null,
+      "chosen_tau": null,
+      "test_at_chosen": null,
+      "test_at_certified": []
+    },
+    {
+      "name": "secondary",
+      "risks": [
+        "quality_mean",
+        "degradation_rate",
+        "safety_omission"
+      ],
+      "ltt": {
+        "procedure": "fixed_sequence",
+        "delta": 0.05,
+        "risks": [
+          "quality_mean",
+          "degradation_rate",
+          "safety_omission"
+        ],
+        "table": [
+          {
+            "tau": 0.0,
+            "p": {
+              "quality_mean": 0.9546851616525334,
+              "degradation_rate": 0.12157665459056914,
+              "safety_omission": 0.751915329571946
+            },
+            "p_max": 0.9546851616525334,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": -0.002605292173575968,
+              "degradation_rate": 0.0,
+              "safety_omission": 0.0
+            },
+            "calibration_disclosure": 0.9934599999999998
+          },
+          {
+            "tau": 0.1,
+            "p": {
+              "quality_mean": 0.8939787998431559,
+              "degradation_rate": 0.12157665459056914,
+              "safety_omission": 0.751915329571946
+            },
+            "p_max": 0.8939787998431559,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": -0.010516311972209591,
+              "degradation_rate": 0.0,
+              "safety_omission": 0.0
+            },
+            "calibration_disclosure": 0.56096
+          },
+          {
+            "tau": 0.2,
+            "p": {
+              "quality_mean": 0.8584170985554685,
+              "degradation_rate": 0.12157665459056914,
+              "safety_omission": 0.751915329571946
+            },
+            "p_max": 0.8584170985554685,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": -0.017670562006514734,
+              "degradation_rate": 0.0,
+              "safety_omission": 0.0
+            },
+            "calibration_disclosure": 0.46037
+          },
+          {
+            "tau": 0.3,
+            "p": {
+              "quality_mean": 1.0,
+              "degradation_rate": 0.12157665459056914,
+              "safety_omission": 0.751915329571946
+            },
+            "p_max": 1.0,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.011362157207556178,
+              "degradation_rate": 0.0,
+              "safety_omission": 0.0
+            },
+            "calibration_disclosure": 0.42353499999999994
+          },
+          {
+            "tau": 0.4,
+            "p": {
+              "quality_mean": 0.990975677327193,
+              "degradation_rate": 0.7159606844069268,
+              "safety_omission": 0.751915329571946
+            },
+            "p_max": 0.990975677327193,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.006367010337274381,
+              "degradation_rate": 0.05,
+              "safety_omission": 0.0
+            },
+            "calibration_disclosure": 0.359455
+          },
+          {
+            "tau": 0.5,
+            "p": {
+              "quality_mean": 0.9852267098245288,
+              "degradation_rate": 0.7159606844069268,
+              "safety_omission": 0.751915329571946
+            },
+            "p_max": 0.9852267098245288,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.005788861218904984,
+              "degradation_rate": 0.05,
+              "safety_omission": 0.0
+            },
+            "calibration_disclosure": 0.31467500000000004
+          },
+          {
+            "tau": 0.6,
+            "p": {
+              "quality_mean": 0.9985035004361301,
+              "degradation_rate": 0.7159606844069268,
+              "safety_omission": 0.751915329571946
+            },
+            "p_max": 0.9985035004361301,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.011411479269202385,
+              "degradation_rate": 0.05,
+              "safety_omission": 0.0
+            },
+            "calibration_disclosure": 0.240205
+          },
+          {
+            "tau": 0.7,
+            "p": {
+              "quality_mean": 0.9799540734344441,
+              "degradation_rate": 0.7159606844069268,
+              "safety_omission": 0.751915329571946
+            },
+            "p_max": 0.9799540734344441,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.0022309085875318324,
+              "degradation_rate": 0.05,
+              "safety_omission": 0.0
+            },
+            "calibration_disclosure": 0.211225
+          },
+          {
+            "tau": 0.8,
+            "p": {
+              "quality_mean": 1.0,
+              "degradation_rate": 0.7159606844069268,
+              "safety_omission": 0.9811145326055596
+            },
+            "p_max": 1.0,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.006876626204332714,
+              "degradation_rate": 0.05,
+              "safety_omission": 0.05
+            },
+            "calibration_disclosure": 0.16926999999999998
+          },
+          {
+            "tau": 0.9,
+            "p": {
+              "quality_mean": 1.0,
+              "degradation_rate": 1.0,
+              "safety_omission": 0.9811145326055596
+            },
+            "p_max": 1.0,
+            "certified": false,
+            "calibration_risk": {
+              "quality_mean": 0.05884773914484276,
+              "degradation_rate": 0.1,
+              "safety_omission": 0.05
+            },
+            "calibration_disclosure": 0.128985
+          }
+        ],
+        "certified": []
+      },
+      "chosen": null,
+      "chosen_tau": null,
+      "test_at_chosen": null,
+      "test_at_certified": []
+    }
+  ]
+}

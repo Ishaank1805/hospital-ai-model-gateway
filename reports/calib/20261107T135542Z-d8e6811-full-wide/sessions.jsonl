@@ -1,0 +1,2 @@
+{"stage": "score", "started_utc": "20261107T135542Z", "host": "slc-ltrc", "slurm_job_id": null, "python": "3.12.3", "dirty_paths": []}
+{"stage": "sweep 0/1", "started_utc": "20261107T141111Z", "host": "slc-ltrc", "slurm_job_id": null, "dirty_paths": [], "reader_path": null, "torch": "2.11.0+cu128", "transformers": "5.22.1", "gpu": "NVIDIA RTX PRO 4500 Blackwell"}

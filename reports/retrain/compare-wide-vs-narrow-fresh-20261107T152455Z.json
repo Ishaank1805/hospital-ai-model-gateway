@@ -1,0 +1,65 @@
+{
+  "run_a": "20261107T135532Z-d8e6811-full-wide",
+  "run_b": "20261107T135437Z-d8e6811-full-narrow",
+  "selector_a": "wide",
+  "selector_b": "narrow",
+  "test_set": "fresh",
+  "patients": 300,
+  "problems": [],
+  "verdict": "NO DIFFERENCE SHOWN",
+  "results": {
+    "squad_f1": {
+      "mean_diff": -0.0052029999999999976,
+      "ci_low": -0.017033991666666658,
+      "ci_high": 0.0061676000000000005,
+      "n": 300,
+      "resamples": 10000
+    },
+    "legacy_f1": {
+      "mean_diff": -0.002918333333333335,
+      "ci_low": -0.012988425,
+      "ci_high": 0.006786358333333325,
+      "n": 300,
+      "resamples": 10000
+    },
+    "entity_recall": {
+      "mean_diff": -0.005224333333333332,
+      "ci_low": -0.018765425,
+      "ci_high": 0.008172716666666668,
+      "n": 300,
+      "resamples": 10000
+    }
+  },
+  "by_id_band": [
+    {
+      "band": "IDs 21,097 to 60,000",
+      "n": 81,
+      "mean_diff": 0.00460370370370371,
+      "ci_low": -0.01251246913580246,
+      "ci_high": 0.02165935185185186,
+      "resamples": 10000
+    },
+    {
+      "band": "IDs 60,001 to 110,000",
+      "n": 101,
+      "mean_diff": -0.02025742574257425,
+      "ci_low": -0.04518225247524753,
+      "ci_high": 0.0031234900990098845,
+      "resamples": 10000
+    },
+    {
+      "band": "IDs above 110,000",
+      "n": 118,
+      "mean_diff": 0.0009508474576271174,
+      "ci_low": -0.01591877118644068,
+      "ci_high": 0.018039618644067782,
+      "resamples": 10000
+    }
+  ],
+  "full_note_identical": 1.0,
+  "share_sent": {
+    "a": 0.2804043333333335,
+    "b": 0.2716830000000001
+  },
+  "generated_utc": "20261107T152455Z"
+}
