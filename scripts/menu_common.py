@@ -68,6 +68,8 @@ FALLBACK_REFERENCES: Tuple[str, ...] = ("qwen2.5-32b-awq", "qwen2.5-14b")
 REFERENCE_SCOPE = (("calibration", "full"), ("test", "full"), ("shift", "full"), ("test", "0.5"))
 GROQ_SETTINGS = {"reasoning_effort": "low", "include_reasoning": False, "temperature": 0.0,
                  "max_completion_tokens": 1024}
+# Groq's API sits behind Cloudflare, which rejects Python's default "Python-urllib/x.y" agent (error 1010).
+USER_AGENT = "hospital-ai-model-gateway-menu/1.0"
 
 _STOP = set("""the and for with was were this that from are has had have been not but its his her their they them
 which who whom also into over than then there these those what when where while will would could should may might
@@ -211,7 +213,7 @@ class GroqEngine:
         self.truncate, self.rpm, self.tpm = truncate, requests_per_minute, tokens_per_minute
         self.window: collections.deque = collections.deque()
         self.identity = {"engine": "groq", "reader": reader, "model": self.model, "revision": None,
-                         "truncation": truncation_note, **self.settings}
+                         "truncation": truncation_note, "user_agent": USER_AGENT, **self.settings}
 
     def payload(self, question: str, context: str) -> Dict:
         return {"model": self.model, "messages": chat_messages(context, question), **self.settings}
@@ -232,7 +234,8 @@ class GroqEngine:
         for attempt in range(8):
             self._wait_for_budget(estimate)
             req = urllib.request.Request(self.URL, data=body, headers={"Authorization": f"Bearer {self.key}",
-                                                                      "Content-Type": "application/json"})
+                                                                      "Content-Type": "application/json",
+                                                                      "User-Agent": USER_AGENT})
             try:
                 with urllib.request.urlopen(req, timeout=180) as resp:
                     data = json.loads(resp.read())

@@ -235,6 +235,7 @@ def test_groq_engine_sends_low_hidden_reasoning_and_caps_the_answer(monkeypatch)
     def fake_urlopen(req, timeout):
         sent["body"] = json.loads(req.data)
         sent["auth"] = req.headers.get("Authorization")
+        sent["agent"] = req.get_header("User-agent")
         return _Resp(json.dumps({"model": "openai/gpt-oss-120b", "choices": [{"message": {"content": "  word " * 300},
                                  "finish_reason": "stop"}], "usage": {"total_tokens": 900, "completion_tokens": 320}}).encode())
 
@@ -246,6 +247,7 @@ def test_groq_engine_sends_low_hidden_reasoning_and_caps_the_answer(monkeypatch)
     assert body["include_reasoning"] is False and body["temperature"] == 0.0 and body["max_completion_tokens"] == 1024
     assert body["messages"][0]["content"] == C.SYSTEM_PROMPT and "Aspirin was given." in body["messages"][1]["content"]
     assert sent["auth"] == "Bearer test-key"
+    assert sent["agent"] == M.USER_AGENT and not sent["agent"].lower().startswith("python")  # Cloudflare 1010
     assert len(out["answer"].split()) == 100 and out["finish_reason"] == "stop"
     assert engine.identity["served_model"] == "openai/gpt-oss-120b"
 

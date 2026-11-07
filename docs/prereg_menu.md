@@ -129,3 +129,8 @@ Record here, with date and reason, any change made after this file was committed
   nine open models, and the reference is the largest of them.
 - 2026-11-07, before Step 3 ran: `openai/gpt-oss-120b`, hosted by Groq, was made the Step 3 reference, with
   the scope and settings above. Steps 1 and 2 are unchanged; the open-model fallbacks stay as written.
+- 2026-11-07, after the smoke test and before the full run: `qwen2.5-32b-awq` is not run, because neither
+  autoawq nor vLLM is installed in the cluster environment. The Qwen2.5 ladder in Steps 1 and 2 is 0.5B to
+  14B, and the reference's fallback is Qwen2.5-14B. Separately, the Groq client now sends its own
+  User-Agent header, since Cloudflare rejected Python's default one (error 1010); no setting of the
+  reference changed.
