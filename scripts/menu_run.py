@@ -528,7 +528,7 @@ def cmd_menu(args) -> Path:
                                    "share_sent": 0.0 if r in local else M.mean([rows[i]["cuts"][lab]["share"] for i in ids]),
                                    "tokens_sent": 0.0 if r in local else M.mean([rows[i]["cuts"][lab]["tokens"] for i in ids]),
                                    "drops": [rows[i]["cuts"][lab]["drop"] for i in certify_ids]})
-        ordered = sorted((c for c in candidates if c["selection_drop"] <= M.QUALITY_TARGET),
+        ordered = sorted((c for c in candidates if c["selection_drop"] is not None and c["selection_drop"] <= M.QUALITY_TARGET),
                          key=lambda c: (c["selection_drop"], -c["share_sent"], c["strength"], labels.index(c["cut"])))
         tested, certified = [], []
         for c in ordered:
