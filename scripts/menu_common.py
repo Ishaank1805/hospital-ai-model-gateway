@@ -119,7 +119,7 @@ class StubEngine:
 class HFEngine:
     """Hugging Face transformers, greedy, batched with left padding."""
 
-    def __init__(self, reader: str, model_path: Optional[str] = None, batch_size: int = 16):
+    def __init__(self, reader: str, model_path: Optional[str] = None, batch_size: int = 16, awq_loader: str = "transformers"):
         import torch
         import transformers
         from transformers import AutoModelForCausalLM, AutoTokenizer
@@ -134,17 +134,17 @@ class HFEngine:
             self.tok.pad_token = self.tok.eos_token
         cuda = torch.cuda.is_available()
         dtype = (torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16) if cuda else torch.float32
-        if spec.get("quant") == "awq":
-            try:
-                from awq import AutoAWQForCausalLM
-                awq_m = AutoAWQForCausalLM.from_quantized(source, fuse_layers=False)
-                self.model = getattr(awq_m, "model", awq_m)
-            except Exception:
-                self.model = AutoModelForCausalLM.from_pretrained(source, torch_dtype=dtype, device_map="auto" if cuda else None, **kwargs)
+        # AWQ models: the loader is chosen explicitly and recorded, never switched silently, because two
+        # loaders can give different answers. "transformers" is the code the full run was scored with.
+        loader = awq_loader if spec.get("quant") == "awq" else "transformers"
+        if loader == "autoawq":
+            from awq import AutoAWQForCausalLM
+            awq_model = AutoAWQForCausalLM.from_quantized(source, fuse_layers=False)
+            self.model = getattr(awq_model, "model", awq_model)
         else:
             self.model = AutoModelForCausalLM.from_pretrained(source, torch_dtype=dtype, device_map="auto" if cuda else None, **kwargs)
         self.model.eval()
-        self.identity = {"engine": "hf", "reader": reader, "source": spec["hf"],
+        self.identity = {"engine": "hf", "reader": reader, "source": spec["hf"], "loader": loader,
                          "revision": getattr(self.model.config, "_commit_hash", None) or spec.get("revision"),
                          "dtype": str(dtype).replace("torch.", ""), "transformers": transformers.__version__,
                          "torch": torch.__version__,
@@ -298,11 +298,20 @@ def answer_truncator(tokenizer_path: Optional[str] = None):
     return truncate, f"first {C.MAX_NEW_TOKENS} tokens of {C.READER_ID}@{C.READER_REVISION[:8]}"
 
 
+AWQ_LOADERS = ("transformers", "autoawq")
+CONTROL_READER = "qwen2.5-3b"     # recheck control: its run log is complete
+RECHECK_SAMPLE = 200
+RECHECK_MAX_EXACT_GAP = 0.10      # accepted if exact-match rate is at most this far below the control's ...
+RECHECK_MIN_SIMILARITY = 0.90     # ... and the mean F1 between stored and new answers is at least this
+
+
 def make_engine(reader: str, engine: str, dry_run: bool, model_path: Optional[str] = None, batch_size: int = 16,
                 tensor_parallel: int = 1, tokenizer_path: Optional[str] = None, requests_per_minute: int = 30,
-                tokens_per_minute: int = 8000):
+                tokens_per_minute: int = 8000, awq_loader: str = "transformers"):
     if reader not in READERS:
         raise SystemExit(f"unknown reader {reader!r}; choose from {sorted(READERS)}")
+    if awq_loader not in AWQ_LOADERS:
+        raise SystemExit(f"unknown AWQ loader {awq_loader!r}; choose from {AWQ_LOADERS}")
     if dry_run:
         return StubEngine(reader)
     if READERS[reader].get("api") == "groq":
@@ -313,7 +322,7 @@ def make_engine(reader: str, engine: str, dry_run: bool, model_path: Optional[st
     if engine == "vllm":
         return VLLMEngine(reader, model_path, tensor_parallel)
     if engine == "hf":
-        return HFEngine(reader, model_path, batch_size)
+        return HFEngine(reader, model_path, batch_size, awq_loader)
     raise SystemExit(f"unknown engine {engine!r}")
 
 

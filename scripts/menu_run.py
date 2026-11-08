@@ -89,6 +89,15 @@ def write_report(run_dir: Path, stem: str, obj: Dict, markdown: str) -> Path:
     return md
 
 
+def unique_path(path: Path) -> Path:
+    """path, or path with -2, -3, ... before the suffix if it exists: results are never overwritten."""
+    candidate, n = path, 2
+    while candidate.exists() or candidate.with_suffix(".md").exists() or candidate.with_suffix(".json").exists():
+        candidate = path.with_name(f"{path.stem}-{n}{path.suffix}")
+        n += 1
+    return candidate
+
+
 def fmt(x: Optional[float], digits: int = 3, signed: bool = False) -> str:
     if x is None:
         return "\u2013"
@@ -243,7 +252,7 @@ def cmd_answer(args) -> None:
     todo = sorted((j for j in mine if j["key"] not in done), key=lambda j: len(j["context"]))
     engine = M.make_engine(args.reader, identity["engine"], dry, args.model_path, args.batch_size, args.tensor_parallel,
                            getattr(args, "tokenizer_path", None), getattr(args, "requests_per_minute", 30),
-                           getattr(args, "tokens_per_minute", 8000))
+                           getattr(args, "tokens_per_minute", 8000), getattr(args, "awq_loader", "transformers"))
     readers_dir = run_dir / "readers"
     readers_dir.mkdir(exist_ok=True)
     record = readers_dir / f"{args.reader}.json"
@@ -481,17 +490,17 @@ def cmd_analyze(args) -> Path:
 # ---- menu: Step 3 ----------------------------------------------------------------------------------
 
 def choose_reference(run: "Run", complete: Sequence[str], requested: Optional[str]) -> str:
-    """The pre-registered reference (gpt-oss-120b) if it answered everything the reference needs, else the
-    first pre-registered fallback that did. A switch must be recorded under Deviations before this runs."""
-    order = [requested] if requested else [M.DEFAULT_REFERENCE, *M.FALLBACK_REFERENCES]
-    for r in order:
-        if r in run.readers() and run.has(r, M.REFERENCE_SCOPE):
-            return r
+    """The pre-registered reference (gpt-oss-120b), or the one named with --reference. Never falls back on
+    its own: switching to a fallback must be recorded under Deviations first, then named explicitly."""
     if requested:
-        raise SystemExit(f"reference {requested} has not answered the whole note for every patient and cut 0.5 for the test set")
-    if not complete:
-        raise SystemExit("no reader can serve as the reference")
-    return max(complete, key=lambda r: M.STRENGTH_RANK[r])
+        if requested not in run.readers() or not run.has(requested, M.REFERENCE_SCOPE):
+            raise SystemExit(f"reference {requested} has not answered the whole note for every patient and cut 0.5 for the test set")
+        return requested
+    if M.DEFAULT_REFERENCE in run.readers() and run.has(M.DEFAULT_REFERENCE, M.REFERENCE_SCOPE):
+        return M.DEFAULT_REFERENCE
+    raise SystemExit(f"the pre-registered reference {M.DEFAULT_REFERENCE} has not answered everything it needs. Record "
+                     f"the switch under Deviations in docs/prereg_menu.md, commit it, then name the reference with "
+                     f"--reference (pre-registered fallbacks, in order: {', '.join(M.FALLBACK_REFERENCES)})")
 
 
 def cmd_menu(args) -> Path:
@@ -570,11 +579,15 @@ def cmd_menu(args) -> Path:
         "sends_less_than_reference_fixed_cut": v["share_vs"].get("reference, fixed cut 0.5", {}).get("ci_high", 1) < 0,
         "record_types_with_a_smaller_or_local_model": smaller}
     frozen = {"run": run.dir.name, "generated_utc": result["generated_utc"], "reference": reference,
-              "local_readers": sorted(local), "entries": menu, "selector": run.identity["selector"]}
-    if not (run.dir / "menu.json").exists():
-        C.write_json_new(run.dir / "menu.json", frozen)
+              "reference_named_explicitly": bool(args.reference), "local_readers": sorted(local), "entries": menu,
+              "selector": run.identity["selector"], "code_commit": git_state()["commit"]}
+    menu_path = run.dir / "menu.json"
+    if menu_path.exists():
+        menu_path = unique_path(run.dir / f"menu-{result['generated_utc']}.json")
+    C.write_json_new(menu_path, frozen)
+    result["frozen_menu"] = menu_path.name
     md = write_report(run.dir, "menu_report", result, render_menu(result))
-    print(f"MENU={run.dir / 'menu.json'}\nREPORT={md}", flush=True)
+    print(f"MENU={menu_path}\nREPORT={md}", flush=True)
     return md
 
 
@@ -629,7 +642,8 @@ def render_menu(res: Dict) -> str:
              f"and certified in that order on the rest, at level {res['level_per_question_type']:.4f} per question type "
              f"(\u03b4 = {M.DELTA} split across types), quality target {M.QUALITY_TARGET} F1 against the reference. "
              f"{'The reference is hosted outside the hospital and reads synthetic notes only. ' if res['reference_hosted'] else ''}"
-             f"Reference answers that came back empty: {res['reference_empty_answers']}.", "",
+             f"Reference answers that came back empty: {res['reference_empty_answers']}. "
+             f"Frozen menu written to `{res.get('frozen_menu', 'menu.json')}`.", "",
              "## The menu", "", "| Question type | Reader | Cut | Local | Share of note sent (calibration) | F1 lost (certification patients) | Candidates certified |",
              "|---|---|---|---|---:|---:|---:|"]
     for q in M.QTYPE_ORDER:
@@ -664,7 +678,12 @@ def render_menu(res: Dict) -> str:
 
 def cmd_validate(args) -> Path:
     run = Run(args.run_dir)
-    frozen = json.loads((args.menu or run.dir / "menu.json").read_text())
+    menus = sorted(run.dir.glob("menu*.json"))
+    menus = [m for m in menus if not m.name.startswith("menu_report")]
+    if args.menu is None and len(menus) != 1:
+        raise SystemExit(f"{len(menus)} frozen menus in {run.dir}; name the one to validate with --menu")
+    menu_file = args.menu or menus[0]
+    frozen = json.loads(menu_file.read_text())
     reference, local = frozen["reference"], set(frozen["local_readers"])
     policies = {"menu": {q: (e["reader"], e["cut"]) for q, e in frozen["entries"].items()},
                 "reference, whole note": {q: (reference, "full") for q in M.QTYPE_ORDER}}
@@ -684,10 +703,12 @@ def cmd_validate(args) -> Path:
         warn.append(f"patients come from another part of the dataset (shift IDs from {sh_ids[0]:,})")
     within = {q: (per["menu"].get("drop") is not None and per["menu"]["drop"] <= M.QUALITY_TARGET)
               for q, per in shift["by_qtype"].items() if per.get("menu")}
-    result = {"run": run.dir.name, "generated_utc": now(), "blockers": run.blockers(), "menu": frozen["entries"],
+    result = {"run": run.dir.name, "generated_utc": now(), "blockers": run.blockers(), "menu_file": menu_file.name,
+              "reference": reference, "menu": frozen["entries"],
               "shift": shift, "shift_flags": warn, "within_target_by_qtype": within}
     status = "NOT VALID: " + "; ".join(result["blockers"]) if result["blockers"] else "VALID"
     lines = [f"# Step 4: the frozen menu on the shifted population, {run.dir.name}", "", f"**{status}**", "",
+             f"Frozen menu: `{menu_file.name}`; reference {reference}.", "",
              "## Shift check (calibration against shift patients)", ""]
     lines += [f"- {w}" for w in warn] or ["- no difference flagged"]
     lines += ["", "## Quality and disclosure", "", "| Question type | Policy | F1 | F1 lost vs reference (95% CI) | Share sent | Within target |",
@@ -701,6 +722,77 @@ def cmd_validate(args) -> Path:
     md = write_report(run.dir, "validation", result, "\n".join(lines) + "\n")
     print(f"VALIDATION={md}", flush=True)
     return md
+
+
+# ---- recheck: are stored answers reproducible? ------------------------------------------------------
+
+def cmd_recheck(args) -> Path:
+    """Answer the same random contexts again with the current code and compare with the stored answers.
+    A verification, not a result: it never changes answers/. The sample is the same for every reader."""
+    run = Run(args.run_dir)
+    stored = run.answers(args.reader)
+    keys = sorted(j["key"] for j in C.read_jsonl(run.dir / "jobs.jsonl"))
+    sample = random.Random(M.SEED).sample(keys, min(args.n, len(keys)))
+    missing = [k for k in sample if k not in stored]
+    if missing:
+        raise SystemExit(f"{args.reader} has no stored answer for {len(missing)} sampled contexts")
+    jobs = {j["key"]: j for j in C.read_jsonl(run.dir / "jobs.jsonl") if j["key"] in set(sample)}
+    engine = M.make_engine(args.reader, run.identity["engine"], run.identity["dry_run"], args.model_path,
+                           args.batch_size, 1, None, 30, 8000, args.awq_loader)
+    ordered = sorted(sample, key=lambda k: len(jobs[k]["context"]))
+    fresh = engine.answer_batch([(jobs[k]["question"], jobs[k]["context"]) for k in ordered])
+    rows = []
+    for k, res in zip(ordered, fresh):
+        sim = C.squad_f1(res["answer"], stored[k])
+        rows.append({"key": k, "stored": stored[k], "new": res["answer"], "exact": res["answer"].strip() == stored[k].strip(),
+                     "similarity": round(sim, 4)})
+    git = git_state()
+    summary = {"reader": args.reader, "awq_loader": args.awq_loader if M.READERS[args.reader].get("quant") else None,
+               "n": len(rows), "exact": M.mean([1.0 if r["exact"] else 0.0 for r in rows]),
+               "similarity": M.mean([r["similarity"] for r in rows]),
+               "materially_different": M.mean([1.0 if r["similarity"] < 0.5 else 0.0 for r in rows]),
+               "utc": now(), "code_commit": git["commit"], "run_commit": run.identity["git_commit"],
+               "dirty_paths": git["dirty_paths"], "host": socket.gethostname(), "engine": engine.identity}
+    out_dir = run.dir / "rechecks"
+    out_dir.mkdir(exist_ok=True)
+    tag = f"{args.reader}-{summary['awq_loader']}" if summary["awq_loader"] else args.reader
+    path = unique_path(out_dir / f"{tag}-{summary['utc']}.json")
+    C.write_json_new(path, {"summary": summary, "rows": rows})
+    print(f"RECHECK={path}\n{args.reader}: exact {summary['exact']:.3f}, similarity {summary['similarity']:.3f}, "
+          f"materially different {summary['materially_different']:.3f} (n = {summary['n']})", flush=True)
+    return path
+
+
+def cmd_recheck_summary(args) -> Path:
+    """Apply the recheck rule recorded in docs/prereg_menu.md to every recheck in the run."""
+    run = Run(args.run_dir)
+    files = [p for p in (run.dir / "rechecks").glob("*.json") if not p.name.startswith("summary")]
+    found = [json.loads(p.read_text())["summary"] for p in sorted(files, key=lambda p: p.stat().st_mtime_ns)]  # oldest first
+    controls = [x for x in found if x["reader"] == M.CONTROL_READER]
+    if not controls:
+        raise SystemExit(f"no recheck of the control reader {M.CONTROL_READER} yet")
+    control = controls[-1]
+    lines = [f"# Recheck of stored answers: {run.dir.name}", "",
+             f"Rule (docs/prereg_menu.md): accepted if the exact-match rate is at most {M.RECHECK_MAX_EXACT_GAP:.2f} "
+             f"below the control's ({M.CONTROL_READER}: {control['exact']:.3f}) and the mean F1 between stored and new "
+             f"answers is at least {M.RECHECK_MIN_SIMILARITY:.2f}.", "",
+             "| Reader | AWQ loader | n | Exact match | Mean similarity | Materially different | Verdict |",
+             "|---|---|---:|---:|---:|---:|---|"]
+    verdicts = {}
+    for x in found:
+        ok = x["exact"] >= control["exact"] - M.RECHECK_MAX_EXACT_GAP and x["similarity"] >= M.RECHECK_MIN_SIMILARITY
+        label = "control" if x is control else ("ACCEPTED" if ok else "NOT ACCEPTED")
+        verdicts[f"{x['reader']}|{x['awq_loader']}"] = label
+        loader_text = x["awq_loader"] or "\u2013"
+        lines.append(f"| {x['reader']} | {loader_text} | {x['n']} | {x['exact']:.3f} | {x['similarity']:.3f} | "
+                     f"{x['materially_different']:.3f} | {label} |")
+    obj = {"run": run.dir.name, "generated_utc": now(), "control": control, "rechecks": found, "verdicts": verdicts}
+    path = unique_path(run.dir / "rechecks" / f"summary-{obj['generated_utc']}.md")
+    C.write_json_new(path.with_suffix(".json"), obj)
+    with open(path, "x", encoding="utf-8") as f:
+        f.write("\n".join(lines) + "\n")
+    print(f"RECHECK_SUMMARY={path}", flush=True)
+    return path
 
 
 # ---- demo ------------------------------------------------------------------------------------------
@@ -776,6 +868,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     a.add_argument("--tokenizer-path", help="hosted readers: local Qwen2.5-3B snapshot used to cap answers at 100 tokens")
     a.add_argument("--requests-per-minute", type=int, default=30, help="hosted readers: your plan's limit")
     a.add_argument("--tokens-per-minute", type=int, default=8000, help="hosted readers: your plan's limit")
+    a.add_argument("--awq-loader", choices=M.AWQ_LOADERS, default="transformers", help="AWQ readers: which loader (recorded)")
     for name in ("analyze", "validate"):
         x = sub.add_parser(name)
         x.add_argument("--run-dir", type=Path, required=True)
@@ -786,11 +879,20 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     m.add_argument("--reference", choices=sorted(M.READERS))
     m.add_argument("--local", help="comma-separated readers run inside the hospital (default: open models up to 8B)")
     m.add_argument("--price-per-mtok", type=float, help="cloud input price per million tokens, for the cost column")
+    rc = sub.add_parser("recheck")
+    rc.add_argument("--run-dir", type=Path, required=True)
+    rc.add_argument("--reader", required=True, choices=sorted(M.READERS))
+    rc.add_argument("--n", type=int, default=M.RECHECK_SAMPLE)
+    rc.add_argument("--awq-loader", choices=M.AWQ_LOADERS, default="transformers")
+    rc.add_argument("--model-path")
+    rc.add_argument("--batch-size", type=int, default=16)
+    rs = sub.add_parser("recheck-summary")
+    rs.add_argument("--run-dir", type=Path, required=True)
     d = sub.add_parser("demo")
     d.add_argument("--out-root", default="/tmp/menu_demo")
     args = p.parse_args(argv)
-    {"score": cmd_score, "answer": cmd_answer, "analyze": cmd_analyze, "menu": cmd_menu,
-     "validate": cmd_validate, "demo": cmd_demo}[args.stage](args)
+    {"score": cmd_score, "answer": cmd_answer, "analyze": cmd_analyze, "menu": cmd_menu, "validate": cmd_validate,
+     "recheck": cmd_recheck, "recheck-summary": cmd_recheck_summary, "demo": cmd_demo}[args.stage](args)
     return 0
 
 

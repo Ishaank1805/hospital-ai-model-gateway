@@ -4,6 +4,8 @@
 #   mkdir -p logs && STAGE=score sbatch scripts/menu_slurm.sh                       # once; prints RUN_DIR
 #   STAGE=answer RUN_DIR=reports/menu/<run> READER=qwen2.5-7b sbatch scripts/menu_slurm.sh
 #   (one answer job per reader; re-submit the same command to resume a reader that timed out)
+#   STAGE=recheck RUN_DIR=reports/menu/<run> READER=qwen2.5-14b sbatch scripts/menu_slurm.sh
+#   (re-answers 200 sampled contexts and compares with the stored answers; AWQ_LOADER=autoawq for the 32B option)
 #
 # The Step 3 reference, gpt-oss-120b on Groq, needs no GPU: run it on the login node with GROQ_API_KEY set
 # (it stops cleanly at the daily cap; the same command resumes):
@@ -66,8 +68,12 @@ elif [ "$STAGE" = answer ]; then
   failed=0
   for pid in "${pids[@]}"; do wait "$pid" || failed=1; done
   if [ "$failed" -ne 0 ]; then echo "a shard failed or timed out; re-submit the same command to resume" >&2; exit 1; fi
+elif [ "$STAGE" = recheck ]; then
+  RUN_DIR="${RUN_DIR:?set RUN_DIR}"; READER="${READER:?set READER}"
+  python scripts/menu_run.py recheck --run-dir "$RUN_DIR" --reader "$READER" --awq-loader "${AWQ_LOADER:-transformers}" \
+    --batch-size "${BATCH_SIZE:-16}"
 else
-  echo "STAGE must be score or answer here; run analyze, menu and validate on the login node" >&2
+  echo "STAGE must be score, answer or recheck here; run analyze, menu, validate and recheck-summary on the login node" >&2
   exit 1
 fi
 echo "=== done at $(date)"

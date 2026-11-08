@@ -134,3 +134,28 @@ Record here, with date and reason, any change made after this file was committed
   14B, and the reference's fallback is Qwen2.5-14B. Separately, the Groq client now sends its own
   User-Agent header, since Cloudflare rejected Python's default one (error 1010); no setting of the
   reference changed.
+- 2026-11-08, after the full run (`reports/menu/20261107T180225Z-5553d15-full`) and before its formal
+  Step 3 and Step 4 reports:
+  - **gpt-oss-120b is dropped.** It answered 640 of its 4,600 reference contexts and will not be continued.
+    Following the pre-registered fallback order, the Step 3 reference is `qwen2.5-32b-awq`.
+  - **Correction:** the previous note said 32B would not run. It did run in the full run, but no session
+    record shows how; its answers, and those of `qwen2.5-14b` (also without a session record), are used only
+    if they pass the recheck below.
+  - **Disclosure:** that run's first `menu` and `validate` reports and its `menu.json` used 32B as the
+    reference automatically, before this switch was recorded. They are kept unchanged. The formal Step 3 and
+    Step 4 reports are produced after this note is committed, with the reference named explicitly; the code
+    now refuses to fall back on its own.
+  - **Disclosure:** the operator made two code changes outside the plan. Commit `5553d15` skips empty
+    selection estimates, which occur only when a question type has fewer than 3 calibration patients (the
+    smoke test), not in the full run. Commit `262791c`, made after the run was scored, added a silent
+    fallback between two AWQ loaders; it is replaced by an explicit `--awq-loader` option whose value is
+    recorded in each reader's details.
+  - **Recheck rule, fixed before any recheck runs.** For `qwen2.5-3b` (the control, whose session record is
+    complete), `qwen2.5-14b` and `qwen2.5-32b-awq`, the same 200 randomly chosen contexts are answered again
+    with the current code. A reader's stored answers are accepted if their exact-match rate is at most 0.10
+    below the control's and the mean F1 between stored and new answers is at least 0.90. 32B is rechecked
+    with the `transformers` loader (the code at the run's commit); if that fails, also with `autoawq`, and
+    both results are reported. If 32B fails both, the reference becomes `qwen2.5-14b` if 14B passes, and
+    Steps 3 and 4 are re-run. If 14B also fails, every result involving 14B or 32B is reported as unverified.
+  - **Pending:** the Llama replication (gated models, needs an `HF_TOKEN`). Step 2's finding is called robust
+    only once it runs, as written above.

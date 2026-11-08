@@ -277,6 +277,53 @@ def test_menu_against_a_hosted_reference_that_answered_only_its_scope(tmp_path):
     assert "reference, fixed cut 0.5" in res["test"]["overall"] and res["test"]["overall"]["reference, fixed cut 0.5"]["share"] == pytest.approx(0.3)
 
 
-def test_reference_falls_back_when_gpt_oss_is_missing(tmp_path):
-    res = run_menu(fake_run(tmp_path, n_cal=600), reference=None)
-    assert res["reference"] == "qwen2.5-14b"  # the second pre-registered fallback; 32B is absent here
+def test_reference_never_falls_back_on_its_own(tmp_path):
+    run_dir = fake_run(tmp_path, n_cal=600)  # no gpt-oss-120b answers
+    with pytest.raises(SystemExit, match="Record the switch"):
+        run_menu(run_dir, reference=None)
+    res = run_menu(run_dir, reference="qwen2.5-14b")
+    assert res["reference"] == "qwen2.5-14b"
+    frozen = json.loads((run_dir / res["frozen_menu"]).read_text())
+    assert frozen["reference_named_explicitly"] is True
+
+
+def test_each_menu_run_freezes_its_own_file_and_validate_needs_to_be_told_which(tmp_path):
+    import menu_run as R
+
+    run_dir = fake_run(tmp_path, n_cal=600)
+    R.cmd_menu(argparse.Namespace(run_dir=run_dir, reference="qwen2.5-14b", local="qwen2.5-7b", price_per_mtok=None))
+    R.cmd_menu(argparse.Namespace(run_dir=run_dir, reference="qwen2.5-14b", local=None, price_per_mtok=None))
+    menus = sorted(p.name for p in run_dir.glob("menu*.json") if not p.name.startswith("menu_report"))
+    assert len(menus) == 2 and "menu.json" in menus
+    with pytest.raises(SystemExit, match="name the one to validate"):
+        R.cmd_validate(argparse.Namespace(run_dir=run_dir, menu=None))
+    second = run_dir / [m for m in menus if m != "menu.json"][0]
+    R.cmd_validate(argparse.Namespace(run_dir=run_dir, menu=second))
+    assert second.name in (run_dir / "validation.md").read_text()
+
+
+def test_awq_loader_must_be_named():
+    with pytest.raises(SystemExit, match="unknown AWQ loader"):
+        M.make_engine("qwen2.5-32b-awq", "hf", True, awq_loader="guess")
+
+
+def test_recheck_accepts_reproducible_answers_and_flags_altered_ones(tmp_path):
+    import menu_run as R
+
+    run_dir = R.cmd_demo(argparse.Namespace(out_root=str(tmp_path))).parent
+    R.cmd_answer(argparse.Namespace(run_dir=run_dir, reader="qwen2.5-3b", shard="0/1", loo=None, model_path=None,
+                                    batch_size=16, tensor_parallel=1))
+    for reader in ("qwen2.5-3b", "qwen2.5-14b"):
+        R.cmd_recheck(argparse.Namespace(run_dir=run_dir, reader=reader, n=60, awq_loader="transformers",
+                                         model_path=None, batch_size=16))
+    first = json.loads(R.cmd_recheck_summary(argparse.Namespace(run_dir=run_dir)).with_suffix(".json").read_text())
+    assert first["verdicts"]["qwen2.5-14b|None"] == "ACCEPTED" and first["control"]["exact"] == 1.0
+    # Tamper with 14B's stored answers: the recheck must notice.
+    shard = run_dir / "answers" / "qwen2.5-14b" / "shard-0-of-1.jsonl"
+    rows = [json.loads(l) for l in shard.read_text().splitlines()]
+    shard.write_text("".join(json.dumps({**r, "answer": "altered " + r["answer"][::-1]}) + "\n" for r in rows))
+    R.cmd_recheck(argparse.Namespace(run_dir=run_dir, reader="qwen2.5-14b", n=60, awq_loader="transformers",
+                                     model_path=None, batch_size=16))
+    second = json.loads(R.cmd_recheck_summary(argparse.Namespace(run_dir=run_dir)).with_suffix(".json").read_text())
+    latest_14b = [x for x in second["rechecks"] if x["reader"] == "qwen2.5-14b"][-1]
+    assert latest_14b["exact"] == 0.0 and latest_14b["similarity"] < M.RECHECK_MIN_SIMILARITY
