@@ -134,7 +134,15 @@ class HFEngine:
             self.tok.pad_token = self.tok.eos_token
         cuda = torch.cuda.is_available()
         dtype = (torch.bfloat16 if torch.cuda.is_bf16_supported() else torch.float16) if cuda else torch.float32
-        self.model = AutoModelForCausalLM.from_pretrained(source, torch_dtype=dtype, device_map="auto" if cuda else None, **kwargs)
+        if spec.get("quant") == "awq":
+            try:
+                from awq import AutoAWQForCausalLM
+                awq_m = AutoAWQForCausalLM.from_quantized(source, fuse_layers=False)
+                self.model = getattr(awq_m, "model", awq_m)
+            except Exception:
+                self.model = AutoModelForCausalLM.from_pretrained(source, torch_dtype=dtype, device_map="auto" if cuda else None, **kwargs)
+        else:
+            self.model = AutoModelForCausalLM.from_pretrained(source, torch_dtype=dtype, device_map="auto" if cuda else None, **kwargs)
         self.model.eval()
         self.identity = {"engine": "hf", "reader": reader, "source": spec["hf"],
                          "revision": getattr(self.model.config, "_commit_hash", None) or spec.get("revision"),
