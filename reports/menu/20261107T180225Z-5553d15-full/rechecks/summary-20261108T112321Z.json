@@ -1,0 +1,250 @@
+{
+  "run": "20261107T180225Z-5553d15-full",
+  "generated_utc": "20261108T112321Z",
+  "control": {
+    "reader": "qwen2.5-0.5b",
+    "awq_loader": null,
+    "n": 200,
+    "exact": 0.73,
+    "similarity": 0.9457855000000002,
+    "materially_different": 0.02,
+    "utc": "20261108T110935Z",
+    "code_commit": "e3ce04416676debe3e5e1fbd6d9c1933e7f5ee85",
+    "run_commit": "5553d15f9b9d4c39bf40a334c9edf35f3443a821",
+    "dirty_paths": [],
+    "host": "gnode007",
+    "engine": {
+      "engine": "hf",
+      "reader": "qwen2.5-0.5b",
+      "source": "Qwen/Qwen2.5-0.5B-Instruct",
+      "loader": "transformers",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "dtype": "bfloat16",
+      "transformers": "4.57.1",
+      "torch": "2.9.0+cu126",
+      "gpus": [
+        "NVIDIA GeForce GTX 1080 Ti"
+      ]
+    }
+  },
+  "rechecks": [
+    {
+      "reader": "qwen2.5-0.5b",
+      "awq_loader": null,
+      "n": 200,
+      "exact": 0.625,
+      "similarity": 0.9109845,
+      "materially_different": 0.045,
+      "utc": "20261108T112153Z",
+      "code_commit": "e3ce04416676debe3e5e1fbd6d9c1933e7f5ee85",
+      "run_commit": "5553d15f9b9d4c39bf40a334c9edf35f3443a821",
+      "dirty_paths": [],
+      "host": "slc-ltrc",
+      "engine": {
+        "engine": "hf",
+        "reader": "qwen2.5-0.5b",
+        "source": "Qwen/Qwen2.5-0.5B-Instruct",
+        "loader": "transformers",
+        "revision": null,
+        "dtype": "bfloat16",
+        "transformers": "5.22.1",
+        "torch": "2.11.0+cu128",
+        "gpus": [
+          "NVIDIA RTX PRO 4500 Blackwell"
+        ]
+      }
+    },
+    {
+      "reader": "qwen2.5-14b",
+      "awq_loader": null,
+      "n": 200,
+      "exact": 0.755,
+      "similarity": 0.9642069999999999,
+      "materially_different": 0.0,
+      "utc": "20261108T111518Z",
+      "code_commit": "e3ce04416676debe3e5e1fbd6d9c1933e7f5ee85",
+      "run_commit": "5553d15f9b9d4c39bf40a334c9edf35f3443a821",
+      "dirty_paths": [],
+      "host": "slc-ltrc",
+      "engine": {
+        "engine": "hf",
+        "reader": "qwen2.5-14b",
+        "source": "Qwen/Qwen2.5-14B-Instruct",
+        "loader": "transformers",
+        "revision": null,
+        "dtype": "bfloat16",
+        "transformers": "5.22.1",
+        "torch": "2.11.0+cu128",
+        "gpus": [
+          "NVIDIA RTX PRO 4500 Blackwell"
+        ]
+      }
+    },
+    {
+      "reader": "qwen2.5-3b",
+      "awq_loader": null,
+      "n": 200,
+      "exact": 0.73,
+      "similarity": 0.9462505,
+      "materially_different": 0.02,
+      "utc": "20261108T112237Z",
+      "code_commit": "e3ce04416676debe3e5e1fbd6d9c1933e7f5ee85",
+      "run_commit": "5553d15f9b9d4c39bf40a334c9edf35f3443a821",
+      "dirty_paths": [],
+      "host": "slc-ltrc",
+      "engine": {
+        "engine": "hf",
+        "reader": "qwen2.5-3b",
+        "source": "Qwen/Qwen2.5-3B-Instruct",
+        "loader": "transformers",
+        "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "dtype": "bfloat16",
+        "transformers": "5.22.1",
+        "torch": "2.11.0+cu128",
+        "gpus": [
+          "NVIDIA RTX PRO 4500 Blackwell"
+        ]
+      }
+    },
+    {
+      "reader": "qwen2.5-32b-awq",
+      "awq_loader": "autoawq",
+      "n": 200,
+      "exact": 0.945,
+      "similarity": 0.9904585,
+      "materially_different": 0.005,
+      "utc": "20261108T111900Z",
+      "code_commit": "e3ce04416676debe3e5e1fbd6d9c1933e7f5ee85",
+      "run_commit": "5553d15f9b9d4c39bf40a334c9edf35f3443a821",
+      "dirty_paths": [],
+      "host": "slc-ltrc",
+      "engine": {
+        "engine": "hf",
+        "reader": "qwen2.5-32b-awq",
+        "source": "Qwen/Qwen2.5-32B-Instruct-AWQ",
+        "loader": "autoawq",
+        "revision": null,
+        "dtype": "bfloat16",
+        "transformers": "5.22.1",
+        "torch": "2.11.0+cu128",
+        "gpus": [
+          "NVIDIA RTX PRO 4500 Blackwell"
+        ]
+      }
+    },
+    {
+      "reader": "qwen2.5-7b",
+      "awq_loader": null,
+      "n": 200,
+      "exact": 0.795,
+      "similarity": 0.9644375,
+      "materially_different": 0.015,
+      "utc": "20261108T110914Z",
+      "code_commit": "e3ce04416676debe3e5e1fbd6d9c1933e7f5ee85",
+      "run_commit": "5553d15f9b9d4c39bf40a334c9edf35f3443a821",
+      "dirty_paths": [],
+      "host": "slc-ltrc",
+      "engine": {
+        "engine": "hf",
+        "reader": "qwen2.5-7b",
+        "source": "Qwen/Qwen2.5-7B-Instruct",
+        "loader": "transformers",
+        "revision": null,
+        "dtype": "bfloat16",
+        "transformers": "5.22.1",
+        "torch": "2.11.0+cu128",
+        "gpus": [
+          "NVIDIA RTX PRO 4500 Blackwell"
+        ]
+      }
+    },
+    {
+      "reader": "qwen2.5-0.5b",
+      "awq_loader": null,
+      "n": 200,
+      "exact": 0.73,
+      "similarity": 0.9457855000000002,
+      "materially_different": 0.02,
+      "utc": "20261108T110935Z",
+      "code_commit": "e3ce04416676debe3e5e1fbd6d9c1933e7f5ee85",
+      "run_commit": "5553d15f9b9d4c39bf40a334c9edf35f3443a821",
+      "dirty_paths": [],
+      "host": "gnode007",
+      "engine": {
+        "engine": "hf",
+        "reader": "qwen2.5-0.5b",
+        "source": "Qwen/Qwen2.5-0.5B-Instruct",
+        "loader": "transformers",
+        "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+        "dtype": "bfloat16",
+        "transformers": "4.57.1",
+        "torch": "2.9.0+cu126",
+        "gpus": [
+          "NVIDIA GeForce GTX 1080 Ti"
+        ]
+      }
+    },
+    {
+      "reader": "qwen2.5-1.5b",
+      "awq_loader": null,
+      "n": 200,
+      "exact": 0.715,
+      "similarity": 0.9282930000000001,
+      "materially_different": 0.02,
+      "utc": "20261108T111329Z",
+      "code_commit": "e3ce04416676debe3e5e1fbd6d9c1933e7f5ee85",
+      "run_commit": "5553d15f9b9d4c39bf40a334c9edf35f3443a821",
+      "dirty_paths": [],
+      "host": "gnode007",
+      "engine": {
+        "engine": "hf",
+        "reader": "qwen2.5-1.5b",
+        "source": "Qwen/Qwen2.5-1.5B-Instruct",
+        "loader": "transformers",
+        "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306",
+        "dtype": "bfloat16",
+        "transformers": "4.57.1",
+        "torch": "2.9.0+cu126",
+        "gpus": [
+          "NVIDIA GeForce GTX 1080 Ti"
+        ]
+      }
+    },
+    {
+      "reader": "qwen2.5-3b",
+      "awq_loader": null,
+      "n": 200,
+      "exact": 0.79,
+      "similarity": 0.9656755000000001,
+      "materially_different": 0.01,
+      "utc": "20261108T111846Z",
+      "code_commit": "e3ce04416676debe3e5e1fbd6d9c1933e7f5ee85",
+      "run_commit": "5553d15f9b9d4c39bf40a334c9edf35f3443a821",
+      "dirty_paths": [],
+      "host": "gnode007",
+      "engine": {
+        "engine": "hf",
+        "reader": "qwen2.5-3b",
+        "source": "Qwen/Qwen2.5-3B-Instruct",
+        "loader": "transformers",
+        "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+        "dtype": "bfloat16",
+        "transformers": "4.57.1",
+        "torch": "2.9.0+cu126",
+        "gpus": [
+          "NVIDIA GeForce GTX 1080 Ti"
+        ]
+      }
+    }
+  ],
+  "verdicts": {
+    "qwen2.5-0.5b|None|slc-ltrc": "NOT ACCEPTED",
+    "qwen2.5-14b|None|slc-ltrc": "ACCEPTED",
+    "qwen2.5-3b|None|slc-ltrc": "ACCEPTED",
+    "qwen2.5-32b-awq|autoawq|slc-ltrc": "ACCEPTED",
+    "qwen2.5-7b|None|slc-ltrc": "ACCEPTED",
+    "qwen2.5-0.5b|None|gnode007": "control",
+    "qwen2.5-1.5b|None|gnode007": "ACCEPTED",
+    "qwen2.5-3b|None|gnode007": "ACCEPTED"
+  }
+}

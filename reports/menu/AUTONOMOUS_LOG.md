@@ -84,3 +84,18 @@ Branch: `ishaan-exp/menu`
 - **Run Directory**: `reports/menu/20261108T112528Z-e7453cc-full`
 - **Outcome**: 3,800 patients scored (21,462 distinct contexts, 3,441 remove-one-sentence contexts).
 - **Rule Applied**: Phase 5B.2 of Autonomous Instructions.
+
+## Phase 5B.2: Completed Answers for qwen2.5-0.5b
+- **UTC Time**: 2026-11-08T11:49:21Z
+- **Machine**: slc-ltrc
+- **Command**: `answer --reader qwen2.5-0.5b --shard 0/1`
+- **Outcome**: 21,462 / 21,462 contexts completed. Committed and pushed to `ishaan-exp/menu` (commit `41e53cd`).
+- **Rule Applied**: Phase 5B.2: "commit and push after each reader".
+
+## Phase 5B.2: Completed Answers for qwen2.5-1.5b
+- **UTC Time**: 2026-11-08T12:33:56Z
+- **Machine**: slc-ltrc
+- **Command**: `CUDA_VISIBLE_DEVICES=0 /home/ishaan/env/bin/python3 scripts/menu_run.py answer --run-dir reports/menu/20261108T112528Z-e7453cc-full --reader qwen2.5-1.5b --shard 0/1`
+- **Outcome**: 24,903 / 24,903 contexts completed (including 3,441 leave-one-out mechanism contexts automatically). Zero tracebacks.
+- **Rule Applied**: Phase 5B.2: "The three mechanism readers answer their remove-one-sentence contexts automatically. Re-run any command to resume; commit and push after each reader."
+
