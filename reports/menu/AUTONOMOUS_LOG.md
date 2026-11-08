@@ -99,3 +99,11 @@ Branch: `ishaan-exp/menu`
 - **Outcome**: 24,903 / 24,903 contexts completed (including 3,441 leave-one-out mechanism contexts automatically). Zero tracebacks.
 - **Rule Applied**: Phase 5B.2: "The three mechanism readers answer their remove-one-sentence contexts automatically. Re-run any command to resume; commit and push after each reader."
 
+## Phase 5B.2: Completed Answers for qwen2.5-3b
+- **UTC Time**: 2026-11-08T13:19:48Z
+- **Machine**: slc-ltrc
+- **Command**: `CUDA_VISIBLE_DEVICES=0 /home/ishaan/env/bin/python3 scripts/menu_run.py answer --run-dir reports/menu/20261108T112528Z-e7453cc-full --reader qwen2.5-3b --shard 0/1`
+- **Outcome**: 21,462 / 21,462 contexts completed. Zero tracebacks.
+- **Rule Applied**: Phase 5B.2: "commit and push after each reader".
+
+

@@ -1,0 +1,20 @@
+{
+  "engine": "hf",
+  "reader": "qwen2.5-3b",
+  "source": "Qwen/Qwen2.5-3B-Instruct",
+  "loader": "transformers",
+  "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+  "dtype": "bfloat16",
+  "transformers": "5.22.1",
+  "torch": "2.11.0+cu128",
+  "gpus": [
+    "NVIDIA RTX PRO 4500 Blackwell"
+  ],
+  "spec": {
+    "hf": "Qwen/Qwen2.5-3B-Instruct",
+    "family": "qwen2.5",
+    "params_b": 3.0,
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+  },
+  "first_shard_utc": "20261108T123542Z"
+}
