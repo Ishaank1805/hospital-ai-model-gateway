@@ -64,3 +64,23 @@ Branch: `ishaan-exp/menu`
   - PASS requires all of: 1.5b & 3b (cluster) ACCEPTED; 7b & 14b (slc-ltrc) ACCEPTED; AND cross-stack 0.5b & 3b (slc-ltrc) ACCEPTED.
   - Because `qwen2.5-0.5b` on slc-ltrc is NOT ACCEPTED (0.625 < 0.630), `PASS = False`.
   - Applied Rule: "If not PASS -> PHASE 5B (Clean re-run on one machine: slc-ltrc only)."
+
+## Phase 5B.1: Smoke Test Execution
+- **UTC Time**: 2026-11-08T11:25:10Z
+- **Machine**: slc-ltrc
+- **Commands**:
+  - `score --limit 10 ...` -> created `reports/menu/20261108T112434Z-e7453cc-smoke`
+  - `answer --reader qwen2.5-0.5b --shard 0/1`
+  - `analyze`
+  - `menu --reference qwen2.5-0.5b`
+  - `validate --menu ...`
+- **Outcome**: All stages passed with zero traceback. Bold lines say `NOT VALID: smoke test on 10 patients per set`.
+- **Rule Applied**: Phase 5B.1 of Autonomous Instructions.
+
+## Phase 5B.2: Full Run Scored on slc-ltrc
+- **UTC Time**: 2026-11-08T11:26:08Z
+- **Machine**: slc-ltrc
+- **Command**: `score --selector-checkpoint ... --reader-path ... --engine hf`
+- **Run Directory**: `reports/menu/20261108T112528Z-e7453cc-full`
+- **Outcome**: 3,800 patients scored (21,462 distinct contexts, 3,441 remove-one-sentence contexts).
+- **Rule Applied**: Phase 5B.2 of Autonomous Instructions.
