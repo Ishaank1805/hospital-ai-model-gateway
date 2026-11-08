@@ -1,0 +1,18 @@
+{
+  "engine": "hf",
+  "reader": "qwen2.5-0.5b",
+  "source": "Qwen/Qwen2.5-0.5B-Instruct",
+  "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+  "dtype": "bfloat16",
+  "transformers": "4.57.1",
+  "torch": "2.9.0+cu126",
+  "gpus": [
+    "NVIDIA GeForce GTX 1080 Ti"
+  ],
+  "spec": {
+    "hf": "Qwen/Qwen2.5-0.5B-Instruct",
+    "family": "qwen2.5",
+    "params_b": 0.5
+  },
+  "first_shard_utc": "20261107T180841Z"
+}

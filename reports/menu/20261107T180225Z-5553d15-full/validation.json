@@ -1,0 +1,192 @@
+{
+  "run": "20261107T180225Z-5553d15-full",
+  "generated_utc": "20261108T103538Z",
+  "blockers": [],
+  "menu": {
+    "patient_fact": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    },
+    "timeline": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    },
+    "relation": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    },
+    "terminology": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    }
+  },
+  "shift": {
+    "overall": {
+      "menu": {
+        "n": 600,
+        "f1": 0.536011900386913,
+        "drop": 0.0,
+        "drop_ci_low": 0.0,
+        "drop_ci_high": 0.0,
+        "share": 1.0,
+        "tokens": 409.9916666666667,
+        "safety_omitted": 0.0,
+        "share_vs": {
+          "reference, whole note": {
+            "mean_diff": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      },
+      "reference, whole note": {
+        "n": 600,
+        "f1": 0.536011900386913,
+        "drop": 0.0,
+        "drop_ci_low": 0.0,
+        "drop_ci_high": 0.0,
+        "share": 1.0,
+        "tokens": 409.9916666666667,
+        "safety_omitted": 0.0,
+        "share_vs": {
+          "menu": {
+            "mean_diff": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          }
+        }
+      }
+    },
+    "by_qtype": {
+      "patient_fact": {
+        "menu": {
+          "n": 150,
+          "f1": 0.5794616521884575,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 404.2,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, whole note": {
+          "n": 150,
+          "f1": 0.5794616521884575,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 404.2,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        }
+      },
+      "timeline": {
+        "menu": {
+          "n": 150,
+          "f1": 0.5943895734631951,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 400.64,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, whole note": {
+          "n": 150,
+          "f1": 0.5943895734631951,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 400.64,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        }
+      },
+      "relation": {
+        "menu": {
+          "n": 150,
+          "f1": 0.5099813867344171,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 414.93333333333334,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, whole note": {
+          "n": 150,
+          "f1": 0.5099813867344171,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 414.93333333333334,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        }
+      },
+      "terminology": {
+        "menu": {
+          "n": 150,
+          "f1": 0.46021498916158143,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 420.1933333333333,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, whole note": {
+          "n": 150,
+          "f1": 0.46021498916158143,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 420.1933333333333,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        }
+      }
+    }
+  },
+  "shift_flags": [
+    "patients come from another part of the dataset (shift IDs from 110,026)"
+  ],
+  "within_target_by_qtype": {
+    "patient_fact": true,
+    "timeline": true,
+    "relation": true,
+    "terminology": true
+  }
+}

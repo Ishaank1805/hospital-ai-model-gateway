@@ -1,0 +1,60 @@
+{
+  "run": "20261107T180225Z-5553d15-full",
+  "generated_utc": "20261108T103515Z",
+  "reference": "qwen2.5-32b-awq",
+  "local_readers": [
+    "qwen2.5-0.5b",
+    "qwen2.5-1.5b",
+    "qwen2.5-3b",
+    "qwen2.5-7b"
+  ],
+  "entries": {
+    "patient_fact": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    },
+    "timeline": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    },
+    "relation": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    },
+    "terminology": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    }
+  },
+  "selector": {
+    "variant": "original",
+    "weights_sha256": {
+      "model.safetensors": "6d99b9de921c8be6048ba248ec6970b506554c72dd232dff66b54152f1fe7ab5"
+    },
+    "eval_metrics_matches_fb933ed": true
+  }
+}
