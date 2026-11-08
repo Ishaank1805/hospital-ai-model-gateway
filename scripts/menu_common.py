@@ -299,7 +299,7 @@ def answer_truncator(tokenizer_path: Optional[str] = None):
 
 
 AWQ_LOADERS = ("transformers", "autoawq")
-CONTROL_READER = "qwen2.5-3b"     # recheck control: its run log is complete
+CONTROL_READER = "qwen2.5-0.5b"   # recheck control: one session, one machine, answer file never edited
 RECHECK_SAMPLE = 200
 RECHECK_MAX_EXACT_GAP = 0.10      # accepted if exact-match rate is at most this far below the control's ...
 RECHECK_MIN_SIMILARITY = 0.90     # ... and the mean F1 between stored and new answers is at least this

@@ -768,23 +768,25 @@ def cmd_recheck_summary(args) -> Path:
     run = Run(args.run_dir)
     files = [p for p in (run.dir / "rechecks").glob("*.json") if not p.name.startswith("summary")]
     found = [json.loads(p.read_text())["summary"] for p in sorted(files, key=lambda p: p.stat().st_mtime_ns)]  # oldest first
-    controls = [x for x in found if x["reader"] == M.CONTROL_READER]
+    controls = [x for x in found if x["reader"] == M.CONTROL_READER and (args.control_host is None or x.get("host") == args.control_host)]
     if not controls:
-        raise SystemExit(f"no recheck of the control reader {M.CONTROL_READER} yet")
+        raise SystemExit(f"no recheck of the control reader {M.CONTROL_READER} yet"
+                         + (f" on host {args.control_host}" if args.control_host else ""))
     control = controls[-1]
     lines = [f"# Recheck of stored answers: {run.dir.name}", "",
              f"Rule (docs/prereg_menu.md): accepted if the exact-match rate is at most {M.RECHECK_MAX_EXACT_GAP:.2f} "
              f"below the control's ({M.CONTROL_READER}: {control['exact']:.3f}) and the mean F1 between stored and new "
              f"answers is at least {M.RECHECK_MIN_SIMILARITY:.2f}.", "",
-             "| Reader | AWQ loader | n | Exact match | Mean similarity | Materially different | Verdict |",
-             "|---|---|---:|---:|---:|---:|---|"]
+             "| Reader | AWQ loader | Host | Transformers | n | Exact match | Mean similarity | Materially different | Verdict |",
+             "|---|---|---|---|---:|---:|---:|---:|---|"]
     verdicts = {}
     for x in found:
         ok = x["exact"] >= control["exact"] - M.RECHECK_MAX_EXACT_GAP and x["similarity"] >= M.RECHECK_MIN_SIMILARITY
         label = "control" if x is control else ("ACCEPTED" if ok else "NOT ACCEPTED")
-        verdicts[f"{x['reader']}|{x['awq_loader']}"] = label
+        verdicts[f"{x['reader']}|{x['awq_loader']}|{x.get('host', '')}"] = label
         loader_text = x["awq_loader"] or "\u2013"
-        lines.append(f"| {x['reader']} | {loader_text} | {x['n']} | {x['exact']:.3f} | {x['similarity']:.3f} | "
+        stack = (x.get("engine") or {}).get("transformers") or "\u2013"
+        lines.append(f"| {x['reader']} | {loader_text} | {x.get('host', '')} | {stack} | {x['n']} | {x['exact']:.3f} | {x['similarity']:.3f} | "
                      f"{x['materially_different']:.3f} | {label} |")
     obj = {"run": run.dir.name, "generated_utc": now(), "control": control, "rechecks": found, "verdicts": verdicts}
     path = unique_path(run.dir / "rechecks" / f"summary-{obj['generated_utc']}.md")
@@ -888,6 +890,7 @@ def main(argv: Optional[Sequence[str]] = None) -> int:
     rc.add_argument("--batch-size", type=int, default=16)
     rs = sub.add_parser("recheck-summary")
     rs.add_argument("--run-dir", type=Path, required=True)
+    rs.add_argument("--control-host", help="use the control recheck made on this host (the machine its answers came from)")
     d = sub.add_parser("demo")
     d.add_argument("--out-root", default="/tmp/menu_demo")
     args = p.parse_args(argv)

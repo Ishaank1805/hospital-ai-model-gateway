@@ -159,3 +159,26 @@ Record here, with date and reason, any change made after this file was committed
     Steps 3 and 4 are re-run. If 14B also fails, every result involving 14B or 32B is reported as unverified.
   - **Pending:** the Llama replication (gated models, needs an `HF_TOKEN`). Step 2's finding is called robust
     only once it runs, as written above.
+- 2026-11-08, after the operator's provenance report and before any recheck ran:
+  - **What the operator reported.** The stored answers of `qwen2.5-14b`, `qwen2.5-32b-awq` and the final
+    `qwen2.5-7b` came from a workstation (`slc-ltrc`, RTX PRO 4500; Python 3.12.3, PyTorch 2.11.0,
+    Transformers 5.22.1, virtual environment `/home/ishaan/env`); 32B loaded through AutoAWQ 0.2.9,
+    installed there on 2026-11-08 at 00:00 IST, and an uncommitted `awq_loader_hook.py`. `qwen2.5-0.5b`,
+    `1.5b` and `3b` came from the cluster (Transformers 4.57.1; GTX 1080 Ti and RTX 2080 Ti). 7B ran on both
+    machines and the workstation's answers replaced the cluster's. The 3B answer file was deduplicated by
+    hand after two jobs wrote to it at once. The command line reported for the workstation uses options the
+    runner does not accept, so it is not taken as the record; the recheck is.
+  - **Recheck rule, revised.** The control becomes `qwen2.5-0.5b`, the only reader with one session, one
+    machine and an answer file never edited; it is rechecked on the cluster. Every other reader is rechecked
+    on the machine and software its stored answers came from: 1.5B and 3B on the cluster; 7B, 14B and 32B on
+    the workstation, 32B with the `transformers` loader first and `autoawq` second, never with the hook. Same
+    200 contexts and the same thresholds as above. Fallback order for the reference is unchanged.
+  - **Cross-stack check.** 0.5B and 3B are also re-answered on the workstation, and their agreement with
+    their stored cluster answers is reported. If it meets the same rule, the two software stacks are treated
+    as interchangeable. If not, Step 2 is confounded, since software lines up with model size (0.5B to 3B on
+    one stack, 7B to 32B on the other), and the cluster-produced readers are re-answered in full on the
+    workstation before Step 2 is reported.
+  - **Provenance kept, nothing overwritten.** The workstation's session log, the hook file, the
+    environment's package list and the operator's report are added as new files under `provenance/` in the
+    run directory. The cluster checkout holding an older, untracked copy of the run is left untouched; work
+    continues in a fresh checkout.

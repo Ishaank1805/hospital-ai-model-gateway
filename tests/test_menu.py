@@ -311,19 +311,22 @@ def test_recheck_accepts_reproducible_answers_and_flags_altered_ones(tmp_path):
     import menu_run as R
 
     run_dir = R.cmd_demo(argparse.Namespace(out_root=str(tmp_path))).parent
-    R.cmd_answer(argparse.Namespace(run_dir=run_dir, reader="qwen2.5-3b", shard="0/1", loo=None, model_path=None,
-                                    batch_size=16, tensor_parallel=1))
-    for reader in ("qwen2.5-3b", "qwen2.5-14b"):
+    for reader in ("qwen2.5-0.5b", "qwen2.5-14b"):  # the demo answered both; 0.5B is the control
         R.cmd_recheck(argparse.Namespace(run_dir=run_dir, reader=reader, n=60, awq_loader="transformers",
                                          model_path=None, batch_size=16))
-    first = json.loads(R.cmd_recheck_summary(argparse.Namespace(run_dir=run_dir)).with_suffix(".json").read_text())
-    assert first["verdicts"]["qwen2.5-14b|None"] == "ACCEPTED" and first["control"]["exact"] == 1.0
+    summary_args = argparse.Namespace(run_dir=run_dir, control_host=None)
+    first = json.loads(R.cmd_recheck_summary(summary_args).with_suffix(".json").read_text())
+    host = first["control"]["host"]
+    assert first["control"]["reader"] == "qwen2.5-0.5b" and first["control"]["exact"] == 1.0
+    assert first["verdicts"][f"qwen2.5-14b|None|{host}"] == "ACCEPTED"
+    with pytest.raises(SystemExit, match="on host elsewhere"):
+        R.cmd_recheck_summary(argparse.Namespace(run_dir=run_dir, control_host="elsewhere"))
     # Tamper with 14B's stored answers: the recheck must notice.
     shard = run_dir / "answers" / "qwen2.5-14b" / "shard-0-of-1.jsonl"
     rows = [json.loads(l) for l in shard.read_text().splitlines()]
     shard.write_text("".join(json.dumps({**r, "answer": "altered " + r["answer"][::-1]}) + "\n" for r in rows))
     R.cmd_recheck(argparse.Namespace(run_dir=run_dir, reader="qwen2.5-14b", n=60, awq_loader="transformers",
                                      model_path=None, batch_size=16))
-    second = json.loads(R.cmd_recheck_summary(argparse.Namespace(run_dir=run_dir)).with_suffix(".json").read_text())
+    second = json.loads(R.cmd_recheck_summary(summary_args).with_suffix(".json").read_text())
     latest_14b = [x for x in second["rechecks"] if x["reader"] == "qwen2.5-14b"][-1]
     assert latest_14b["exact"] == 0.0 and latest_14b["similarity"] < M.RECHECK_MIN_SIMILARITY
