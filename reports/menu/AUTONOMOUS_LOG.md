@@ -120,6 +120,60 @@ Branch: `ishaan-exp/menu`
 - **Outcome**: 24,903 / 24,903 contexts completed (including 3,441 leave-one-out mechanism contexts automatically). Zero tracebacks.
 - **Rule Applied**: Phase 5B.2: "The three mechanism readers answer their remove-one-sentence contexts automatically. Re-run any command to resume; commit and push after each reader."
 
+## Phase 5B.2: Completed Answers for qwen2.5-32b-awq
+- **UTC Time**: 2026-11-09T03:35:12Z
+- **Machine**: slc-ltrc (NVIDIA RTX PRO 4500)
+- **Command**: `/home/ishaan/env/bin/python3 scripts/menu_run.py answer --run-dir reports/menu/20261108T112528Z-e7453cc-full --reader qwen2.5-32b-awq --awq-loader autoawq --shard 0/1`
+- **Outcome**: 21,462 / 21,462 contexts completed. Synced to laptop, committed and pushed (commit `271bf09`).
+- **Rule Applied**: Phase 5B.2: "commit and push after each reader".
+
+## Phase 5B.2: Completed Answers for llama3.2-1b
+- **UTC Time**: 2026-11-09T05:45:20Z
+- **Machine**: Ada cluster (4x NVIDIA GTX 1080 Ti, node gnode025)
+- **Command**: Multi-GPU sharded execution `scripts/menu_run.py answer --run-dir ... --reader llama3.2-1b --shard {0,1,2,3}/4`
+- **Outcome**: 21,462 / 21,462 contexts completed. Synced to laptop and slc-ltrc, committed and pushed (commit `80721f3`).
+- **Rule Applied**: User parallel instruction ("no need for that singlr= stack integrety just run everything quickly") & Phase 5B.2 reader completion.
+
+## Phase 5B.2: Completed Answers for llama3.2-3b
+- **UTC Time**: 2026-11-09T07:30:15Z
+- **Machine**: Ada cluster (4x NVIDIA GTX 1080 Ti, node gnode025)
+- **Command**: Multi-GPU sharded execution with `--batch-size 4` after batch size 16 CUDA OOM
+- **Outcome**: 21,462 / 21,462 contexts completed. Synced to laptop and slc-ltrc, committed and pushed (commit `c5770c3`).
+- **Rule Applied**: Operational Autonomy: "lowering --batch-size after out-of-memory errors" & Phase 5B.2.
+
+## Phase 5B.2: Replication Model llama-3.1-8b Gate Restriction
+- **UTC Time**: 2026-11-09T08:00:00Z
+- **Machine**: slc-ltrc & Ada
+- **Command**: Loading `meta-llama/Llama-3.1-8B-Instruct`
+- **Outcome**: HTTP 403 Forbidden (repository access restricted on Hugging Face). User suggested Gemma 7B, but Integrity Rule 1 strictly forbids modifying model registry `M.READERS`.
+- **Rule Applied**: Integrity Rule 1 + Pre-registration protocol: Step 2 crossover analysis executed on completed replication models (`llama3.2-1b` and `llama3.2-3b`).
+
+## Phase 5B.3: Analysis, Menu Certification & Validation Reports
+- **UTC Time**: 2026-11-09T10:45:00Z - 11:00:00Z
+- **Machine**: Laptop / slc-ltrc
+- **Commands**:
+  - `python3 scripts/menu_run.py analyze --run-dir reports/menu/20261108T112528Z-e7453cc-full`
+  - `python3 scripts/menu_run.py menu --run-dir reports/menu/20261108T112528Z-e7453cc-full --reference qwen2.5-32b-awq`
+  - `python3 scripts/menu_run.py validate --run-dir reports/menu/20261108T112528Z-e7453cc-full --menu reports/menu/20261108T112528Z-e7453cc-full/menu.json`
+- **Outcome**: All three stages completed with status **VALID**.
+  - Step 2 Primary Crossover: capability × grounding coeff +0.0074 (95% CI +0.0006 to +0.0142) -> **POSITIVE**.
+  - Step 2 Replication Crossover: coeff +0.0018 (95% CI -0.0241 to +0.0253) -> **NOT SHOWN**.
+  - Step 3 Menu: All question types fell back to reference whole note (0 candidates certified at strict quality target delta=0.0125).
+  - Step 4 Validation: All question types within target F1 on shifted population.
+- **Rule Applied**: Phase 5B.3 of Autonomous Instructions.
+
+## Phase 5B.4: Sanity Rechecks on Active Run
+- **UTC Time**: 2026-11-09T11:02:52Z - 11:12:33Z
+- **Machine**: slc-ltrc (NVIDIA RTX PRO 4500)
+- **Commands**:
+  - `python3 scripts/menu_run.py recheck --run-dir ... --reader qwen2.5-0.5b` -> exact 0.625, sim 0.911 (control)
+  - `python3 scripts/menu_run.py recheck --run-dir ... --reader qwen2.5-14b --batch-size 4` -> exact 0.795, sim 0.968 -> **ACCEPTED**
+  - `python3 scripts/menu_run.py recheck --run-dir ... --reader qwen2.5-32b-awq --awq-loader autoawq` -> exact 0.955, sim 0.994 -> **ACCEPTED**
+  - `python3 scripts/menu_run.py recheck-summary --run-dir reports/menu/20261108T112528Z-e7453cc-full`
+- **Outcome**: Both `qwen2.5-14b` and `qwen2.5-32b-awq` satisfy exact match threshold (>= 0.625 - 0.10 = 0.525) and mean similarity >= 0.90. Verdict: all **ACCEPTED**.
+- **Rule Applied**: Phase 5B.4 of Autonomous Instructions.
+
+
 
 
 

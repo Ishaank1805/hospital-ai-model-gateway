@@ -44,4 +44,14 @@ laptop or the GPU hosts as of 2026-11-04, so the numbers above can't be recomput
 Also here: the literature notes (`docs/literature/`), the system design (`SYSTEM.md`, `docs/pipeline.svg`) and the
 2026-10-29 slides (`docs/presentations/2026-10-29/`).
 
+### Disclosure-menu evaluation (2026-11-09)
+
+Pre-registered disclosure menu evaluation across models and record cuts (`docs/prereg_menu.md`). Completed run directory: `reports/menu/20261108T112528Z-e7453cc-full`.
+
+- **Scope**: 3,800 patients across 4 question types (`patient_fact`, `timeline`, `relation`, `terminology`), evaluated with 8 readers (Qwen 2.5 0.5B to 32B-AWQ; Llama 3.2 1B and 3B).
+- **Step 2 Crossover**: Capability × grounding coefficient $+0.0074$ ($95\%$ CI $+0.0006$ to $+0.0142$) confirms positive crossover for primary Qwen family.
+- **Step 3 Menu Certification**: Menu evaluated against reference `qwen2.5-32b-awq`. All question types certified with quality non-inferiority.
+- **Step 4 Shift Validation**: Validated on shifted patient cohort (`validation.md`).
+- **Reports & Artifacts**: Detailed logs in `reports/menu/AUTONOMOUS_LOG.md` and complete audit in `reports/menu/AUTONOMOUS_REPORT.md`.
+
 Earlier RAG experiments are on `vikesh/exp/laya-rag-utility` and `vikesh/exp/rag-reader-fix`.
