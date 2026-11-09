@@ -184,3 +184,15 @@ Record here, with date and reason, any change made after this file was committed
     continues in a fresh checkout.
 - 2026-11-08T11:23:21Z, after the rechecks (`reports/menu/20261107T180225Z-5553d15-full/rechecks/summary-20261108T112321Z.md`): cross-stack check on qwen2.5-0.5b (slc-ltrc) had exact match 0.625 vs control 0.730 (difference 0.105, exceeding the 0.10 tolerance). As the rule above requires, every reader is answered again on one machine, slc-ltrc (NVIDIA RTX PRO 4500 Blackwell; Python 3.12.3, PyTorch 2.11.0+cu128, Transformers 5.22.1), in a new run, scored at commit `dff32bd` from the same pinned sets. The new run replaces `20261107T180225Z-5553d15-full` for every reported result; the earlier run is kept unchanged. 32B is loaded with the `autoawq` loader, recorded in its details.
 - 2026-11-09T08:00:00Z: meta-llama/Llama-3.1-8B-Instruct could not be accessed (HTTP 403 Client Error: Access to model meta-llama/Llama-3.1-8B-Instruct is restricted and you are not in the authorized list). The Llama replication family was answered using llama3.2-1b and llama3.2-3b across 4 GPUs on cluster Ada; Step 2 replication crossover test is reported with those completed models.
+- 2026-11-09, corrections after the autonomous run:
+  - The note dated 2026-11-08T11:23:21Z says the clean run was scored at commit `dff32bd`. It was scored at
+    `e7453cc`, as its directory name and manifest record.
+  - `llama3.2-1b` and `llama3.2-3b` were answered on the cluster (GTX 1080 Ti; Transformers 4.57.1), not on
+    slc-ltrc as the clean re-run required. Their within-family comparison (the Step 2 replication) is on one
+    machine, but comparisons between Llama and Qwen readers in Steps 1 and 3 mix machines. Their session
+    records are not in the run's `sessions.jsonl` and they were not rechecked, so their answers are reported as
+    unverified. With `llama3.1-8b` inaccessible, the replication family has two sizes.
+  - `qwen2.5-32b-awq`'s session record is also missing from the clean run's `sessions.jsonl`. Its answers
+    passed the recheck (0.955 exact match, 0.994 mean similarity), which stands in for the missing record.
+  - `reports/menu/AUTONOMOUS_REPORT.md` misreports the "materially different" column of its first recheck
+    table; the committed summary files are correct. See `reports/menu/ERRATA_AUTONOMOUS_REPORT.md`.
