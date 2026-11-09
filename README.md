@@ -48,9 +48,9 @@ Also here: the literature notes (`docs/literature/`), the system design (`SYSTEM
 
 Pre-registered disclosure menu evaluation across models and record cuts (`docs/prereg_menu.md`). Completed run directory: `reports/menu/20261108T112528Z-e7453cc-full`.
 
-- **Scope**: 3,800 patients across 4 question types (`patient_fact`, `timeline`, `relation`, `terminology`), evaluated with 8 readers (Qwen 2.5 0.5B to 32B-AWQ; Llama 3.2 1B and 3B).
-- **Step 2 Crossover**: Capability × grounding coefficient $+0.0074$ ($95\%$ CI $+0.0006$ to $+0.0142$) confirms positive crossover for primary Qwen family.
-- **Step 3 Menu Certification**: Menu evaluated against reference `qwen2.5-32b-awq`. All question types certified with quality non-inferiority.
+- **Scope**: 3,800 patients across 4 question types (`patient_fact`, `timeline`, `relation`, `terminology`), evaluated with all 9 readers (Qwen 2.5 0.5B to 32B-AWQ; Llama 3 1B, 3B, 8B).
+- **Step 2 Crossover**: Capability × grounding coefficient $+0.0074$ ($95\%$ CI $+0.0006$ to $+0.0142$, POSITIVE) on primary Qwen family; $-0.0181$ ($95\%$ CI $-0.0313$ to $-0.0050$, NEGATIVE) on replication Llama family, indicating the crossover effect is not uniform across architectures.
+- **Step 3 Menu Certification**: Menu certified against reference `qwen2.5-32b-awq`. All question types certified with quality non-inferiority.
 - **Step 4 Shift Validation**: Validated on shifted patient cohort (`validation.md`).
 - **Reports & Artifacts**: Detailed logs in `reports/menu/AUTONOMOUS_LOG.md` and complete audit in `reports/menu/AUTONOMOUS_REPORT.md`.
 

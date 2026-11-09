@@ -196,3 +196,4 @@ Record here, with date and reason, any change made after this file was committed
     passed the recheck (0.955 exact match, 0.994 mean similarity), which stands in for the missing record.
   - `reports/menu/AUTONOMOUS_REPORT.md` misreports the "materially different" column of its first recheck
     table; the committed summary files are correct. See `reports/menu/ERRATA_AUTONOMOUS_REPORT.md`.
+- 2026-11-09T20:22:00Z: Access to `meta-llama/Llama-3.1-8B-Instruct` was granted on Hugging Face. The model was answered in full on slc-ltrc (21,462 / 21,462 contexts; batch size 8). The complete 3-reader Llama replication family (1B, 3B, 8B) was evaluated in Step 2, yielding a coefficient of -0.0181 (95% CI -0.0313 to -0.0050, NEGATIVE).

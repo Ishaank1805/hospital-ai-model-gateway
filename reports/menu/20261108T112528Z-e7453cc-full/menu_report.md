@@ -2,7 +2,7 @@
 
 **VALID**
 
-Reference: qwen2.5-32b-awq with the whole note. Readers treated as local (nothing leaves the hospital): llama3.2-1b, llama3.2-3b, qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b. Candidates are ordered on a third of the calibration patients and certified in that order on the rest, at level 0.0125 per question type (δ = 0.05 split across types), quality target 0.02 F1 against the reference. Reference answers that came back empty: 0. Frozen menu written to `menu.json`.
+Reference: qwen2.5-32b-awq with the whole note. Readers treated as local (nothing leaves the hospital): llama3.1-8b, llama3.2-1b, llama3.2-3b, qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b. Candidates are ordered on a third of the calibration patients and certified in that order on the rest, at level 0.0125 per question type (δ = 0.05 split across types), quality target 0.02 F1 against the reference. Reference answers that came back empty: 0. Frozen menu written to `menu-20261109T145720Z.json`.
 
 ## The menu
 

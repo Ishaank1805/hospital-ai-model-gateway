@@ -1,11 +1,12 @@
 {
   "run": "20261108T112528Z-e7453cc-full",
-  "generated_utc": "20261109T110206Z",
+  "generated_utc": "20261109T145720Z",
   "blockers": [],
   "reference": "qwen2.5-32b-awq",
   "reference_hosted": false,
   "reference_empty_answers": 0,
   "local_readers": [
+    "llama3.1-8b",
     "llama3.2-1b",
     "llama3.2-3b",
     "qwen2.5-0.5b",
@@ -60,7 +61,7 @@
     "patient_fact": {
       "selection_patients": 200,
       "certification_patients": 400,
-      "candidates": 79,
+      "candidates": 89,
       "ordered": 5,
       "tested": [
         {
@@ -68,7 +69,7 @@
           "cut": "0.1",
           "local": false,
           "share_sent": 0.5216226666666661,
-          "selection_drop": 0.006668296825757172,
+          "selection_drop": 0.006668296825757167,
           "certification_drop": 0.014680967532014923,
           "p_quality": 0.46340656198708396,
           "p_degradation": 2.883684017287624e-09,
@@ -80,7 +81,7 @@
     "timeline": {
       "selection_patients": 200,
       "certification_patients": 400,
-      "candidates": 79,
+      "candidates": 89,
       "ordered": 4,
       "tested": [
         {
@@ -88,7 +89,7 @@
           "cut": "full",
           "local": false,
           "share_sent": 1.0,
-          "selection_drop": -0.002169530397615871,
+          "selection_drop": -0.0021695303976158684,
           "certification_drop": 0.013026087960372228,
           "p_quality": 0.9551154040362752,
           "p_degradation": 0.0005676079452858709,
@@ -100,15 +101,15 @@
     "relation": {
       "selection_patients": 200,
       "certification_patients": 400,
-      "candidates": 79,
-      "ordered": 5,
+      "candidates": 89,
+      "ordered": 6,
       "tested": [
         {
           "reader": "qwen2.5-14b",
           "cut": "full",
           "local": false,
           "share_sent": 1.0,
-          "selection_drop": 0.011252308328242368,
+          "selection_drop": 0.011252308328242366,
           "certification_drop": 0.01115156574681295,
           "p_quality": 0.25880018864147014,
           "p_degradation": 5.794518961255066e-10,
@@ -120,15 +121,15 @@
     "terminology": {
       "selection_patients": 200,
       "certification_patients": 400,
-      "candidates": 79,
-      "ordered": 14,
+      "candidates": 89,
+      "ordered": 17,
       "tested": [
         {
           "reader": "llama3.2-1b",
           "cut": "full",
           "local": true,
           "share_sent": 0.0,
-          "selection_drop": -0.05918303050174419,
+          "selection_drop": -0.059183030501744255,
           "certification_drop": -0.033857319146683336,
           "p_quality": 0.0003916596005213589,
           "p_degradation": 1.0,
@@ -443,5 +444,5 @@
     "sends_less_than_reference_fixed_cut": false,
     "record_types_with_a_smaller_or_local_model": []
   },
-  "frozen_menu": "menu.json"
+  "frozen_menu": "menu-20261109T145720Z.json"
 }

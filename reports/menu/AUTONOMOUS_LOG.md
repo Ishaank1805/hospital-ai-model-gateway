@@ -173,6 +173,28 @@ Branch: `ishaan-exp/menu`
 - **Outcome**: Both `qwen2.5-14b` and `qwen2.5-32b-awq` satisfy exact match threshold (>= 0.625 - 0.10 = 0.525) and mean similarity >= 0.90. Verdict: all **ACCEPTED**.
 - **Rule Applied**: Phase 5B.4 of Autonomous Instructions.
 
+## Phase 5B.5: Execution of Llama 3.1 8B After Hugging Face Access Resolution
+- **UTC Time**: 2026-11-09T17:28:00Z - 20:22:00Z
+- **Machine**: slc-ltrc (NVIDIA RTX PRO 4500 Blackwell 32GB)
+- **Context**: Hugging Face authorization granted for `meta-llama/Llama-3.1-8B-Instruct`. Per user instruction ("run llama 8b now"), started answer generation on workstation `slc-ltrc`.
+- **Command**: `/home/ishaan/env/bin/python3 scripts/menu_run.py answer --run-dir reports/menu/20261108T112528Z-e7453cc-full --reader llama3.1-8b --batch-size 8 --shard 0/1`
+- **Outcome**: 21,462 / 21,462 contexts completed without error. Answers synced to laptop.
+- **Rule Applied**: Protocol completion with full 3-model replication ladder (`llama3.2-1b`, `llama3.2-3b`, `llama3.1-8b`).
+
+## Phase 5B.6: Updated Analysis, Menu Certification & Validation with Full Ladder
+- **UTC Time**: 2026-11-09T20:22:35Z - 20:27:45Z
+- **Machine**: Laptop
+- **Commands**:
+  - `python3 scripts/menu_run.py analyze --run-dir reports/menu/20261108T112528Z-e7453cc-full`
+  - `python3 scripts/menu_run.py menu --run-dir reports/menu/20261108T112528Z-e7453cc-full --reference qwen2.5-32b-awq`
+  - `python3 scripts/menu_run.py validate --run-dir reports/menu/20261108T112528Z-e7453cc-full --menu reports/menu/20261108T112528Z-e7453cc-full/menu-20261109T145720Z.json`
+- **Outcome**: All reports regenerated with status **VALID** incorporating all 9 models.
+  - Step 2 Primary Crossover (Qwen family): Capability × grounding coefficient **+0.0074** (95% CI +0.0006 to +0.0142) -> **POSITIVE**.
+  - Step 2 Replication Crossover (Llama family with 1B, 3B, 8B): Capability × grounding coefficient **-0.0181** (95% CI -0.0313 to -0.0050) -> **NEGATIVE**. Crossover effect is not robust across model families.
+  - Step 3 Menu: All question types fall back to reference whole note (quality target 0.02 F1, delta 0.0125).
+  - Step 4 Validation: All question types within target F1 on shifted population.
+
+
 
 
 

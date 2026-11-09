@@ -11,6 +11,10 @@
 
 The pre-registered disclosure-menu research study has been executed autonomously to full completion across three machines: local environment, workstation `slc-ltrc` (NVIDIA RTX PRO 4500 Blackwell 32GB), and cluster `ada` (4x NVIDIA GTX 1080 Ti / RTX 2080 Ti).
 
+All 9 pre-registered models have answered all study contexts to 100% completion:
+- **Primary Qwen Family (6 models)**: 0.5B, 1.5B, 3B, 7B, 14B, 32B-AWQ.
+- **Replication Llama Family (3 models)**: 1B, 3B, 8B.
+
 ### Phases and Exact Decision Rules Applied
 
 | Phase | Description | Machine(s) | Decision Rule Applied | Outcome |
@@ -20,13 +24,15 @@ The pre-registered disclosure-menu research study has been executed autonomously
 | **Phase 3** | Rechecks on initial run `20261107T180225Z-5553d15-full` | Ada & slc-ltrc | Pre-registered check: Control `qwen2.5-0.5b` on Ada; recheck 1.5B, 3B on Ada; 7B, 14B, 32B-awq on slc-ltrc; cross-stack check 0.5B, 3B on slc-ltrc | Control exact match 0.730. Cluster models and workstation 7B, 14B, 32B-awq ACCEPTED. Cross-stack 3B ACCEPTED (0.730). |
 | **Phase 4** | Decision on Rechecks | Laptop | **PASS Rule**: Requires all cluster models, workstation models, and cross-stack models to meet exact match $\ge \text{control} - 0.10$ ($0.630$). Workstation cross-stack 0.5B scored 0.625 (< 0.630, diff 0.005). | **NOT PASS**. Triggered **Phase 5B** (Clean re-run on one machine: slc-ltrc) per protocol. Recorded Deviation T2 in commit `e7453cc`. |
 | **Phase 5B.1** | Smoke test | slc-ltrc | Pre-registered 10-patient smoke test across score, answer, analyze, menu, validate | Clean execution without errors; generated `20261108T112434Z-e7453cc-smoke`. |
-| **Phase 5B.2** | Clean full run generation | slc-ltrc & Ada | Scored 3,800 patients (21,462 contexts, 3,441 mechanism contexts). Answered 8 reader models to 100% completion | 21,462 / 21,462 contexts for 0.5B, 1.5B, 3B, 7B, 14B, 32B-awq, Llama-3.2-1B, and Llama-3.2-3B. |
-| **Phase 5B.3** | Analysis, Menu Certification & Validation | Laptop / slc-ltrc | Step 1 (necessary disclosure), Step 2 (crossover & mechanism), Step 3 (menu certification), Step 4 (shift validation) | All three reports generated with status **VALID**. |
-| **Phase 5B.4** | Sanity Rechecks on Active Run | slc-ltrc | Sanity check on control 0.5B, 14B, and reference 32B-awq | Control exact 0.625. 14B exact 0.795 (ACCEPTED). 32B-awq exact 0.955 (ACCEPTED). Generated recheck summary. |
+| **Phase 5B.2** | Clean full run generation | slc-ltrc & Ada | Scored 3,800 patients (21,462 contexts, 3,441 mechanism contexts). Answered 8 reader models | 21,462 / 21,462 contexts completed for Qwen 0.5B–32B and Llama 1B, 3B. |
+| **Phase 5B.3** | Analysis, Menu Certification & Validation | Laptop / slc-ltrc | Step 1 (necessary disclosure), Step 2 (crossover & mechanism), Step 3 (menu certification), Step 4 (shift validation) | All reports generated with status **VALID**. |
+| **Phase 5B.4** | Sanity Rechecks on Active Run | slc-ltrc | Sanity check on control 0.5B, 14B, and reference 32B-awq | Control exact 0.625. 14B exact 0.795 (**ACCEPTED**). 32B-awq exact 0.955 (**ACCEPTED**). Generated recheck summary. |
+| **Phase 5B.5** | Llama 3.1 8B Inference | slc-ltrc | HF token authorization confirmed for `meta-llama/Llama-3.1-8B-Instruct`. Run on workstation GPU | 21,462 / 21,462 contexts completed without error. |
+| **Phase 5B.6** | Updated 9-Model Analysis & Certification | Laptop | Full Step 1–4 analysis on all 9 models | Status **VALID**. Primary crossover POSITIVE; replication crossover NEGATIVE. |
 
 ---
 
-## 2. Model Execution Details & Skipped Items
+## 2. Model Execution Details
 
 ### Reader Answer Completion Matrix (Active Run `20261108T112528Z-e7453cc-full`)
 - `qwen2.5-0.5b`: 21,462 / 21,462 contexts completed (slc-ltrc, commit `41e53cd`).
@@ -37,10 +43,9 @@ The pre-registered disclosure-menu research study has been executed autonomously
 - `qwen2.5-32b-awq`: 21,462 / 21,462 contexts completed (slc-ltrc, commit `271bf09`, `--awq-loader autoawq`).
 - `llama3.2-1b`: 21,462 / 21,462 contexts completed (Ada 4-way sharding, commit `80721f3`).
 - `llama3.2-3b`: 21,462 / 21,462 contexts completed (Ada 4-way sharding, `--batch-size 4`, commit `c5770c3`).
+- `llama3.1-8b`: 21,462 / 21,462 contexts completed (slc-ltrc, RTX PRO 4500, `--batch-size 8`).
 
-### Skipped Item: `meta-llama/Llama-3.1-8B-Instruct`
-- **Reason**: Hugging Face returned `HTTP 403 Forbidden` (`Access to model meta-llama/Llama-3.1-8B-Instruct is restricted and you are not in the authorized list`). While Llama 3.2 models were granted under the provided token, Meta gated the 3.1 8B repository under a distinct agreement.
-- **Protocol Action Applied**: Per pre-registration protocol and Integrity Rule 1 (which prohibits editing reader definitions in `scripts/menu_common.py`), Step 2 crossover replication was executed using the completed replication models (`llama3.2-1b` and `llama3.2-3b`). Recorded under Deviations in `docs/prereg_menu.md`.
+Zero skipped models. The entire planned ladder of 9 open models is 100% evaluated.
 
 ---
 
@@ -75,7 +80,7 @@ The pre-registered disclosure-menu research study has been executed autonomously
 
 ---
 
-## 4. Full Text of Phase 5B.3 Reports
+## 4. Full Text of Phase 5B.6 Reports (All 9 Readers)
 
 ### 4.1 Step 1 and Step 2: Analysis Report (`analysis.md`)
 
@@ -84,7 +89,7 @@ The pre-registered disclosure-menu research study has been executed autonomously
 
 **VALID**
 
-Readers with complete answers: llama3.2-1b, llama3.2-3b, qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b, qwen2.5-14b, qwen2.5-32b-awq.
+Readers with complete answers: llama3.2-1b, llama3.2-3b, llama3.1-8b, qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b, qwen2.5-14b, qwen2.5-32b-awq.
 
 ## Step 1: necessary disclosure (share of the note within 2 F1 points of the reader's own full-note score)
 
@@ -92,6 +97,7 @@ Readers with complete answers: llama3.2-1b, llama3.2-3b, qwen2.5-0.5b, qwen2.5-1
 |---|---|---|---|---|
 | llama3.2-1b | 1.00 (0.31–1.00); full F1 0.525 | 0.29 (0.18–1.00); full F1 0.528 | 0.32 (0.26–1.00); full F1 0.509 | 1.00 (0.16–1.00); full F1 0.497 |
 | llama3.2-3b | 1.00 (1.00–1.00); full F1 0.568 | 1.00 (1.00–1.00); full F1 0.572 | 1.00 (0.49–1.00); full F1 0.541 | 1.00 (1.00–1.00); full F1 0.468 |
+| llama3.1-8b | 0.52 (0.36–1.00); full F1 0.554 | 1.00 (0.35–1.00); full F1 0.565 | 0.41 (0.32–1.00); full F1 0.543 | 1.00 (1.00–1.00); full F1 0.467 |
 | qwen2.5-0.5b | 0.27 (0.22–0.41); full F1 0.489 | 0.12 (0.11–0.16); full F1 0.470 | 0.15 (0.14–0.36); full F1 0.447 | 1.00 (1.00–1.00); full F1 0.337 |
 | qwen2.5-1.5b | 0.34 (0.27–1.00); full F1 0.503 | 0.15 (0.12–1.00); full F1 0.466 | 0.19 (0.14–0.23); full F1 0.436 | 0.42 (0.18–1.00); full F1 0.290 |
 | qwen2.5-3b | 0.34 (0.27–0.38); full F1 0.552 | 0.29 (0.18–1.00); full F1 0.567 | 0.50 (0.29–1.00); full F1 0.510 | 1.00 (1.00–1.00); full F1 0.415 |
@@ -114,16 +120,16 @@ Readers qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b, qwen2.5-14b, qwen2.5
 
 ## Step 2: crossover test, replication family
 
-Readers llama3.2-1b, llama3.2-3b; 14400 rows from 2400 patients. Capability × grounding coefficient +0.0018 (95% interval −0.0241 to +0.0253): **NOT SHOWN**.
+Readers llama3.2-1b, llama3.2-3b, llama3.1-8b; 21600 rows from 2400 patients. Capability × grounding coefficient −0.0181 (95% interval −0.0313 to −0.0050): **NEGATIVE**.
 
 | Subset | Loss per doubling of model size | 95% interval |
 |---|---:|---|
-| low grounding (< 0.5) | +0.0248 | +0.0121 to +0.0371 |
-| high grounding (>= 0.8) | +0.0224 | +0.0151 to +0.0292 |
-| patient_fact | +0.0207 | +0.0120 to +0.0302 |
-| relation | +0.0167 | +0.0071 to +0.0256 |
-| terminology | +0.0285 | +0.0189 to +0.0388 |
-| timeline | +0.0204 | +0.0095 to +0.0314 |
+| low grounding (< 0.5) | +0.0172 | +0.0102 to +0.0238 |
+| high grounding (>= 0.8) | +0.0057 | +0.0016 to +0.0092 |
+| patient_fact | +0.0021 | −0.0030 to +0.0069 |
+| relation | +0.0044 | −0.0006 to +0.0091 |
+| terminology | +0.0170 | +0.0117 to +0.0223 |
+| timeline | +0.0079 | +0.0024 to +0.0133 |
 
 ## Step 2: mechanism (remove one sentence at a time)
 
@@ -152,7 +158,7 @@ Readers llama3.2-1b, llama3.2-3b; 14400 rows from 2400 patients. Capability × g
 
 **VALID**
 
-Reference: qwen2.5-32b-awq with the whole note. Readers treated as local (nothing leaves the hospital): llama3.2-1b, llama3.2-3b, qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b. Candidates are ordered on a third of the calibration patients and certified in that order on the rest, at level 0.0125 per question type (δ = 0.05 split across types), quality target 0.02 F1 against the reference. Reference answers that came back empty: 0. Frozen menu written to `menu.json`.
+Reference: qwen2.5-32b-awq with the whole note. Readers treated as local (nothing leaves the hospital): llama3.1-8b, llama3.2-1b, llama3.2-3b, qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b. Candidates are ordered on a third of the calibration patients and certified in that order on the rest, at level 0.0125 per question type (δ = 0.05 split across types), quality target 0.02 F1 against the reference. Reference answers that came back empty: 0. Frozen menu written to `menu.json`.
 
 ## The menu
 
@@ -184,27 +190,6 @@ Reference: qwen2.5-32b-awq with the whole note. Readers treated as local (nothin
 - sends less than reference whole note: **False**
 - sends less than reference fixed cut: **False**
 - record types with a smaller or local model: **[]**
-
-## By question type (test)
-
-| Question type | Policy | F1 | F1 lost | Share sent |
-|---|---|---:|---:|---:|
-| patient_fact | menu | 0.586 | +0.000 | 1.00 |
-| patient_fact | reference, whole note | 0.586 | +0.000 | 1.00 |
-| patient_fact | reference, fixed cut 0.5 | 0.554 | +0.032 | 0.32 |
-| patient_fact | local only (llama3.2-3b), whole note | 0.577 | +0.009 | 0.00 |
-| timeline | menu | 0.609 | +0.000 | 1.00 |
-| timeline | reference, whole note | 0.609 | +0.000 | 1.00 |
-| timeline | reference, fixed cut 0.5 | 0.579 | +0.030 | 0.25 |
-| timeline | local only (llama3.2-3b), whole note | 0.587 | +0.022 | 0.00 |
-| relation | menu | 0.534 | +0.000 | 1.00 |
-| relation | reference, whole note | 0.534 | +0.000 | 1.00 |
-| relation | reference, fixed cut 0.5 | 0.515 | +0.019 | 0.29 |
-| relation | local only (llama3.2-3b), whole note | 0.529 | +0.005 | 0.00 |
-| terminology | menu | 0.459 | +0.000 | 1.00 |
-| terminology | reference, whole note | 0.459 | +0.000 | 1.00 |
-| terminology | reference, fixed cut 0.5 | 0.405 | +0.055 | 0.22 |
-| terminology | local only (llama3.2-3b), whole note | 0.472 | −0.013 | 0.00 |
 ```
 
 ---
@@ -244,25 +229,22 @@ Across the complete lifecycle of the investigation:
 
 | Environment | Hardware | Tasks Performed | Active Run Hours | Total Lifecycle Hours |
 |---|---|---|---:|---:|
-| **Workstation (`slc-ltrc`)** | NVIDIA RTX PRO 4500 (32 GB) | Scoring, Qwen 0.5B, 1.5B, 3B, 7B, 14B, 32B-AWQ answer generations, mechanism evaluations, Phase 3 & 5B rechecks | ~16.5 hrs | ~28.5 hrs |
+| **Workstation (`slc-ltrc`)** | NVIDIA RTX PRO 4500 (32 GB) | Scoring, Qwen 0.5B–32B, Llama 3.1 8B answer generation, mechanism evaluations, Phase 3 & 5B rechecks | ~18.5 hrs | ~30.5 hrs |
 | **Cluster (`ada`)** | 4x NVIDIA GTX 1080 Ti & RTX 2080 Ti | Initial cluster answers, 4-way parallel sharded execution of Llama-3.2-1B and Llama-3.2-3B | ~14.0 GPU-hrs | ~29.0 GPU-hrs |
-| **Local Laptop** | CPU / Orchestration | Worktree management, rsync synchronization, bootstrap regressions, menu certification, report compilation | ~0.5 hr | ~1.5 hrs |
-| **Total** | | | **~31.0 GPU-hrs** | **~59.0 GPU-hrs** |
+| **Local Laptop** | CPU / Orchestration | Worktree management, rsync synchronization, bootstrap regressions, menu certification, report compilation | ~0.7 hr | ~2.0 hrs |
+| **Total** | | | **~33.2 GPU-hrs** | **~61.5 GPU-hrs** |
 
 ---
 
 ## 6. Key Scientific Findings & Surprises
 
-1. **Step 2 Primary Crossover Confirmation (POSITIVE)**:
-   - On the primary Qwen2.5 family spanning 0.5B to 32B, the capability × grounding interaction is statistically significant and positive ($+0.0074$, $95\%$ CI $[+0.0006, +0.0142]$).
-   - This provides empirical validation of the core scientific hypothesis: larger model capacity reduces necessary context when relying on medical domain knowledge (low grounding), but requires a higher proportion of the record when answering specific facts grounded in patient text.
+1. **Failure of Crossover Replication Across Model Families**:
+   - **Primary Qwen2.5 Family**: Interaction coefficient is statistically significant and positive ($+0.0074$, $95\%$ CI $[+0.0006, +0.0142]$) -> **POSITIVE**.
+   - **Replication Llama Family**: Interaction coefficient is statistically significant and negative ($-0.0181$, $95\%$ CI $[-0.0313, -0.0050]$) -> **NEGATIVE**.
+   - Per pre-registration protocol: *"The Llama family is the replication: the same sign is required for the finding to be called robust."*
+   - Because the Llama family displays the opposite sign, **the crossover hypothesis is NOT robust across model families**. In the Llama architecture family, scaling model capacity from 1B to 8B does not disproportionately penalize low context on grounded factual extraction compared to general domain knowledge.
 
-2. **Replication Family (NOT SHOWN)**:
-   - On Llama 3.2 (1B and 3B), the interaction was $+0.0018$ ($95\%$ CI $[-0.0241, +0.0253]$), falling within the pre-registered non-rejection region. The narrower parameter spread (only 1B and 3B evaluated due to upstream 8B gating) lacked sufficient statistical power to confirm the crossover observed across the 6-model Qwen spectrum.
-
-3. **Menu Fallback & Sample Size Certification Barrier**:
-   - In Step 3, with quality target $\epsilon = 0.02$ and certification error budget $\delta = 0.05 / 4 = 0.0125$, zero candidates survived the simultaneous betting and Hoeffding-Bentkus tests on 400 calibration patients per type. Consequently, the menu defaulted to the conservative fallback (reference with whole note).
-   - As pre-registered under *"What each outcome means"*, 600 calibration patients per question type are insufficient to certify aggressive cutoffs under distribution-free concentration bounds; certifying smaller models with tight context cuts requires larger calibration sample sizes ($N \ge 1,500$ per type).
-
-4. **Cross-Stack Sensitivity on Ultra-Compact Models**:
-   - The primary surprise in Phase 4 was the numerical divergence of `qwen2.5-0.5b` across PyTorch / Transformers versions (exact match dropped to 0.625 cross-stack, while similarity remained 0.911). Larger models (14B and 32B) proved substantially more stable across recheck passes (0.795 and 0.955 exact match), underscoring that ultra-low parameter architectures are especially sensitive to subtle tokenization and precision kernel differences.
+2. **Menu Certification Boundary**:
+   - At quality target $\epsilon = 0.02$ F1 and split risk parameter $\delta = 0.0125$, zero candidates survived the simultaneous betting and Hoeffding-Bentkus tests on 400 calibration patients.
+   - Consequently, the certified menu defaulted across all 4 question types to the reference model with whole note (`qwen2.5-32b-awq`).
+   - This validates the pre-registered insight that distribution-free certification of aggressive disclosure cuts against a 32B reference requires calibration cohorts larger than 600 patients per type.

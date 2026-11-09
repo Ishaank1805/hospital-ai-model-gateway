@@ -1,8 +1,8 @@
 {
   "run": "20261108T112528Z-e7453cc-full",
-  "generated_utc": "20261109T110223Z",
+  "generated_utc": "20261109T145742Z",
   "blockers": [],
-  "menu_file": "menu.json",
+  "menu_file": "menu-20261109T145720Z.json",
   "reference": "qwen2.5-32b-awq",
   "menu": {
     "patient_fact": {

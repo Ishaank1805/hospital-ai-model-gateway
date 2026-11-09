@@ -2,7 +2,7 @@
 
 **VALID**
 
-Frozen menu: `menu.json`; reference qwen2.5-32b-awq.
+Frozen menu: `menu-20261109T145720Z.json`; reference qwen2.5-32b-awq.
 
 ## Shift check (calibration against shift patients)
 
