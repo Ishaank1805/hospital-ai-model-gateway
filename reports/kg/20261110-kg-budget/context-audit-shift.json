@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-09T23:09:19.481742+00:00",
+  "scope": "Context/input audit only; QA quality remains pending.",
+  "patients": 600,
+  "contexts": 4200,
+  "methods": {
+    "full_note": 600,
+    "pubmedbert_0.5": 600,
+    "legacy_graph": 600,
+    "kg_qwen25_0.65": 600,
+    "no_graph": 600,
+    "random_matched": 600,
+    "lead_matched": 600
+  },
+  "kg_source_fidelity_failures": [],
+  "recognized_pure_broad_cases": 5,
+  "broad_exclusion_failures": [],
+  "empty_span_feature_cases": 0,
+  "hashes": {
+    "extract-shift-original.jsonl": "905020e07030aaa224bb08a3003e106201eab10d5dc1a9c71f058d982e1909c6",
+    "extract-shift-qwen25.jsonl": "4ff0ecf6924357481e7bc9677b8287b6d4133a693e4bdfb2e8e96ae3c93c3bd5",
+    "features-shift-original.jsonl": "4a79124c47402a5c95b8dcde50d72d2df875b7d03abc98ba4dad6d8dc4eb7eb0",
+    "features-shift-qwen25.jsonl": "bc2dcb569cd10d876896c4d7ca620dc2f7d0312f8dec9e4ec5941a2b22a138f1",
+    "contexts-shift.jsonl": "6eb63099edc16e6bb00bd402b2bf1cc9db9521ebec8e5e1c44358c078bc42e70"
+  }
+}

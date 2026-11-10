@@ -1,0 +1,14 @@
+{
+  "scores_checked": 13440,
+  "metric_values_checked": {
+    "squad_f1": 13440,
+    "legacy_precision": 13440,
+    "legacy_recall": 13440,
+    "legacy_f1": 13440,
+    "entity_recall": 13440
+  },
+  "summary_recomputed_within_1e-12": true,
+  "max_summary_absolute_error": 2.1094237467877974e-15,
+  "note": "Python summation versions differ at floating point roundoff only; frozen results unchanged. ROUGE raw recomputation is unavailable in this isolated NLP environment if counts omit it.",
+  "data_hash_checked": true
+}

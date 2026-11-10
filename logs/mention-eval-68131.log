@@ -1,0 +1,259 @@
+gnode070
+NVIDIA GeForce RTX 2080 Ti
+Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 4292.69it/s]
+[1mBertModel LOAD REPORT[0m from: cambridgeltl/SapBERT-from-PubMedBERT-fulltext
+Key                     | Status     |  | 
+------------------------+------------+--+-
+embeddings.position_ids | UNEXPECTED |  | 
+
+Notes:
+- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
+encode development 512/12695
+encode development 1024/12695
+encode development 1536/12695
+encode development 2048/12695
+encode development 2560/12695
+encode development 3072/12695
+encode development 3584/12695
+encode development 4096/12695
+encode development 4608/12695
+encode development 5120/12695
+encode development 5632/12695
+encode development 6144/12695
+encode development 6656/12695
+encode development 7168/12695
+encode development 7680/12695
+encode development 8192/12695
+encode development 8704/12695
+encode development 9216/12695
+encode development 9728/12695
+encode development 10240/12695
+encode development 10752/12695
+encode development 11264/12695
+encode development 11776/12695
+encode development 12288/12695
+encode development 12695/12695
+features development 1/400
+features development 21/400
+features development 41/400
+features development 61/400
+features development 81/400
+features development 101/400
+features development 121/400
+features development 141/400
+features development 161/400
+features development 181/400
+features development 201/400
+features development 221/400
+features development 241/400
+features development 261/400
+features development 281/400
+features development 301/400
+features development 321/400
+features development 341/400
+features development 361/400
+features development 381/400
+Reused 1311 exact development prompts
+Loading weights:   0%|          | 0/434 [00:00<?, ?it/s]Loading weights:  12%|█▏        | 51/434 [00:00<00:00, 427.04it/s]Loading weights:  22%|██▏       | 94/434 [00:00<00:00, 428.21it/s]Loading weights:  32%|███▏      | 137/434 [00:00<00:00, 389.45it/s]Loading weights:  41%|████      | 177/434 [00:00<00:00, 381.90it/s]Loading weights:  50%|█████     | 219/434 [00:00<00:00, 385.29it/s]Loading weights:  59%|█████▉    | 258/434 [00:00<00:00, 366.73it/s]Loading weights:  70%|███████   | 305/434 [00:00<00:00, 388.73it/s]Loading weights:  79%|███████▉  | 345/434 [00:00<00:00, 384.07it/s]Loading weights:  89%|████████▉ | 387/434 [00:01<00:00, 380.01it/s]Loading weights: 100%|██████████| 434/434 [00:01<00:00, 393.83it/s]
+The following generation flags are not valid and may be ignored: ['temperature', 'top_p', 'top_k']. Set `TRANSFORMERS_VERBOSITY=info` for more details.
+answer development 8/621
+answer development 16/621
+answer development 24/621
+answer development 32/621
+answer development 40/621
+answer development 48/621
+answer development 56/621
+answer development 64/621
+answer development 72/621
+answer development 80/621
+answer development 88/621
+answer development 96/621
+answer development 104/621
+answer development 112/621
+answer development 120/621
+answer development 128/621
+answer development 136/621
+answer development 144/621
+answer development 152/621
+answer development 160/621
+answer development 168/621
+answer development 176/621
+answer development 184/621
+answer development 192/621
+answer development 200/621
+answer development 208/621
+answer development 216/621
+answer development 224/621
+answer development 232/621
+answer development 240/621
+answer development 248/621
+answer development 256/621
+answer development 264/621
+answer development 272/621
+answer development 280/621
+answer development 288/621
+answer development 296/621
+answer development 304/621
+answer development 312/621
+answer development 320/621
+answer development 328/621
+answer development 336/621
+answer development 344/621
+answer development 352/621
+answer development 360/621
+answer development 368/621
+answer development 376/621
+answer development 384/621
+answer development 392/621
+answer development 400/621
+answer development 408/621
+answer development 416/621
+answer development 424/621
+answer development 432/621
+answer development 440/621
+answer development 448/621
+answer development 456/621
+answer development 464/621
+answer development 472/621
+answer development 480/621
+answer development 488/621
+answer development 496/621
+answer development 504/621
+answer development 512/621
+answer development 520/621
+answer development 528/621
+answer development 536/621
+answer development 544/621
+answer development 552/621
+answer development 560/621
+answer development 568/621
+answer development 576/621
+answer development 584/621
+answer development 592/621
+answer development 600/621
+answer development 608/621
+answer development 616/621
+answer development 621/621
+{
+  "full_note": {
+    "n": 400,
+    "f1": 0.501617,
+    "mean_share": 1.0,
+    "delta": {
+      "mean_diff": 0.0,
+      "ci_low": 0.0,
+      "ci_high": 0.0,
+      "n": 400,
+      "resamples": 2000
+    },
+    "large_degradation_rate": 0.0,
+    "fallbacks": 0,
+    "budget_overflows": 0,
+    "metrics": {
+      "squad_f1": 0.501617,
+      "legacy_precision": 0.60346925,
+      "legacy_recall": 0.3969275,
+      "legacy_f1": 0.44756425,
+      "entity_recall": 0.492932,
+      "rouge1": 0.52843475,
+      "rougeL": 0.44778375
+    }
+  },
+  "pubmedbert_0.5": {
+    "n": 400,
+    "f1": 0.470231,
+    "mean_share": 0.26303179339594324,
+    "delta": {
+      "mean_diff": -0.031386,
+      "ci_low": -0.046853106250000005,
+      "ci_high": -0.015872275000000016,
+      "n": 400,
+      "resamples": 2000
+    },
+    "large_degradation_rate": 0.0825,
+    "fallbacks": 0,
+    "budget_overflows": 0,
+    "metrics": {
+      "squad_f1": 0.470231,
+      "legacy_precision": 0.5839015,
+      "legacy_recall": 0.36999125,
+      "legacy_f1": 0.4211495,
+      "entity_recall": 0.45827125,
+      "rouge1": 0.49564675,
+      "rougeL": 0.41708599999999996
+    }
+  },
+  "conservative65": {
+    "n": 400,
+    "f1": 0.4967875,
+    "mean_share": 0.6897450801172924,
+    "delta": {
+      "mean_diff": -0.004829499999999999,
+      "ci_low": -0.014736218749999993,
+      "ci_high": 0.005203868749999998,
+      "n": 400,
+      "resamples": 2000
+    },
+    "large_degradation_rate": 0.025,
+    "fallbacks": 53,
+    "budget_overflows": 0,
+    "metrics": {
+      "squad_f1": 0.4967875,
+      "legacy_precision": 0.5988519999999999,
+      "legacy_recall": 0.392354,
+      "legacy_f1": 0.44541725,
+      "entity_recall": 0.48729,
+      "rouge1": 0.5258225,
+      "rougeL": 0.44087175
+    }
+  },
+  "conservative63": {
+    "n": 400,
+    "f1": 0.48918425,
+    "mean_share": 0.6742280707765014,
+    "delta": {
+      "mean_diff": -0.012432749999999998,
+      "ci_low": -0.022890625,
+      "ci_high": -0.001975743750000002,
+      "n": 400,
+      "resamples": 2000
+    },
+    "large_degradation_rate": 0.025,
+    "fallbacks": 53,
+    "budget_overflows": 0,
+    "metrics": {
+      "squad_f1": 0.48918425,
+      "legacy_precision": 0.5981265,
+      "legacy_recall": 0.38688724999999996,
+      "legacy_f1": 0.43941274999999996,
+      "entity_recall": 0.4804085,
+      "rouge1": 0.5185685,
+      "rougeL": 0.43548525
+    }
+  },
+  "conservative60": {
+    "n": 400,
+    "f1": 0.48558425,
+    "mean_share": 0.6502131087766285,
+    "delta": {
+      "mean_diff": -0.01603275,
+      "ci_low": -0.02729210625,
+      "ci_high": -0.0046224687500000085,
+      "n": 400,
+      "resamples": 2000
+    },
+    "large_degradation_rate": 0.0375,
+    "fallbacks": 53,
+    "budget_overflows": 0,
+    "metrics": {
+      "squad_f1": 0.48558425,
+      "legacy_precision": 0.5970135,
+      "legacy_recall": 0.38234975,
+      "legacy_f1": 0.435957,
+      "entity_recall": 0.473727,
+      "rouge1": 0.5146735,
+      "rougeL": 0.43058675
+    }
+  }
+}
+Frozen conservative65

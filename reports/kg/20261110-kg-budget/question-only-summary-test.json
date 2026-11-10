@@ -1,0 +1,105 @@
+{
+  "scope": "Exploratory question-only control. Same prompts, empty-record placeholder, no retuning.",
+  "all": {
+    "n": 800,
+    "f1": 0.33592625,
+    "delta_vs_full": {
+      "mean_diff": -0.17863775,
+      "ci_low": -0.19452384687500002,
+      "ci_high": -0.16346564374999997,
+      "n": 800,
+      "resamples": 2000
+    },
+    "metrics": {
+      "squad_f1": 0.33592625,
+      "legacy_precision": 0.484233375,
+      "legacy_recall": 0.2681255,
+      "legacy_f1": 0.322624875,
+      "entity_recall": 0.32682362499999995,
+      "rouge1": 0.38284425,
+      "rougeL": 0.311028375
+    }
+  },
+  "by_type": {
+    "patient_fact": {
+      "n": 200,
+      "f1": 0.264549,
+      "delta_vs_full": {
+        "mean_diff": -0.2931245,
+        "ci_low": -0.3178606,
+        "ci_high": -0.2674208875,
+        "n": 200,
+        "resamples": 2000
+      },
+      "metrics": {
+        "squad_f1": 0.264549,
+        "legacy_precision": 0.437979,
+        "legacy_recall": 0.19997900000000002,
+        "legacy_f1": 0.2609475,
+        "entity_recall": 0.24996300000000002,
+        "rouge1": 0.31688,
+        "rougeL": 0.252104
+      }
+    },
+    "relation": {
+      "n": 200,
+      "f1": 0.37264850000000005,
+      "delta_vs_full": {
+        "mean_diff": -0.129343,
+        "ci_low": -0.15604377500000002,
+        "ci_high": -0.10321163750000004,
+        "n": 200,
+        "resamples": 2000
+      },
+      "metrics": {
+        "squad_f1": 0.37264850000000005,
+        "legacy_precision": 0.5228075,
+        "legacy_recall": 0.292331,
+        "legacy_f1": 0.3537055,
+        "entity_recall": 0.3652355,
+        "rouge1": 0.4230435,
+        "rougeL": 0.32952750000000003
+      }
+    },
+    "terminology": {
+      "n": 200,
+      "f1": 0.3848975,
+      "delta_vs_full": {
+        "mean_diff": -0.032058,
+        "ci_low": -0.0701252375,
+        "ci_high": 0.004522624999999943,
+        "n": 200,
+        "resamples": 2000
+      },
+      "metrics": {
+        "squad_f1": 0.3848975,
+        "legacy_precision": 0.5536335,
+        "legacy_recall": 0.3084055,
+        "legacy_f1": 0.37016899999999997,
+        "entity_recall": 0.3606345,
+        "rouge1": 0.4201245,
+        "rougeL": 0.3563285
+      }
+    },
+    "timeline": {
+      "n": 200,
+      "f1": 0.32161,
+      "delta_vs_full": {
+        "mean_diff": -0.2600255,
+        "ci_low": -0.29562095000000005,
+        "ci_high": -0.2257407375,
+        "n": 200,
+        "resamples": 2000
+      },
+      "metrics": {
+        "squad_f1": 0.32161,
+        "legacy_precision": 0.42251350000000004,
+        "legacy_recall": 0.2717865,
+        "legacy_f1": 0.3056775,
+        "entity_recall": 0.33146149999999996,
+        "rouge1": 0.371329,
+        "rougeL": 0.30615349999999997
+      }
+    }
+  }
+}

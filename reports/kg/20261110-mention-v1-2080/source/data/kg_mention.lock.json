@@ -1,0 +1,38 @@
+{
+  "source": {
+    "dataset": "starmpcc/Asclepius-Synthetic-Clinical-Notes",
+    "revision": "52af6897eb1bf275a8937ae54bf42da381fe9421",
+    "csv_sha256": "083b1b3531ad5865bcac23250ec04a532b70df8ff534b8aa9bee87b04cf97c84"
+  },
+  "sampling_salt": "20261110-mention-confirmation:",
+  "selection": "250 per question type and ID band, deterministic SHA256 order; no answer alignment filter",
+  "excluded_patients": 12000,
+  "excluded_ids_sha256": "96f72775a5a0eaa3301e068752944ee91a8310ec9608cbb3fa0268366b9ca2c9",
+  "note_deduplication": "Whitespace-normalized exact notes against prior menu data and within new cohort; article-family separation unavailable",
+  "sets": {
+    "development": {
+      "path": "data/kg_refine_development.jsonl",
+      "sha256": "db0aab611145b4ff1175a2a33809dd24ef731590cf0747f96c38cb3ca1b2c279",
+      "patients": 400
+    },
+    "confirmation": {
+      "path": "data/kg_mention_confirmation.jsonl",
+      "sha256": "254eca85c70b7db184bf97df539a6f7b9f4b83068e78d75ecfa7895031369bca",
+      "patients": 2000
+    }
+  },
+  "eligible": {
+    "main/relation": 8889,
+    "main/patient_fact": 8832,
+    "main/terminology": 9734,
+    "main/timeline": 8987,
+    "shift/terminology": 6728,
+    "shift/timeline": 6042,
+    "shift/patient_fact": 5917,
+    "shift/relation": 6205
+  },
+  "dropped": {
+    "task_length_or_training_band": 84780,
+    "prior_patient_or_exact_note": 12000
+  }
+}

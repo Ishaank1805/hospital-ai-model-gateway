@@ -1,0 +1,16 @@
+{
+  "age": "69",
+  "sex": "M",
+  "lab_data": [
+    {"name": "RBS", "value": "90", "unit": "mg/dL", "date": "2024-01-01"},
+    {"name": "RBS", "value": "120", "unit": "mg/dL", "date": "2024-02-01"}
+  ],
+  "prescriptions": [
+    {"name": "Diagnosis", "value": [{"diag": "Type 2 diabetes mellitus"}], "date": "2024-01-01"},
+    {"name": "Symptoms", "value": [{"sym": "No fever", "dur": "4 days"}]},
+    {"medicine": "Metformin 500 mg twice daily"},
+    {"medicine": "Aspirin 81 mg stopped after gastrointestinal bleeding"},
+    {"name": "Patient History", "value": "The patient has a long history of diabetes and attends regular outpatient follow-up."},
+    {"name": "Comments", "value": "No new neurological symptoms were reported during follow-up."}
+  ]
+}

@@ -1,0 +1,38 @@
+{
+  "utc": "2026-11-09T23:20:16.319819+00:00",
+  "normalization": "Whitespace collapsed; case preserved; SHA256 UTF-8 note text. No notes or answers were filtered.",
+  "cohorts": {
+    "original_dev": {
+      "patients": 80,
+      "unique_note_hashes": 80
+    },
+    "original_test": {
+      "patients": 800,
+      "unique_note_hashes": 800
+    },
+    "original_shift": {
+      "patients": 600,
+      "unique_note_hashes": 600
+    },
+    "refinement_development": {
+      "patients": 400,
+      "unique_note_hashes": 400
+    },
+    "refinement_confirmation": {
+      "patients": 1920,
+      "unique_note_hashes": 1920
+    }
+  },
+  "cross_cohort_note_overlaps": {
+    "original_dev vs original_test": 0,
+    "original_dev vs original_shift": 0,
+    "original_dev vs refinement_development": 0,
+    "original_dev vs refinement_confirmation": 0,
+    "original_test vs original_shift": 0,
+    "original_test vs refinement_development": 0,
+    "original_test vs refinement_confirmation": 0,
+    "original_shift vs refinement_development": 0,
+    "original_shift vs refinement_confirmation": 0,
+    "refinement_development vs refinement_confirmation": 0
+  }
+}

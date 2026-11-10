@@ -9,7 +9,7 @@ which results hold, and which claims the files don't support.
 Only findings, not code. Code from the old branches is brought in when a new experiment needs it, with the
 source commit noted. The findings that hold:
 
-1. A learned evidence selector cuts about 65–70% of a note with little change in downstream QA (Qwen2.5-3B).
+1. On its original cohort, a learned evidence selector cut about 65–70% of a note with little change in downstream QA (Qwen2.5-3B); later fresh-cohort results require separate assessment.
 2. Presidio with clinical patterns has the highest redaction recall on our synthetic notes; pyDeid is the most
    precise.
 3. Laya fine-tuned for redaction doesn't transfer to LLM-written notes.
@@ -25,6 +25,21 @@ source commit noted. The findings that hold:
 - No hard-coded personal paths; models and data are pinned by revision and hash.
 
 ## Experiments on this branch
+
+### Knowledge-graph EMR context selection (2026-11-10)
+
+A standalone legacy-derived selector is in [`kg_selector/`](kg_selector/README.md), separate from the
+router, web app and conversation summarizer. It selects original clinical record spans using query
+extraction, SapBERT, the SNOMED graph and token budgets. The current method, protocol and verified
+development findings are documented in [`RESULTS.md`](RESULTS.md). The first test and shift study
+failed its quality-preservation target; its full results and controls are retained. A separately
+frozen refinement also failed on 1,920 independent notes. The subsequent
+[mention-based backend](kg_selector/MENTION_README.md) passed its predeclared aggregate criterion on
+2,000 new records: **30.26% context removal**, **1.34 F1-point loss**, 95% CI **[0.87, 1.83]** within
+the 2-point margin. Patient-fact preservation and an advantage over the simpler CUI-free baseline
+remain unestablished; full results and all failures are retained. GPU launchers enforce **2080 Ti only**.
+Dependency versions are pinned separately in
+`requirements-kg.lock` and `requirements-mentions.lock`.
 
 ### Kev specialist-routing pilot (2026-10-29)
 

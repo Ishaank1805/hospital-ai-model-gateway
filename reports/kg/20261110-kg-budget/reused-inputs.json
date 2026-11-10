@@ -1,0 +1,12 @@
+{
+  "source_run": "reports/kg/20261110-kg-main",
+  "note": "Byte-identical extraction/feature reuse; answers regenerated. Only the relative score cutoff changes from 0.65 to 0.0. No test/shift outputs exist.",
+  "sha256": {
+    "extract-dev-qwen25.jsonl": "0fc56ab87228ec69d4f05e15e93889f6e84cac90c856067dc95ce3e1b73a5d94",
+    "extract-dev-qwen35.jsonl": "c3c9483a6c40a3afe6402b79c8e81bff39c67c010c5ba566119fbf6e77f55251",
+    "extract-dev-original.jsonl": "d27bc1bb8fd6a667e596594052b50f69bb0d44ed2bea36452aed335281e8d093",
+    "features-dev-qwen35.jsonl": "11147a079c0469a70527be8a711a82a0de67f8898cfc6ea7685b4ba8ec79809a",
+    "features-dev-original.jsonl": "50c0b5eee614829a343ff5efb8d5304169dc40f166f305d821fdc2c2bc48203e",
+    "features-dev-qwen25.jsonl": "fd495511d4fd692c7bd5c74d24bc3a3e28481e3211fdad2af12195e0e4695c94"
+  }
+}

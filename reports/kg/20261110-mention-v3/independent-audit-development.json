@@ -1,0 +1,16 @@
+{
+  "patients": 400,
+  "predictions": 2000,
+  "metric_values_recomputed": 14000,
+  "selector_source_span_checks": 1200,
+  "all_token_counts_recomputed": true,
+  "all_summary_fields_recomputed": true,
+  "maximum_summary_absolute_error": 0.0,
+  "current_prediction_sources_match_snapshot": true,
+  "data_sha256": "db0aab611145b4ff1175a2a33809dd24ef731590cf0747f96c38cb3ca1b2c279",
+  "input_hashes": {
+    "contexts-development.jsonl": "28347f54ca3087866070818d5be4178bf997259b42d85b4da836cc4e54b48139",
+    "answers-development.jsonl": "393bf726d2de1a17f591cccceb7281b326aec85f1c8c013cf3d450c500ed09a8",
+    "summary-development.json": "090083836061294c8746ed7e7c93cc27ac50212771d536ad17b56a0e7fd84137"
+  }
+}

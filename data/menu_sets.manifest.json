@@ -1,0 +1,185 @@
+{
+  "created_utc": "20261107T170210Z",
+  "source": {
+    "mode": "asclepius",
+    "hf_dataset": "starmpcc/Asclepius-Synthetic-Clinical-Notes",
+    "fingerprint": "21434709d3a0c4d9",
+    "rows": 158114
+  },
+  "seed": 20261107,
+  "sets": {
+    "calibration": {
+      "path": "data/menu_calibration.jsonl",
+      "sha256": "50db8de76bc7bc1f79f045a0bdd8f6bd147d4ae25d436a320e3eec6c4bdbd4dd",
+      "patients": 2400
+    },
+    "test": {
+      "path": "data/menu_test.jsonl",
+      "sha256": "4d1dcb02fbe069e458c37b0af5e9f2833eeb2ecd69a4013ca1c68f2d9f7fa12a",
+      "patients": 800
+    },
+    "shift": {
+      "path": "data/menu_shift.jsonl",
+      "sha256": "c34d1bd3ed012f7446574da1f174456f7ea8b16f076e54b6c391143365a4f03e",
+      "patients": 600
+    }
+  },
+  "excluded_patients": 8200,
+  "prepare_script_sha256": "72f3fb016b5e9fd27a1828174b2ecdfbfd6c59d681911040f20a2f5e44e96b8f",
+  "source_records": 158114,
+  "dropped": {
+    "task": 78481,
+    "used_before": 7700,
+    "id_range": 6554,
+    "length": 245
+  },
+  "eligible_by_band_and_type": {
+    "main:patient_fact": 9632,
+    "main:relation": 9689,
+    "main:timeline": 9787,
+    "main:terminology": 10534,
+    "shift:patient_fact": 6067,
+    "shift:timeline": 6192,
+    "shift:relation": 6355,
+    "shift:terminology": 6878
+  },
+  "filters": {
+    "tasks": [
+      "Abbreviation Expansion",
+      "Question Answering",
+      "Relation Extraction",
+      "Temporal Information Extraction"
+    ],
+    "note_chars": [
+      100,
+      4000
+    ],
+    "answer_alignment_filter": false,
+    "bands": {
+      "main": [
+        21097,
+        110000
+      ],
+      "shift": [
+        110001,
+        1000000000000
+      ]
+    },
+    "one_question_per_patient": true
+  },
+  "sizes_per_type": {
+    "calibration": 600,
+    "test": 200,
+    "shift": 150
+  },
+  "splits": {
+    "calibration": {
+      "patients": 2400,
+      "qtypes": {
+        "relation": 600,
+        "patient_fact": 600,
+        "timeline": 600,
+        "terminology": 600
+      },
+      "grounding_q10_q50_q90": [
+        0.42105263157894735,
+        0.7894736842105263,
+        0.9642857142857143
+      ],
+      "passes_original_filter": 0.34958333333333336,
+      "grounding_by_qtype": {
+        "patient_fact": 0.8628393238005019,
+        "timeline": 0.7656779861075887,
+        "relation": 0.769743285729651,
+        "terminology": 0.5469651973400997
+      },
+      "note_chars_q10_q50_q90": [
+        1271,
+        1890,
+        2678
+      ],
+      "patient_ids": {
+        "min": 21133,
+        "median": 64709,
+        "max": 109981,
+        "bands": {
+          "IDs 21,097 to 60,000": 1083,
+          "IDs 60,001 to 110,000": 1317
+        }
+      }
+    },
+    "test": {
+      "patients": 800,
+      "qtypes": {
+        "relation": 200,
+        "patient_fact": 200,
+        "terminology": 200,
+        "timeline": 200
+      },
+      "grounding_q10_q50_q90": [
+        0.41379310344827586,
+        0.782608695652174,
+        0.9555555555555556
+      ],
+      "passes_original_filter": 0.3375,
+      "grounding_by_qtype": {
+        "patient_fact": 0.8688021119793592,
+        "timeline": 0.7599004950314275,
+        "relation": 0.7557433506790473,
+        "terminology": 0.5361526807541063
+      },
+      "note_chars_q10_q50_q90": [
+        1253,
+        1901,
+        2692
+      ],
+      "patient_ids": {
+        "min": 21135,
+        "median": 65813,
+        "max": 109676,
+        "bands": {
+          "IDs 21,097 to 60,000": 342,
+          "IDs 60,001 to 110,000": 458
+        }
+      }
+    },
+    "shift": {
+      "patients": 600,
+      "qtypes": {
+        "patient_fact": 150,
+        "timeline": 150,
+        "relation": 150,
+        "terminology": 150
+      },
+      "grounding_q10_q50_q90": [
+        0.43209876543209874,
+        0.7741935483870968,
+        0.9565217391304348
+      ],
+      "passes_original_filter": 0.3333333333333333,
+      "grounding_by_qtype": {
+        "patient_fact": 0.8536277416508604,
+        "timeline": 0.7643832873251605,
+        "relation": 0.7385702052153988,
+        "terminology": 0.5562985287730687
+      },
+      "note_chars_q10_q50_q90": [
+        1263,
+        1846,
+        2631
+      ],
+      "patient_ids": {
+        "min": 110026,
+        "median": 136389,
+        "max": 166986,
+        "bands": {
+          "IDs above 110,000": 600
+        }
+      }
+    }
+  },
+  "calibration_vs_test_note_chars_ks": {
+    "statistic": 0.0267,
+    "approx_p": 0.852
+  }
+}

@@ -1,0 +1,11 @@
+{
+  "mode": "classic",
+  "goal": "A distinct mention/graph EMR selector with reproducible quality-preserving context reduction",
+  "success": "Complete fresh 2000-patient confirmation: lower paired 95% delta F1 bound > -0.02, mean context reduction >= 0.30; source fidelity and independent score audit pass",
+  "scope": ["kg_selector/mention_selection.py", "scripts/kg_mention_eval.py", "tests", "docs/kg-mention-plan.md", "reports/kg", "RESULTS.md"],
+  "development": "Existing 400-patient development set, including 50-sentence grounding pilot",
+  "held_out": "New locked data/kg_mention_confirmation.jsonl; exclude 12000 previous patients",
+  "initial_candidates": ["mention65", "mention70", "adaptive90", "adaptive95"],
+  "gpu_restriction": "Ada only; exclude 4090 and Blackwell; keep laptop GPU suspended",
+  "terminal": "stop at verified local implementation/report; no push or deployment"
+}

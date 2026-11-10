@@ -1,0 +1,33 @@
+{
+  "commit": "12c11da9b9164e9f03c99414c3135b0f1e4192d5",
+  "files": {
+    "ported/ishaan_12c11da/scripts/selqa_common.py": {
+      "source": "scripts/selqa_common.py",
+      "sha256": "a7c01f1fbb4b87c5b40f6b3248bc08b7b6249ceac60ccce1644dc57324e53b28"
+    },
+    "ported/ishaan_12c11da/docs/prereg_menu.md": {
+      "source": "docs/prereg_menu.md",
+      "sha256": "8b57737fe4b1f14a0eedf5c9fd7692f4248b782bcfe427b3b2346a7e14385c0c"
+    },
+    "data/menu_sets.lock.json": {
+      "source": "data/menu_sets.lock.json",
+      "sha256": "81097326052bbfb4372e4ee58c975b304c853a90c43b5d26fb0b2a17ab676b94"
+    },
+    "data/menu_sets.manifest.json": {
+      "source": "data/menu_sets.manifest.json",
+      "sha256": "312376e62ac75e6a1e2056c6bff42c4cf0c21ac7f0f831e95012a1de4ca1bfe4"
+    },
+    "data/menu_calibration.jsonl": {
+      "source": "data/menu_calibration.jsonl",
+      "sha256": "50db8de76bc7bc1f79f045a0bdd8f6bd147d4ae25d436a320e3eec6c4bdbd4dd"
+    },
+    "data/menu_test.jsonl": {
+      "source": "data/menu_test.jsonl",
+      "sha256": "4d1dcb02fbe069e458c37b0af5e9f2833eeb2ecd69a4013ca1c68f2d9f7fa12a"
+    },
+    "data/menu_shift.jsonl": {
+      "source": "data/menu_shift.jsonl",
+      "sha256": "c34d1bd3ed012f7446574da1f174456f7ea8b16f076e54b6c391143365a4f03e"
+    }
+  }
+}

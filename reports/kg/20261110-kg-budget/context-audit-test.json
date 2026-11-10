@@ -1,0 +1,26 @@
+{
+  "utc": "2026-11-09T22:09:15.898945+00:00",
+  "scope": "Context/input audit only; no QA scores examined or inferred.",
+  "patients": 800,
+  "contexts": 5600,
+  "methods": {
+    "full_note": 800,
+    "pubmedbert_0.5": 800,
+    "legacy_graph": 800,
+    "kg_qwen25_0.65": 800,
+    "no_graph": 800,
+    "random_matched": 800,
+    "lead_matched": 800
+  },
+  "kg_source_fidelity_failures": [],
+  "recognized_pure_broad_cases": 9,
+  "broad_exclusion_failures": [],
+  "empty_span_feature_cases": 0,
+  "hashes": {
+    "features-test-qwen25.jsonl": "512b451a384dbccf79a888beee5ca544e174ade837fc7be11b5094ef67096849",
+    "features-test-original.jsonl": "061e25dbe5e64efdc05a0b448d81830251e4fa47372aab53c489294ab54a6501",
+    "contexts-test.jsonl": "2d658918624e59b57801672c99200597693eaa28bf78d56ef39b7dd2d30f85f2",
+    "extract-test-original.jsonl": "3276438d6a7b6cba907975f035d1a9ba85cee78c929ab06ed8f66ec6d3c2e7e0",
+    "extract-test-qwen25.jsonl": "e120d86290ddb70da99234e28d9b5eeded7f3e27af244c8558f3622e20fd01f5"
+  }
+}
