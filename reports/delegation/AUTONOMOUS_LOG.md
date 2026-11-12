@@ -48,3 +48,28 @@ Pre-registration: `docs/prereg_delegation.md`
 - **Outcome**: Phase 3 smoke test completely verified and passed. Smoke run remains strictly in `/tmp` and is not committed.
 - **Rule Applied**: Phase 3 of Autonomous Instructions; Operational Autonomy (Waiting, Batch Size).
 
+## Phase 4: Full Delegation Study Run
+- **UTC Time**: 2026-11-12T18:12:17Z – 2026-11-12T20:46:05Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Commands**:
+  - `/home/ishaan/env/bin/python3 scripts/deleg_run.py init --menu-run reports/menu/20261108T112528Z-e7453cc-full`
+    - Output `RUN_DIR`: `reports/delegation/20261112T181217Z-75b2523-full` (2,000 items: 300 calibration + 200 test per category).
+  - Committed initial run manifest and parameters: commit `c89c21a` (`Initialize the delegation run`).
+  - Executed workstation runner: `RUN_DIR=reports/delegation/20261112T181217Z-75b2523-full PY=/home/ishaan/env/bin/python3 bash scripts/deleg_workstation.sh`
+  - Checkpoint commits and pushes after each cloud model:
+    - `qwen2.5-7b` stages completed: commit `d3f344a` (`Save stages for qwen2.5-7b`).
+    - `qwen2.5-14b` stages completed: commit `a870d37` (`Save stages for qwen2.5-14b`).
+    - `qwen2.5-32b-awq` stages + final analysis completed: commit `d0ebb0b` (`Delegation study results`).
+  - Push sync executed per Rule 7 and workstation synchronization.
+- **Stages Executed**:
+  - `p0_local [llama3.2-3b]`: 2,000 / 2,000 items.
+  - `p3_rewrite [llama3.2-3b]`: 2,000 / 2,000 items.
+  - `p4_plan [qwen2.5-7b, 14b, 32b-awq]`: 2,000 / 2,000 items per model.
+  - `p4_execute [llama3.2-3b]`: 4,924 answers for 7B; 5,954 answers for 14B; 5,727 answers for 32B-AWQ.
+  - `p3_answer [qwen2.5-7b, 14b, 32b-awq]`: 2,000 / 2,000 items per model.
+  - `p4_aggregate [qwen2.5-7b, 14b, 32b-awq]`: 2,000 / 2,000 items per model.
+  - `analysis.py`: generated `analysis.json` and `analysis.md` without errors or tracebacks.
+- **Outcome**: Full study run completed cleanly with valid manifest and complete results across all 2,000 patient cases.
+- **Rule Applied**: Phase 4 of Autonomous Instructions; Operational Autonomy (Checkpointing, Push Sync).
+
+
