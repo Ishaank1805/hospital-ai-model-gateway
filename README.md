@@ -54,4 +54,8 @@ Pre-registered disclosure menu evaluation across models and record cuts (`docs/p
 - **Step 4 Shift Validation**: Validated on shifted patient cohort (`validation.md`).
 - **Reports & Artifacts**: Detailed logs in `reports/menu/AUTONOMOUS_LOG.md` and complete audit in `reports/menu/AUTONOMOUS_REPORT.md`.
 
+### Delegation study (2026-11-12)
+
+Pre-registered delegation study (`docs/prereg_delegation.md`) evaluating delegation policies between a local model and remote models. Run logs in `reports/delegation/AUTONOMOUS_LOG.md`.
+
 Earlier RAG experiments are on `vikesh/exp/laya-rag-utility` and `vikesh/exp/rag-reader-fix`.
