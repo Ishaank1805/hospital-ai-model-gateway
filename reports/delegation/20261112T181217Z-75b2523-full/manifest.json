@@ -1,0 +1,58 @@
+{
+  "identity": {
+    "experiment": "delegation",
+    "prereg": "docs/prereg_delegation.md",
+    "git_commit": "75b2523570335afba1b5b17869fa395cb2c31c9d",
+    "dry_run": false,
+    "menu_run": "reports/menu/20261108T112528Z-e7453cc-full",
+    "menu_manifest_sha256": "402c76ce86654b83c444b2adad19bf34be267b814b8d399a5f535fca9b5697df",
+    "data": {
+      "lock_sha256": "81097326052bbfb4372e4ee58c975b304c853a90c43b5d26fb0b2a17ab676b94",
+      "sets": {
+        "calibration": {
+          "path": "data/menu_calibration.jsonl",
+          "sha256": "50db8de76bc7bc1f79f045a0bdd8f6bd147d4ae25d436a320e3eec6c4bdbd4dd",
+          "patients": 2400
+        },
+        "test": {
+          "path": "data/menu_test.jsonl",
+          "sha256": "4d1dcb02fbe069e458c37b0af5e9f2833eeb2ecd69a4013ca1c68f2d9f7fa12a",
+          "patients": 800
+        },
+        "shift": {
+          "path": "data/menu_shift.jsonl",
+          "sha256": "c34d1bd3ed012f7446574da1f174456f7ea8b16f076e54b6c391143365a4f03e",
+          "patients": 600
+        }
+      }
+    },
+    "local": "llama3.2-3b",
+    "remotes": [
+      "qwen2.5-7b",
+      "qwen2.5-14b",
+      "qwen2.5-32b-awq"
+    ],
+    "per_type": {
+      "calibration": 300,
+      "test": 200
+    },
+    "cut": "0.5",
+    "settings": {
+      "max_subq": 3,
+      "tokens": {
+        "plan": 120,
+        "execute": 60,
+        "rewrite": 200,
+        "answer": 100
+      },
+      "cover": 0.5,
+      "escalate_below": 0.5,
+      "quality_target": 0.02,
+      "delta": 0.05,
+      "flat_slope": 0.02,
+      "seed": 20261112
+    },
+    "prompts_sha256": "a740f56d75b28843b9acb20f8b01dbfc64738d90ad7428c47dcca147465df09f"
+  },
+  "created_utc": "20261112T181217Z"
+}

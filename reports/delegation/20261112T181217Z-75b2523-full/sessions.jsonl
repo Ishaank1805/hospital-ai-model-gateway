@@ -1,0 +1,2 @@
+{"stage": "init", "utc": "20261112T181217Z", "host": "slc-ltrc", "dirty_paths": []}
+{"stage": "p0_local llama3.2-3b 0/1", "remote": null, "utc": "20261112T181238Z", "host": "slc-ltrc", "dirty_paths": [], "engine": {"engine": "hf", "reader": "llama3.2-3b", "source": "meta-llama/Llama-3.2-3B-Instruct", "loader": "transformers", "revision": null, "dtype": "bfloat16", "transformers": "5.22.1", "torch": "2.11.0+cu128", "gpus": ["NVIDIA RTX PRO 4500 Blackwell"]}}
