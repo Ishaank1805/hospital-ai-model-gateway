@@ -1,0 +1,15 @@
+{
+  "engine": "hf",
+  "reader": "llama3.2-3b",
+  "source": "meta-llama/Llama-3.2-3B-Instruct",
+  "loader": "transformers",
+  "revision": null,
+  "dtype": "bfloat16",
+  "transformers": "5.22.1",
+  "torch": "2.11.0+cu128",
+  "gpus": [
+    "NVIDIA RTX PRO 4500 Blackwell"
+  ],
+  "stage": "p4_execute",
+  "first_shard_utc": "20261112T192049Z"
+}
