@@ -15,3 +15,13 @@ Pre-registration: `docs/prereg_delegation.md`
   - `python3 -m pytest -q tests/`: 73 passed.
 - **Outcome**: Overlay applied cleanly, all baseline hashes verified, test suite passes completely.
 - **Rule Applied**: Phase 1 of Autonomous Instructions.
+
+## Phase 2: Workstation Checkout and Model Access Check
+- **UTC Time**: 2026-11-12T14:58:50Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Commands**:
+  - `git worktree add --detach ../hag-deleg ishaan-exp/delegation`
+  - `cd ~/hag-deleg && git status --short`: clean (empty)
+  - `/home/ishaan/env/bin/python3 -c "from huggingface_hub import model_info; [model_info(m) for m in ['meta-llama/Llama-3.2-3B-Instruct','Qwen/Qwen2.5-7B-Instruct','Qwen/Qwen2.5-14B-Instruct','Qwen/Qwen2.5-32B-Instruct-AWQ']]"`
+- **Outcome**: Worktree checked out cleanly at commit 23e5e99. All 4 required models (`meta-llama/Llama-3.2-3B-Instruct`, `Qwen/Qwen2.5-7B-Instruct`, `Qwen/Qwen2.5-14B-Instruct`, `Qwen/Qwen2.5-32B-Instruct-AWQ`) verified accessible without token printing. No deviations required.
+- **Rule Applied**: Phase 2 of Autonomous Instructions.
