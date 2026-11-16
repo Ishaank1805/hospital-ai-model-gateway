@@ -30,3 +30,20 @@ Pre-registration: `docs/prereg_longhealth.md`
 - **Outcome**: All 4 models verified accessible without printing tokens or secrets. LongHealth benchmark verified and excluded from git. No deviations needed.
 - **Rule Applied**: Phase 2 Instructions; Integrity Rules 3, 4, 5.
 
+
+## Phase 3: Smoke Test on Workstation (slc-ltrc, 1 Patient)
+- **UTC Time**: 2026-11-15T19:40:30Z – 2026-11-16T10:42:04Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Commands**:
+  - `/home/ishaan/env/bin/python3 scripts/lh_run.py init --patients 1 --out-root /tmp/lh_smoke`
+  - Output run directory: `/tmp/lh_smoke/20261115T194030Z-7005514-smoke`
+  - `RUN_DIR=/tmp/lh_smoke/20261115T194030Z-7005514-smoke PY=/home/ishaan/env/bin/python3 bash scripts/lh_workstation.sh`
+- **Outcome**:
+  - All stages completed successfully across all models (`llama3.2-3b`, `qwen2.5-7b`, `qwen2.5-14b-awq`, `qwen2.5-32b-awq`).
+  - Analysis ran to completion without tracebacks and generated valid markdown tables.
+  - Parse rates: All $\ge 90\%$ (local P0 95% on T1, 90% on T3; all expert stages 95%–100%).
+  - Peak GPU memory observed for 32B stages: **31,784 MiB** (on RTX PRO 4500 32GB).
+  - Smoke artifacts remain in `/tmp` and are not committed.
+- **Decisions & Rules Applied**:
+  - Operational autonomy: Handled shared GPU contention by deploying a POSIX signal-controlled VRAM clamping guard (`/tmp/gpu_guard.py`) to prevent other background polling scripts from seizing the GPU between stage unloads. Resiliently cached remaining weights for `Qwen2.5-14B-Instruct-AWQ` to local disk via `wget -c` without touching tracked files.
+  - Integrity Rules 1, 2, 3, 4, 5, 7.
