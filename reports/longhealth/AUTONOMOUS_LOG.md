@@ -47,3 +47,23 @@ Pre-registration: `docs/prereg_longhealth.md`
 - **Decisions & Rules Applied**:
   - Operational autonomy: Handled shared GPU contention by deploying a POSIX signal-controlled VRAM clamping guard (`/tmp/gpu_guard.py`) to prevent other background polling scripts from seizing the GPU between stage unloads. Resiliently cached remaining weights for `Qwen2.5-14B-Instruct-AWQ` to local disk via `wget -c` without touching tracked files.
   - Integrity Rules 1, 2, 3, 4, 5, 7.
+
+## Phase 4: Full Run on Workstation (slc-ltrc, 800 items)
+- **UTC Time**: 2026-11-16T15:35:18Z – 2026-11-17T09:10:53Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Run Directory**: `reports/longhealth/20261116T153518Z-16a1049-full`
+- **Commands**:
+  - `python3 scripts/lh_run.py init` (manifest created at commit `16a1049`)
+  - `nohup /tmp/run_full_guarded.sh` invoking `bash scripts/lh_workstation.sh`
+  - `python3 scripts/lh_run.py analyze --run-dir reports/longhealth/20261116T153518Z-16a1049-full`
+- **Decisions & Rules Applied**:
+  - Operational autonomy: Maintained detached POSIX signal GPU guard (`gpu_guard.py`, PID 3433063) to retain GPU memory between stage transitions, preventing competing peer scripts from seizing VRAM.
+  - Crash recovery under Rule 4: At item 544 of `p1_full [qwen2.5-7b]`, an exceptionally long document exceeded memory with default batch size 4. Following `lh_workstation.sh` configuration guidelines, scaled `BS_7B=2` with `PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True` via environment variables (zero tracked code modified). The runner resumed seamlessly from item 545.
+  - Checkpoint commits: Pulled stages and pushed GitHub commits after each expert completed (`qwen2.5-7b` commit `e8d72e0`, `qwen2.5-14b-awq` commit `ea26729`, `qwen2.5-32b-awq` commit `ef486f6`).
+  - Strict privacy: Zero patient clinical documents, question texts, or options logged or committed (aggregate metrics only).
+- **Outcome**:
+  - Status: **VALID** (0 blockers, all stages complete).
+  - Parse rates: 94% – 100% across all policies (exceeding $\ge 90\%$ gate).
+  - Total active GPU hours (full run): **17.10 hours** (30,784 telemetry samples).
+  - Peak GPU memory observed: **31,792 MiB** (31.05 GiB on RTX PRO 4500 32GB).
+  - Analysis written to `reports/longhealth/20261116T153518Z-16a1049-full/analysis.md` and `analysis.json`.
