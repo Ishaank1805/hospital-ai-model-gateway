@@ -61,3 +61,23 @@
     - `qwen2.5-32b-awq`: 25,290 MiB (24.70 GB)
   - Analysis tables printed without traceback (`VALID` verdict, smoke slope positive across all 3 families).
   - Smoke test run kept in `/tmp/lhf_smoke/` and not committed.
+
+## Phase 4: Full Confirmation Run Initiation (slc-ltrc, 1200 items, 12 readers)
+- **UTC Time**: 2026-11-17T18:43:46Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`) and Laptop (`pop-os`)
+- **Run Directory**: `reports/longhealth_frontier/20261117T184346Z-35e8fbc-full`
+- **Commands**:
+  - `/home/ishaan/env/bin/python3 scripts/lhf_run.py init` (manifest created at git commit `35e8fbc7000cf4e4e87798821107f4ceb7366913`)
+  - `rsync -avz disfluency:~/hag-lhf/reports/longhealth_frontier/20261117T184346Z-35e8fbc-full reports/longhealth_frontier/`
+  - `git add reports/longhealth_frontier/20261117T184346Z-35e8fbc-full && git commit -m "Initialize the LongHealth confirmation run"` (commit `8fe4804`)
+  - `git push origin ishaan-exp/longhealth-frontier`
+  - Restarted dedicated 1s VRAM telemetry logger: PID `3876759` logging to `/tmp/lhf_full_vram.log`
+  - `nohup env RUN_DIR=reports/longhealth_frontier/20261117T184346Z-35e8fbc-full PY=/home/ishaan/env/bin/python3 GPU=0 /tmp/lhf_guarded_runner.sh > logs/lhf-full.out 2>&1 &`
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3, 5: All 3 families (`qwen2.5`, `llama3`, `gemma3`) and all 12 readers initialized without modification. Confirmed zero files under `data/` tracked or modified. Verified LongHealth clinical data excluded from git.
+  - Integrity Rule 7 / Commit Check Consistency: The workstation worktree stays cleanly detached at `35e8fbc` ensuring `git["commit"] == ident["git_commit"]` is preserved during evaluation, with untracked `reports/` ignored by `require_clean`. The initialization manifest was synced to the laptop, committed, and pushed to `origin`.
+  - Operational Autonomy: Retained background adaptive GPU guard (`/tmp/gpu_guard.py`, PID 3779770) dynamically commanded via `/tmp/lhf_guarded_runner.sh` to prevent GPU preemption during inter-model unloading gaps while releasing full memory for larger readers.
+- **Outcome**:
+  - Confirmation run initialized with 1,200 items across all 12 readers.
+  - Manifest committed (`8fe4804`) and pushed to `origin`.
+  - Runner launched; reader 1 (`qwen2.5-0.5b`) currently executing.
