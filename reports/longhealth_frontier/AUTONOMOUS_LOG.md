@@ -81,3 +81,18 @@
   - Confirmation run initialized with 1,200 items across all 12 readers.
   - Manifest committed (`8fe4804`) and pushed to `origin`.
   - Runner launched; reader 1 (`qwen2.5-0.5b`) currently executing.
+
+### Checkpoint 1: Readers 1–3 Complete (slc-ltrc)
+- **UTC Time**: 2026-11-17T19:27:13Z
+- **Machine**: Workstation `slc-ltrc` and Laptop (`pop-os`)
+- **Readers Completed**:
+  - `qwen2.5-0.5b`: 2,400 / 2,400 items answered (100.00% parse rate).
+  - `gemma3-1b`: 2,400 / 2,400 items answered (99.54% parse rate).
+  - `llama3.2-1b`: 2,400 / 2,400 items answered (100.00% parse rate).
+- **Decisions & Rules Applied**:
+  - Followed Phase 4 checkpoint cadence (commit & push after every 3 readers).
+  - Confirmed `git status` clean; zero clinical documents, questions, or external data committed (Integrity Rule 3).
+  - Synced outputs via `rsync` to laptop and pushed to `origin` (commit `7135d5a`).
+- **Outcome**:
+  - Checkpoint 1 committed and pushed (`7135d5a`).
+  - Active runner seamlessly transitioned to Reader 4 (`qwen2.5-1.5b`) under 11,000 MB adaptive GPU guard.
