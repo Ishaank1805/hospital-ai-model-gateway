@@ -1,0 +1,67 @@
+# Pre-registration: draft-conditioned disclosure on LongHealth
+
+Written 2026-11-19, before any answer of this study is generated. Code: `scripts/draft_retrieval.py`; settings are
+the constants at its top. Motivation: `clarifications.md` items 7 and 43 and `reports/rescoring/evidence-recall-cuts.json`.
+
+## Question
+
+A gateway can send a cloud model a small BM25 cut of a patient's record instead of the whole record. With the
+benchmark's answer options in the search query, a 10% cut keeps 0.815 of the gold evidence; with the question
+alone it keeps 0.538. Real clinical questions have no options. Can a local model's own list of candidate answers
+stand in for the options?
+
+## Data
+
+LongHealth (github.com/kbressem/LongHealth, Apache-2.0) commit 479922279ce8, `data/benchmark_v5.json`
+(sha256 82d34d9d...). Task 1 only: 400 five-option questions over 20 fictional patients, each question with the
+patient's own documents in Ishaan's seeded order (`lh_common.build_items`, seed 20261113, order 0). Data are never committed.
+
+## Models
+
+- Local: Qwen3.5-4B (revision 851bf6e8), thinking disabled.
+- Cloud: Qwen3.5-9B (revision c2022362), thinking disabled.
+- Hugging Face transformers 5.23.0, greedy decoding, batch size 1. Precision is decided by the fp16 check below.
+
+## Stage 0: fp16 check (gate, run first)
+
+The Ada GPUs (RTX 2080 Ti) have no bf16. On 130 items (100 task-1 items at the question+options 10% cut, 30 at
+the whole record; fixed seeded sample), each model answers in fp16 and in fp32. fp16 is accepted for a model if
+its chosen letter differs from fp32 on at most 3 of 130 items and fp16 produces no empty or non-finite output.
+Otherwise that model runs in fp32 in the main study.
+
+## Conditions (main study)
+
+| Code | Who answers | What the cloud receives |
+|---|---|---|
+| L-whole | local | nothing (local model reads the whole record and options) |
+| C-whole | cloud | the whole record |
+| C-q@s | cloud | BM25 cut, query = question |
+| C-draft@s | cloud | BM25 cut, query = question + the local model's candidate answers |
+| C-opts@s | cloud | BM25 cut, query = question + the five options (reference; not deployable) |
+
+s ∈ {5%, 10%, 20%} of the record's words; 10% is primary. The cut is Ishaan's `bm25_cut` unchanged. The local
+model drafts from the whole record and the question without the options: "list up to five short candidate
+answers, most likely first". Its draft is used only to build the query and is never sent to the cloud.
+
+Answers use the benchmark's prompt (`lh_common.qa_messages`) with 100 new tokens (Ishaan used 60, which cut
+off long options).
+
+## Measures
+
+- Primary: accuracy by the chosen letter (`lh_common.choice`). Secondary: the benchmark's text rule.
+- Evidence recall of what is sent (`lh_common.evidence_recall`) and share of the record's words sent
+  (`lh_common.disclosure`).
+- Intervals: patient-cluster bootstrap, 2,000 resamples, seed 20261119.
+
+## Hypotheses and decision rules (10% cut, letter accuracy)
+
+- **H1:** C-draft@10% beats C-q@10%: paired difference with 95% lower bound above 0. BETTER or NOT SHOWN.
+- **H2:** C-draft@10% is non-inferior to C-whole: paired difference with 95% lower bound above −0.03.
+  NON-INFERIOR or NOT SHOWN.
+- Descriptive: every condition at every share; gap closed = (C-draft − C-q) / (C-opts − C-q); L-whole as the
+  local-only floor; evidence recall per condition.
+
+## Not claimed
+
+No real patient data. One document order. Evidence recall is word-level. A pass shows that candidate-conditioned
+retrieval works on this benchmark, not that the disclosed text is safe to send.

@@ -1,0 +1,216 @@
+"""Draft-conditioned disclosure on LongHealth (docs/prereg_draft_retrieval.md).
+
+  python scripts/draft_retrieval.py fp16check   # stage 0: fp16 vs fp32 for both models
+  python scripts/draft_retrieval.py main        # the study; DTYPE_LOCAL / DTYPE_CLOUD pick the precision
+  add --dry to run end to end with a stub engine on CPU (no models).
+
+Every generation is appended to <out>/<stage>.jsonl as it is made, so a rerun of the same commit resumes.
+"""
+import argparse, json, math, os, random, re, sys, time
+from pathlib import Path
+
+ROOT = Path(__file__).resolve().parents[1]
+sys.path.insert(0, str(ROOT / "ported" / "ishaan_7077e6e"))
+import lh_common as L  # noqa: E402
+import menu_common as M  # noqa: E402
+
+# ---- pre-registered settings ---------------------------------------------------------------------------
+LOCAL = os.environ.get("LOCAL_MODEL", str(Path.home() / "models/Qwen3.5-4B"))
+CLOUD = os.environ.get("CLOUD_MODEL", "/share1/vikeshkansal/models/Qwen3.5-9B")
+REVISIONS = {"Qwen3.5-4B": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a", "Qwen3.5-9B": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"}
+DATA = Path(os.environ.get("LH_DATA", ROOT / "data/external/longhealth/benchmark_v5.json"))
+SHARES = (0.05, 0.1, 0.2)
+PRIMARY = 0.1
+ANSWER_TOKENS, DRAFT_TOKENS = 100, 80
+SEED, RESAMPLES = 20261119, 2000
+H2_MARGIN = -0.03
+FP16_MAX_FLIPS = 3
+DRAFT_SYSTEM = ("You assist a clinician inside the hospital. Read the patient's documents and list up to five short, "
+                "specific candidate answers to the clinician's question, most likely first, one per line. Include "
+                "plausible alternatives even if you are unsure. Do not explain.")
+# ---------------------------------------------------------------------------------------------------------
+
+
+class HF:
+    def __init__(self, path, dtype):
+        import torch, transformers
+        self.torch = torch
+        self.tok = transformers.AutoTokenizer.from_pretrained(path)
+        kw = dict(dtype=getattr(torch, dtype), device_map="sequential",
+                  max_memory={i: "9GiB" for i in range(torch.cuda.device_count())})
+        try:
+            self.model = transformers.AutoModelForCausalLM.from_pretrained(path, **kw)
+        except (ValueError, KeyError):
+            self.model = transformers.AutoModelForImageTextToText.from_pretrained(path, **kw)
+        self.model.eval()
+        self.identity = {"path": path, "dtype": dtype, "class": type(self.model).__name__,
+                         "devices": sorted({str(p.device) for p in self.model.parameters()}),
+                         "torch": torch.__version__, "transformers": transformers.__version__,
+                         "gpus": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]}
+
+    def __call__(self, messages, max_new_tokens):
+        enc = self.tok.apply_chat_template(messages, add_generation_prompt=True, enable_thinking=False,
+                                           return_tensors="pt", return_dict=True)
+        enc = {k: v.to(self.model.device) for k, v in enc.items()}
+        with self.torch.inference_mode():
+            out = self.model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, top_p=None, top_k=None,
+                                      temperature=None, output_scores=True, return_dict_in_generate=True)
+        new = out.sequences[0, enc["input_ids"].shape[1]:]
+        finite = bool(self.torch.isfinite(out.scores[0]).all())
+        return {"text": self.tok.decode(new, skip_special_tokens=True).strip(), "tokens": int(new.shape[0]),
+                "prompt_tokens": int(enc["input_ids"].shape[1]), "finite": finite}
+
+
+class Stub:
+    """--dry: deterministic, format-correct output so the pipeline and analysis run end to end on CPU."""
+    def __init__(self, path, dtype):
+        self.identity = {"path": "stub", "dtype": dtype}
+
+    def __call__(self, messages, max_new_tokens):
+        user = messages[-1]["content"]
+        opts = re.findall(r"^([A-F]): (.*)$", user, re.M)
+        if not opts:
+            words = re.findall(r"[A-Za-z]{6,}", user)
+            text = "\n".join(words[-5:])
+        else:
+            l, t = opts[len(user) % len(opts)]
+            text = f"The correct answer is {l}: {t}."
+        return {"text": text, "tokens": 10, "prompt_tokens": len(user) // 4, "finite": True}
+
+
+def letter_of(it):
+    return next(l for l, t in re.findall(r"^([A-F]): (.*)$", it["options"], re.M) if t == it["correct"])
+
+
+def generate(engine, jobs, path, model_tag):
+    """jobs: [(key, messages, max_new_tokens)]; appends to path, skipping keys already there."""
+    done = {}
+    if path.exists():
+        done = {r["key"]: r for r in map(json.loads, path.read_text().splitlines())}
+    todo = [j for j in jobs if j[0] not in done]
+    print(f"[{model_tag}] {len(jobs)} generations, {len(todo)} to do -> {path.name}", flush=True)
+    t0 = time.time()
+    with path.open("a") as f:
+        for n, (key, msgs, k) in enumerate(todo, 1):
+            r = {"key": key, "model": model_tag, **engine(msgs, k)}
+            f.write(json.dumps(r) + "\n"); f.flush(); done[key] = r
+            if n % 25 == 0 or n == len(todo):
+                print(f"  {n}/{len(todo)}  {(time.time() - t0) / n:.1f}s each", flush=True)
+    return done
+
+
+def mean_ci(rows):
+    """rows: [{'patient_id', 'loss'}] (loss = paired difference); patient-cluster bootstrap of the mean."""
+    fit = M.cluster_bootstrap_ols(rows, lambda z: [1.0], 0, resamples=RESAMPLES, seed=SEED)
+    return [fit["estimate"], fit["ci_low"], fit["ci_high"]]
+
+
+def free(engine):
+    del engine
+    try:
+        import gc, torch
+        gc.collect(); torch.cuda.empty_cache()
+    except ImportError:
+        pass
+
+
+def fp16check(items, out, Engine):
+    rng = random.Random(SEED)
+    sample = rng.sample(items, 130)
+    jobs = []
+    for i, it in enumerate(sample):
+        docs = L.bm25_cut(it["documents"], it["question"] + "\n" + it["options"], PRIMARY) if i < 100 else it["documents"]
+        jobs.append((f"{it['id']}|{'cut' if i < 100 else 'whole'}", L.qa_messages(docs, it), ANSWER_TOKENS))
+    res, verdict = {}, {}
+    for name, path in (("Qwen3.5-4B", LOCAL), ("Qwen3.5-9B", CLOUD)):
+        for dtype in ("float16", "float32"):
+            eng = Engine(path, dtype); print(json.dumps(eng.identity), flush=True)
+            res[(name, dtype)] = generate(eng, jobs, out / f"fp16check-{name}-{dtype}.jsonl", f"{name}/{dtype}")
+            free(eng)
+        a, b = res[(name, "float16")], res[(name, "float32")]
+        flips = sum(L.choice(a[k]["text"]) != L.choice(b[k]["text"]) for k, _, _ in jobs)
+        bad = sum((not a[k]["finite"]) or not a[k]["text"] for k, _, _ in jobs)
+        acc = {d: sum(L.choice(res[(name, d)][k]["text"]) == letter_of(it) for (k, _, _), it in zip(jobs, sample)) / len(jobs)
+               for d in ("float16", "float32")}
+        verdict[name] = {"letter_flips": flips, "bad_fp16_outputs": bad, "accuracy": acc,
+                         "use": "float16" if flips <= FP16_MAX_FLIPS and bad == 0 else "float32"}
+    print("FP16CHECK " + json.dumps(verdict), flush=True)
+    (out / "fp16check-summary.json").write_text(json.dumps(verdict, indent=1))
+
+
+def main_study(items, out, Engine):
+    local = Engine(LOCAL, os.environ.get("DTYPE_LOCAL", "float16")); print(json.dumps(local.identity), flush=True)
+    drafts = generate(local, [(it["id"], [{"role": "system", "content": DRAFT_SYSTEM},
+                                          {"role": "user", "content": f"Patient documents:\n{it['documents']}\n\nQuestion: {it['question']}"}],
+                               DRAFT_TOKENS) for it in items], out / "drafts.jsonl", "local/draft")
+    lwhole = generate(local, [(it["id"], L.qa_messages(it["documents"], it), ANSWER_TOKENS) for it in items],
+                      out / "local-whole.jsonl", "local/whole")
+    free(local)
+
+    payload = {}
+    for it in items:
+        payload[(it["id"], "C-whole")] = it["documents"]
+        for s in SHARES:
+            for code, q in (("q", it["question"]), ("draft", it["question"] + "\n" + drafts[it["id"]]["text"]),
+                            ("opts", it["question"] + "\n" + it["options"])):
+                payload[(it["id"], f"C-{code}@{s:g}")] = L.bm25_cut(it["documents"], q, s)
+    cloud = Engine(CLOUD, os.environ.get("DTYPE_CLOUD", "float16")); print(json.dumps(cloud.identity), flush=True)
+    byid = {it["id"]: it for it in items}
+    cans = generate(cloud, [(f"{i}|{c}", L.qa_messages(p, byid[i]), ANSWER_TOKENS) for (i, c), p in payload.items()],
+                    out / "cloud.jsonl", "cloud")
+    free(cloud)
+
+    conds = ["L-whole", "C-whole"] + [f"C-{c}@{s:g}" for s in SHARES for c in ("q", "draft", "opts")]
+    rows = {c: [] for c in conds}
+    for it in items:
+        for c in conds:
+            r = lwhole[it["id"]] if c == "L-whole" else cans[f"{it['id']}|{c}"]
+            sent = "" if c == "L-whole" else payload[(it["id"], c)]
+            rows[c].append({"patient_id": it["patient_id"], "letter": float(L.choice(r["text"]) == letter_of(it)),
+                            "text": float(L.correct(r["text"], it)), "capped": r["tokens"] >= ANSWER_TOKENS,
+                            "evidence": L.evidence_recall(it["evidence"], sent) if sent else 0.0,
+                            "words_sent": L.disclosure(it["documents"], sent)[0] if sent else 0.0})
+    summary = {"n": len(items), "conditions": {}}
+    for c in conds:
+        rs = rows[c]; ev = [r["evidence"] for r in rs if r["evidence"] is not None]
+        summary["conditions"][c] = {k: sum(r[k] for r in rs) / len(rs) for k in ("letter", "text", "capped", "words_sent")}
+        summary["conditions"][c]["evidence"] = sum(ev) / len(ev)
+        summary["conditions"][c]["letter_ci"] = mean_ci([{"patient_id": r["patient_id"], "loss": r["letter"]} for r in rs])
+
+    def diff(a, b):
+        return mean_ci([{"patient_id": x["patient_id"], "loss": x["letter"] - y["letter"]} for x, y in zip(rows[a], rows[b])])
+    p = f"{PRIMARY:g}"
+    h1, h2 = diff(f"C-draft@{p}", f"C-q@{p}"), diff(f"C-draft@{p}", "C-whole")
+    summary["H1_draft_minus_q"] = {"diff_ci": h1, "verdict": "BETTER" if h1[1] > 0 else "NOT SHOWN"}
+    summary["H2_draft_minus_whole"] = {"diff_ci": h2, "verdict": "NON-INFERIOR" if h2[1] > H2_MARGIN else "NOT SHOWN"}
+    for s in SHARES:
+        g = summary["conditions"]
+        span = g[f"C-opts@{s:g}"]["letter"] - g[f"C-q@{s:g}"]["letter"]
+        summary[f"gap_closed@{s:g}"] = (g[f"C-draft@{s:g}"]["letter"] - g[f"C-q@{s:g}"]["letter"]) / span if span else None
+    (out / "summary.json").write_text(json.dumps(summary, indent=1))
+    print("\n| Condition | Letter acc [95% CI] | Text acc | Evidence recall | Words sent | Capped |\n|---|---|---:|---:|---:|---:|")
+    for c, v in summary["conditions"].items():
+        print(f"| {c} | {v['letter']:.3f} [{v['letter_ci'][1]:.3f}, {v['letter_ci'][2]:.3f}] | {v['text']:.3f} | "
+              f"{v['evidence']:.3f} | {v['words_sent']:.3f} | {v['capped']:.3f} |")
+    print(f"\nH1 C-draft@{p} − C-q@{p}: {h1[0]:+.4f} [{h1[1]:+.4f}, {h1[2]:+.4f}] {summary['H1_draft_minus_q']['verdict']}")
+    print(f"H2 C-draft@{p} − C-whole: {h2[0]:+.4f} [{h2[1]:+.4f}, {h2[2]:+.4f}] {summary['H2_draft_minus_whole']['verdict']}")
+    print("Gap closed: " + ", ".join(f"{s:g} {summary[f'gap_closed@{s:g}']}" for s in SHARES))
+
+
+if __name__ == "__main__":
+    ap = argparse.ArgumentParser()
+    ap.add_argument("stage", choices=["fp16check", "main"])
+    ap.add_argument("--dry", action="store_true")
+    ap.add_argument("--limit", type=int, default=0, help="dry runs only: use the first N items")
+    a = ap.parse_args()
+    if a.limit and not a.dry:
+        raise SystemExit("--limit is for dry runs; the study uses all 400 items")
+    items = L.build_items(L.load_benchmark(DATA), tasks=("T1",))
+    assert len(items) == 400, len(items)
+    items = items[: a.limit] if a.limit else items
+    out = Path(os.environ.get("LH_OUT", ROOT / "out")) / (("dry-" if a.dry else "") + os.environ.get("ORX_COMMIT", "local")[:12])
+    out.mkdir(parents=True, exist_ok=True)
+    print(json.dumps({"stage": a.stage, "out": str(out), "local": LOCAL, "cloud": CLOUD, "revisions": REVISIONS,
+                      "dtype_local": os.environ.get("DTYPE_LOCAL", "float16"), "dtype_cloud": os.environ.get("DTYPE_CLOUD", "float16"),
+                      "shares": SHARES, "answer_tokens": ANSWER_TOKENS, "draft_tokens": DRAFT_TOKENS}), flush=True)
+    (fp16check if a.stage == "fp16check" else main_study)(items, out, Stub if a.dry else HF)
