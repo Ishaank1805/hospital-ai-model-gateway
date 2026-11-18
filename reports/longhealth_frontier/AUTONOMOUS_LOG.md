@@ -126,3 +126,23 @@
 - **Outcome**:
   - Checkpoint 3 committed and pushed (`ffe5c30`).
   - Active runner seamlessly transitioned to Reader 10 (`gemma3-12b`, batch size 1) with guard target 0 MB (releasing full memory for 12B+ models).
+
+### Checkpoint 4: Readers 10–12 and Full Confirmation Analysis Complete (slc-ltrc)
+- **UTC Time**: 2026-11-18T09:02:39Z
+- **Machine**: Workstation `slc-ltrc` and Laptop (`pop-os`)
+- **Readers Completed**:
+  - `gemma3-12b`: 2,400 / 2,400 items answered (100.00% parse rate; peak VRAM 26.93 GiB).
+  - `qwen2.5-14b-awq`: 2,400 / 2,400 items answered (100.00% parse rate; peak VRAM 30.21 GiB).
+  - `qwen2.5-32b-awq`: 4,000 / 4,000 items answered (100.00% parse rate; 3 document orders; peak VRAM 30.64 GiB).
+- **Automated Analysis & Verification**:
+  - `python3 scripts/lhf_run.py analyze --run-dir reports/longhealth_frontier/20261117T184346Z-35e8fbc-full` executed on `slc-ltrc`.
+  - Status: **VALID** (all 12 readers passed validation assertions; parse rates across all readers satisfy pre-registration criteria).
+  - Primary Pre-registered Hypothesis (Qwen2.5): Slope of mean loss per doubling = +0.008 (+0.001 to +0.015), verdict **HOLDS**, Spearman rank correlation = +0.65.
+  - Secondary Families: Llama 3 slope = +0.040 (+0.022 to +0.057) (**HOLDS**); Gemma 3 slope = +0.035 (+0.019 to +0.052) (**HOLDS**).
+  - Total answering runtime: 14 hours 15 minutes 30 seconds (14.26 GPU hours); total confirmation workload across smoke and full evaluation = 18.03 GPU hours.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Zero modifications to prompts, decoding, budgets, or scoring. Preserved existing report files. Zero clinical documents, questions, or external data committed.
+  - Integrity Rule 7 / Commit Cadence: Synced final answers, manifest, sessions, and analysis outputs via `rsync` to laptop. Verified `git status` clean outside `reports/`. Committed as commit `c8178a3` and pushed to `origin/ishaan-exp/longhealth-frontier`.
+- **Outcome**:
+  - All 12 readers complete (32,000 total evaluations).
+  - Full study confirmed and validated against pre-registered hypotheses.
