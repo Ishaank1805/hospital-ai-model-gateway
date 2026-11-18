@@ -83,3 +83,12 @@ the model; prompts are prefilled into the cache in 2,048-token chunks before gen
 computation (the linear-attention layers carry their convolution and recurrent state across chunks) with bounded
 memory. The fp16 check logs, for the first 5 prompts, whether chunked and one-shot prefill give identical greedy
 answers. No thresholds, conditions or hypotheses changed.
+
+## Amendment 3 (2026-11-19, gate outcome; before any main-study answer)
+
+Run c946acd9 (`reports/draft-retrieval/fp16check/`): the 4B gave byte-identical answers in fp16 and fp32 on all
+130 items, including the 30 whole records (10,452 to 13,570 prompt tokens). The 9B gave identical answers on
+all 78 items that fp32 could run; fp32 ran out of memory on the other 52 (all 30 whole records and 22 cut
+records of 1,685 to 2,218 tokens) because 36 GB of fp32 weights leave about 2 GB per 11 GB card. No fp16 output
+was empty or non-finite. Under amendment 1 the 9B would fall back to fp32, which cannot run whole records on this
+hardware. Deviation: both models run in fp16. Residual risk: 9B fp16 on whole records is not compared with fp32.
