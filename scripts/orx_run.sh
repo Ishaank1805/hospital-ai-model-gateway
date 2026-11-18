@@ -6,6 +6,7 @@ source experiment.env
 export LH_DATA="${LH_DATA:-$HOME/lh-disclosure-data/benchmark_v5.json}"
 export LH_OUT="${LH_OUT:-$HOME/lh-disclosure-results}"
 export DTYPE_LOCAL DTYPE_CLOUD
+export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
 nvidia-smi -L || true
 test -f "$LH_DATA" || { echo "missing LongHealth data at $LH_DATA" >&2; exit 2; }
 # /share1 exists only on the Ada login node: copy the 9B to this node's local /scratch (skipped if already there).

@@ -36,8 +36,8 @@ class HF:
         import torch, transformers
         self.torch = torch
         self.tok = transformers.AutoTokenizer.from_pretrained(path)
-        kw = dict(dtype=getattr(torch, dtype), device_map="sequential",
-                  max_memory={i: "9GiB" for i in range(torch.cuda.device_count())})
+        # balanced: an even split leaves the most free memory per 11 GB card for long-prompt activations
+        kw = dict(dtype=getattr(torch, dtype), device_map="balanced")
         try:
             self.model = transformers.AutoModelForCausalLM.from_pretrained(path, **kw)
         except (ValueError, KeyError):
@@ -52,9 +52,13 @@ class HF:
         enc = self.tok.apply_chat_template(messages, add_generation_prompt=True, enable_thinking=False,
                                            return_tensors="pt", return_dict=True)
         enc = {k: v.to(self.model.device) for k, v in enc.items()}
-        with self.torch.inference_mode():
-            out = self.model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, top_p=None, top_k=None,
-                                      temperature=None, output_scores=True, return_dict_in_generate=True)
+        try:
+            with self.torch.inference_mode():
+                out = self.model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, top_p=None, top_k=None,
+                                          temperature=None, output_scores=True, return_dict_in_generate=True)
+        except self.torch.OutOfMemoryError:
+            self.torch.cuda.empty_cache()
+            return {"text": "", "tokens": 0, "prompt_tokens": int(enc["input_ids"].shape[1]), "finite": True, "oom": True}
         new = out.sequences[0, enc["input_ids"].shape[1]:]
         finite = bool(self.torch.isfinite(out.scores[0]).all())
         return {"text": self.tok.decode(new, skip_special_tokens=True).strip(), "tokens": int(new.shape[0]),
@@ -128,12 +132,15 @@ def fp16check(items, out, Engine):
             res[(name, dtype)] = generate(eng, jobs, out / f"fp16check-{name}-{dtype}.jsonl", f"{name}/{dtype}")
             free(eng)
         a, b = res[(name, "float16")], res[(name, "float32")]
-        flips = sum(L.choice(a[k]["text"]) != L.choice(b[k]["text"]) for k, _, _ in jobs)
-        bad = sum((not a[k]["finite"]) or not a[k]["text"] for k, _, _ in jobs)
-        acc = {d: sum(L.choice(res[(name, d)][k]["text"]) == letter_of(it) for (k, _, _), it in zip(jobs, sample)) / len(jobs)
+        both = [((k, m, t), it) for (k, m, t), it in zip(jobs, sample) if not a[k].get("oom") and not b[k].get("oom")]
+        flips = sum(L.choice(a[k]["text"]) != L.choice(b[k]["text"]) for (k, _, _), _ in both)
+        bad = sum((not a[k]["finite"]) or not a[k]["text"] for (k, _, _), _ in both)
+        acc = {d: sum(L.choice(res[(name, d)][k]["text"]) == letter_of(it) for (k, _, _), it in both) / len(both)
                for d in ("float16", "float32")}
-        verdict[name] = {"letter_flips": flips, "bad_fp16_outputs": bad, "accuracy": acc,
-                         "use": "float16" if flips <= FP16_MAX_FLIPS and bad == 0 else "float32"}
+        verdict[name] = {"compared": len(both), "oom": {d: sum(bool(res[(name, d)][k].get("oom")) for k, _, _ in jobs)
+                                                         for d in ("float16", "float32")},
+                         "letter_flips": flips, "bad_fp16_outputs": bad, "accuracy": acc,
+                         "use": "float16" if flips <= FP16_MAX_FLIPS and bad == 0 and len(both) >= 100 else "float32"}
     print("FP16CHECK " + json.dumps(verdict), flush=True)
     (out / "fp16check-summary.json").write_text(json.dumps(verdict, indent=1))
 
@@ -166,14 +173,15 @@ def main_study(items, out, Engine):
         for c in conds:
             r = lwhole[it["id"]] if c == "L-whole" else cans[f"{it['id']}|{c}"]
             sent = "" if c == "L-whole" else payload[(it["id"], c)]
-            rows[c].append({"patient_id": it["patient_id"], "letter": float(L.choice(r["text"]) == letter_of(it)),
+            rows[c].append({"patient_id": it["patient_id"], "oom": float(bool(r.get("oom"))),
+                            "letter": float(L.choice(r["text"]) == letter_of(it)),
                             "text": float(L.correct(r["text"], it)), "capped": r["tokens"] >= ANSWER_TOKENS,
                             "evidence": L.evidence_recall(it["evidence"], sent) if sent else 0.0,
                             "words_sent": L.disclosure(it["documents"], sent)[0] if sent else 0.0})
     summary = {"n": len(items), "conditions": {}}
     for c in conds:
         rs = rows[c]; ev = [r["evidence"] for r in rs if r["evidence"] is not None]
-        summary["conditions"][c] = {k: sum(r[k] for r in rs) / len(rs) for k in ("letter", "text", "capped", "words_sent")}
+        summary["conditions"][c] = {k: sum(r[k] for r in rs) / len(rs) for k in ("letter", "text", "capped", "words_sent", "oom")}
         summary["conditions"][c]["evidence"] = sum(ev) / len(ev)
         summary["conditions"][c]["letter_ci"] = mean_ci([{"patient_id": r["patient_id"], "loss": r["letter"]} for r in rs])
 
@@ -188,10 +196,10 @@ def main_study(items, out, Engine):
         span = g[f"C-opts@{s:g}"]["letter"] - g[f"C-q@{s:g}"]["letter"]
         summary[f"gap_closed@{s:g}"] = (g[f"C-draft@{s:g}"]["letter"] - g[f"C-q@{s:g}"]["letter"]) / span if span else None
     (out / "summary.json").write_text(json.dumps(summary, indent=1))
-    print("\n| Condition | Letter acc [95% CI] | Text acc | Evidence recall | Words sent | Capped |\n|---|---|---:|---:|---:|---:|")
+    print("\n| Condition | Letter acc [95% CI] | Text acc | Evidence recall | Words sent | Capped | OOM |\n|---|---|---:|---:|---:|---:|---:|")
     for c, v in summary["conditions"].items():
         print(f"| {c} | {v['letter']:.3f} [{v['letter_ci'][1]:.3f}, {v['letter_ci'][2]:.3f}] | {v['text']:.3f} | "
-              f"{v['evidence']:.3f} | {v['words_sent']:.3f} | {v['capped']:.3f} |")
+              f"{v['evidence']:.3f} | {v['words_sent']:.3f} | {v['capped']:.3f} | {v['oom']:.3f} |")
     print(f"\nH1 C-draft@{p} − C-q@{p}: {h1[0]:+.4f} [{h1[1]:+.4f}, {h1[2]:+.4f}] {summary['H1_draft_minus_q']['verdict']}")
     print(f"H2 C-draft@{p} − C-whole: {h2[0]:+.4f} [{h2[1]:+.4f}, {h2[2]:+.4f}] {summary['H2_draft_minus_whole']['verdict']}")
     print("Gap closed: " + ", ".join(f"{s:g} {summary[f'gap_closed@{s:g}']}" for s in SHARES))

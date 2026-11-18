@@ -65,3 +65,12 @@ off long options).
 
 No real patient data. One document order. Evidence recall is word-level. A pass shows that candidate-conditioned
 retrieval works on this benchmark, not that the disclosed text is safe to send.
+
+## Amendment 1 (2026-11-19, before any study result)
+
+The first fp16-check run ran out of GPU memory on the first whole-record prompt (about 13,000 tokens) with the
+4B packed onto one 11 GB card; it had produced only fp16 answers for the 100 cut items. Changes: models are
+split evenly over all four GPUs (`device_map="balanced"`); a generation that still runs out of memory is
+recorded as `oom` and the run continues. The fp16 gate compares only items where both precisions finished and
+requires at least 100 such items; otherwise that model runs in fp32. In the main study an `oom` answer counts as
+wrong and the OOM rate is reported per condition. No thresholds, conditions or hypotheses changed.
