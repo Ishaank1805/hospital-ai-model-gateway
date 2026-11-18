@@ -65,3 +65,27 @@
   - Aggregate Share: **100.00%**.
 - **Decisions & Rules Applied**:
   - Monitored aggregate compliance only; no changes made to prompts, decoders, or runner state.
+
+### Checkpoint: Closed-Book Stage Complete (All 12 Readers)
+- **UTC Time**: 2026-11-18T19:19:50Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Commands**:
+  - `python3 scripts/kd_run.py answer --reader <reader> --condition closed --batch-size <bs>` executed across all 12 readers:
+    - `qwen2.5-0.5b` (bs 8): 400/400
+    - `gemma3-1b` (bs 8): 400/400
+    - `llama3.2-1b` (bs 8): 400/400
+    - `qwen2.5-1.5b` (bs 8): 400/400
+    - `qwen2.5-3b` (bs 8): 400/400
+    - `llama3.2-3b` (bs 8): 400/400
+    - `gemma3-4b` (bs 8): 400/400
+    - `qwen2.5-7b` (bs 8): 400/400
+    - `llama3.1-8b` (bs 8): 400/400
+    - `gemma3-12b` (bs 4): 400/400
+    - `qwen2.5-14b-awq` (bs 4): 400/400
+    - `qwen2.5-32b-awq` (bs 4): 400/400
+- **Outcome**:
+  - All 12 readers completed closed-book evaluation. Total answers generated: 4,800/4,800 (100.0%).
+  - Zero out-of-memory errors encountered.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Answer files and sessions stored in RUN_DIR. Verified zero clinical text in logs/commits. Nothing under `data/` modified.
+  - Phase 3 Protocol: Commit and push RUN_DIR after the closed-book stage.
