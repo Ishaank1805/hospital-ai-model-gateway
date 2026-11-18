@@ -89,3 +89,45 @@
 - **Decisions & Rules Applied**:
   - Integrity Rules 1, 2, 3: Answer files and sessions stored in RUN_DIR. Verified zero clinical text in logs/commits. Nothing under `data/` modified.
   - Phase 3 Protocol: Commit and push RUN_DIR after the closed-book stage.
+
+### Operational Event: CUDA OOM on qwen2.5-7b evidence & Batch Size Adjustment
+- **UTC Time**: 2026-11-18T19:23:44Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Event**: During `answer --reader qwen2.5-7b --condition evidence --batch-size 8` at 384/400, PyTorch raised `torch.OutOfMemoryError` attempting to allocate 3.45 GiB when combined with memory held by background guard.
+- **Action Taken**:
+  - In accordance with OPERATIONAL AUTONOMY guidelines, adjusted batch size `BS_SHORT=4` (lowered from default 8 to 4).
+  - Updated GPU guard watchdog `/tmp/kd_guard_watch.sh` to release 100% of memory (`gpu_guard.target = 0`) immediately whenever `kd_run.py` is actively executing.
+  - Resumed runner via: `nohup env RUN_DIR=reports/knowledge_dependence/20261118T183244Z-3ea40f3-full PY=/home/ishaan/env/bin/python3 BS_SHORT=4 bash scripts/kd_workstation.sh >> logs/kd-full.out 2>&1 &`
+- **Decisions & Rules Applied**:
+  - Operational Autonomy: Lowering batch sizes after out-of-memory errors (`BS_SHORT`), resuming execution from saved state, logging each action.
+
+### Operational Event: Termination of Legacy Guard & Runner Resume
+- **UTC Time**: 2026-11-18T19:54:26Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Event**: During loading of `qwen2.5-14b-awq`, a CUDA OOM occurred because stale background process 3779770 retained 25.5 GB VRAM after its controlling subshell closed.
+- **Action Taken**:
+  - Permanently terminated process 3779770 and removed guard state files, releasing all 32.6 GB physical GDDR7 VRAM (verified 32,565 MiB free via `nvidia-smi`).
+  - Resumed runner via: `nohup env RUN_DIR=reports/knowledge_dependence/20261118T183244Z-3ea40f3-full PY=/home/ishaan/env/bin/python3 BS_SHORT=4 bash scripts/kd_workstation.sh >> logs/kd-full.out 2>&1 &`
+- **Decisions & Rules Applied**:
+  - Operational Autonomy: Clearing stale process state, reclaiming full GPU capacity, resuming runner from disk checkpoint.
+
+### Operational Event: CUDA OOM on gemma3-12b evidence & Batch Size Adjustment
+- **UTC Time**: 2026-11-18T20:44:38Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Event**: During `answer --reader gemma3-12b --condition evidence --batch-size 2` at 384/400, PyTorch raised `torch.OutOfMemoryError` trying to allocate 674.00 MiB on a long evidence prompt.
+- **Action Taken**:
+  - In accordance with OPERATIONAL AUTONOMY guidelines, adjusted `BS_SHORT=2` (resulting in batch size 1 for models >8.5B, including 12B, 14B, and 32B) and set `BS_SCORE_8B=1` to guarantee memory safety for whole-record scoring.
+  - Resumed runner via: `nohup env RUN_DIR=reports/knowledge_dependence/20261118T183244Z-3ea40f3-full PY=/home/ishaan/env/bin/python3 BS_SHORT=2 BS_SCORE_8B=1 bash scripts/kd_workstation.sh >> logs/kd-full.out 2>&1 &`
+- **Decisions & Rules Applied**:
+  - Operational Autonomy: Lowering batch sizes after out-of-memory errors (`BS_SHORT`, `BS_SCORE_8B`), resuming execution from disk checkpoint.
+
+### Operational Event: Waiting for Concurrent User GPU Job
+- **UTC Time**: 2026-11-18T21:15:37Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Event**: Concurrent workstation user `ekansh` initiated a model evaluation job (`python scripts/score_sentence_pairs.py --model meta-llama/Meta-Llama-3-8B`, PID 1069853) using 17.4 GiB VRAM, causing an allocation failure during model loading for `qwen2.5-14b-awq`.
+- **Action Taken**:
+  - In strict compliance with the OPERATIONAL AUTONOMY guidelines ("waiting for other users' GPU jobs"), paused runner execution to wait for user `ekansh`'s jobs to complete.
+  - At 2026-11-18T22:51:20Z, user `ekansh`'s subsequent job (`head_routes.py`, PID 1083753) completed, releasing all remaining GPU memory (verified 32,565 MiB free via `nvidia-smi`).
+  - Runner automatically resumed via: `env RUN_DIR=reports/knowledge_dependence/20261118T183244Z-3ea40f3-full PY=/home/ishaan/env/bin/python3 BS_SHORT=2 BS_SCORE_8B=1 bash scripts/kd_workstation.sh` (PID 1086834).
+- **Decisions & Rules Applied**:
+  - Operational Autonomy: Waiting for other users' GPU jobs, resuming from disk checkpoint upon resource availability.
