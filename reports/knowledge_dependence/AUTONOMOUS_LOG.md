@@ -38,3 +38,30 @@
   - Worktree `hag-kd` created in detached HEAD mode.
   - Pinned LongHealth dataset verified by sha256 checksum.
   - Clean working tree verified (`git status --short` empty).
+
+## Phase 3: Run (slc-ltrc)
+- **UTC Time**: 2026-11-18T18:32:44Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`) and Laptop (`pop-os`)
+- **Commands**:
+  - `/home/ishaan/env/bin/python3 scripts/kd_run.py init --frontier-run reports/longhealth_frontier/20261117T184346Z-35e8fbc-full`
+  - Manifest created: RUN_DIR `reports/knowledge_dependence/20261118T183244Z-3ea40f3-full`
+  - Items initialized: 400 items, evidence located for 400 (100.0%).
+  - Score readers registered: `qwen2.5-7b`, `qwen2.5-14b-awq`, `qwen2.5-32b-awq`, `llama3.1-8b`, `gemma3-12b`.
+  - Git commit: `7c242c9` ("Initialize the knowledge-dependence run"), pushed to `origin/ishaan-exp/knowledge-dependence`.
+  - Dedicated VRAM telemetry logger started: `/tmp/kd_vram_logger.py` logging to `/tmp/kd_vram.log`.
+  - Runner launched: `nohup env RUN_DIR=reports/knowledge_dependence/20261118T183244Z-3ea40f3-full PY=/home/ishaan/env/bin/python3 bash scripts/kd_workstation.sh > logs/kd-full.out 2>&1 &` (PID 889979) alongside dynamic guard watchdog (`/tmp/kd_guard_watch.sh`).
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3, 5: Frontier run `reports/longhealth_frontier/20261117T184346Z-35e8fbc-full` read-only. LongHealth items verified by stored hash. Confirmed `git status` clean outside `reports/`. Zero external clinical text committed or logged.
+  - Operational Autonomy: Retained dynamic adaptive GPU memory guard (`/tmp/gpu_guard.py`) controlled by `/tmp/kd_guard_watch.sh` to prevent unauthorized GPU preemption during inter-model transitions while allocating full VRAM for large models.
+- **Outcome**:
+  - Run directory successfully initialized and committed.
+  - Workstation execution actively proceeding.
+
+### Early Check 1: First Closed-Book Reader Prefix Fidelity
+- **UTC Time**: 2026-11-18T18:38:34Z
+- **Reader**: `qwen2.5-0.5b` (condition: `closed`)
+- **Metric**: Share of answers containing "The correct answer is":
+  - Aggregate Count: 400 / 400 answers.
+  - Aggregate Share: **100.00%**.
+- **Decisions & Rules Applied**:
+  - Monitored aggregate compliance only; no changes made to prompts, decoders, or runner state.
