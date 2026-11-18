@@ -25,6 +25,7 @@ ANSWER_TOKENS, DRAFT_TOKENS = 100, 80
 SEED, RESAMPLES = 20261119, 2000
 H2_MARGIN = -0.03
 FP16_MAX_FLIPS = 3
+PREFILL_CHUNK = 2048
 DRAFT_SYSTEM = ("You assist a clinician inside the hospital. Read the patient's documents and list up to five short, "
                 "specific candidate answers to the clinician's question, most likely first, one per line. Include "
                 "plausible alternatives even if you are unsure. Do not explain.")
@@ -48,14 +49,20 @@ class HF:
                          "torch": torch.__version__, "transformers": transformers.__version__,
                          "gpus": [torch.cuda.get_device_name(i) for i in range(torch.cuda.device_count())]}
 
-    def __call__(self, messages, max_new_tokens):
+    def __call__(self, messages, max_new_tokens, chunk=PREFILL_CHUNK):
         enc = self.tok.apply_chat_template(messages, add_generation_prompt=True, enable_thinking=False,
                                            return_tensors="pt", return_dict=True)
         enc = {k: v.to(self.model.device) for k, v in enc.items()}
+        ids, cache = enc["input_ids"], None
         try:
             with self.torch.inference_mode():
-                out = self.model.generate(**enc, max_new_tokens=max_new_tokens, do_sample=False, top_p=None, top_k=None,
-                                          temperature=None, output_scores=True, return_dict_in_generate=True)
+                # Prefill in chunks so full-attention layers never build a 13k x 13k score matrix on an 11 GB card.
+                for s in range(0, ids.shape[1] - 1, chunk or ids.shape[1]):
+                    e = min(s + (chunk or ids.shape[1]), ids.shape[1] - 1)
+                    cache = self.model(input_ids=ids[:, s:e], past_key_values=cache, use_cache=True, logits_to_keep=1).past_key_values
+                out = self.model.generate(**enc, past_key_values=cache, max_new_tokens=max_new_tokens, do_sample=False,
+                                          top_p=None, top_k=None, temperature=None, output_scores=True,
+                                          return_dict_in_generate=True)
         except self.torch.OutOfMemoryError:
             self.torch.cuda.empty_cache()
             return {"text": "", "tokens": 0, "prompt_tokens": int(enc["input_ids"].shape[1]), "finite": True, "oom": True}
@@ -70,7 +77,7 @@ class Stub:
     def __init__(self, path, dtype):
         self.identity = {"path": "stub", "dtype": dtype}
 
-    def __call__(self, messages, max_new_tokens):
+    def __call__(self, messages, max_new_tokens, chunk=None):  # chunk ignored
         user = messages[-1]["content"]
         opts = re.findall(r"^([A-F]): (.*)$", user, re.M)
         if not opts:
@@ -109,8 +116,8 @@ def mean_ci(rows):
     return [fit["estimate"], fit["ci_low"], fit["ci_high"]]
 
 
-def free(engine):
-    del engine
+def free():
+    """Release GPU memory; callers must drop their own reference to the engine first."""
     try:
         import gc, torch
         gc.collect(); torch.cuda.empty_cache()
@@ -129,8 +136,11 @@ def fp16check(items, out, Engine):
     for name, path in (("Qwen3.5-4B", LOCAL), ("Qwen3.5-9B", CLOUD)):
         for dtype in ("float16", "float32"):
             eng = Engine(path, dtype); print(json.dumps(eng.identity), flush=True)
+            if dtype == "float16":  # self-check: chunked prefill must give the same greedy answer as one-shot prefill
+                same = sum(eng(m, t)["text"] == eng(m, t, chunk=0)["text"] for _, m, t in jobs[:5])
+                print(f"CHUNKCHECK {name}: {same}/5 identical answers with and without chunked prefill", flush=True)
             res[(name, dtype)] = generate(eng, jobs, out / f"fp16check-{name}-{dtype}.jsonl", f"{name}/{dtype}")
-            free(eng)
+            del eng; free()
         a, b = res[(name, "float16")], res[(name, "float32")]
         both = [((k, m, t), it) for (k, m, t), it in zip(jobs, sample) if not a[k].get("oom") and not b[k].get("oom")]
         flips = sum(L.choice(a[k]["text"]) != L.choice(b[k]["text"]) for (k, _, _), _ in both)
@@ -152,7 +162,7 @@ def main_study(items, out, Engine):
                                DRAFT_TOKENS) for it in items], out / "drafts.jsonl", "local/draft")
     lwhole = generate(local, [(it["id"], L.qa_messages(it["documents"], it), ANSWER_TOKENS) for it in items],
                       out / "local-whole.jsonl", "local/whole")
-    free(local)
+    del local; free()
 
     payload = {}
     for it in items:
@@ -165,7 +175,7 @@ def main_study(items, out, Engine):
     byid = {it["id"]: it for it in items}
     cans = generate(cloud, [(f"{i}|{c}", L.qa_messages(p, byid[i]), ANSWER_TOKENS) for (i, c), p in payload.items()],
                     out / "cloud.jsonl", "cloud")
-    free(cloud)
+    del cloud; free()
 
     conds = ["L-whole", "C-whole"] + [f"C-{c}@{s:g}" for s in SHARES for c in ("q", "draft", "opts")]
     rows = {c: [] for c in conds}

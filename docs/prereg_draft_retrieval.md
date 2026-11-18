@@ -74,3 +74,12 @@ split evenly over all four GPUs (`device_map="balanced"`); a generation that sti
 recorded as `oom` and the run continues. The fp16 gate compares only items where both precisions finished and
 requires at least 100 such items; otherwise that model runs in fp32. In the main study an `oom` answer counts as
 wrong and the OOM rate is reported per condition. No thresholds, conditions or hypotheses changed.
+
+## Amendment 2 (2026-11-19, before any study result)
+
+The second fp16-check run still ran out of memory on all 30 whole-record prompts in fp16, and on every prompt in
+fp32 because the fp16 model was never released (a bug in the cleanup helper). Changes: the cleanup now releases
+the model; prompts are prefilled into the cache in 2,048-token chunks before generation, which is the same
+computation (the linear-attention layers carry their convolution and recurrent state across chunks) with bounded
+memory. The fp16 check logs, for the first 5 prompts, whether chunked and one-shot prefill give identical greedy
+answers. No thresholds, conditions or hypotheses changed.
