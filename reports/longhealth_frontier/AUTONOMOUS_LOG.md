@@ -111,3 +111,18 @@
 - **Outcome**:
   - Checkpoint 2 committed and pushed (`60a59f4`).
   - Active runner seamlessly transitioned to Reader 7 (`gemma3-4b`, batch size 4) under 9,000 MB adaptive GPU guard.
+
+### Checkpoint 3: Readers 7–9 Complete (slc-ltrc)
+- **UTC Time**: 2026-11-18T00:11:31Z
+- **Machine**: Workstation `slc-ltrc` and Laptop (`pop-os`)
+- **Readers Completed**:
+  - `gemma3-4b`: 2,400 / 2,400 items answered (99.96% parse rate; 2,399 parsed).
+  - `qwen2.5-7b`: 4,000 / 4,000 items answered (100.00% parse rate; 3 document orders).
+  - `llama3.1-8b`: 2,400 / 2,400 items answered (100.00% parse rate).
+- **Decisions & Rules Applied**:
+  - Followed Phase 4 checkpoint cadence (commit & push after every 3 readers).
+  - Confirmed `git status` clean; zero clinical documents, questions, or external data committed (Integrity Rule 3).
+  - Synced outputs via `rsync` to laptop and pushed to `origin` (commit `ffe5c30`).
+- **Outcome**:
+  - Checkpoint 3 committed and pushed (`ffe5c30`).
+  - Active runner seamlessly transitioned to Reader 10 (`gemma3-12b`, batch size 1) with guard target 0 MB (releasing full memory for 12B+ models).
