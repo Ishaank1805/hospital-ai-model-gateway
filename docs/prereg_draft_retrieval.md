@@ -92,3 +92,28 @@ all 78 items that fp32 could run; fp32 ran out of memory on the other 52 (all 30
 records of 1,685 to 2,218 tokens) because 36 GB of fp32 weights leave about 2 GB per 11 GB card. No fp16 output
 was empty or non-finite. Under amendment 1 the 9B would fall back to fp32, which cannot run whole records on this
 hardware. Deviation: both models run in fp16. Residual risk: 9B fp16 on whole records is not compared with fp32.
+
+## Main-study result (run b5107bd7, `reports/draft-retrieval/main/`)
+
+H1 BETTER: C-draft@10% − C-q@10% = +0.163 [+0.123, +0.200]. H2 NOT SHOWN: C-draft@10% − C-whole = −0.103
+[−0.143, −0.063]. C-draft closes 72-73% of the gap between C-q and C-opts at every share. The local model alone
+(L-whole) scores 0.812; C-whole 0.850. Of the 54 items C-whole gets right and C-draft@10% gets wrong, 35 have
+evidence recall below 0.9 in the cut (retrieval misses) and 15 have recall ≥ 0.9 (the C-opts@10% cut fails the
+same 15 high-recall items), suggesting lost context. An exploratory agreement cascade is in
+`reports/draft-retrieval/cascade-offline.json` (post hoc; not a confirmatory result).
+
+## Round 2 (written 2026-11-19, before any round-2 answer)
+
+Two co-equal changes to how the cut is built, each compared with C-draft at the same share, reusing the main
+study's drafts, cloud model, prompt and scoring (`scripts/round2.py`):
+
+- **C-quote@s.** The local model reads the whole record, the question and its own candidate list (not the
+  options) and copies the deciding sentences (250 new tokens). Each quoted line is matched to the record sentence
+  with the highest token overlap (at least 0.6 of the line's tokens). Matched sentences go first; the budget is
+  filled from the draft-query BM25 ranking; flat format as C-draft.
+- **C-ctx@s.** The draft-query BM25 ranking, but each chosen sentence brings its document's first sentence and
+  its neighbours; output keeps documents separated and marks gaps with [...]. Same word budget rule as the cut.
+
+Primary for each: C-x@10% − C-draft@10% (letter accuracy, patient-cluster bootstrap), BETTER if the lower 95%
+bound is above 0. Descriptive: 5% and 20%, difference from C-whole, evidence recall, words sent, and for quotes the
+matched share. Both are exploratory relative to the main study: the 400 items were already used.
