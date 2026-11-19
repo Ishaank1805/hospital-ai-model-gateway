@@ -64,3 +64,6 @@ evidence elsewhere in the cut would count as inference; answers are five-way mul
 ## Deviations
 
 Record here, with date and reason, any change made after this file was committed.
+
+- 2026-11-19: None. All 3 readers (qwen2.5-1.5b, qwen2.5-7b, qwen2.5-32b-awq) ran to completion across all 1,983 pre-registered pairs under both real and placebo conditions (3,966 answers per reader) without dropping any reader or altering prompts, decodings, or evaluation rules.
+
