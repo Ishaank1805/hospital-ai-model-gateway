@@ -243,3 +243,10 @@ Evaluation: `scripts/round7_eval.py`.
   unshifted cloud answers from this GPU, lower 95% bound above −0.03 → NON-INFERIOR.
 - Descriptive: the plain cascade and the whole record, shifted vs unshifted; agreement of this GPU's unshifted
   answers with the Ada answers.
+
+### Round 7, amendment (2026-11-20, before any round-7 result)
+
+The RTX 4090 run (2aef1a80) was cancelled before producing results; all runs stay on Ada. Round 7 runs on Ada RTX
+2080 Ti (fp16, two GPUs, the same pinned environment as rounds 1-6). Nothing else changes. Round 6's outputs and
+evaluation (`reports/draft-retrieval/round6/`) are committed here: H11 CONFIRMED, policy 0.932 at 28.2% of words,
+−0.005 [−0.0186, +0.0079] vs C-whole.
