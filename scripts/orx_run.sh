@@ -19,9 +19,9 @@ stage_model() {
   echo "$1 staged to $dst ($(du -sh "$dst" | cut -f1))" >&2
   echo "$dst"
 }
-export CLOUD_MODEL="$(stage_model Qwen3.5-9B)"
+if [ "$STAGE" != conf ]; then export CLOUD_MODEL="$(stage_model Qwen3.5-9B)"; fi  # conf uses only the local model
 if [ -n "${LOCAL_SHARED:-}" ]; then export LOCAL_MODEL="$(stage_model "$LOCAL_SHARED")"; fi
-for m in "${LOCAL_MODEL:-$HOME/models/Qwen3.5-4B}" "$CLOUD_MODEL"; do
+for m in "${LOCAL_MODEL:-$HOME/models/Qwen3.5-4B}" ${CLOUD_MODEL:+"$CLOUD_MODEL"}; do
   test -f "$m/config.json" || { echo "missing model at $m" >&2; exit 2; }
 done
 exec "$HOME/envs/lh-disclosure/bin/python" scripts/draft_retrieval.py "$STAGE"
