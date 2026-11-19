@@ -73,6 +73,17 @@
   - Integrity Rules 1, 2, 3: Zero alterations to benchmark prompts, decoders, or data; aggregate numbers only; zero clinical text logged or committed.
   - Phase 3 Protocol: Verified `git status` clean outside `reports/` (nothing under `data/`); committed and pushed `RUN_DIR` after the first reader.
 
+### Stage 2 Checkpoint: Reader 2 (qwen2.5-7b) Complete
+- **UTC Time**: 2026-11-19T14:25:20Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Command**: `python3 scripts/ci_run.py answer --run-dir reports/collateral_inference/20261119T100127Z-95cad9d-full --reader qwen2.5-7b --batch-size 4`
+- **Answers Generated**: 3,966 / 3,966 answers across real and placebo conditions.
+- **Outcome**: `answers/qwen2.5-7b/shard-0-of-1.jsonl` written and validated.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Zero alterations to prompts, options, or data; aggregate numbers only; zero clinical text logged or committed.
+  - Phase 3 Protocol: Verified `git status` clean outside `reports/` (nothing under `data/`); committed and pushed `RUN_DIR` after reader completion.
+
+
 
 
 
