@@ -174,5 +174,15 @@
   - Integrity Rules 1, 2, 3: Verified nothing under `data/` modified; aggregate numbers only.
   - Phase 3 Protocol: Commit and push `RUN_DIR` after each scoring reader.
 
+### Stage 3 Checkpoint 4: Scoring Completed for qwen2.5-14b-awq
+- **UTC Time**: 2026-11-19T01:48:50Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Command**: `scripts/kd_run.py score --reader qwen2.5-14b-awq --batch-size 1 --run-dir reports/knowledge_dependence/20261118T183244Z-3ea40f3-full`
+- **Outcome**: `scores/qwen2.5-14b-awq/shard-0-of-1.jsonl` contains exactly 1,600 rows (400 items across 4 conditions: `closed`, `evidence`, `0.3`, `whole`). Peak VRAM telemetry logged at 14,562 MiB.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Verified nothing under `data/` modified; aggregate numbers only.
+  - Phase 3 Protocol: Commit and push `RUN_DIR` after each scoring reader.
+
+
 
 
