@@ -54,4 +54,15 @@
   - Integrity Rules 1, 2, 3: Pre-registered benchmark prompts and items preserved; aggregate counts only; zero clinical text logged or committed. Verified `git status` clean outside `reports/` (nothing under `data/`).
   - Pre-Registration Part B protocol: Initialized full set of 400 questions with intact answerable and evidence/answer-stripped unanswerable records; 0 evidence missing, 0 answer text leaks after cutting.
 
+### Operational Event: Waiting for Concurrent User GPU Job & Telemetry Initialization
+- **UTC Time**: 2026-11-19T20:55:33Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Event**: Concurrent workstation user `ekansh` running `python scripts/run_paths.py --model meta-llama/Meta-Llama-3-8B ...` (PID 1468603) utilizing 21,286 MiB VRAM.
+- **Action Taken**:
+  - In strict compliance with OPERATIONAL AUTONOMY guidelines ("waiting for other users' GPU jobs"), initialized automated wait watchdog `/tmp/wait_and_run_sa.sh` (PID 1483672) monitoring `/proc/1468603` and `nvidia-smi` memory availability (< 2,000 MiB) before launching `sa_workstation.sh`.
+  - Started dedicated continuous VRAM telemetry logger `/tmp/sa_vram_logger.py` logging to `/tmp/sa_vram.log`.
+- **Decisions & Rules Applied**:
+  - Operational Autonomy: Waiting for other users' GPU jobs; zero interference with concurrent workloads; automatic launch upon hardware availability.
+
+
 
