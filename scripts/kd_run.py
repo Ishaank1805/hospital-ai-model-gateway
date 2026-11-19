@@ -25,6 +25,7 @@ import hashlib
 import json
 import math
 import os
+import re
 import socket
 import sys
 from pathlib import Path
@@ -180,8 +181,8 @@ def normalize(raw: Dict[str, float]) -> Dict[str, float]:
 
 
 def gold_letter(item: Dict) -> str:
-    for line in item["options"].splitlines():
-        letter, text = line.split(": ", 1)
+    opts = re.findall(r"(?:\n|^)([A-F]): (.*?)(?=(?:\n[A-F]: )|\Z)", item["options"], re.DOTALL)
+    for letter, text in opts:
         if text == item["correct"]:
             return letter
     raise SystemExit(f"no option matches the answer for {item['id']}")

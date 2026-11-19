@@ -34,6 +34,11 @@ def test_letter_scores_are_normalized_and_the_gold_letter_is_found():
     assert sum(math.exp(v) for v in out.values()) == pytest.approx(1.0) and max(out, key=out.get) == "A"
     item = {"id": "x", "options": "A: Warfarin\nB: Aspirin\nC: Heparin", "correct": "Aspirin"}
     assert K.gold_letter(item) == "B"
+    # regression test: options containing newlines within an option text
+    multiline = {"id": "y", "options": "A: Chest CT <\nCT Abdomen <\nNeck CT\nB: Aspirin\nC: Heparin", "correct": "Chest CT <\nCT Abdomen <\nNeck CT"}
+    assert K.gold_letter(multiline) == "A"
+    multiline_target = {"id": "z", "options": "A: Chest CT <\nCT Abdomen\nB: Warfarin\nC: Heparin", "correct": "Heparin"}
+    assert K.gold_letter(multiline_target) == "C"
 
 
 def test_gate_rule_follows_the_preregistration():
