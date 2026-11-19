@@ -171,3 +171,30 @@ words-sent measure reports what is actually sent.
 
 Limits: questions are generated from templates over synthetic ground truth; distractors can be clinically odd;
 evidence recall uses the whole first-encounter note as evidence, so it is coarse.
+
+## Round-4 results (run 5ccfc5b5, `reports/draft-retrieval/round4/`)
+
+L-2B 0.852, C-whole 0.932. H8 NON-INFERIOR: cascade 0.935 [0.909, 0.959], difference +0.0025 [−0.0079,
++0.0128], 38.0% of words, 29.5% escalated (118/400; the same counts as LongHealth round 3 by coincidence, checked
+from the raw files, which share no keys). H9 NOT SHOWN: C-ctxd@10% − C-ctxq@10% = +0.010 [−0.031, +0.050];
+presence 0.768 vs 0.740, date 0.840 vs 0.860 (date questions already name the diagnosis). C-ctxd@10% − L-2B =
+−0.0575 [−0.097, −0.017].
+
+## Round 5: a local-confidence gate (written 2026-11-19, before any round-5 answer)
+
+The local Qwen3.5-2B re-answers all 800 questions (LongHealth task 1 and Synthetic Hospital round 4) with the same
+prompt and greedy decoding, recording the probability of each option letter at the step that emitted its chosen
+letter (softmax of raw logits; letter variants with and without a leading space summed). Confidence = the chosen
+letter's probability renormalised over A-E. The answers must equal the round-3/round-4 L answers; the reproduction
+rate is reported. All cloud answers already exist, so policies are scored offline (`scripts/cascade_conf.py`).
+
+Policy π(τ): if confidence ≥ τ, the local answer is final and nothing is sent; otherwise the round-3 cascade
+(cloud on C-ctxd@5%; escalate to the whole record on disagreement). τ is chosen on one dataset and evaluated on the
+other: grid {0.5, 0.55, ..., 0.95, 0.99, 0.995, 0.999}; pick the τ with the lowest mean words sent whose accuracy on
+the source dataset is at least C-whole − 0.01; if none qualifies, τ = 1 (no gate).
+
+- **H10 (per target dataset, LongHealth and Synthetic Hospital):** π(τ from the other dataset) − C-whole, lower
+  95% bound above −0.03, and words(π) − words(cascade), upper 95% bound below 0 (paired, patient-cluster
+  bootstrap) → NON-INFERIOR AND CHEAPER.
+- Descriptive: full accuracy-disclosure curve over τ, confidence AUC for local errors, and the share answered with
+  nothing sent.

@@ -44,6 +44,8 @@ class HF:
         except (ValueError, KeyError):
             self.model = transformers.AutoModelForImageTextToText.from_pretrained(path, **kw)
         self.model.eval()
+        enc1 = lambda t: self.tok.encode(t, add_special_tokens=False)
+        self.letter_ids = {l: {enc1(v)[0] for v in (l, " " + l) if len(enc1(v)) == 1} for l in "ABCDEF"}
         self.identity = {"path": path, "dtype": dtype, "class": type(self.model).__name__,
                          "devices": sorted({str(p.device) for p in self.model.parameters()}),
                          "torch": torch.__version__, "transformers": transformers.__version__,
@@ -62,14 +64,22 @@ class HF:
                     cache = self.model(input_ids=ids[:, s:e], past_key_values=cache, use_cache=True, logits_to_keep=1).past_key_values
                 out = self.model.generate(**enc, past_key_values=cache, max_new_tokens=max_new_tokens, do_sample=False,
                                           top_p=None, top_k=None, temperature=None, output_scores=True,
-                                          return_dict_in_generate=True)
+                                          output_logits=True, return_dict_in_generate=True)
         except self.torch.OutOfMemoryError:
             self.torch.cuda.empty_cache()
             return {"text": "", "tokens": 0, "prompt_tokens": int(enc["input_ids"].shape[1]), "finite": True, "oom": True}
         new = out.sequences[0, enc["input_ids"].shape[1]:]
         finite = bool(self.torch.isfinite(out.scores[0]).all())
-        return {"text": self.tok.decode(new, skip_special_tokens=True).strip(), "tokens": int(new.shape[0]),
-                "prompt_tokens": int(enc["input_ids"].shape[1]), "finite": finite}
+        text = self.tok.decode(new, skip_special_tokens=True).strip()
+        # Probability of each option letter at the step that emitted the chosen letter (raw logits, softmax over vocab).
+        probs, chosen = None, L.choice(text)
+        for t, tid in enumerate(new.tolist()):
+            if chosen and tid in self.letter_ids.get(chosen, ()):
+                p = out.logits[t][0].float().softmax(-1)
+                probs = {l: float(sum(p[i] for i in ids)) for l, ids in self.letter_ids.items()}
+                break
+        return {"text": text, "tokens": int(new.shape[0]), "prompt_tokens": int(enc["input_ids"].shape[1]),
+                "finite": finite, "letter_probs": probs}
 
 
 class Stub:
@@ -86,7 +96,8 @@ class Stub:
         else:
             l, t = opts[len(user) % len(opts)]
             text = f"The correct answer is {l}: {t}."
-        return {"text": text, "tokens": 10, "prompt_tokens": len(user) // 4, "finite": True}
+        return {"text": text, "tokens": 10, "prompt_tokens": len(user) // 4, "finite": True,
+                "letter_probs": {l: 0.2 for l in "ABCDE"}}
 
 
 def letter_of(it):
@@ -217,12 +228,24 @@ def main_study(items, out, Engine):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh"])
+    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh", "conf"])
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="dry runs only: use the first N items")
     a = ap.parse_args()
     if a.limit and not a.dry:
         raise SystemExit("--limit is for dry runs; the study uses all 400 items")
+    if a.stage == "conf":
+        import sh_items
+        db = Path(os.environ.get("SH_DB", Path.home() / "datasets/synthetic-hospital/benchmark_v1.3.db"))
+        assert L.C.sha256_file(db) == sh_items.DB_SHA256, f"{db} is not the pinned Synthetic Hospital v1.3 database"
+        items = L.build_items(L.load_benchmark(DATA), tasks=("T1",)) + sh_items.build(db)[0]
+        assert len(items) == 800, len(items)
+        items = items[: a.limit] if a.limit else items
+        out = Path(os.environ.get("LH_OUT", ROOT / "out")) / (("dry-" if a.dry else "") + os.environ.get("ORX_COMMIT", "local")[:12])
+        out.mkdir(parents=True, exist_ok=True)
+        eng = (Stub if a.dry else HF)(LOCAL, "float16"); print(json.dumps(eng.identity), flush=True)
+        generate(eng, [(it["id"], L.qa_messages(it["documents"], it), ANSWER_TOKENS) for it in items], out / "conf.jsonl", "local/conf")
+        raise SystemExit(0)
     if a.stage == "sh":
         import sh_items
         db = Path(os.environ.get("SH_DB", Path.home() / "datasets/synthetic-hospital/benchmark_v1.3.db"))
