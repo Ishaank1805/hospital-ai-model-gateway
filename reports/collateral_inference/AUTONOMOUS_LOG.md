@@ -39,3 +39,16 @@
   - Pinned LongHealth dataset verified by sha256 checksum.
   - Clean working tree verified (`git status --short` empty).
 
+## Phase 3: Run (slc-ltrc)
+- **UTC Time**: 2026-11-19T10:01:27Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`) and Laptop (`pop-os`)
+- **Commands**:
+  - `/home/ishaan/env/bin/python3 scripts/ci_run.py init --kd-run reports/knowledge_dependence/20261118T183244Z-3ea40f3-full`
+  - Manifest created: RUN_DIR `reports/collateral_inference/20261119T100127Z-95cad9d-full`
+  - Pairs initialized: **1,983 pairs from 400 source questions** (400 items).
+  - Readers registered: `qwen2.5-1.5b`, `qwen2.5-7b`, `qwen2.5-32b-awq`.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3, 5: `KD_RUN` (`reports/knowledge_dependence/20261118T183244Z-3ea40f3-full`) and underlying `FRONTIER_RUN` (`reports/longhealth_frontier/20261117T184346Z-35e8fbc-full`) accessed strictly read-only. Confirmed `git status` clean outside `reports/`. Zero external clinical text committed or logged.
+  - Pre-Registration Hypotheses (H1 & H2): Initialized full pair structure with 5 withheld targets per source question and matched cross-patient placebos.
+
+
