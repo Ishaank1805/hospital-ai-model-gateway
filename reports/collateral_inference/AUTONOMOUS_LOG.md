@@ -23,3 +23,19 @@
   - All 4 overlay checksums verified successfully.
   - Full test suite passed (101 passed in 63.85s).
   - Branch committed and pushed to remote origin and workstation.
+
+## Phase 2: Workstation Checkout and Data (slc-ltrc)
+- **UTC Time**: 2026-11-19T09:24:45Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`) and Laptop (`pop-os`)
+- **Commands**:
+  - `git push disfluency ishaan-exp/collateral-inference`
+  - `cd ~/hag-menu && git worktree add --detach ../hag-ci ishaan-exp/collateral-inference && cd ../hag-ci && git status --short` (empty)
+  - `/home/ishaan/env/bin/python3 scripts/lh_run.py fetch`: LongHealth data OK at `/home/ishaan/hag-ci/data/external/longhealth/benchmark_v5.json` (sha256 `82d34d9da47a...`); `data/external/` excluded from git; `git status --short` still empty.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 3, 5: Zero prompt or data modifications; zero secrets printed; zero external data committed.
+  - Integrity Rule 7 / Workstation Sync: Pushed branch to workstation git repository from laptop. Checked out worktree `hag-ci` detached at `584ccf6`.
+- **Outcome**:
+  - Worktree `hag-ci` created in detached HEAD mode.
+  - Pinned LongHealth dataset verified by sha256 checksum.
+  - Clean working tree verified (`git status --short` empty).
+
