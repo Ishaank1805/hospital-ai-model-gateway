@@ -17,9 +17,11 @@ DB_SHA256 = "8fb8eb114508f272588b6121ca78cff53a6fc2e5f47d7aa01bfbb5bcef4e6ddb"
 SEPARATOR = "\n\n-------------- NEW DOCUMENT --------------\n\n"  # lh_common.SEPARATOR
 
 
-def build(db_path, splits=("public", "heldout")):
+def build(db_path, splits=("public", "heldout"), seed=SEED, exclude=()):
+    """exclude: patient ids to skip (e.g. those already used in an earlier round)."""
     db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
-    rng = random.Random(SEED)
+    rng = random.Random(seed)
+    exclude = {str(p) for p in exclude}
     by_cat, name_of = {}, {}
     for did, name, cat in db.execute("select diagnosis_id, display_name, category from diagnoses"):
         name_of[did] = name
@@ -28,6 +30,8 @@ def build(db_path, splits=("public", "heldout")):
     presence, date = [], []
     for pid, gt in db.execute("select patient_id, ground_truth from benchmark_ground_truth where task='patient_diagnosis' "
                               f"and split in ({','.join('?' * len(splits))}) order by patient_id", splits):
+        if str(pid) in exclude:
+            continue
         active = json.loads(gt)["active_diagnoses"]
         encs = list(db.execute("select encounter_id, encounter_date, encounter_type, department, note_text from "
                                "longitudinal_encounters where patient_id=? order by encounter_order", (pid,)))

@@ -228,12 +228,29 @@ def main_study(items, out, Engine):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh", "conf", "sh6", "dshift", "contrast"])
+    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh", "conf", "sh6", "dshift", "contrast", "fresh2", "orders"])
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="dry runs only: use the first N items")
     a = ap.parse_args()
     if a.limit and not a.dry:
         raise SystemExit("--limit is for dry runs; the study uses all 400 items")
+    if a.stage in ("fresh2", "orders"):
+        import sh_items, pipeline
+        out = Path(os.environ.get("LH_OUT", ROOT / "out")) / (("dry-" if a.dry else "") + os.environ.get("ORX_COMMIT", "local")[:12])
+        Eng = Stub if a.dry else HF
+        if a.stage == "fresh2":  # Synthetic Hospital train-split patients not used in round 6, new seed
+            db = Path(os.environ.get("SH_DB", Path.home() / "datasets/synthetic-hospital/benchmark_v1.3.db"))
+            assert L.C.sha256_file(db) == sh_items.DB_SHA256, f"{db} is not the pinned Synthetic Hospital v1.3 database"
+            used = {it["patient_id"] for it in sh_items.build(db, splits=("train",))[0]}
+            items = sh_items.build(db, splits=("train",), seed=sh_items.SEED + 1, exclude=used)[0]
+            assert len(items) == 400 and not ({it["patient_id"] for it in items} & used)
+            pipeline.run(items[: a.limit] if a.limit else items, out, Eng)
+        else:  # LongHealth documents in two further seeded orders (the frontier study's orders 1 and 2)
+            bench = L.load_benchmark(DATA)
+            for k in (1, 2):
+                items = L.build_items(bench, ("T1",), L.SEED + k)
+                pipeline.run(items[: a.limit] if a.limit else items, out / f"order{k}", Eng)
+        raise SystemExit(0)
     if a.stage == "contrast":
         import sh_items, round8
         db = Path(os.environ.get("SH_DB", Path.home() / "datasets/synthetic-hospital/benchmark_v1.3.db"))
