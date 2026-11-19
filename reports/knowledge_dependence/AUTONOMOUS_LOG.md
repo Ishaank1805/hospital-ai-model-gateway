@@ -131,3 +131,28 @@
   - Runner automatically resumed via: `env RUN_DIR=reports/knowledge_dependence/20261118T183244Z-3ea40f3-full PY=/home/ishaan/env/bin/python3 BS_SHORT=2 BS_SCORE_8B=1 bash scripts/kd_workstation.sh` (PID 1086834).
 - **Decisions & Rules Applied**:
   - Operational Autonomy: Waiting for other users' GPU jobs, resuming from disk checkpoint upon resource availability.
+
+### Stage 2 Checkpoint: Evidence Condition Completed for All Score Readers
+- **UTC Time**: 2026-11-19T00:10:40Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Action**: All 5 score readers completed the evidence condition generation:
+  - `qwen2.5-7b`: 400/400 answers
+  - `llama3.1-8b`: 400/400 answers
+  - `gemma3-12b`: 400/400 answers
+  - `qwen2.5-14b-awq`: 400/400 answers
+  - `qwen2.5-32b-awq`: 400/400 answers
+- **Outcome**: Total 2,000 evidence answers generated and validated.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Zero changes to prompts, options, or data; aggregate numbers only; zero clinical text logged or committed.
+  - Operational Autonomy: Execution proceeded smoothly at batch size 1 for models >8.5B without memory issues.
+
+### Stage 3 Checkpoint 1: Scoring Completed for qwen2.5-7b & Early Check 2
+- **UTC Time**: 2026-11-19T00:11:30Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Command**: `scripts/kd_run.py score --reader qwen2.5-7b --batch-size 1 --run-dir reports/knowledge_dependence/20261118T183244Z-3ea40f3-full`
+- **Outcome**: `scores/qwen2.5-7b/shard-0-of-1.jsonl` contains exactly 1,600 rows (400 items across 4 conditions: `closed`, `evidence`, `0.3`, `whole`).
+- **Early Check 2**: Verified `scores/qwen2.5-7b/shard-0-of-1.jsonl` row count is exactly 1,600.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Verified nothing under `data/` modified; aggregate numbers only.
+  - Phase 3 Protocol: Commit and push `RUN_DIR` after each scoring reader.
+
