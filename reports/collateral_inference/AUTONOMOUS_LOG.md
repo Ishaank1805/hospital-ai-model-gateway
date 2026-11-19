@@ -51,4 +51,15 @@
   - Integrity Rules 1, 2, 3, 5: `KD_RUN` (`reports/knowledge_dependence/20261118T183244Z-3ea40f3-full`) and underlying `FRONTIER_RUN` (`reports/longhealth_frontier/20261117T184346Z-35e8fbc-full`) accessed strictly read-only. Confirmed `git status` clean outside `reports/`. Zero external clinical text committed or logged.
   - Pre-Registration Hypotheses (H1 & H2): Initialized full pair structure with 5 withheld targets per source question and matched cross-patient placebos.
 
+### Operational Event: Waiting for Concurrent User GPU Job & Telemetry Initialization
+- **UTC Time**: 2026-11-19T10:11:54Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Event**: Concurrent workstation user `ekansh` running `python scripts/rq3_gate_controls.py --model unsloth/gemma-3-12b-pt` (PID 1275124) utilizing 26,568 MiB VRAM.
+- **Action Taken**:
+  - In strict compliance with OPERATIONAL AUTONOMY guidelines ("waiting for other users' GPU jobs"), initialized automated wait watchdog `/tmp/wait_and_run_ci.sh` (PID 1290142) monitoring `/proc/1275124` and `nvidia-smi` memory availability (< 2,000 MiB) before launching `ci_workstation.sh`.
+  - Started dedicated continuous VRAM telemetry logger `/tmp/ci_vram_logger.py` (PID 1290011) logging to `/tmp/ci_vram.log`.
+- **Decisions & Rules Applied**:
+  - Operational Autonomy: Waiting for other users' GPU jobs; zero interference with concurrent workloads; automatic launch upon hardware availability.
+
+
 
