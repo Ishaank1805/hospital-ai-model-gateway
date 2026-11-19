@@ -228,12 +228,22 @@ def main_study(items, out, Engine):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh", "conf", "sh6", "dshift"])
+    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh", "conf", "sh6", "dshift", "contrast"])
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="dry runs only: use the first N items")
     a = ap.parse_args()
     if a.limit and not a.dry:
         raise SystemExit("--limit is for dry runs; the study uses all 400 items")
+    if a.stage == "contrast":
+        import sh_items, round8
+        db = Path(os.environ.get("SH_DB", Path.home() / "datasets/synthetic-hospital/benchmark_v1.3.db"))
+        assert L.C.sha256_file(db) == sh_items.DB_SHA256, f"{db} is not the pinned Synthetic Hospital v1.3 database"
+        lh, sh = L.build_items(L.load_benchmark(DATA), tasks=("T1",)), sh_items.build(db, splits=("train",))[0]
+        assert len(lh) == 400 and len(sh) == 400
+        out = Path(os.environ.get("LH_OUT", ROOT / "out")) / (("dry-" if a.dry else "") + os.environ.get("ORX_COMMIT", "local")[:12])
+        out.mkdir(parents=True, exist_ok=True)
+        round8.run(lh, sh, out, Stub if a.dry else HF)
+        raise SystemExit(0)
     if a.stage == "dshift":
         import sh_items, round7
         db = Path(os.environ.get("SH_DB", Path.home() / "datasets/synthetic-hospital/benchmark_v1.3.db"))

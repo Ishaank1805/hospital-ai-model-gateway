@@ -253,3 +253,30 @@ evaluation (`reports/draft-retrieval/round6/`) are committed here: H11 CONFIRMED
 Execution change (2026-11-20, before any round-7 result): the 3,200 cloud answers are split between two copies of the
 9B, each on two GPUs of one 4-GPU Ada job (every second answer each), then merged; each answer is still one greedy
 fp16 generation with the same prompt. The 2B is not loaded in this round.
+
+## Per-patient accounting (exploratory, `scripts/per_patient.py`, `reports/draft-retrieval/per-patient-disclosure.json`)
+
+All earlier disclosure numbers average over questions. A clinician asks many questions about one patient, so the
+relevant quantity is the share of each patient's record that reaches the cloud over all of their questions. Replaying
+the committed answers in question order: the confidence 0.95 + agreement policy with whole-record escalation sends
+100% of every LongHealth patient's record (20 questions each) and fully exposes 34-36% of Synthetic Hospital patients
+(about 1.5 questions each). Escalating to a 10% draft cut instead keeps every patient below full exposure but scores
+0.823 (LongHealth; local 0.777, whole 0.850) and 0.818 (fresh Synthetic Hospital; local 0.812). Question and option
+text, which also reaches the cloud, goes out on 43-54% of questions and is not counted in the shares.
+
+## Round 8: bounded contrast escalation (written 2026-11-20, before any round-8 answer)
+
+Escalated questions are those where the local 2B is not confident (< 0.95) and its answer differs from the cloud's on
+the 5% cut (LongHealth: 101; fresh Synthetic Hospital, round 6: 99). For these only, the cloud 9B answers (Ada 2080
+Ti, fp16) context-preserving cuts searched with (a) the question plus the option text of the two disputed answers
+("contrast"), at 10% and 20%, and (b) the question plus the local draft, at 20% (same-size comparison). 600 answers.
+Evaluation with per-patient accounting: `scripts/round8_eval.py`.
+
+- **H13 (per dataset):** on escalated questions, C-con@20% − C-ctxd@20%, lower 95% bound above 0 → BETTER.
+- **H14 (per dataset):** the bounded policy (local if confident; else the 5% cut; on disagreement the contrast 20% cut,
+  never the whole record; at most 30% of any patient's record sent over all their questions, otherwise local) −
+  local-only, lower 95% bound above 0 → BETTER.
+- Descriptive: per-patient disclosure of every policy, contrast at 10%, escalated-question accuracy of each option.
+
+Both datasets have been used before, so round 8 is exploratory; a policy chosen here is confirmed in round 10 on unused
+Synthetic Hospital patients.
