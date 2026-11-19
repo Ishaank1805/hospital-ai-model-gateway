@@ -217,7 +217,7 @@ def main_study(items, out, Engine):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["fp16check", "main"])
+    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context"])
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="dry runs only: use the first N items")
     a = ap.parse_args()
@@ -231,4 +231,8 @@ if __name__ == "__main__":
     print(json.dumps({"stage": a.stage, "out": str(out), "local": LOCAL, "cloud": CLOUD, "revisions": REVISIONS,
                       "dtype_local": os.environ.get("DTYPE_LOCAL", "float16"), "dtype_cloud": os.environ.get("DTYPE_CLOUD", "float16"),
                       "shares": SHARES, "answer_tokens": ANSWER_TOKENS, "draft_tokens": DRAFT_TOKENS}), flush=True)
-    (fp16check if a.stage == "fp16check" else main_study)(items, out, Stub if a.dry else HF)
+    if a.stage in ("quotes", "context"):
+        import round2
+        round2.run(a.stage, items, out, Stub if a.dry else HF)
+    else:
+        (fp16check if a.stage == "fp16check" else main_study)(items, out, Stub if a.dry else HF)
