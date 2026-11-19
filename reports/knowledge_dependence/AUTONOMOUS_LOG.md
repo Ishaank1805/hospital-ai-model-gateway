@@ -156,3 +156,13 @@
   - Integrity Rules 1, 2, 3: Verified nothing under `data/` modified; aggregate numbers only.
   - Phase 3 Protocol: Commit and push `RUN_DIR` after each scoring reader.
 
+### Stage 3 Checkpoint 2: Scoring Completed for llama3.1-8b
+- **UTC Time**: 2026-11-19T00:28:10Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Command**: `scripts/kd_run.py score --reader llama3.1-8b --batch-size 1 --run-dir reports/knowledge_dependence/20261118T183244Z-3ea40f3-full`
+- **Outcome**: `scores/llama3.1-8b/shard-0-of-1.jsonl` contains exactly 1,600 rows (400 items across 4 conditions: `closed`, `evidence`, `0.3`, `whole`).
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Verified nothing under `data/` modified; aggregate numbers only.
+  - Phase 3 Protocol: Commit and push `RUN_DIR` after each scoring reader.
+
+
