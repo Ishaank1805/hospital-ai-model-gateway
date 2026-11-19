@@ -23,3 +23,21 @@
   - All 4 overlay checksums verified successfully.
   - Full test suite passed (107 passed in 59.90s).
   - Branch committed and pushed to remote origin and workstation.
+
+## Phase 2: Workstation Checkout and Data (slc-ltrc)
+- **UTC Time**: 2026-11-19T20:47:00Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`) and Laptop (`pop-os`)
+- **Commands**:
+  - `git push disfluency ishaan-exp/session-abstention`
+  - `cd ~/hag-menu && git worktree add --detach ../hag-sa ishaan-exp/session-abstention && cd ../hag-sa && git status --short` (empty)
+  - `/home/ishaan/env/bin/python3 scripts/lh_run.py fetch`: LongHealth data OK at `/home/ishaan/hag-sa/data/external/longhealth/benchmark_v5.json` (sha256 `82d34d9da47a...`); `data/external/` excluded from git; `git status --short` still empty.
+  - HuggingFace access confirmation: confirmed `Qwen/Qwen2.5-3B-Instruct`, `Qwen/Qwen2.5-7B-Instruct`, and `Qwen/Qwen2.5-32B-Instruct-AWQ` via `huggingface_hub.model_info` without exposing secrets.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 3, 5: Zero prompt or data modifications; zero secrets printed; zero external data committed.
+  - Integrity Rule 7 / Workstation Sync: Pushed branch to workstation git repository from laptop. Checked out worktree `hag-sa` detached at `df81ebc`.
+- **Outcome**:
+  - Worktree `hag-sa` created in detached HEAD mode.
+  - Pinned LongHealth dataset verified by sha256 checksum.
+  - Model access verified for all 3 readers.
+  - Clean working tree verified (`git status --short` empty).
+
