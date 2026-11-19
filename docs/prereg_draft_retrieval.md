@@ -221,3 +221,25 @@ local answer, and otherwise the cloud answers from the whole record. Evaluation:
 - **H11:** all three of: accuracy − C-whole lower 95% bound above −0.03; words sent − plain cascade upper 95% bound
   below 0; words sent − confidence-only at τ = 0.95 upper 95% bound below 0 → CONFIRMED.
 - Descriptive: local-error AUC, every policy's accuracy and words, and the round-3 hypotheses on this set.
+
+## Round 7: date-shifted disclosure (written 2026-11-20, before any round-7 answer)
+
+The context-preserving cut keeps each document's first line, which in Synthetic Hospital is "Encounter date: ...";
+measured on committed outputs, the plain cascade sent 39% (LongHealth) and 71% (Synthetic Hospital) of each
+record's distinct dates, and the confidence 0.95 + agreement policy 30% and 34%. Round 7 tests per-patient date
+shifting (`scripts/dateshift.py`): one offset per patient (365-1095 days, either direction, seeded by patient id)
+applied to every date in the payload, the question and the options, so intervals and order are preserved and the
+answer letter stays valid. Full dates (YYYY-MM-DD, MM/DD/YYYY, MM/DD/YY, DD.MM.YYYY, "Month D, YYYY") move by days,
+"Month YYYY" by months, bare years after in/since/from/until/by/of/year/early/late/mid by years; ratios like 3/5 are
+untouched. On the full records, 0.7% (LongHealth) and 0.6% (Synthetic Hospital) of distinct full dates appear
+unchanged after shifting; answer option layout is unchanged on all 800 items.
+
+On one RTX 4090 (fp16, the same pinned software), the cloud 9B answers the 5% gate cut (C-ctxd@5% with the
+committed round-3/round-4 drafts) and the whole record, each with and without shifting, for LongHealth (400) and the
+round-4 Synthetic Hospital set (400): 3,200 answers. Local answers and confidences are the committed round-5 ones.
+Evaluation: `scripts/round7_eval.py`.
+
+- **H12 (per dataset):** the confidence 0.95 + agreement policy with shifted cloud answers − the same policy with
+  unshifted cloud answers from this GPU, lower 95% bound above −0.03 → NON-INFERIOR.
+- Descriptive: the plain cascade and the whole record, shifted vs unshifted; agreement of this GPU's unshifted
+  answers with the Ada answers.

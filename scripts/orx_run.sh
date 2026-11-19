@@ -7,6 +7,13 @@ export LH_DATA="${LH_DATA:-$HOME/lh-disclosure-data/benchmark_v5.json}"
 export LH_OUT="${LH_OUT:-$HOME/lh-disclosure-results}"
 export DTYPE_LOCAL DTYPE_CLOUD
 export PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+if [ -d "/data/$USER/models" ]; then  # the RTX 4090 host keeps data, models and the environment under /data/$USER
+  B="/data/$USER"
+  export LH_DATA="$B/data/benchmark_v5.json" SH_DB="$B/data/benchmark_v1.3.db" LH_OUT="$B/results"
+  export LOCAL_MODEL="$B/models/${LOCAL_SHARED:-Qwen3.5-4B}" CLOUD_MODEL="$B/models/Qwen3.5-9B"
+  nvidia-smi -L || true
+  exec "$B/envs/lh-disclosure/bin/python" scripts/draft_retrieval.py "$STAGE"
+fi
 nvidia-smi -L || true
 test -f "$LH_DATA" || { echo "missing LongHealth data at $LH_DATA" >&2; exit 2; }
 # /share1 exists only on the Ada login node: copy shared models to this node's local /scratch (skipped if already there).
