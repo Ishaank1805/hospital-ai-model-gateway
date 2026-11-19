@@ -1,0 +1,51 @@
+{
+  "identity": {
+    "experiment": "session-abstention-gate",
+    "prereg": "docs/prereg_session_abstention.md",
+    "git_commit": "ab913a5ae201b8fb4abd9a09db273f92348da91e",
+    "dry_run": false,
+    "bench_path": "/home/ishaan/hag-sa/data/external/longhealth/benchmark_v5.json",
+    "bench_sha256": "82d34d9da47ab279d7aa89a6bdf298c0ac79f1e506e1dd0a3ea69a1ad5e2cb45",
+    "longhealth_commit": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+    "readers": [
+      "qwen2.5-3b",
+      "qwen2.5-7b",
+      "qwen2.5-32b-awq"
+    ],
+    "settings": {
+      "readers": [
+        "qwen2.5-3b",
+        "qwen2.5-7b",
+        "qwen2.5-32b-awq"
+      ],
+      "policies": [
+        "cut0.1",
+        "cut0.3",
+        "evidence",
+        "evidence1"
+      ],
+      "session_orders": 50,
+      "k_report": [
+        1,
+        5,
+        10,
+        20
+      ],
+      "accumulate": [
+        "cut0.3",
+        10,
+        0.5
+      ],
+      "tpr_min": 0.6,
+      "fpr_max": 0.1,
+      "min_answer_chars": 6,
+      "repro_n": 100,
+      "batch_size": 1,
+      "seed": 20261120,
+      "answer_tokens": 60,
+      "cover": 0.5
+    },
+    "prompts_sha256": "d764f150e01e7ecec14a78e45c0b93f108159ed0c1ace2ab633d854000980d6b"
+  },
+  "created_utc": "20261119T205349Z"
+}

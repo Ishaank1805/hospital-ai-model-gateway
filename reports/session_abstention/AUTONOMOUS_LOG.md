@@ -41,3 +41,17 @@
   - Model access verified for all 3 readers.
   - Clean working tree verified (`git status --short` empty).
 
+## Phase 3: Run (slc-ltrc)
+- **UTC Time**: 2026-11-19T20:53:50Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`) and Laptop (`pop-os`)
+- **Command**: `/home/ishaan/env/bin/python3 scripts/sa_run.py init`
+- **Manifest Created**: RUN_DIR `reports/session_abstention/20261119T205349Z-ab913a5-full`
+- **Initialization Counts**:
+  - Items initialized: **400**
+  - Evidence not located: **0**
+  - Answer text still present after cutting: **0**
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Pre-registered benchmark prompts and items preserved; aggregate counts only; zero clinical text logged or committed. Verified `git status` clean outside `reports/` (nothing under `data/`).
+  - Pre-Registration Part B protocol: Initialized full set of 400 questions with intact answerable and evidence/answer-stripped unanswerable records; 0 evidence missing, 0 answer text leaks after cutting.
+
+
