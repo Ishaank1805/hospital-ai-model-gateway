@@ -117,3 +117,29 @@ study's drafts, cloud model, prompt and scoring (`scripts/round2.py`):
 Primary for each: C-x@10% − C-draft@10% (letter accuracy, patient-cluster bootstrap), BETTER if the lower 95%
 bound is above 0. Descriptive: 5% and 20%, difference from C-whole, evidence recall, words sent, and for quotes the
 matched share. Both are exploratory relative to the main study: the 400 items were already used.
+
+## Round-2 results
+
+- Context-preserving cut (run c45a76fe, `reports/draft-retrieval/round2-context/`): BETTER. C-ctx@10% −
+  C-draft@10% = +0.0625 [+0.040, +0.085]; C-ctx@10% = 0.810, 0.040 below C-whole, sending 15.6% of words
+  (C-draft@10% sent 13.8%).
+- Local quotes first (run a15526d2, `reports/draft-retrieval/round2-quotes/`): NOT SHOWN, +0.010 [−0.0025,
+  +0.025]. Matched quotes covered 0.3% of record words on average.
+- Exploratory (post hoc): agree(L-whole 4B, C-ctx@5%) → C-whole scored 0.845 [0.802, 0.882] with 30% of words.
+
+## Round 3 (written 2026-11-19, before any round-3 answer)
+
+With the 4B local model, local-only accuracy (0.812) already matches the best 10% cut, leaving the gateway
+little to add. Round 3 replaces the local model with Qwen3.5-2B (revision 15852e8c), which writes new drafts and
+new whole-record answers (`scripts/round3.py`). The cloud model, prompt, decoding and items are unchanged, so the
+main study's C-whole answers are reused. The cloud answers context-preserving cuts at 5% and 10%, searched with the
+2B's drafts (C-ctxd) or the question alone (C-ctxq). The cascade rule was fixed from round-2 exploration before
+any 2B output exists: the local answer is kept if it equals the cloud's answer on C-ctxd@5%; otherwise the cloud
+answers from the whole record. Words sent = cut share + 1 for escalated items.
+
+- **H5:** C-ctxd@10% − L-2B, lower 95% bound above 0 → BETTER.
+- **H6:** cascade − C-whole, lower 95% bound above −0.03, and mean words sent ≤ 0.50 → NON-INFERIOR.
+- **H7:** C-ctxd@10% − C-ctxq@10%, lower 95% bound above 0 → BETTER.
+- Descriptive: cascade at 10%, disagreement rate, evidence recall, and 2B vs 4B drafts at C-ctx@10%.
+
+H6 is the only test here whose rule was chosen on earlier data; the 2B outputs it depends on are new.

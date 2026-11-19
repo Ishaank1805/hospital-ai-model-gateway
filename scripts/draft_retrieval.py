@@ -17,7 +17,7 @@ import menu_common as M  # noqa: E402
 # ---- pre-registered settings ---------------------------------------------------------------------------
 LOCAL = os.environ.get("LOCAL_MODEL", str(Path.home() / "models/Qwen3.5-4B"))
 CLOUD = os.environ.get("CLOUD_MODEL", "/share1/vikeshkansal/models/Qwen3.5-9B")
-REVISIONS = {"Qwen3.5-4B": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a", "Qwen3.5-9B": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"}
+REVISIONS = {"Qwen3.5-2B": "15852e8c16360a2fea060d615a32b45270f8a8fc", "Qwen3.5-4B": "851bf6e806efd8d0a36b00ddf55e13ccb7b8cd0a", "Qwen3.5-9B": "c202236235762e1c871ad0ccb60c8ee5ba337b9a"}
 DATA = Path(os.environ.get("LH_DATA", ROOT / "data/external/longhealth/benchmark_v5.json"))
 SHARES = (0.05, 0.1, 0.2)
 PRIMARY = 0.1
@@ -217,7 +217,7 @@ def main_study(items, out, Engine):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context"])
+    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b"])
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="dry runs only: use the first N items")
     a = ap.parse_args()
@@ -231,7 +231,10 @@ if __name__ == "__main__":
     print(json.dumps({"stage": a.stage, "out": str(out), "local": LOCAL, "cloud": CLOUD, "revisions": REVISIONS,
                       "dtype_local": os.environ.get("DTYPE_LOCAL", "float16"), "dtype_cloud": os.environ.get("DTYPE_CLOUD", "float16"),
                       "shares": SHARES, "answer_tokens": ANSWER_TOKENS, "draft_tokens": DRAFT_TOKENS}), flush=True)
-    if a.stage in ("quotes", "context"):
+    if a.stage == "local2b":
+        import round3
+        round3.run(items, out, Stub if a.dry else HF)
+    elif a.stage in ("quotes", "context"):
         import round2
         round2.run(a.stage, items, out, Stub if a.dry else HF)
     else:
