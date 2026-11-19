@@ -280,3 +280,28 @@ Evaluation with per-patient accounting: `scripts/round8_eval.py`.
 
 Both datasets have been used before, so round 8 is exploratory; a policy chosen here is confirmed in round 10 on unused
 Synthetic Hospital patients.
+
+## Round-8 results (run ed7b266d, `reports/draft-retrieval/round8/`)
+
+H13 contrast 20% − draft 20% on escalated questions: LongHealth +0.069 [−0.010, +0.155] NOT SHOWN; fresh Synthetic
+Hospital +0.091 [+0.010, +0.182] BETTER. H14 (30% per-patient budget) − local: +0.015 [−0.0025, +0.0325] and +0.025
+[−0.005, +0.055], both NOT SHOWN; the budget blocks most escalations. Exploratory (no budget, never the whole record):
+LongHealth escalating to contrast 10% scores 0.843 at 44% of each patient's record, +0.065 [+0.0275, +0.105] over
+local and −0.0075 [−0.0375, +0.020] against the cloud reading everything; Synthetic Hospital escalating to contrast
+20% scores 0.870 at 11% per patient, +0.0575 [+0.023, +0.091] over local and −0.0675 [−0.096, −0.040] against the
+cloud. No patient's whole record is sent.
+
+## Rounds 10 and 11 (written 2026-11-20, before any round-10/11 answer)
+
+Fixed bounded policy: the local 2B answers if its confidence is ≥ 0.95; otherwise the cloud 9B answers the 5% draft
+cut and the local answer is kept if the two agree; otherwise the cloud answers the 20% contrast cut (question plus
+the option text of the two disputed answers). The whole record is never sent. Both rounds run the full pipeline
+(`scripts/pipeline.py`) and are evaluated with `scripts/bounded_eval.py`.
+
+- **Round 10:** 400 new questions (`scripts/sh_items.py`, seed 20261121) from Synthetic Hospital train-split patients
+  not used in round 6 (230 patients, none overlapping). **H15:** policy − local-only, lower 95% bound above 0 → BETTER.
+- **Round 11:** LongHealth task 1 in the frontier study's document orders 1 and 2 (`build_items` seed + 1, + 2).
+  **H16 (per order):** policy − local-only, lower 95% bound above 0 → BETTER. LongHealth's questions were used before,
+  so round 11 tests robustness to document order, not new questions.
+- Descriptive for both: accuracy against the cloud reading everything, per-patient disclosure (mean share of each
+  patient's record sent; patients fully exposed) for the bounded policy and the whole-record fallback, local-error AUC.
