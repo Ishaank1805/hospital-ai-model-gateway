@@ -250,3 +250,6 @@ The RTX 4090 run (2aef1a80) was cancelled before producing results; all runs sta
 2080 Ti (fp16, two GPUs, the same pinned environment as rounds 1-6). Nothing else changes. Round 6's outputs and
 evaluation (`reports/draft-retrieval/round6/`) are committed here: H11 CONFIRMED, policy 0.932 at 28.2% of words,
 −0.005 [−0.0186, +0.0079] vs C-whole.
+Execution change (2026-11-20, before any round-7 result): the 3,200 cloud answers are split between two copies of the
+9B, each on two GPUs of one 4-GPU Ada job (every second answer each), then merged; each answer is still one greedy
+fp16 generation with the same prompt. The 2B is not loaded in this round.

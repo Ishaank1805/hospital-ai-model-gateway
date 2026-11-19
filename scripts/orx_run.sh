@@ -31,4 +31,15 @@ if [ -n "${LOCAL_SHARED:-}" ]; then export LOCAL_MODEL="$(stage_model "$LOCAL_SH
 for m in "${LOCAL_MODEL:-$HOME/models/Qwen3.5-4B}" ${CLOUD_MODEL:+"$CLOUD_MODEL"}; do
   test -f "$m/config.json" || { echo "missing model at $m" >&2; exit 2; }
 done
-exec "$HOME/envs/lh-disclosure/bin/python" scripts/draft_retrieval.py "$STAGE"
+PY="$HOME/envs/lh-disclosure/bin/python"
+if [ "${NSHARD:-1}" -gt 1 ]; then  # one model copy per GPU group, then a merge pass
+  IFS=, read -ra devs <<< "${CUDA_VISIBLE_DEVICES:?Slurm did not set CUDA_VISIBLE_DEVICES}"  # nvidia-smi can list GPUs the job does not own
+  per=$((${#devs[@]} / NSHARD)); pids=()
+  [ "$per" -ge 1 ] || { echo "need at least $NSHARD GPUs, got ${#devs[@]}" >&2; exit 2; }
+  for k in $(seq 0 $((NSHARD - 1))); do
+    sub=$(IFS=,; echo "${devs[*]:$((k * per)):$per}")
+    CUDA_VISIBLE_DEVICES="$sub" SHARD="$k/$NSHARD" "$PY" scripts/draft_retrieval.py "$STAGE" & pids+=($!)
+  done
+  for p in "${pids[@]}"; do wait "$p"; done
+fi
+exec "$PY" scripts/draft_retrieval.py "$STAGE"

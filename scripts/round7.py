@@ -30,7 +30,19 @@ def payloads(items, drafts):
 def run(lh, sh, out, Engine):
     read = lambda f: {json.loads(l)["key"]: json.loads(l) for l in open(f)}
     pay = payloads(lh, read(R / "round3/drafts.jsonl")) | payloads(sh, read(R / "round4/drafts.jsonl"))
+    jobs = [(f"{i}|{c}", L.qa_messages(text, it), DR.ANSWER_TOKENS) for (i, c), (it, text) in pay.items()]
+    shard = DR.os.environ.get("SHARD")  # "k/n": this process answers every n-th job, into its own file
+    if shard:
+        k, n = map(int, shard.split("/"))
+        jobs, path = jobs[k::n], out / f"cloud-shard{k}.jsonl"
+    else:  # merge any shard files, then answer whatever is still missing
+        path, done = out / "cloud.jsonl", {}
+        for f in sorted(out.glob("cloud*.jsonl")):
+            done |= {r["key"]: r for r in map(json.loads, f.read_text().splitlines())}
+        path.write_text("".join(json.dumps(done[k]) + "\n" for k, _, _ in jobs if k in done))
+        if all(k in done for k, _, _ in jobs):
+            print(f"round 7: all {len(jobs)} answers present after merging", flush=True)
+            return
     cloud = Engine(DR.CLOUD, DR.os.environ.get("DTYPE_CLOUD", "float16")); print(json.dumps(cloud.identity), flush=True)
-    DR.generate(cloud, [(f"{i}|{c}", L.qa_messages(text, it), DR.ANSWER_TOKENS) for (i, c), (it, text) in pay.items()],
-                out / "cloud.jsonl", "cloud")
+    DR.generate(cloud, jobs, path, f"cloud {shard or 'all'}")
     print("round 7 generations done; evaluate with scripts/round7_eval.py", flush=True)
