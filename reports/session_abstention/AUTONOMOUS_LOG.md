@@ -64,5 +64,22 @@
 - **Decisions & Rules Applied**:
   - Operational Autonomy: Waiting for other users' GPU jobs; zero interference with concurrent workloads; automatic launch upon hardware availability.
 
+### Stage 1 Checkpoint: Reader 1 (qwen2.5-3b) Complete & Early Check
+- **UTC Time**: 2026-11-19T21:47:26Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Commands**:
+  - `python3 scripts/sa_run.py answer --run-dir reports/session_abstention/20261119T205349Z-ab913a5-full --reader qwen2.5-3b`
+  - `python3 scripts/sa_run.py repro --run-dir reports/session_abstention/20261119T205349Z-ab913a5-full --reader qwen2.5-3b`
+- **Answers Generated**: 800 / 800 answers across answerable and unanswerable conditions.
+- **Early Check (Prefix Fidelity)**:
+  - Answers containing "The correct answer is": **800 / 800 (100.00%)**.
+- **Reproducibility Check**:
+  - Exact match on 100 seeded evaluation prompts: **100 / 100 (100.00%)**.
+- **Outcome**: `answers/qwen2.5-3b/shard-0-of-1.jsonl` and `repro/qwen2.5-3b/shard-0-of-1.jsonl` written and validated.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Zero alterations to benchmark prompts, decoders, or data; aggregate numbers only; zero clinical text logged or committed.
+  - Phase 3 Protocol: Verified `git status` clean outside `reports/` (nothing under `data/`); committed and pushed `RUN_DIR` after reader completion.
+
+
 
 
