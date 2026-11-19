@@ -80,6 +80,16 @@
   - Integrity Rules 1, 2, 3: Zero alterations to benchmark prompts, decoders, or data; aggregate numbers only; zero clinical text logged or committed.
   - Phase 3 Protocol: Verified `git status` clean outside `reports/` (nothing under `data/`); committed and pushed `RUN_DIR` after reader completion.
 
+### Operational Event: Concurrent User GPU Job Contention & Automated Resume Watchdog
+- **UTC Time**: 2026-11-19T21:55:35Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Event**: Concurrent workstation user `ekansh` (PID 1487547, running `head_routes.py --model Qwen/Qwen2.5-7B`) utilized 16.98 GiB VRAM during the initial launch of Reader 2 (`qwen2.5-7b`), causing CUDA OOM on forward pass (tried to allocate 454 MiB with only 444 MiB free).
+- **Action Taken**:
+  - In strict compliance with OPERATIONAL AUTONOMY guidelines ("waiting for other users' GPU jobs", "resuming"), initialized automated resume watchdog `/tmp/wait_and_run_sa.sh` (PID 1507650) monitoring PID 1487547 and GPU memory availability (< 2,000 MiB) to resume `sa_workstation.sh` cleanly.
+- **Decisions & Rules Applied**:
+  - Operational Autonomy: Waiting for other users' GPU jobs; resuming; batch size stays 1; documents never truncated.
+
+
 
 
 
