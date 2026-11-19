@@ -183,6 +183,76 @@
   - Integrity Rules 1, 2, 3: Verified nothing under `data/` modified; aggregate numbers only.
   - Phase 3 Protocol: Commit and push `RUN_DIR` after each scoring reader.
 
+### Stage 3 Checkpoint 5: Scoring Completed for qwen2.5-32b-awq
+- **UTC Time**: 2026-11-19T03:08:40Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Command**: `scripts/kd_run.py score --reader qwen2.5-32b-awq --batch-size 1 --run-dir reports/knowledge_dependence/20261118T183244Z-3ea40f3-full`
+- **Outcome**: `scores/qwen2.5-32b-awq/shard-0-of-1.jsonl` contains exactly 1,600 rows (400 items across 4 conditions: `closed`, `evidence`, `0.3`, `whole`). Peak VRAM telemetry logged at 25,636 MiB.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Verified nothing under `data/` modified; aggregate numbers only.
+  - Phase 3 Protocol: Commit and push `RUN_DIR` after each scoring reader.
+
+### Code Fix Event: ValueError in gold_letter during Analysis
+- **UTC Time**: 2026-11-19T03:10:45Z
+- **Machine**: Laptop (`pop-os`) and Workstation `slc-ltrc` (`disfluency`)
+- **Event**: During initial execution of `kd_run.py analyze`, a crash occurred:
+  `ValueError: not enough values to unpack (expected 2, got 1)` in `gold_letter` at `letter, text = line.split(": ", 1)` when encountering multiline option text in benchmark item `T1:patient_11:19` (where options contain embedded newlines).
+- **Fix Applied**: Updated `gold_letter` in `scripts/kd_run.py` to use multiline regex option extraction `re.findall(r"(?:\n|^)([A-F]): (.*?)(?=(?:\n[A-F]: )|\Z)", item["options"], re.DOTALL)` to properly delimit option blocks across lines.
+- **Regression Test**: Added test cases for multiline options and multiline targets in `tests/test_kd.py::test_letter_scores_are_normalized_and_the_gold_letter_is_found`.
+- **Test Suite Outcome**: Full test suite passed (95 passed in 55.40s).
+- **Commit**: `fix(autonomous): handle multiline options in gold_letter` (`39bdc34`).
+- **Diff**:
+```diff
+diff --git a/scripts/kd_run.py b/scripts/kd_run.py
+index 8e6225e..f7c6dd4 100755
+--- a/scripts/kd_run.py
++++ b/scripts/kd_run.py
+@@ -25,6 +25,7 @@ import hashlib
+ import json
+ import math
+ import os
++import re
+ import socket
+ import sys
+ from pathlib import Path
+@@ -180,8 +181,8 @@ def normalize(raw: Dict[str, float]) -> Dict[str, float]:
+ 
+ 
+ def gold_letter(item: Dict) -> str:
+-    for line in item["options"].splitlines():
+-        letter, text = line.split(": ", 1)
++    opts = re.findall(r"(?:\n|^)([A-F]): (.*?)(?=(?:\n[A-F]: )|\Z)", item["options"], re.DOTALL)
++    for letter, text in opts:
+         if text == item["correct"]:
+             return letter
+     raise SystemExit(f"no option matches the answer for {item['id']}")
+diff --git a/tests/test_kd.py b/tests/test_kd.py
+index e900f69..decb4ce 100644
+--- a/tests/test_kd.py
++++ b/tests/test_kd.py
+@@ -34,6 +34,11 @@ def test_letter_scores_are_normalized_and_the_gold_letter_is_found():
+     assert sum(math.exp(v) for v in out.values()) == pytest.approx(1.0) and max(out, key=out.get) == "A"
+     item = {"id": "x", "options": "A: Warfarin\nB: Aspirin\nC: Heparin", "correct": "Aspirin"}
+     assert K.gold_letter(item) == "B"
++    # regression test: options containing newlines within an option text
++    multiline = {"id": "y", "options": "A: Chest CT <\nCT Abdomen <\nNeck CT\nB: Aspirin\nC: Heparin", "correct": "Chest CT <\nCT Abdomen <\nNeck CT"}
++    assert K.gold_letter(multiline) == "A"
++    multiline_target = {"id": "z", "options": "A: Chest CT <\nCT Abdomen\nB: Warfarin\nC: Heparin", "correct": "Heparin"}
++    assert K.gold_letter(multiline_target) == "C"
+```
+- **Decisions & Rules Applied**:
+  - Integrity Rule 4: Fix is strictly result-neutral, addresses crash in post-hoc report generation; regression test added; full suite passed; committed as `fix(autonomous): ...`; diff recorded in log. All model outputs were already completed prior to analysis.
+
+### Stage 4: Automated Analysis & Gate 1 Decision
+- **UTC Time**: 2026-11-19T03:22:05Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Command**: `scripts/kd_run.py analyze --run-dir reports/knowledge_dependence/20261118T183244Z-3ea40f3-full`
+- **Outcome**: `analysis.json` and `analysis.md` written and validated.
+- **Gate 1 Decision**: `ABANDON` (flip-rate verdict `FAILS`; moderator signal `yes`).
+- **Decisions & Rules Applied**:
+  - Pre-registration Decision Rule 1 & Gate 1: Flip rate slope for primary family Qwen2.5 is negative (−0.026, 95% CI [−0.033, −0.019], verdict FAILS). Per binding pre-registration rules: "Flip rate FAILS -> ABANDON the capability-tax framing".
+
+
 
 
 

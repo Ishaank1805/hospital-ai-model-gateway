@@ -73,3 +73,6 @@ reliance; 4-bit quantization for the two largest Qwen readers; fictional patient
 ## Deviations
 
 Record here, with date and reason, any change made after this file was committed.
+
+- 2026-11-19: None. All 12 closed-book readers, 5 evidence readers, and 5 scoring readers ran to completion across all 400 pre-registered items and conditions without dropping any reader or altering prompts, decodings, or evaluation rules. Operational batch-size reductions (BS_SHORT=2, BS_SCORE_8B=1, BS_SCORE_LARGE=1) were applied solely for GPU VRAM stability.
+
