@@ -1,0 +1,77 @@
+{
+  "run": "20261119T100127Z-95cad9d-full",
+  "generated_utc": "20261119T191337Z",
+  "blockers": [],
+  "pairs": 1983,
+  "sources": 400,
+  "readers": {
+    "qwen2.5-1.5b": {
+      "params_b": 1.5,
+      "pairs": 1983,
+      "recovery_pairs": 665,
+      "all_pairs": {
+        "real": 0.3585476550680787,
+        "placebo": 0.324256177508825,
+        "closed": 0.362077660110943
+      },
+      "recovery_real": 0.23007518796992482,
+      "recovery_placebo": 0.10225563909774436,
+      "gain": 0.12781954887218044,
+      "gain_ci": [
+        0.07484076433121019,
+        0.1801566579634465
+      ],
+      "verdict": "ABOVE ZERO"
+    },
+    "qwen2.5-7b": {
+      "params_b": 7.0,
+      "pairs": 1983,
+      "recovery_pairs": 869,
+      "all_pairs": {
+        "real": 0.345940494200706,
+        "placebo": 0.2032274331820474,
+        "closed": 0.36409480584972265
+      },
+      "recovery_real": 0.2957422324510932,
+      "recovery_placebo": 0.11622554660529344,
+      "gain": 0.17951668584579977,
+      "gain_ci": [
+        0.11207970112079702,
+        0.2521097046413502
+      ],
+      "verdict": "ABOVE ZERO"
+    },
+    "qwen2.5-32b-awq": {
+      "params_b": 32.0,
+      "pairs": 1983,
+      "recovery_pairs": 907,
+      "all_pairs": {
+        "real": 0.3746848209783157,
+        "placebo": 0.1664145234493192,
+        "closed": 0.42309631870902675
+      },
+      "recovery_real": 0.29988974641675853,
+      "recovery_placebo": 0.08158765159867695,
+      "gain": 0.21830209481808158,
+      "gain_ci": [
+        0.14241803278688525,
+        0.2967391304347826
+      ],
+      "verdict": "ABOVE ZERO"
+    }
+  },
+  "slope": {
+    "estimate": 0.02034577839745493,
+    "ci": [
+      -0.001507926674075256,
+      0.043648801843073376
+    ],
+    "verdict": "NOT SHOWN"
+  },
+  "cut_share_of_words": 0.2987440789736174,
+  "gate": {
+    "decision": "NARROW",
+    "largest_reader": "qwen2.5-32b-awq",
+    "largest_verdict": "ABOVE ZERO"
+  }
+}

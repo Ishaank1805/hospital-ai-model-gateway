@@ -83,7 +83,42 @@
   - Integrity Rules 1, 2, 3: Zero alterations to prompts, options, or data; aggregate numbers only; zero clinical text logged or committed.
   - Phase 3 Protocol: Verified `git status` clean outside `reports/` (nothing under `data/`); committed and pushed `RUN_DIR` after reader completion.
 
+### Pre-Registration Deviations Verification Checkpoint
+- **UTC Time**: 2026-11-19T18:55:00Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`) and Laptop (`pop-os`)
+- **Action**: Verified protocol compliance under `## Deviations` in `docs/prereg_collateral_inference.md` prior to running analysis: recorded zero deviations.
+- **Outcome**: Appended dated entry documenting that all 3 readers ran to completion across all 1,983 pairs without omission or alteration. Committed as `3a2bc12` and pushed.
+- **Decisions & Rules Applied**:
+  - Integrity Rule 6: Appended under `## Deviations` only, dated, facts only, BEFORE the analysis.
 
+### Stage 3 Checkpoint: Reader 3 (qwen2.5-32b-awq) Complete
+- **UTC Time**: 2026-11-19T19:13:38Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Command**: `python3 scripts/ci_run.py answer --run-dir reports/collateral_inference/20261119T100127Z-95cad9d-full --reader qwen2.5-32b-awq --batch-size 2`
+- **Answers Generated**: 3,966 / 3,966 answers across real and placebo conditions.
+- **Hardware Telemetry**:
+  - Active execution time: 4h 48m 18s (14:25:20Z to 19:13:38Z).
+  - Peak GPU memory: 23,668 MiB / 32,623 MiB (72.5% of capacity).
+- **Outcome**: `answers/qwen2.5-32b-awq/shard-0-of-1.jsonl` written and validated. All 3 readers complete (total 11,898 answers generated).
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Zero alterations to benchmark prompts, decoders, or data; aggregate numbers only; zero clinical text logged or committed.
+  - Operational Autonomy: Executed batch size 2 with AWQ 4-bit precision; run completed without OOM.
 
-
+### Stage 4: Automated Analysis and Gate Evaluation
+- **UTC Time**: 2026-11-19T19:13:38Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Command**: `python3 scripts/ci_run.py analyze --run-dir reports/collateral_inference/20261119T100127Z-95cad9d-full`
+- **Generated Artifacts**:
+  - `analysis.json`
+  - `analysis.md`
+- **Gate Evaluation Outcome**:
+  - `Gate: NARROW` (qwen2.5-32b-awq: ABOVE ZERO; slope: NOT SHOWN).
+  - Gain on withheld facts:
+    - `qwen2.5-1.5b`: +0.128 (95% CI +0.075 to +0.180) -> **ABOVE ZERO**
+    - `qwen2.5-7b`: +0.180 (95% CI +0.112 to +0.252) -> **ABOVE ZERO**
+    - `qwen2.5-32b-awq`: +0.218 (95% CI +0.142 to +0.297) -> **ABOVE ZERO**
+  - Slope across model sizes: +0.020 (95% CI −0.002 to +0.044) -> **NOT SHOWN**
+- **Decisions & Rules Applied**:
+  - Pre-Registration Decision Rule (Table in Section 5): H1 holds (32B gain is ABOVE ZERO: +0.218) and H2 is NOT SHOWN (slope spans zero: −0.002 to +0.044); mapped exactly to **NARROW** ("H1 holds without a rise, or a smaller reader's gain is above zero while 32B's is not -> NARROW: collateral inference exists; drop the capability claim").
+  - Integrity Rules 1, 2, 3, 5: Code and analysis generated automatically by frozen script without manual intervention; aggregate statistics only.
 
