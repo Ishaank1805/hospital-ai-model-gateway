@@ -228,7 +228,7 @@ def main_study(items, out, Engine):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh", "conf"])
+    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh", "conf", "sh6"])
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="dry runs only: use the first N items")
     a = ap.parse_args()
@@ -246,11 +246,11 @@ if __name__ == "__main__":
         eng = (Stub if a.dry else HF)(LOCAL, "float16"); print(json.dumps(eng.identity), flush=True)
         generate(eng, [(it["id"], L.qa_messages(it["documents"], it), ANSWER_TOKENS) for it in items], out / "conf.jsonl", "local/conf")
         raise SystemExit(0)
-    if a.stage == "sh":
+    if a.stage in ("sh", "sh6"):
         import sh_items
         db = Path(os.environ.get("SH_DB", Path.home() / "datasets/synthetic-hospital/benchmark_v1.3.db"))
         assert L.C.sha256_file(db) == sh_items.DB_SHA256, f"{db} is not the pinned Synthetic Hospital v1.3 database"
-        items = sh_items.build(db)[0]
+        items = sh_items.build(db, splits=("train",) if a.stage == "sh6" else ("public", "heldout"))[0]
     else:
         items = L.build_items(L.load_benchmark(DATA), tasks=("T1",))
     assert len(items) == 400, len(items)
@@ -266,6 +266,9 @@ if __name__ == "__main__":
     elif a.stage == "sh":
         import round3
         round3.run(items, out, Stub if a.dry else HF, whole_from_main=False, shares=(0.05, 0.1, 0.2))
+    elif a.stage == "sh6":
+        import round3
+        round3.run(items, out, Stub if a.dry else HF, whole_from_main=False, shares=(0.05, 0.1))
     elif a.stage in ("quotes", "context"):
         import round2
         round2.run(a.stage, items, out, Stub if a.dry else HF)

@@ -17,7 +17,7 @@ DB_SHA256 = "8fb8eb114508f272588b6121ca78cff53a6fc2e5f47d7aa01bfbb5bcef4e6ddb"
 SEPARATOR = "\n\n-------------- NEW DOCUMENT --------------\n\n"  # lh_common.SEPARATOR
 
 
-def build(db_path):
+def build(db_path, splits=("public", "heldout")):
     db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
     rng = random.Random(SEED)
     by_cat, name_of = {}, {}
@@ -27,7 +27,7 @@ def build(db_path):
     cat_of = {d: c for c, ds in by_cat.items() for d in ds}
     presence, date = [], []
     for pid, gt in db.execute("select patient_id, ground_truth from benchmark_ground_truth where task='patient_diagnosis' "
-                              "and split in ('public','heldout') order by patient_id"):
+                              f"and split in ({','.join('?' * len(splits))}) order by patient_id", splits):
         active = json.loads(gt)["active_diagnoses"]
         encs = list(db.execute("select encounter_id, encounter_date, encounter_type, department, note_text from "
                                "longitudinal_encounters where patient_id=? order by encounter_order", (pid,)))

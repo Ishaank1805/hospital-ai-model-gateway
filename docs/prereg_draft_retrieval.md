@@ -198,3 +198,26 @@ the source dataset is at least C-whole − 0.01; if none qualifies, τ = 1 (no g
   bootstrap) → NON-INFERIOR AND CHEAPER.
 - Descriptive: full accuracy-disclosure curve over τ, confidence AUC for local errors, and the share answered with
   nothing sent.
+
+## Round-5 results (run fc79f96f, `reports/draft-retrieval/round5/`, `round5-confidence.json`)
+
+The re-answers reproduced all 800 earlier local answers. Confidence ranks local errors well: AUC 0.869
+(LongHealth), 0.916 (Synthetic Hospital). H10 LongHealth (τ = 0.85 chosen on Synthetic Hospital): 0.853, 26.4% of
+words vs 38.0% for the plain cascade, accuracy − C-whole +0.0025 [−0.015, +0.020]: NON-INFERIOR AND CHEAPER. H10
+Synthetic Hospital (τ = 0.65 chosen on LongHealth): 0.895, 11.0% of words, −0.0375 [−0.061, −0.0155]: NOT SHOWN;
+the rule picked the cheapest passing threshold on the source dataset, which was too permissive for the target.
+Exploratory (post hoc): τ = 0.95 gives 0.853 at 29.8% (LongHealth) and 0.932 at 24.9% (Synthetic Hospital).
+Baselines: escalating a random 118 questions (the cascade's count) gives 0.799 and 0.876; confidence-only at τ = 0.9
+(local if confident, else the whole record) gives 0.858 at 46.3% and 0.930 at 33.3%.
+
+## Round 6: fresh-patient confirmation (written 2026-11-20, before any round-6 answer)
+
+400 new questions built by `scripts/sh_items.py` (same templates and seed) from Synthetic Hospital's train-split
+patients only: 275 patients, none used before (250 presence, 150 date). Same models, prompt, decoding and cuts. The
+local 2B answers record letter probabilities. The policy is fixed: τ = 0.95; if the local confidence ≥ τ, the local
+answer is final and nothing is sent; otherwise the cloud answers C-ctxd@5%, its answer is kept if it equals the
+local answer, and otherwise the cloud answers from the whole record. Evaluation: `scripts/round6_eval.py`.
+
+- **H11:** all three of: accuracy − C-whole lower 95% bound above −0.03; words sent − plain cascade upper 95% bound
+  below 0; words sent − confidence-only at τ = 0.95 upper 95% bound below 0 → CONFIRMED.
+- Descriptive: local-error AUC, every policy's accuracy and words, and the round-3 hypotheses on this set.
