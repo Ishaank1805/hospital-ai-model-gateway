@@ -13,9 +13,10 @@ GATE = 0.05
 H6_MARGIN, H6_MAX_WORDS = -0.03, 0.5
 
 
-def run(items, out, Engine):
+def run(items, out, Engine, whole_from_main=True, shares=SHARES):
+    """whole_from_main=False: the cloud also answers the whole record (datasets other than LongHealth)."""
     read = lambda f: {json.loads(l)["key"]: json.loads(l) for l in open(R2.MAIN / f)}
-    main_cloud = read("cloud.jsonl")
+    main_cloud = read("cloud.jsonl") if whole_from_main else None
     local = Engine(DR.LOCAL, "float16"); print(json.dumps(local.identity), flush=True)
     drafts = DR.generate(local, [(it["id"], [{"role": "system", "content": DR.DRAFT_SYSTEM},
                                              {"role": "user", "content": f"Patient documents:\n{it['documents']}\n\nQuestion: {it['question']}"}],
@@ -29,8 +30,10 @@ def run(items, out, Engine):
         for code, q in (("d", it["question"] + "\n" + drafts[it["id"]]["text"]), ("q", it["question"])):
             sents, order, _ = R2.bm25_order(it["documents"], q)
             units = R2.context_units(it["documents"], sents)
-            for s in SHARES:
+            for s in shares:
                 payload[(it["id"], f"C-ctx{code}@{s:g}")] = R2.structured(it["documents"], sents, R2.fill(sents, order, s, units))
+    if not whole_from_main:
+        payload.update({(it["id"], "C-whole"): it["documents"] for it in items})
     cloud = Engine(DR.CLOUD, "float16"); print(json.dumps(cloud.identity), flush=True)
     byid = {it["id"]: it for it in items}
     ans = DR.generate(cloud, [(f"{i}|{c}", L.qa_messages(p, byid[i]), DR.ANSWER_TOKENS) for (i, c), p in payload.items()],
@@ -42,12 +45,12 @@ def run(items, out, Engine):
     for it in items:
         g = DR.letter_of(it)
         r = {"patient_id": it["patient_id"], "gold": g, "L": letter(lwhole[it["id"]]["text"]),
-             "C-whole": letter(main_cloud[f"{it['id']}|C-whole"]["text"])}
-        for c in [f"C-ctx{k}@{s:g}" for k in "dq" for s in SHARES]:
+             "C-whole": letter((main_cloud or ans)[f"{it['id']}|C-whole"]["text"])}
+        for c in [f"C-ctx{k}@{s:g}" for k in "dq" for s in shares]:
             r[c] = letter(ans[f"{it['id']}|{c}"]["text"])
             r[c + "/sent"] = L.disclosure(it["documents"], payload[(it["id"], c)])[0]
             r[c + "/ev"] = L.evidence_recall(it["evidence"], payload[(it["id"], c)])
-        for s in SHARES:
+        for s in shares:
             gate = f"C-ctxd@{s:g}"
             agree = r["L"] == r[gate]
             r[f"cascade@{s:g}"] = r["L"] if agree else r["C-whole"]
@@ -58,7 +61,7 @@ def run(items, out, Engine):
     diff = lambda a, b: DR.mean_ci([{"patient_id": r["patient_id"], "loss": float(r[a] == r["gold"]) - float(r[b] == r["gold"])} for r in rows])
     summary = {"n": len(rows), "conditions": {}}
     print("\n| Condition | Letter acc [95% CI] | Words sent | Evidence recall |\n|---|---|---:|---:|")
-    for c in ["L", "C-whole"] + [f"C-ctx{k}@{s:g}" for k in "dq" for s in SHARES] + [f"cascade@{s:g}" for s in SHARES]:
+    for c in ["L", "C-whole"] + [f"C-ctx{k}@{s:g}" for k in "dq" for s in shares] + [f"cascade@{s:g}" for s in shares]:
         ci = DR.mean_ci(acc(c))
         sent = sum(r.get(c + "/sent", 0.0 if c == "L" else 1.0) for r in rows) / len(rows)
         ev = [r[c + "/ev"] for r in rows if r.get(c + "/ev") is not None]

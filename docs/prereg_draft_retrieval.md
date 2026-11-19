@@ -143,3 +143,31 @@ answers from the whole record. Words sent = cut share + 1 for escalated items.
 - Descriptive: cascade at 10%, disagreement rate, evidence recall, and 2B vs 4B drafts at C-ctx@10%.
 
 H6 is the only test here whose rule was chosen on earlier data; the 2B outputs it depends on are new.
+
+## Round-3 results (run b797bdb0, `reports/draft-retrieval/round3/`)
+
+Local Qwen3.5-2B alone: 0.777; C-whole 0.850. H6 NON-INFERIOR: cascade agree(L-2B, C-ctxd@5%) → C-whole =
+0.847, difference −0.0025 [−0.0175, +0.0101], 38.0% of words sent, 29.5% escalated. H7 BETTER: C-ctxd@10% −
+C-ctxq@10% = +0.095 [+0.0625, +0.125]. H5 NOT SHOWN: C-ctxd@10% − L-2B = +0.0275 [−0.015, +0.0725].
+Descriptive: cascade@10% = 0.862 with 40.7% of words.
+
+## Round 4: confirmation on a second dataset (written 2026-11-19, before any round-4 answer)
+
+All round 1-3 results reuse LongHealth's 400 questions. Round 4 applies the round-3 setup unchanged (Qwen3.5-2B
+local, Qwen3.5-9B cloud, prompt, decoding, context-preserving cut, cascade rule with the 5% gate) to 400
+exact-answer questions built from Synthetic Hospital v1.3 (github.com/sparkcpark/synthetic_hospital at
+911f34c4, `benchmark_v1.3.db`, sha256 8fb8eb11...), public and heldout patients only (`scripts/sh_items.py`,
+seed 20261120): 250 "which of the following conditions has been diagnosed" questions (gold: an active diagnosis;
+distractors: four same-category diagnoses absent from the patient's ground truth and from the record text) and
+150 "on which date was X first documented" questions (options: five of the patient's encounter dates). 226
+patients; median record about 2,000 words, shorter than LongHealth. The cloud answers the whole record here.
+Shares 5%, 10%, 20%. On these shorter records the context units make the 5% cut send about 12% of words; the
+words-sent measure reports what is actually sent.
+
+- **H8 (primary, confirms H6):** cascade − C-whole, lower 95% bound above −0.03, and mean words sent ≤ 0.50 →
+  NON-INFERIOR.
+- **H9 (confirms H7):** C-ctxd@10% − C-ctxq@10%, lower 95% bound above 0 → BETTER.
+- Descriptive: H5 analogue, all conditions and shares, cascade at 10% and 20%, results by question kind.
+
+Limits: questions are generated from templates over synthetic ground truth; distractors can be clinically odd;
+evidence recall uses the whole first-encounter note as evidence, so it is coarse.

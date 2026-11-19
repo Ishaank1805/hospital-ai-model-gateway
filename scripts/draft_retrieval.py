@@ -217,13 +217,19 @@ def main_study(items, out, Engine):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b"])
+    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh"])
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="dry runs only: use the first N items")
     a = ap.parse_args()
     if a.limit and not a.dry:
         raise SystemExit("--limit is for dry runs; the study uses all 400 items")
-    items = L.build_items(L.load_benchmark(DATA), tasks=("T1",))
+    if a.stage == "sh":
+        import sh_items
+        db = Path(os.environ.get("SH_DB", Path.home() / "datasets/synthetic-hospital/benchmark_v1.3.db"))
+        assert L.C.sha256_file(db) == sh_items.DB_SHA256, f"{db} is not the pinned Synthetic Hospital v1.3 database"
+        items = sh_items.build(db)[0]
+    else:
+        items = L.build_items(L.load_benchmark(DATA), tasks=("T1",))
     assert len(items) == 400, len(items)
     items = items[: a.limit] if a.limit else items
     out = Path(os.environ.get("LH_OUT", ROOT / "out")) / (("dry-" if a.dry else "") + os.environ.get("ORX_COMMIT", "local")[:12])
@@ -234,6 +240,9 @@ if __name__ == "__main__":
     if a.stage == "local2b":
         import round3
         round3.run(items, out, Stub if a.dry else HF)
+    elif a.stage == "sh":
+        import round3
+        round3.run(items, out, Stub if a.dry else HF, whole_from_main=False, shares=(0.05, 0.1, 0.2))
     elif a.stage in ("quotes", "context"):
         import round2
         round2.run(a.stage, items, out, Stub if a.dry else HF)
