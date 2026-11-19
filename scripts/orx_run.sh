@@ -22,7 +22,7 @@ stage_model() {
   if [ -f "$shared/config.json" ]; then echo "$shared"; return; fi
   mkdir -p "$dst"; df -h /scratch | tail -1 >&2
   rsync -a -e "ssh -i $HOME/.ssh/id_ed25519_mesh -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new" \
-    "ada-gw1.iiit.ac.in:$shared/" "$dst/" >&2
+    "${ADA_LOGIN:-172.16.0.7}:$shared/" "$dst/" >&2  # login node on the cluster network; its public name routes through the campus gateway (stalled copies)
   echo "$1 staged to $dst ($(du -sh "$dst" | cut -f1))" >&2
   echo "$dst"
 }
