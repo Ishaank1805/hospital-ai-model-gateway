@@ -64,7 +64,61 @@ def build(db_path, splits=("public", "heldout"), seed=SEED, exclude=()):
     return items, {"presence_pool": len(presence), "date_pool": len(date)}
 
 
+def complaints(db_path, n_each=200, seed=SEED + 2):
+    """Round 13: chief-complaint questions whose five options are all chief complaints from the same patient's record,
+    so no option can be ruled out by its absence. One item per patient, all splits (the patients' other questions were
+    used before; these questions are new).
+      cc-date  "What was the chief complaint at this patient's encounter on <date>?" (encounter with a unique date)
+      cc-dx    "What was the chief complaint at the encounter where <diagnosis> was first documented?"
+    """
+    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    rng = random.Random(seed)
+    pats = list(db.execute("select patient_id, ground_truth from benchmark_ground_truth where task='patient_diagnosis' order by patient_id"))
+    rng.shuffle(pats)
+    items, need = [], {"cc-date": n_each, "cc-dx": n_each}
+    for pid, gt in pats:
+        encs = list(db.execute("select encounter_id, encounter_date, encounter_type, department, note_text, chief_complaint "
+                               "from longitudinal_encounters where patient_id=? order by encounter_order", (pid,)))
+        cc = {e: " ".join(c.split()) for e, *_, c in encs}
+        if len(set(cc.values())) < 5:
+            continue
+        text = SEPARATOR.join(f"Encounter date: {d}\nType: {t}\nDepartment: {dep}\n\n{n}" for _, d, t, dep, n, _ in encs)
+        ndate = {}
+        for _, d, *_ in encs:
+            ndate[d] = ndate.get(d, 0) + 1
+        cand = {"cc-date": [(e, f"What was the chief complaint at this patient's encounter on {d}?")
+                            for e, d, *_ in encs if ndate[d] == 1],
+                "cc-dx": [(a["first_encounter_id"], f"What was the chief complaint at the encounter where {a['display_name']} "
+                           "was first documented for this patient?") for a in json.loads(gt)["active_diagnoses"]
+                          if a["first_encounter_id"] in cc]}
+        kinds = [k for k in sorted(need, key=lambda k: -need[k]) if need[k] and cand[k]]
+        if not kinds:
+            continue
+        kind = kinds[0]
+        e, q = rng.choice(cand[kind])
+        opts = [cc[e]] + rng.sample(sorted(set(cc.values()) - {cc[e]}), 4)
+        rng.shuffle(opts)
+        need[kind] -= 1
+        note = next(n for x, _, _, _, n, _ in encs if x == e)
+        items.append({"id": f"SH:{kind}:{pid}:0", "task": "T1", "kind": kind, "patient_id": str(pid), "documents": text,
+                      "evidence": [note], "question": q, "correct": cc[e],
+                      "options": "\n".join(f"{l}: {o}" for l, o in zip("ABCDE", opts))})
+        if not any(need.values()):
+            break
+    assert not any(need.values()), need
+    return items
+
+
 if __name__ == "__main__":
+    if sys.argv[2:] == ["complaints"]:
+        its = complaints(sys.argv[1])
+        low = lambda s: " ".join(s.split()).lower()
+        assert len({i["patient_id"] for i in its}) == len(its) == 400
+        assert all(low(l[3:]) in low(i["documents"]) for i in its for l in i["options"].splitlines()), "an option is absent"
+        assert all(sum(l[3:] == i["correct"] for l in i["options"].splitlines()) == 1 for i in its)
+        for it in its[:2]:
+            print(it["id"], "|", it["question"], "|", it["options"].replace("\n", " ; "), "| gold:", it["correct"])
+        raise SystemExit(0)
     items, pools = build(sys.argv[1])
     import statistics as st
     print(json.dumps(pools), len(items), "items;", len({i["patient_id"] for i in items}), "patients;",

@@ -340,3 +340,35 @@ Hypotheses (paired, patient-cluster bootstrap; per dataset):
 
 The multiple-choice answer format and the letter-based disagreement trigger remain; a full free-text pipeline is not
 tested here.
+
+## Round-12 results
+
+Run 7412be07 (`reports/draft-retrieval/round12/`). H18 (de-identified whole − whole): LongHealth −0.0325 [−0.06,
+−0.0025] NOT SHOWN; Synthetic Hospital 0.0 [−0.012, +0.013] NON-INFERIOR. H17 (option-free − option contrast):
+−0.0375 and −0.0225, NOT SHOWN on both. H19 (redacted bounded − local): LongHealth +0.0525 BETTER; Synthetic Hospital
++0.0325 [−0.0, +0.064] NOT SHOWN. Redaction left the surname and birth date for 0 of 20 LongHealth patients.
+Exploratory (designed after seeing round 12, `scripts/round12_hybrid.py`): cascade on redacted inputs with a
+de-identified whole-record fallback, no option text in retrieval: LongHealth 0.845 (+0.0675 vs local, −0.005 vs
+cloud whole); Synthetic Hospital 0.915 (+0.08, −0.0225).
+
+## Round 13 (written 2026-11-20, before any round-13 answer)
+
+Confirms the exploratory round-12 policy, frozen: the local 2B answers if its confidence ≥ 0.95 or it agrees with the
+cloud 9B on the redacted 5% draft cut (question + local draft as the query); otherwise the cloud answers the
+de-identified whole record (round-12 redactor: provider names, per-patient date shift; Synthetic Hospital has no
+patient names or birth dates). No option text enters any retrieval query.
+
+Items (review M3, M6): 400 new Synthetic Hospital questions (`sh_items.complaints`, seed 20261122), one per patient
+(400 patients, all splits; these patients' other questions were used before, these questions were not). Every option
+is a chief complaint from the same patient's record, so no option can be ruled out by its absence:
+- cc-date (200): "What was the chief complaint at this patient's encounter on <date>?"
+- cc-dx (200): "What was the chief complaint at the encounter where <diagnosis> was first documented?"
+
+Per item: local draft, local whole-record answer, local closed-book answer (no record; control for answers guessable
+from medical knowledge, expected for cc-dx); cloud C-whole, C-whole-red, C-gate-red. Hypotheses (paired,
+patient-cluster bootstrap, all 400):
+- **H20:** policy − local, lower 95% bound above 0 → BETTER.
+- **H21:** policy − cloud reading the original whole record, lower bound above −0.03 → NON-INFERIOR.
+- **H22:** de-identified whole − original whole, lower bound above −0.03 → NON-INFERIOR.
+- Descriptive: per question type, closed-book accuracy, share confident / escalated, mean share of the record sent.
+Evaluation: `scripts/round13_eval.py`.
