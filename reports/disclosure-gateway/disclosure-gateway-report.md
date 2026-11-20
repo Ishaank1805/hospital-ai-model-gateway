@@ -23,6 +23,12 @@ de-identified whole record, and never put option text into retrieval. On 400 new
 appear in the patient's record, it beats local by +4.0 points [+2.0, +6.25] and matches the cloud reading the original
 record (+0.5 [−1.25, +2.25]), answering 74% of questions without any cloud call and escalating 9.5%.
 
+Payload cleaning does not prevent re-identification. A provider holding a registry of the 1,268 Synthetic Hospital
+patients links a de-identified whole record to the right patient 69-88% of the time with a string matcher, and the
+9B model picks the right patient among ten look-alikes 96% of the time from what the cascade sends, with or without
+masking every diagnosis not named in the question, and 90-92% from the questions alone. Smaller fallbacks, diagnosis
+masking and Presidio do not change this; withholding identifying calls removes the accuracy gain.
+
 ## Threat model and measures
 
 Adversary: an honest-but-curious external model provider that logs every call and links calls about the same patient
@@ -160,6 +166,40 @@ Policy frozen from section 4.
 De-identifying the whole record did not cost accuracy (H22, +0.75 [−0.5, +2.0]). Date-anchored questions are at
 ceiling for every reader, so all of the gain comes from diagnosis-anchored ones, where medical knowledge alone already
 gets the local model to 0.71; the cascade adds 18 points over that.
+
+### 6. Re-identification from what is sent (linkage analysis, rounds 14-15, Presidio)
+
+Threat: the provider holds a registry of all 1,268 Synthetic Hospital patients (age, sex, diagnoses, home
+medications) and links what it receives to a registry entry. Two attackers: a string matcher (registry diagnosis
+names found in the text, ranked over all 1,268; chance 0.08%) and the 9B model choosing among ten registry entries of
+the same sex and age ± 5 (chance 10%).
+
+| What the provider received | String attacker, top-1 | 9B attacker, top-1 of 10 |
+|---|---:|---:|
+| De-identified whole record, round-13 patients | 0.88 | – |
+| De-identified whole record, round-10 set | 0.69 | – |
+| Everything the cascade sent, round 13 (one question per patient) | 0.18 | 0.96 |
+| Everything the cascade sent, round-10 set (questions linked per patient) | 0.47 | 0.96 |
+| ... with non-question diagnosis names masked (round 15) | 0.12 / 0.28 | 0.96 / 0.96 |
+| Questions and options only | 0.07 / 0.18 | 0.92 / 0.90 |
+
+(9B attacker over patients with at least one cloud call: 105 and 130.) Age and sex add nothing to the string
+attacker; diagnosis names carry the linkage. Attempted defences:
+
+- **Smaller fallback (round 14):** a 50% de-identified excerpt instead of the whole record costs 1.25-1.75 points
+  (non-inferior on LongHealth and round 13, not on the round-10 set) and leaves linkage unchanged.
+- **Linkage-aware gate (offline):** withholding any call that would let the string attacker rank the patient first
+  with probability ≥ 0.5 cuts linkage to 1-2% and the accuracy gain to zero (−7.75 and −4.0 points): the calls that
+  help are the identifying ones.
+- **Diagnosis minimisation (round 15):** masking every registry diagnosis name not in the question costs −1.5 and
+  −0.25 points and halves the string attacker, but the 9B attacker is unchanged (0.96): the question itself, which
+  names one of the patient's diagnoses, singles the patient out among ten look-alikes.
+- **Presidio instead of our redactor:** leaves the surname in the record for 25% of LongHealth patients (ours 0%,
+  using the gateway's own metadata) and destroys 3-5% of diagnosis and medication mentions; not adopted.
+
+Payload cleaning does not stop re-identification by a provider with a registry; what protects a patient is not being
+sent at all (74% of round-13 questions are answered locally). The registry is small (1,268) and the ten candidates
+are look-alikes by age and sex only, so these rates are specific to this setting.
 
 ## Where the ideas come from, and related work
 
