@@ -89,7 +89,29 @@
 - **Decisions & Rules Applied**:
   - Operational Autonomy: Waiting for other users' GPU jobs; resuming; batch size stays 1; documents never truncated.
 
+### Operational Event: Secondary GPU Contention & Supervisor Deployment
+- **UTC Time**: 2026-11-20T00:52:20Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Event**: Concurrent user `ekansh` initiated a follow-up analysis job (`head_specificity.py --model Qwen/Qwen2.5-7B`, PID 1566664) utilizing 16.60 GiB VRAM.
+- **Action Taken**:
+  - Deployed continuous background process supervisor `/tmp/sa_supervisor.sh` (PID 1570720) to monitor GPU memory headroom and automatically resume `sa_workstation.sh` cleanly upon process completion.
+  - Reader 1 verification finished, and Reader 2 (`qwen2.5-7b`) items rebuild completed as PID 1566664 exited, allowing 7B to allocate VRAM (17.47 GiB) without disruption.
+- **Decisions & Rules Applied**:
+  - Operational Autonomy: Waiting for other users' GPU jobs; autonomous supervisor management; zero truncation.
 
-
-
+### Stage 2 Checkpoint: Reader 2 (qwen2.5-7b) Complete & Validation
+- **UTC Time**: 2026-11-20T01:35:26Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Commands**:
+  - `python3 scripts/sa_run.py answer --run-dir reports/session_abstention/20261119T205349Z-ab913a5-full --reader qwen2.5-7b`
+  - `python3 scripts/sa_run.py repro --run-dir reports/session_abstention/20261119T205349Z-ab913a5-full --reader qwen2.5-7b`
+- **Answers Generated**: 800 / 800 answers across answerable and unanswerable conditions.
+- **Early Check (Prefix Fidelity)**:
+  - Answers containing "The correct answer is": **800 / 800 (100.00%)**.
+- **Reproducibility Check**:
+  - Exact match on 100 seeded evaluation prompts: **100 / 100 (100.00%)**.
+- **Outcome**: `answers/qwen2.5-7b/shard-0-of-1.jsonl` and `repro/qwen2.5-7b/shard-0-of-1.jsonl` written and validated.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Zero alterations to benchmark prompts, decoders, or data; aggregate numbers only; zero clinical text logged or committed.
+  - Phase 3 Protocol: Verified `git status` clean outside `reports/` (nothing under `data/`); committed and pushed `RUN_DIR` after reader completion.
 
