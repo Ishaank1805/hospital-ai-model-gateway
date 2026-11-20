@@ -21,6 +21,14 @@ if [ "$STAGE" = review2cpu ]; then  # CPU only: review-2 analyses on committed r
   REVIEW2_OUT="$D/review2-cpu.json" exec "$HOME/envs/lh-disclosure/bin/python" scripts/review2_cpu.py \
     "${SH_DB:-$HOME/datasets/synthetic-hospital/benchmark_v1.3.db}" ${REVIEW2_PARTS:-R1w R3k}
 fi
+if [ "$STAGE" = r16eval ]; then  # CPU only: evaluate the committed round-16 outputs
+  D="${LH_OUT:-$HOME/lh-disclosure-results}/${ORX_COMMIT:0:12}"; mkdir -p "$D"
+  SHDB="${SH_DB:-$HOME/datasets/synthetic-hospital/benchmark_v1.3.db}"; PYE="$HOME/envs/lh-disclosure/bin/python"
+  "$PYE" scripts/escalation_pattern.py reports/draft-retrieval/round16 "$SHDB"
+  "$PYE" scripts/round16_eval.py reports/draft-retrieval/round16 "$SHDB"
+  cp reports/draft-retrieval/round16/round16-eval.json reports/draft-retrieval/round16/escalation-pattern.json "$D/"
+  exit 0
+fi
 if [ "$STAGE" = presidio ]; then  # CPU only; own Python 3.12 env (spaCy does not support the main env's Python),
   # built on node-local /scratch from wheels on the login node (/share1 is not mounted here; Ada's internet is slow)
   W=/scratch/$USER/presidio-wheels V=/scratch/$USER/envs/presidio-$(date +%s)
