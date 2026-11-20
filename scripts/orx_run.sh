@@ -16,6 +16,9 @@ if [ -d "/data/$USER/models" ]; then  # the RTX 4090 host keeps data, models and
 fi
 nvidia-smi -L || true
 test -f "$LH_DATA" || { echo "missing LongHealth data at $LH_DATA" >&2; exit 2; }
+if [ "$STAGE" = presidio ]; then  # CPU only, own environment (spaCy does not support the main env's Python)
+  exec "$HOME/envs/presidio/bin/python" scripts/presidio_check.py "${SH_DB:-$HOME/datasets/synthetic-hospital/benchmark_v1.3.db}"
+fi
 # /share1 exists only on the Ada login node: copy shared models to this node's local /scratch (skipped if already there).
 stage_model() {
   local shared=/share1/vikeshkansal/models/$1 dst=/scratch/$USER/models/$1
