@@ -372,3 +372,12 @@ patient-cluster bootstrap, all 400):
 - **H22:** de-identified whole − original whole, lower bound above −0.03 → NON-INFERIOR.
 - Descriptive: per question type, closed-book accuracy, share confident / escalated, mean share of the record sent.
 Evaluation: `scripts/round13_eval.py`.
+
+## Round-13 results
+
+Run bad7594b (`reports/draft-retrieval/round13/`, `round13-eval.json`). All 400: policy 0.943, local 0.902, cloud
+whole 0.938, de-identified whole 0.945, local closed-book 0.453. H20 BETTER +0.040 [+0.020, +0.0625]; H21
+NON-INFERIOR +0.005 [−0.0125, +0.0225]; H22 NON-INFERIOR +0.0075 [−0.005, +0.020]. 73.75% of questions answered by a
+confident local model, 9.5% escalated to the de-identified whole record; mean share of the record sent 10.6%.
+By type: cc-date is at ceiling (local 0.99, policy 0.995); all of the gain is on cc-dx (local 0.815, policy 0.89,
++0.075 [+0.035, +0.115]), where the closed-book local model already reaches 0.71.
