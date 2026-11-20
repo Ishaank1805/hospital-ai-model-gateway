@@ -566,3 +566,31 @@ Hypotheses (paired patient bootstrap, per set):
 - Descriptive: medmask and strongmask under *dx* decoys; strongmask − masked, medmask − masked; the no-model baseline;
   share of *sa* sets with all decoys of the same sex and age ± 5; CPU diagnostic of the round-16 sets split by full
   match and by decoy sex and age (review 3). Evaluation: `scripts/round17_eval.py`, run on Ada (CPU stage `evalround`).
+
+## Round-17 results
+
+Run 20b9982d (`reports/draft-retrieval/round17/`), evaluated by run 46221ca2 on Ada (CPU), `round17-eval.json`.
+
+| 9B attacker, ten registry entries, decoys *sa* (all same sex and age ± 5 in 99-100% of sets) | Round-10 set | Round 13 |
+|---|---:|---:|
+| What the policy sent | 0.962 | 0.914 |
+| Diagnoses masked (round 15) | 0.900 | 0.886 |
+| ... and medications masked | 0.908 | 0.886 |
+| ... and ages banded (strong masking) | 0.892 | 0.886 |
+| Questions + options only | 0.692 | 0.743 |
+
+- **H30 (strong mask − plain, *sa*):** round-10 set −0.069 [−0.115, −0.031] LOWERS; round 13 −0.029 [−0.067, 0.000]
+  NOT SHOWN. Masking medications and banding ages add nothing beyond diagnosis masking (strongmask − masked −0.008 and
+  0.000; medmask − masked +0.008 and 0.000). The no-model baseline falls to 0.74 / 0.63 with masking; the 9B stays at
+  0.89.
+- **H31 (strong-masked cascade − cascade):** −0.010 [−0.029, +0.007] and −0.008 [−0.018, 0.000]: NON-INFERIOR on both;
+  still better than local (+0.070, +0.033).
+- **H32 (plain − questions + options, *sa*):** +0.269 [+0.192, +0.346] and +0.171 [+0.095, +0.257]: HOLDS. With
+  sex- and age-matched decoys the payload still identifies the patient beyond the question, so H26 was not an age
+  artefact.
+- Round-16 diagnostic (dx decoys, 10): H26 holds in every stratum with enough patients, including sets whose decoys all
+  share sex and age ± 5 (+0.353 [+0.206, +0.500] round-10 set; +0.093 [0.000, +0.209] round 13, 43 patients); fully
+  matched sets are too few (5 and 11) to read.
+What carries the residual linkage is not exact diagnosis names, medication names or ages: it survives exact-string
+masking of all three and is read by the 9B but not by the string baseline, i.e. clinical content (paraphrased
+diagnoses, findings, treatments) that the registry's diagnosis lists correlate with.
