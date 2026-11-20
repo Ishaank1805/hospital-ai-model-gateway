@@ -24,8 +24,8 @@ POL = {
     "cascade, de-identified fallback": lambda r: r["L"] if r["conf"] >= TAU or r["L"] == r["Gred"] else r["Wred"],
 }
 
-if __name__ == "__main__":
-    D, db = Path(sys.argv[1]), sys.argv[2]
+def build_rows(D, db):
+    """One row per item; r["gate"] is the unredacted 5% cut, r["item"] the item."""
     loc, cl = CC.rd(D / "local.jsonl"), CC.rd(D / "cloud.jsonl")
     rows = []
     for it in sh_items.complaints(db):
@@ -35,7 +35,14 @@ if __name__ == "__main__":
              "Wred": L.choice(cl[f"{i}|C-whole-red"]["text"]), "Gred": L.choice(cl[f"{i}|C-gate-red"]["text"])}
         gate = R8.cuts(it, it["question"] + "\n" + loc[f"{i}|draft"]["text"], (0.05,))[0.05]
         r["sent"] = 0.0 if r["conf"] >= TAU else 1.0 if r["L"] != r["Gred"] else len(gate.split()) / len(it["documents"].split())
+        r["gate"], r["item"] = gate, it
         rows.append(r)
+    return rows
+
+
+if __name__ == "__main__":
+    D, db = Path(sys.argv[1]), sys.argv[2]
+    rows = build_rows(D, db)
     out = {}
     for name, sub in (("all", rows), ("cc-date", [r for r in rows if r["kind"] == "cc-date"]), ("cc-dx", [r for r in rows if r["kind"] == "cc-dx"])):
         acc = {k: sum(f(r) == r["gold"] for r in sub) / len(sub) for k, f in POL.items()}

@@ -381,3 +381,22 @@ NON-INFERIOR +0.005 [−0.0125, +0.0225]; H22 NON-INFERIOR +0.0075 [−0.005, +0
 confident local model, 9.5% escalated to the de-identified whole record; mean share of the record sent 10.6%.
 By type: cc-date is at ceiling (local 0.99, policy 0.995); all of the gain is on cc-dx (local 0.815, policy 0.89,
 +0.075 [+0.035, +0.115]), where the closed-book local model already reaches 0.71.
+
+## Linkage analysis and round 14 (written 2026-11-20, before any round-14 answer)
+
+`scripts/linkage.py` (CPU, idea 1 of `reports/disclosure-gateway/related-work.md`): an attacker holding a registry of
+all 1,268 Synthetic Hospital patients (age, sex, diagnosis lists) reads age, sex and registry diagnosis names from what
+it received and ranks the registry by diagnosis overlap. Expected top-1 re-identification (chance 0.0008): the
+de-identified whole record 0.88 (round 13) and 0.69 (round-10 set); everything the round-13 policy sent 0.18 (one
+question per patient); the round-12 policy linked across a patient's questions 0.47. Escalation to the de-identified
+whole record is the main source. On round-12 escalated questions the option-free 20% cut is far less accurate than the
+de-identified whole record (LongHealth 0.45 vs 0.62; Synthetic Hospital 0.54 vs 0.82).
+
+Round 14 measures the frontier between them. For every question the round-13 policy escalates in LongHealth order 0
+(103), the round-10 Synthetic Hospital set (90) and round 13 (38), the cloud 9B answers redacted draft-conditioned cuts
+at 25% and 50% (query = question + local draft; no option text). The policy is otherwise unchanged. LongHealth and the
+round-10 set were used before (exploratory); round 13's escalated set is small (38).
+- **H23 (per set):** cascade with the 50% fallback − cascade with the whole-record fallback, lower bound above −0.03 →
+  NON-INFERIOR.
+- Descriptive: the 25% fallback; accuracy on escalated questions; linkage top-1 / top-10 per fallback (Synthetic
+  Hospital sets). Evaluation: `scripts/round14_eval.py`.
