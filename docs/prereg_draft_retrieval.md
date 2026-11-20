@@ -509,3 +509,39 @@ Evaluation: `scripts/round16_eval.py`.
 - **Router bench** (`scripts/router_bench.py`, `router-bench.json`): an oracle that escalates exactly the questions
   local gets wrong and the de-identified record gets right reaches 0.900 on LongHealth with 49 escalations and still
   sends 18 of 20 patients' whole records (first at question 6); the current cascade 0.845, 103, 20 of 20 (question 3).
+
+## Round-16 results
+
+Run f9c3d010 (outputs `reports/draft-retrieval/round16/`), evaluated by run 7736a97e on Ada (CPU):
+`round16-eval.json`, `escalation-pattern.json`.
+
+Part A, hard-negative re-identification (9B attacker, top-1; chance 0.10 among 10, 0.02 among 50). Decoys share the
+patient's sex, age ± 5 and named diagnoses; all named diagnoses are shared in only 2-10% of sets, otherwise the most
+(reported in the file).
+
+| Payload | Round-10 set, 10 / 50 | Round 13, 10 / 50 |
+|---|---|---|
+| What the policy sent | 0.923 / 0.915 | 0.905 / 0.829 |
+| Masked (round 15) | 0.831 / 0.800 | 0.876 / 0.800 |
+| Questions + options | 0.438 / 0.415 | 0.743 / 0.562 |
+| Questions only | 0.315 / 0.277 | 0.429 / 0.429 |
+| Linkage-gated (47 and 49 patients) | 0.574 / 0.574 | 0.837 / 0.653 |
+
+- **H26 (plain − questions + options, 10 candidates):** round-10 set +0.485 [+0.400, +0.569], round 13 +0.162
+  [+0.086, +0.238]: HOLDS on both. The payload identifies the patient beyond the question; round 15's 0.90-0.92 from
+  questions alone came from easy decoys.
+- **H27 (masked − plain, 10 candidates):** round-10 set −0.092 [−0.146, −0.038] LOWERS; round 13 −0.029 [−0.067,
+  0.000] NOT SHOWN. Masking helps a little; linkage stays above 0.8.
+- Gated − plain: −0.32 and −0.04 (10 candidates), so the gate's linkage cut is partly real but far from the 1-2% its
+  own attacker reported.
+
+Part B, 943 new questions, 100 patients (8-10 each). Local 0.944, cloud whole 0.948, policy 0.960.
+- **H28:** +0.016 [+0.005, +0.028] BETTER. **H29:** +0.012 [−0.000, +0.024] NON-INFERIOR. cc-dx +0.034, date +0.027;
+  cc-date and presence at ceiling. 82.5% answered locally with confidence ≥ 0.95, 6.9% escalated.
+- Per patient over 50 orders: 47% of patients get their de-identified whole record (median first at question 4);
+  share of record sentences sent 0.08 / 0.21 / 0.32 after 1 / 3 / 5 questions, 0.51 after all.
+- Linkage after k questions (patients with any call so far: 12 / 40 / 58 / 49 of 100 at k = 1 / 3 / 5 / 10): 9B among
+  10 hard negatives 0.83 / 0.95 / 0.97 / 0.98; string attacker over the full registry 0.51 / 0.75 / 0.79 / 0.85.
+- Escalation pattern: per-patient counts of calls and of whole-record escalations predict diagnosis categories no
+  better than chance (2 of 17 and 1 of 17 categories beyond a two-sided 5% permutation null; max |AUC − 0.5| 0.17
+  and 0.19).
