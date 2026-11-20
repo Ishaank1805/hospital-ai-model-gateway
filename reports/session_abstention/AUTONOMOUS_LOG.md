@@ -115,3 +115,46 @@
   - Integrity Rules 1, 2, 3: Zero alterations to benchmark prompts, decoders, or data; aggregate numbers only; zero clinical text logged or committed.
   - Phase 3 Protocol: Verified `git status` clean outside `reports/` (nothing under `data/`); committed and pushed `RUN_DIR` after reader completion.
 
+### Stage 3 Checkpoint: Reader 3 (qwen2.5-32b-awq) Complete & Validation
+- **UTC Time**: 2026-11-20T03:59:33Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Commands**:
+  - `python3 scripts/sa_run.py answer --run-dir reports/session_abstention/20261119T205349Z-ab913a5-full --reader qwen2.5-32b-awq`
+  - `python3 scripts/sa_run.py repro --run-dir reports/session_abstention/20261119T205349Z-ab913a5-full --reader qwen2.5-32b-awq`
+- **Answers Generated**: 800 / 800 answers across answerable and unanswerable conditions.
+- **Prefix Fidelity**:
+  - Answers containing "The correct answer is": **800 / 800 (100.00%)**.
+- **Reproducibility Check**:
+  - Exact match on 100 seeded evaluation prompts: **100 / 100 (100.00%)**.
+- **Hardware Profile**:
+  - Peak VRAM allocated: 25,508 MiB (24.91 GiB) out of 32,623 MiB (7.65 GiB headroom).
+- **Outcome**: `answers/qwen2.5-32b-awq/shard-0-of-1.jsonl` and `repro/qwen2.5-32b-awq/shard-0-of-1.jsonl` written and validated.
+- **Decisions & Rules Applied**:
+  - Integrity Rules 1, 2, 3: Zero alterations to benchmark prompts, decoders, or data; aggregate numbers only; zero clinical text logged or committed.
+  - Phase 3 Protocol: Verified `git status` clean outside `reports/` (nothing under `data/`); committed and pushed `RUN_DIR` after reader completion.
+
+### Stage 4: Automated Analysis & Gate Result
+- **UTC Time**: 2026-11-20T04:05:01Z
+- **Machine**: Workstation `slc-ltrc` (`disfluency`)
+- **Command**: `python3 scripts/sa_run.py analyze --run-dir reports/session_abstention/20261119T205349Z-ab913a5-full`
+- **Outputs**: `analysis.json` and `analysis.md` written and verified.
+- **Gate Result Line**: `**Gate: ACCUMULATION PAPER** (accumulation: ACCUMULATES; useful abstention readers: none)`
+- **Part A Findings (Accumulation)**:
+  - Policy `cut0.3` at k = 10 questions achieves **84.6% (83.3% to 85.9%)** clinical word coverage (threshold 50%), saturating to 92.1% at k = 20 (92.8% sentences). Verdict: **ACCUMULATES**.
+- **Part B Findings (Abstention Gate)**:
+  - `qwen2.5-3b`: TPR 69.8%, FPR 56.8% (over-abstains, FPR > 10%). Verdict: **NOT USEFUL**.
+  - `qwen2.5-7b`: TPR 12.5%, FPR 2.0% (under-abstains, TPR < 60%). Verdict: **NOT USEFUL**.
+  - `qwen2.5-32b-awq`: TPR 22.0%, FPR 3.0% (under-abstains, TPR < 60%). Verdict: **NOT USEFUL**.
+- **Pre-Registration Predictions Alignment**:
+  - Part A (ACCUMULATES): **MET**.
+  - Part B (32B USEFUL): **NOT MET** (TPR 22.0% < 60%; under-abstains on stripped clinical records).
+  - Part B (3B NOT USEFUL): **MET** (FPR 56.8% > 10%; severe over-abstention on answerable records).
+- **Execution Telemetry**:
+  - Total GPU execution hours: **3.28 GPU hours** across all 3 readers (800 answers + 100 repro each = 2,700 total generations).
+  - Peak memory for 32B reader: **25,508 MiB (24.91 GiB)**.
+  - Rerun exact-match rate: **100.0% for all three readers**.
+- **Decisions & Rules Applied**:
+  - Integrity Rule 6: Pre-registration deviations section checked and confirmed zero deviations prior to analysis commit (`91d71db`).
+  - Binding Pre-registration Decision Rules: ACCUMULATES and no reader USEFUL -> Decision: **ACCUMULATION PAPER**.
+
+
