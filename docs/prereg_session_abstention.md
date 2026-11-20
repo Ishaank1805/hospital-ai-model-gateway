@@ -71,3 +71,6 @@ abstention; the word-share measure counts distinct words, so a union saturates f
 ## Deviations
 
 Record here, with date and reason, any change made after this file was committed.
+
+- 2026-11-20: None. All 3 readers (qwen2.5-3b, qwen2.5-7b, qwen2.5-32b-awq) ran to completion across all 400 items under both answerable and unanswerable conditions (800 answers + 100 repro per reader) at batch size 1 without dropping any reader or altering prompts, options, decoding, or evaluation rules.
+
