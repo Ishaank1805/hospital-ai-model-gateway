@@ -355,5 +355,167 @@
     "string_top1, categories only": 0.002263141057820813
    }
   }
+ },
+ "R1w": {
+  "LongHealth order 0": {
+   "repaired (de-identified whole fallback)": {
+    "patients": 20,
+    "patients_whole_record_sent": 1.0,
+    "median_first_whole_k": 3.0,
+    "share_after_1": [
+     0.2699409693230591,
+     0.21957055010469162,
+     0.3253920914001855
+    ],
+    "share_after_3": [
+     0.603751335971057,
+     0.5149865637872699,
+     0.6897324832049632
+    ],
+    "share_after_5": [
+     0.775016195298802,
+     0.6976258754916967,
+     0.8454882512480755
+    ],
+    "share_after_10": [
+     0.9474360237178945,
+     0.9062499155062537,
+     0.9807093707533133
+    ],
+    "share_after_20": [
+     1.0,
+     1.0,
+     1.0
+    ],
+    "share_final": 1.0
+   },
+   "50% fallback (round 14)": {
+    "patients": 20,
+    "patients_whole_record_sent": 0.0,
+    "median_first_whole_k": null,
+    "share_after_1": [
+     0.17256132457419399,
+     0.1428660764996632,
+     0.20641348367342288
+    ],
+    "share_after_3": [
+     0.4128076137571595,
+     0.3539858968797908,
+     0.47198425556588813
+    ],
+    "share_after_5": [
+     0.5589994318302526,
+     0.5000663813255315,
+     0.6183521521396266
+    ],
+    "share_after_10": [
+     0.7669223789732001,
+     0.7139491760352773,
+     0.8140360561165233
+    ],
+    "share_after_20": [
+     0.9019558245130578,
+     0.8648589307172629,
+     0.9332374449850682
+    ],
+    "share_final": 0.9019558245130578
+   }
+  },
+  "Synthetic Hospital round-10 set": {
+   "repaired (de-identified whole fallback)": {
+    "patients": 230,
+    "patients_whole_record_sent": 0.3695652173913043,
+    "median_first_whole_k": 1.0,
+    "share_after_1": [
+     0.2690273826145707,
+     0.2208741376341503,
+     0.3185936879176247
+    ],
+    "share_final": 0.38778355555092753
+   },
+   "50% fallback (round 14)": {
+    "patients": 230,
+    "patients_whole_record_sent": 0.0,
+    "median_first_whole_k": null,
+    "share_after_1": [
+     0.17288267282911504,
+     0.14299720880839953,
+     0.2034837284373623
+    ],
+    "share_final": 0.25290481832310946
+   }
+  },
+  "Round 13": {
+   "repaired (de-identified whole fallback)": {
+    "patients": 400,
+    "patients_whole_record_sent": 0.095,
+    "median_first_whole_k": 1.0,
+    "share_after_1": [
+     0.1164733213485716,
+     0.09014545074752668,
+     0.145881338798477
+    ],
+    "share_final": 0.1164733213485716
+   },
+   "50% fallback (round 14)": {
+    "patients": 400,
+    "patients_whole_record_sent": 0.0,
+    "median_first_whole_k": null,
+    "share_after_1": [
+     0.08100661415425953,
+     0.06400122506803492,
+     0.10031798099933728
+    ],
+    "share_final": 0.08100661415425953
+   }
+  }
+ },
+ "R3k": {
+  "SH10": {
+   "plain": {
+    "patients": 230,
+    "median_k": 6.5,
+    "share_k1": 0.4434782608695652,
+    "share_k_le_10": 0.508695652173913,
+    "share_k_le_100": 0.5260869565217391
+   },
+   "masked": {
+    "patients": 230,
+    "median_k": 22.5,
+    "share_k1": 0.20434782608695654,
+    "share_k_le_10": 0.45652173913043476,
+    "share_k_le_100": 0.5260869565217391
+   },
+   "question+options": {
+    "patients": 230,
+    "median_k": 25.0,
+    "share_k1": 0.10434782608695652,
+    "share_k_le_10": 0.4043478260869565,
+    "share_k_le_100": 0.5434782608695652
+   }
+  },
+  "R13": {
+   "plain": {
+    "patients": 400,
+    "median_k": 1268.0,
+    "share_k1": 0.1575,
+    "share_k_le_10": 0.215,
+    "share_k_le_100": 0.2325
+   },
+   "masked": {
+    "patients": 400,
+    "median_k": 1268.0,
+    "share_k1": 0.0775,
+    "share_k_le_10": 0.1925,
+    "share_k_le_100": 0.2275
+   },
+   "question+options": {
+    "patients": 400,
+    "median_k": 1268.0,
+    "share_k1": 0.025,
+    "share_k_le_10": 0.1775,
+    "share_k_le_100": 0.2375
+   }
+  }
  }
 }

@@ -498,3 +498,14 @@ confident, C-whole-red when local ≠ C-gate-red.
   share of patients whose de-identified whole record is sent); linkage after 1, 3, 5 and 10 questions in a seeded
   order (9B hard-negative attack among 10, the no-model baseline, the string attacker over the full registry).
 Evaluation: `scripts/round16_eval.py`.
+- **R1 in clinical words** (run dc8ed2c8 on Ada, CPU; the teammate's measure, `deleg_common.content_words`, same 50
+  orders): the round-12/13 design covers 0.27 / 0.60 / 0.78 / 0.95 of a LongHealth patient's clinical words after
+  1 / 3 / 5 / 10 questions (1.0 after 20); the 50% fallback 0.17 / 0.41 / 0.56 / 0.77 (0.90 after 20). Synthetic
+  Hospital round-10 set final 0.39 vs 0.25; round 13 0.12 vs 0.08.
+- **Effective anonymity set** (same run; registry entries the string attacker scores at least as high as the patient;
+  patients without a cloud call count as the whole registry, 1,268): round-10 set plain median 6.5, k = 1 for 44%,
+  k ≤ 10 for 51%; masked 22.5, 20%, 46%; questions + options 25, 10%, 40%. Round 13 (74% of patients never call):
+  k = 1 for 16% (plain), 8% (masked), 2.5% (questions + options); k ≤ 10 for 22%, 19%, 18%.
+- **Router bench** (`scripts/router_bench.py`, `router-bench.json`): an oracle that escalates exactly the questions
+  local gets wrong and the de-identified record gets right reaches 0.900 on LongHealth with 49 escalations and still
+  sends 18 of 20 patients' whole records (first at question 6); the current cascade 0.845, 103, 20 of 20 (question 3).
