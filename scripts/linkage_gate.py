@@ -49,7 +49,7 @@ def simulate(rows, fallback, theta, reg, vocab, d50):
                         a = r["Wred"] if fallback == "whole" else d50(r)
         ans[it["id"]] = a
     texts = {r["pid"]: sent.get(r["pid"], "") for r in rows}
-    return ans, LK.summarise(texts, reg, vocab), calls, blocked
+    return ans, LK.summarise(texts, reg, vocab), calls, blocked, texts
 
 
 if __name__ == "__main__":
@@ -65,7 +65,7 @@ if __name__ == "__main__":
         base = {r["item"]["id"]: (r["L"] if r["conf"] >= R14.TAU or r["L"] == r["Gred"] else r["Wred"]) for r in rows}
         for fb in ("whole", "d50"):
             for th in THETAS:
-                ans, link, calls, blocked = simulate(rows, fb, th, reg, vocab, d50)
+                ans, link, calls, blocked, _ = simulate(rows, fb, th, reg, vocab, d50)
                 ok = lambda a: [{"patient_id": r["pid"], "loss": float(a(r) == r["gold"])} for r in rows]
                 diff = lambda f, g: DR.mean_ci([{"patient_id": r["pid"], "loss": float(f(r) == r["gold"]) - float(g(r) == r["gold"])} for r in rows])
                 e = {"accuracy": sum(ans[r["item"]["id"]] == r["gold"] for r in rows) / len(rows),

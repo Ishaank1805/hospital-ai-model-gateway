@@ -109,7 +109,87 @@ def complaints(db_path, n_each=200, seed=SEED + 2):
     return items
 
 
+def multi(db_path, n_patients=100, per=10, min_q=8, seed=SEED + 3):
+    """Round 16: many questions per patient, mixing the four templates (presence, date, cc-date, cc-dx) round-robin
+    in a seeded kind order; patients with at least min_q possible questions, all splits, seeded sample. Questions
+    identical to a round-13 question are skipped (these patients' other questions may have been used before)."""
+    db = sqlite3.connect(f"file:{db_path}?mode=ro", uri=True)
+    rng = random.Random(seed)
+    used = {(it["patient_id"], it["question"]) for it in complaints(db_path)}
+    by_cat, name_of = {}, {}
+    for did, name, cat in db.execute("select diagnosis_id, display_name, category from diagnoses"):
+        name_of[did] = name
+        by_cat.setdefault(cat, []).append(did)
+    cat_of = {d: c for c, ds in by_cat.items() for d in ds}
+    pats = list(db.execute("select patient_id, ground_truth from benchmark_ground_truth where task='patient_diagnosis' order by patient_id"))
+    rng.shuffle(pats)
+    out = []
+    for pid, gt in pats:
+        encs = list(db.execute("select encounter_id, encounter_date, encounter_type, department, note_text, chief_complaint "
+                               "from longitudinal_encounters where patient_id=? order by encounter_order", (pid,)))
+        text = SEPARATOR.join(f"Encounter date: {d}\nType: {t}\nDepartment: {dep}\n\n{n}" for _, d, t, dep, n, _ in encs)
+        note = {e: n for e, _, _, _, n, _ in encs}
+        cc = {e: " ".join(c.split()) for e, *_, c in encs}
+        prof = db.execute("select primary_diagnoses, comorbidities from longitudinal_patients where patient_id=?", (pid,)).fetchone()
+        active = json.loads(gt)["active_diagnoses"]
+        own = {a["diagnosis_id"] for a in active} | {n.lower() for n in json.dumps(prof).lower().split('"') if len(n) > 3}
+        dates = sorted({d for _, d, *_ in encs})
+        ndate = {d: sum(x == d for _, x, *_ in encs) for d in dates}
+        cand = {"presence": [], "date": [], "cc-date": [], "cc-dx": []}
+        for a in active:
+            did = a["diagnosis_id"]
+            pool = [d for d in by_cat.get(cat_of.get(did), []) if d != did and d not in own
+                    and name_of[d].lower() not in own and name_of[d].lower() not in text.lower()]
+            if len(pool) >= 4:
+                cand["presence"].append(("Which of the following conditions has been diagnosed in this patient?", name_of[did],
+                                         [name_of[d] for d in rng.sample(sorted(pool), 4)], a["first_encounter_id"]))
+            if len(dates) >= 5 and a["first_encounter_date"] in dates:
+                cand["date"].append((f"On which date was {a['display_name']} first documented for this patient?", a["first_encounter_date"],
+                                     rng.sample([d for d in dates if d != a["first_encounter_date"]], 4), a["first_encounter_id"]))
+            if len(set(cc.values())) >= 5 and a["first_encounter_id"] in cc:
+                g = cc[a["first_encounter_id"]]
+                cand["cc-dx"].append((f"What was the chief complaint at the encounter where {a['display_name']} was first documented "
+                                      "for this patient?", g, rng.sample(sorted(set(cc.values()) - {g}), 4), a["first_encounter_id"]))
+        if len(set(cc.values())) >= 5:
+            for e, d, *_ in encs:
+                if ndate[d] == 1:
+                    cand["cc-date"].append((f"What was the chief complaint at this patient's encounter on {d}?", cc[e],
+                                            rng.sample(sorted(set(cc.values()) - {cc[e]}), 4), e))
+        for k in cand:
+            cand[k] = [c for c in cand[k] if (str(pid), c[0]) not in used and len({c[1], *c[2]}) == 5]
+            # presence questions share one wording: at most two per patient
+            rng.shuffle(cand[k])
+        cand["presence"], cand["cc-date"] = cand["presence"][:2], cand["cc-date"][:4]  # cc-date is at ceiling (round 13)
+        kinds = sorted(cand); rng.shuffle(kinds)
+        picked, seen = [], set()
+        while len(picked) < per and any(cand[k] for k in kinds):
+            for k in kinds:
+                while cand[k] and len(picked) < per:
+                    c = cand[k].pop()
+                    if c[0] not in seen:
+                        seen.add(c[0]); picked.append((k, c)); break
+        if len(picked) < min_q:
+            continue
+        for j, (k, (q, gold, distract, e)) in enumerate(picked):
+            opts = [gold] + distract; rng.shuffle(opts)
+            out.append({"id": f"SH:m:{k}:{pid}:{j}", "task": "T1", "kind": k, "patient_id": str(pid), "documents": text,
+                        "evidence": [note.get(e, "")], "question": q, "correct": gold,
+                        "options": "\n".join(f"{l}: {o}" for l, o in zip("ABCDE", opts))})
+        if len({it["patient_id"] for it in out}) == n_patients:
+            break
+    assert len({it["patient_id"] for it in out}) == n_patients, len({it["patient_id"] for it in out})
+    return out
+
+
 if __name__ == "__main__":
+    if sys.argv[2:] == ["multi"]:
+        its = multi(sys.argv[1])
+        from collections import Counter
+        print(len(its), "items;", len({i["patient_id"] for i in its}), "patients;", Counter(i["kind"] for i in its),
+              "; per patient", Counter(Counter(i["patient_id"] for i in its).values()))
+        assert len({i["id"] for i in its}) == len(its)
+        assert all(sum(l[3:] == i["correct"] for l in i["options"].splitlines()) == 1 for i in its)
+        raise SystemExit(0)
     if sys.argv[2:] == ["complaints"]:
         its = complaints(sys.argv[1])
         low = lambda s: " ".join(s.split()).lower()

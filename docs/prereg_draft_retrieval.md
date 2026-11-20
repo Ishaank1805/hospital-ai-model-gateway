@@ -473,3 +473,28 @@ with Presidio was run.
   there, named in later problem lists): cc-dx agrees 5, name first appears earlier 12, later 114, absent 69 (of 200);
   date items 2 / 13 / 87 / 48 (of 150). Dropping the contradicted ("earlier") items: cc-dx cascade − local +0.069
   [+0.032, +0.112] (all items +0.075); date +0.175 [+0.112, +0.246] (+0.173). Conclusions unchanged.
+
+## Round 16 (written 2026-11-20, before any round-16 answer; second review R2 and R4)
+
+Part A, hard-negative re-identification (R2). Patients of the round-10 Synthetic Hospital set (130) and round 13
+(105) with any cloud call under the round-13 policy. Candidate sets of 10 and 50 registry entries: the patient plus
+decoys of the same sex, age ± 5 and sharing every registry diagnosis of the patient named in its questions or
+options; when too few exist, decoys are ranked by shared named diagnoses, then sex, then age (share of fully matched
+sets reported). The 9B names one entry for five payloads: plain (what the policy sent), masked (round 15), questions +
+options, questions only (no options), linkage-gated (theta 0.5; review C3). No-model baseline in the same sets: rank
+by overlap of registry diagnosis names found in the text. Hypotheses (10 candidates, per set, paired patient bootstrap):
+- **H26:** plain − questions + options, lower 95% bound above 0 → the payload identifies beyond the question.
+- **H27:** masked − plain, upper bound below 0 → masking lowers linkage.
+- Descriptive: 50 candidates; questions + options − questions only; gated − plain; the no-model baseline.
+
+Part B, many questions per patient (R4). `sh_items.multi` (seed 20261123): 943 new questions about 100 Synthetic
+Hospital patients, 8-10 each (cc-date 344, date 261, cc-dx 238, presence 100; at most two presence and four cc-date
+per patient; questions identical to a round-13 question skipped; some patients' other questions were used before).
+Frozen round-13 policy. Local 2B draft and whole-record answer; cloud 9B C-whole for every item, C-gate-red when not
+confident, C-whole-red when local ≠ C-gate-red.
+- **H28:** policy − local, lower bound above 0 → BETTER. **H29:** policy − cloud reading the original whole record,
+  lower bound above −0.03 → NON-INFERIOR.
+- Descriptive: per type; per-patient accounting over 50 seeded orders (share of the record sent after k questions,
+  share of patients whose de-identified whole record is sent); linkage after 1, 3, 5 and 10 questions in a seeded
+  order (9B hard-negative attack among 10, the no-model baseline, the string attacker over the full registry).
+Evaluation: `scripts/round16_eval.py`.
