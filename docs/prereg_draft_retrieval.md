@@ -620,3 +620,36 @@ rewritten-record answer. Attack: the 9B on what that policy sent, sa decoys.
 - **H36:** LLM-minimised − plain payload (9B, sa decoys, round 17), upper bound below 0 → LOWERS.
 - Descriptive: vs strong masking, rewrite length relative to input, the no-model baseline.
 Evaluation: `scripts/round18_eval.py`, `scripts/round19_eval.py`, run on Ada (CPU stage `evalround`).
+
+## Round-18 results
+
+Run ab903f08 (`reports/draft-retrieval/round18/`), evaluated by run a5125159 on Ada (CPU), `round18-eval.json`.
+
+E1, does the attacker read the text? 9B top-1 among ten (chance 0.10):
+
+| Payload | Round-10 set, dx / sa decoys | Round 13, dx / sa decoys |
+|---|---|---|
+| The patient's own payload (rounds 16 / 17) | 0.923 / 0.962 | 0.905 / 0.914 |
+| Another patient's payload | 0.138 / 0.100 | 0.095 / 0.076 |
+| Empty payload | 0.077 / 0.054 | 0.048 / 0.076 |
+| No-text CPU attacker (most typical candidate) | 0.320 / 0.279 | 0.241 / 0.239 |
+
+- **H33:** empty-payload upper 95% bound 0.107-0.143 (Wilson; one observation per patient, so equal to the patient
+  bootstrap up to resampling noise), below 0.20 in all four: HOLDS. The 9B reads the text; without it, or with another
+  patient's text, it is at chance. The candidate sets do carry a structural cue (the true patient is the most typical
+  member 24-32% of the time), but the 9B does not exploit it.
+
+E2, a weaker registry (sa decoys chosen with the full registry; the 9B sees weaker entries):
+
+| Payload, registry | Round-10 set | Round 13 |
+|---|---:|---:|
+| Plain, full | 0.962 | 0.914 |
+| Plain, each diagnosis kept with p = 0.5 | 0.877 (−0.085 [−0.138, −0.031]) | 0.771 (−0.143 [−0.229, −0.067]) |
+| Plain, diagnosis categories only, no medications | 0.608 (−0.354 [−0.438, −0.269]) | 0.514 (−0.400 [−0.505, −0.295]) |
+| Strong-masked, full / half / categories | 0.892 / 0.785 / 0.531 | 0.886 / 0.714 / 0.514 |
+
+- **H34:** categories − full, upper bounds −0.269 and −0.295: HOLDS. Linkage depends on diagnosis names in the
+  registry, but with categories only the 9B still picks the right patient 0.51-0.61 of the time (5-6× chance), unlike
+  the string attacker (0.10).
+- Coverage formula (review 4): round-16 escalation rate 0.069; share of patients with a whole-record send 0.470
+  observed vs 0.489 predicted by 1 − (1 − e)^n.
