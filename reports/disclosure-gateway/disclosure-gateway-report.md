@@ -23,12 +23,15 @@ including a design that is accurate and passes per-question checks.
   sends a whole record but covers 56% of a record's clinical words within 5 questions and 90% after 20. On Synthetic
   Hospital patients with 8-10 questions, 47% get their whole de-identified record.
 - **Identity.** Against a provider holding a registry of the 1,268 Synthetic Hospital patients (diagnosis names,
-  sex, age), what the design sends identifies the patient: the 9B picks the right entry among ten look-alikes sharing
-  sex, age and the diagnoses the questions name 91-92% of the time, against 31-43% from the questions alone (chance
-  10%), rising to 98% after ten questions. Masking unneeded diagnoses lowers this only to 83-88%. Linkage needs a
+  sex, age), what the design sends identifies the patient: among ten registry entries chosen to resemble the patient
+  (same sex and age where possible, sharing the diagnoses its questions name where possible; all of these held for
+  only 2-10% of sets), the 9B picks the right one 91-92% of the time, against 44% and 74% from the questions and
+  options the gateway also sends (chance 10%). On the round-10 set a no-model baseline that counts shared diagnosis
+  names does as well as the 9B (0.926 vs 0.923). Masking unneeded diagnoses lowers the 9B to 83-88%. Linkage needs a
   registry with diagnosis names: with categories only, the string attacker drops from 0.47 to 0.10.
 - **What does not fix it.** Smaller fallbacks, diagnosis masking and Presidio leave most linkage; withholding the
-  identifying calls removes the accuracy gain. Escalation counts alone reveal little (diagnosis categories at chance).
+  identifying calls removes the accuracy gain. We detected no diagnosis signal in the per-patient counts of calls and
+  escalations (100 patients).
 
 All experiments are multiple-choice on fictional (LongHealth, 20 patients) or synthetic (Synthetic Hospital) records,
 with Qwen3.5-9B on our own GPUs standing in for the external provider and as the attacker.
@@ -50,18 +53,23 @@ share; the per-patient measures supersede them.
 ## Setup
 
 - **Data.** LongHealth task 1: 400 five-option questions, 20 fictional patients (records of 5,000-6,700 words; 20
-  questions each). Synthetic Hospital v1.3 (fully synthetic, physician-validated): exact-answer questions generated
-  from its ground truth ("which condition has been diagnosed", "when was X first documented"); two sets of 400 from
-  275 and 230 previously unused patients (about 1.5-1.7 questions per patient).
+  questions each). Synthetic Hospital v1.3 (fully synthetic, physician-validated) with questions generated from its
+  ground truth: "which condition has been diagnosed" and "when was X first documented" (rounds 4-10: sets of 400 from
+  275 and 230 patients, about 1.5-1.7 questions per patient); chief-complaint questions whose options all come from
+  the patient's own record (round 13: 400 questions, one per patient); and a mixed set of 943 questions about 100
+  patients, 8-10 each (round 16).
 - **Models.** Local Qwen3.5-2B; cloud Qwen3.5-9B (both run on the same Ada 2080 Ti cluster; the "cloud" is a stand-in,
-  see Limitations). Greedy decoding, fp16 (identical to fp32 wherever both fit; not checked for the 9B on whole
-  records).
+  see Limitations). Greedy decoding, fp16.
 - **Policies.** Local only; cloud reads everything; *whole-record fallback*: local answer if confidence ≥ 0.95, else
-  the cloud reads a 5% cut searched with the local model's candidate answers, keep the local answer if they agree,
-  else the cloud reads the whole record; *bounded*: the same, but on disagreement the cloud reads a 20% cut searched
-  with the question plus the two disputed options' text (never the whole record).
-- **Statistics.** Patient-cluster bootstrap intervals and patient-level sign-flip permutation tests (20,000 flips);
-  Holm adjustment across the bounded-policy family.
+  the cloud reads a 5% cut searched with the local model's draft answer, keep the local answer if they agree, else the
+  cloud reads the whole record; *round-12/13 design*: the same with known identifiers redacted, dates shifted per
+  patient, and the de-identified whole record as fallback (no option text in retrieval); variants with a 50% excerpt
+  fallback (round 14) and with unneeded diagnosis names masked (round 15). The earlier *bounded* policy (20% cut
+  searched with the two disputed options' text) is in the appendix.
+- **Measures and statistics.** Per-patient exposure replayed over 50 seeded question orders, in sentences and in
+  clinical words; registry linkage by a string matcher over all 1,268 Synthetic Hospital patients and by the 9B among
+  10 or 50 registry entries. Patient-cluster bootstrap intervals; sign-flip permutation tests with Holm adjustment for
+  the bounded-policy family.
 
 ## Results
 
@@ -84,26 +92,11 @@ With the whole-record fallback, half of a LongHealth record is out after about 4
 bounded policy grows by about 3 points per question and passes 50% at question 17 (figure). Per-patient budgets trade
 accuracy almost linearly on LongHealth: 0.79 at 30%, 0.81-0.84 at 50%, the full 0.84-0.86 only at about 58%.
 
-### 2. Accuracy (replicated)
+### 2. Accuracy of the earlier bounded policy
 
-| Evaluation | Local | Bounded | Cloud reads everything | Bounded − local [95% CI] | Holm-adjusted p |
-|---|---:|---:|---:|---|---:|
-| Synthetic Hospital, 230 fresh patients (round 10, confirmatory H15) | 0.835 | 0.870 | 0.938 | +3.5 [+0.5, +6.6] | 0.043 |
-| Synthetic Hospital, round 6 set (exploratory) | 0.812 | 0.870 | 0.938 | +5.75 [+2.3, +9.1] | 0.006 |
-| LongHealth order 0 (development data) | 0.777 | 0.838 | 0.850 | +6.0 [+1.75, +10.25] | 0.031 |
-| LongHealth order 1 (robustness, H16) | 0.782 | 0.850 | 0.850 | +6.75 [+3.5, +10.25] | 0.006 |
-| LongHealth order 2 (robustness, H16) | 0.790 | 0.860 | 0.858 | +7.0 [+4.25, +9.75] | 0.001 |
-
-The bounded policy's LongHealth accuracy is close to the cloud reading everything, but non-inferiority at a 3-point
-margin was not pre-registered for these rounds and is not shown in order 1 (difference 0.0, interval [−3.25, +3.25]).
-LongHealth rounds reuse the 400 questions on which the design was developed; they test robustness to document order
-(which changes only the local model's reading, not the BM25 cut), not new questions.
-
-**By question type (Synthetic Hospital).** All of the bounded policy's gain comes from date questions (local 0.667-0.700
-→ bounded 0.833-0.853). On "which condition" questions the bounded policy is *worse* than local (0.880-0.892 vs
-0.900-0.916), and a no-model baseline that picks the only option appearing verbatim in the record, else the local
-answer, scores 0.904-0.928: our question generator draws distractors that never appear in the record, so these items
-can be solved by string matching.
+The bounded policy (20% cut searched with the disputed options' text) beat local by +3.5 to +7 points in five
+evaluations (Holm-adjusted p ≤ 0.043), but its gain depends on option text in retrieval (section 4) and it is no
+longer the paper's design; details in the appendix.
 
 ### 3. Supporting results (rounds 1-7)
 
@@ -241,9 +234,11 @@ comes from the whole-record fallback, not from routing quality.
 100 patients, 8-10 each. Accuracy: local 0.944, cloud whole 0.948, cascade 0.960 (H28 +1.6 [+0.5, +2.8]; H29 +1.2
 [−0.0, +2.4]); 82.5% answered locally, 6.9% escalated. Per patient over 50 orders: 47% of patients get their whole
 de-identified record (median first at question 4); 0.08 / 0.21 / 0.32 of record sentences after 1 / 3 / 5 questions,
-0.51 after all. Linkage after the first 1 / 3 / 5 / 10 questions (patients with a call so far: 12 / 40 / 58 / 49):
-9B among ten hard negatives 0.83 / 0.95 / 0.97 / 0.98; string attacker over the full registry 0.51 / 0.75 / 0.79 /
-0.85. The per-patient count of calls and escalations predicts diagnosis categories at chance.
+0.51 after all. Linkage after the first 1 / 3 / 5 / 10 questions in one seeded order, over the patients with a call
+so far (12 / 40 / 58 / 49 patients, so a different group at each step): 9B among ten hard negatives 0.83 / 0.95 / 0.97
+/ 0.98; string attacker over the full registry 0.51 / 0.75 / 0.79 / 0.85. We detected no diagnosis-category signal in
+the per-patient counts of calls and escalations (2 and 1 of 17 categories beyond a 5% permutation null; 100
+patients).
 
 ## Where the ideas come from, and related work
 
@@ -294,3 +289,24 @@ patient identification; the cascade components are not new.
 6. Yes: the round-8 table reported the better of the 10% and 20% variants per dataset after seeing results. The fixed
    20% policy gives 0.838 at 58% on LongHealth order 0 (now reported).
 7. After: the 2B replaced the 4B once the 4B alone matched the best 10% cut.
+
+## Appendix: accuracy of the bounded policy
+
+| Evaluation | Local | Bounded | Cloud reads everything | Bounded − local [95% CI] | Holm-adjusted p |
+|---|---:|---:|---:|---|---:|
+| Synthetic Hospital, 230 fresh patients (round 10, confirmatory H15) | 0.835 | 0.870 | 0.938 | +3.5 [+0.5, +6.6] | 0.043 |
+| Synthetic Hospital, round 6 set (exploratory) | 0.812 | 0.870 | 0.938 | +5.75 [+2.3, +9.1] | 0.006 |
+| LongHealth order 0 (development data) | 0.777 | 0.838 | 0.850 | +6.0 [+1.75, +10.25] | 0.031 |
+| LongHealth order 1 (robustness, H16) | 0.782 | 0.850 | 0.850 | +6.75 [+3.5, +10.25] | 0.006 |
+| LongHealth order 2 (robustness, H16) | 0.790 | 0.860 | 0.858 | +7.0 [+4.25, +9.75] | 0.001 |
+
+The bounded policy's LongHealth accuracy is close to the cloud reading everything, but non-inferiority at a 3-point
+margin was not pre-registered for these rounds and is not shown in order 1 (difference 0.0, interval [−3.25, +3.25]).
+LongHealth rounds reuse the 400 questions on which the design was developed; they test robustness to document order
+(which changes only the local model's reading, not the BM25 cut), not new questions.
+
+**By question type (Synthetic Hospital).** All of the bounded policy's gain comes from date questions (local 0.667-0.700
+→ bounded 0.833-0.853). On "which condition" questions the bounded policy is *worse* than local (0.880-0.892 vs
+0.900-0.916), and a no-model baseline that picks the only option appearing verbatim in the record, else the local
+answer, scores 0.904-0.928: our question generator draws distractors that never appear in the record, so these items
+can be solved by string matching.
