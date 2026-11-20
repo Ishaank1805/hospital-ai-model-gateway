@@ -17,6 +17,12 @@ evaluations, Holm-adjusted p ≤ 0.043), but the privacy benefit claimed by per-
 under per-patient, identifier-level accounting. All experiments are multiple-choice on synthetic records with a
 9B model standing in for the cloud.
 
+A repaired design passes a pre-registered confirmation (round 13): redact known identifiers and shift dates, let the
+local model answer when it is confident or agrees with the cloud on a redacted 5% excerpt, otherwise send the
+de-identified whole record, and never put option text into retrieval. On 400 new questions whose wrong options all
+appear in the patient's record, it beats local by +4.0 points [+2.0, +6.25] and matches the cloud reading the original
+record (+0.5 [−1.25, +2.25]), answering 74% of questions without any cloud call and escalating 9.5%.
+
 ## Threat model and measures
 
 Adversary: an honest-but-curious external model provider that logs every call and links calls about the same patient
@@ -131,6 +137,29 @@ surname and birth date from everything sent (0 of 20 LongHealth patients, from 2
 It keeps most of the cloud's accuracy while never sending the patient's name, birth date, provider names or real
 dates; it does send the clinical content of de-identified records for escalated questions. It has not been confirmed
 on unused patients: only 112 unused Synthetic Hospital patients remain, with 9 date questions.
+
+### 5. Confirmation on new questions (round 13, pre-registered)
+
+400 new Synthetic Hospital questions, one per patient (these patients' other questions were used in earlier rounds):
+"what was the chief complaint at the encounter on <date>" (cc-date) or "...where <diagnosis> was first documented"
+(cc-dx). All five options are chief complaints from the same record, so none can be ruled out by its absence.
+Policy frozen from section 4.
+
+| | All 400 | cc-date | cc-dx |
+|---|---:|---:|---:|
+| Local 2B, closed book (no record) | 0.453 | 0.195 | 0.710 |
+| Local 2B, whole record | 0.902 | 0.990 | 0.815 |
+| Cloud 9B, original whole record | 0.938 | 1.000 | 0.875 |
+| Cloud 9B, de-identified whole record | 0.945 | 1.000 | 0.890 |
+| **Cascade, de-identified fallback** | **0.943** | 0.995 | **0.890** |
+| Cascade − local | **+4.0 [+2.0, +6.25]** (H20 better) | +0.5 | +7.5 [+3.5, +11.5] |
+| Cascade − cloud whole | **+0.5 [−1.25, +2.25]** (H21 non-inferior) | −0.5 | +1.5 [−1.5, +5.0] |
+| Answered locally with confidence ≥ 0.95 | 74% | 98% | 50% |
+| Escalated to the de-identified record | 9.5% | 0.5% | 18.5% |
+
+De-identifying the whole record did not cost accuracy (H22, +0.75 [−0.5, +2.0]). Date-anchored questions are at
+ceiling for every reader, so all of the gain comes from diagnosis-anchored ones, where medical knowledge alone already
+gets the local model to 0.71; the cascade adds 18 points over that.
 
 ## Where the ideas come from, and related work
 
