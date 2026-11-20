@@ -14,14 +14,17 @@ including a design that is accurate and passes per-question checks.
 - **Accuracy (pre-registered, new questions).** Redact known identifiers and shift dates; answer locally when the
   local model is confident or agrees with the cloud on a redacted 5% excerpt; otherwise send the de-identified whole
   record; never put option text into retrieval. On 400 new questions it beats local by +4.0 points [+2.0, +6.25]
-  (+7.5 on the informative diagnosis-anchored half) and matches the cloud reading the original record (round 13); on
+  (+7.5 on the informative diagnosis-anchored half) and is non-inferior to the cloud reading the original record (round 13); on
   943 new questions about 100 patients, +1.6 [+0.5, +2.8] over a strong local model and non-inferior to the cloud
   (round 16).
 - **Coverage.** The same design sends the whole de-identified record of all 20 LongHealth patients, at a median of
-  the third question (50 random question orders); 95% of each record's clinical words are sent within 10 questions.
+  the third question (50 random question orders); on average 95% of a record's clinical words are sent within 10
+  questions.
   A perfect router that escalates only when it helps still sends 18 of 20 whole records. A bounded 50% fallback never
   sends a whole record but covers 56% of a record's clinical words within 5 questions and 90% after 20. On Synthetic
-  Hospital patients with 8-10 questions, 47% get their whole de-identified record.
+  Hospital patients with 8-10 questions, 47% get their whole de-identified record. These shares follow from the
+  escalation rate e alone: a patient with n questions gets a whole-record send with probability 1 − (1 − e)^n (0.489
+  predicted vs 0.470 observed in round 16).
 - **Identity.** Against a provider holding a registry of the 1,268 Synthetic Hospital patients (diagnosis names,
   sex, age), what the design sends identifies the patient: among ten registry entries chosen to resemble the patient
   (same sex and age where possible, sharing the diagnoses its questions name where possible; all of these held for
@@ -32,12 +35,14 @@ including a design that is accurate and passes per-question checks.
   set a floor of 0.69 / 0.74. Masking exact registry diagnosis and medication names and three age phrasings outside the
   question costs −1.0 [−2.9, +0.7] and −0.8 [−1.8, 0.0] points but leaves the 9B at 0.89 (the no-model baseline falls
   to 0.63-0.74): it removes about a quarter of what the payload adds over the question on the round-10 set and nothing
-  detectable on round 13. What still identifies the patient is presumably clinical content that exact-string masking
-  does not touch (not tested directly). Linkage needs a registry
-  with diagnosis names: with categories only, the string attacker drops from 0.47 to 0.10.
-- **What does not fix it.** Smaller fallbacks, exact-string masking and Presidio leave most linkage; an LLM rewriter
-  brings it down to the floor set by the questions themselves (0.74-0.79 among ten) but costs about 3 points and the
-  gain over local on one set; withholding the identifying calls removes the accuracy gain. We detected no diagnosis signal in the per-patient counts of calls and
+  detectable on round 13. The 9B reads the text (with an empty or another patient's payload it is at chance), and it
+  still links with a weak registry: 0.77-0.88 when half the diagnoses are dropped, 0.51-0.61 with diagnosis
+  categories only (5-6× chance), whereas the string attacker falls to 0.10.
+- **What does not fix it.** Smaller fallbacks, exact-string masking and Presidio leave most linkage. A local 2B
+  rewriter, which mostly returned its own short answer, lowered the 9B to 0.79 / 0.74 (the questions-and-options
+  floor is 0.69 / 0.74; on the round-10 set the string baseline still reaches 0.83) at −2.8 and −3.5 points,
+  non-inferiority not shown, erasing the gain over local on one set. Withholding the identifying calls removes the
+  accuracy gain. We detected no diagnosis signal in the per-patient counts of calls and
   escalations (100 patients).
 
 All experiments are multiple-choice on fictional (LongHealth, 20 patients) or synthetic (Synthetic Hospital) records,
@@ -75,8 +80,8 @@ share; the per-patient measures supersede them.
   searched with the two disputed options' text) is in the appendix.
 - **Measures and statistics.** Per-patient exposure replayed over 50 seeded question orders, in sentences and in
   clinical words; registry linkage by a string matcher over all 1,268 Synthetic Hospital patients and by the 9B among
-  10 or 50 registry entries. Patient-cluster bootstrap intervals; sign-flip permutation tests with Holm adjustment for
-  the bounded-policy family.
+  10 or 50 registry entries. Patient-cluster bootstrap intervals; sign-flip permutation tests with Holm adjustment only
+  within the earlier bounded-policy family (appendix); every other hypothesis is tested on its own at the 95% level.
 
 ## Results
 
@@ -225,9 +230,10 @@ Attempted defences:
   9B significantly only on the round-10 set (H30, −0.07 [−0.12, −0.03]), about a quarter of the 0.27 the payload adds
   over the question there. The payload beats the question with sex- and age-matched decoys (H32: +0.27 [+0.19, +0.35],
   +0.17 [+0.10, +0.26]), so the H26 result is not an age artefact. The residual linkage is read by the 9B but not by
-  the string baseline (0.74 / 0.63 after masking); presumably it comes from clinical content such as paraphrased
-  diagnoses, findings and treatments, and from forms the masker misses ("NN y/o", "Age: NN", registry names under six
-  characters); no arm tested this directly.
+  the string baseline (0.74 / 0.63 after masking). It falls when the clinical text itself is cut down: a 2B rewriter
+  that replaces the payload with a few words brings the 9B to 0.79 / 0.74, near the questions-and-options floor
+  (rounds 19-20, below). Forms the masker misses ("NN y/o", "Age: NN", registry names under six characters) may
+  contribute; no arm isolates them.
 - **Does the attacker read the text, and with what registry? (round 18)** With an empty payload or another patient's
   payload the 9B is at chance (0.05-0.14; upper bounds ≤ 0.14), so it reads the text; a no-text heuristic picks the
   true patient 24-32% of the time from the candidate set alone, which the 9B does not use. With a weaker registry the
@@ -242,11 +248,14 @@ Attempted defences:
   | None (plain payload) | 0.96 / 0.91 | 0.915 / 0.943 | – |
   | Exact-string masking (round 17) | 0.89 / 0.89 | 0.905 / 0.935 | −1.0 / −0.8 |
   | 2B rewriter (round 19) | 0.79 / 0.74 | 0.887 / 0.907 | −2.8 [−5.7, 0.0] / −3.5 [−6.0, −1.3] |
-  | 2B sentence selector (round 20) | 0.84 / 0.83 | 0.807 / 0.880 | −10.8 / −6.3 |
+  | 2B sentence selector (round 20, exploratory: designed after round 19) | 0.84 / 0.83 | 0.807 / 0.880 | −10.8 / −6.3 |
   | Floor: questions + options only | 0.69 / 0.74 | – | – |
 
-  Only the rewriter approaches the floor set by the question itself, and it costs about 3 points (non-inferiority not
-  shown), erasing the gain over local on round 13; the selector is worse on both axes. No defence tested here lowers
+  The no-model string baseline on the same payloads is 0.83 / 0.60 (rewriter) and 0.82 / 0.70 (selector), so on the
+  round-10 set the strongest attacker against the rewriter is the baseline (0.83), not the 9B. The rewriter sees the
+  options and mostly returns its own short answer, so it is close to "send the question, the options and the local
+  answer". It lowers the 9B close to the floor set by the question but costs about 3 points (non-inferiority not
+  shown) and erases the gain over local on round 13; the selector is worse on both axes. No defence tested here lowers
   linkage below what the question reveals without giving up most of the cloud's benefit.
 - **Presidio instead of our redactor:** leaves the surname somewhere in the record for 25% of LongHealth patients
   (ours 0%, using the gateway's own metadata) and destroys 3-5% of diagnosis and medication mentions; not adopted.
@@ -272,7 +281,7 @@ comes from the whole-record fallback, not from routing quality.
 **Second dataset, many questions per patient (round 16, pre-registered).** 943 new Synthetic Hospital questions about
 100 patients, 8-10 each. Accuracy: local 0.944, cloud whole 0.948, cascade 0.960 (H28 +1.6 [+0.5, +2.8]; H29 +1.2
 [−0.0, +2.4]); 82.5% answered locally, 6.9% escalated. Per patient over 50 orders: 47% of patients get their whole
-de-identified record (median first at question 4); 0.08 / 0.21 / 0.32 of record sentences after 1 / 3 / 5 questions,
+de-identified record (median first at question 4 among those who get one); 0.08 / 0.21 / 0.32 of record sentences after 1 / 3 / 5 questions,
 0.51 after all. Linkage after the first 1 / 3 / 5 / 10 questions in one seeded order, over the patients with a call
 so far (12 / 40 / 58 / 49 patients, so a different group at each step): 9B among ten hard negatives 0.83 / 0.95 / 0.97
 / 0.98; string attacker over the full registry 0.51 / 0.75 / 0.79 / 0.85. We detected no diagnosis-category signal in

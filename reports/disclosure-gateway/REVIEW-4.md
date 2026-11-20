@@ -257,3 +257,51 @@ Read after sections 1-7 were written.
   rewriter on linked visits) makes E3 the comparison reviewers will expect.
 - I agree with review 2's merge recommendation and with its three-channel framing, updated for H26/H32: the identity
   channel is no longer "the questions name the diagnoses" but "the payload identifies beyond the question".
+
+## After E1-E3 (rounds 18-20, commit 34280ed)
+
+**Verdict changes to READY TO DRAFT (workshop). Score 7/10** (8/10 if the merged paper is written well). E1 and E2
+answered what they were asked, and E3 produced a defence frontier, which is a better result than a single pass or
+fail. I do not ask for a third minimiser. A well-behaved rewriter is a research project of its own, and the paper can
+say so.
+
+Checked against the committed eval JSONs and the code. I did not recompute anything: the attack and accuracy scoring
+needs the database.
+
+- **E1 (H33).** Empty and other-patient payloads give 0.05-0.14 (`round18-eval.json`). The 9B reads the text. The no-text
+  CPU attacker reaches 0.24-0.32, so the sets do carry a structural cue. The paper must give that number next to the
+  headline, and must not say the sets are "unbiased". H33 used a Wilson bound instead of the pre-registered patient
+  bootstrap. With one observation per patient the two are equivalent, and the deviation is disclosed. Fine.
+- **E2 (H34).** With categories only, the 9B still links 0.51-0.61, and 0.51-0.53 with banded ages. So exact age is not
+  the driver. This is now the paper's strongest privacy result: a registry without diagnosis names still links five to
+  six times above chance. Minor: diagnosis names missing from the `diagnoses` table map to "other" (`scripts/round18.py:26-28`).
+  Report how many entries that affects.
+
+**Correctness problems.**
+1. **The round-19 "LLM minimiser" is mostly the 2B's answer.** The rewriter sees the options (`scripts/round19.py:23-31`).
+   451 of 556 outputs have 15 words or fewer, and the median is 8. So the minimised policy sends roughly the question,
+   the options and the local model's answer. That is close to "do not send the record". The pre-registration says
+   "degenerate". The Summary just says "an LLM rewriter".
+2. **On the round-10 set, the string baseline beats the 9B on minimised payloads.** It reaches 0.833 on rewriter payloads
+   against the 9B's 0.792, and 0.822 against 0.838 for the extractive selector. The questions-and-options floor under
+   the same decoys is 0.692 for the 9B and 0.713 for the string baseline (`round19-eval.json`, `round20-eval.json`,
+   `round17-eval.json`). Against the stronger of the two attackers, the rewriter leaves the round-10 set at 0.83, not
+   "at the floor". Report linkage as the higher of the two attackers for every defence.
+3. **Round 20 was designed after round 19's results.** It is exploratory and must be labelled so in the frontier table.
+
+**Claims in the updated report that overreach or are now stale.**
+- Summary, Identity: "Linkage needs a registry with diagnosis names: with categories only, the string attacker drops
+  from 0.47 to 0.10". Round 18 contradicts the spirit of this, because the 9B stays at 0.51-0.61. Replace it with the
+  9B numbers.
+- Summary, Identity: "presumably clinical content ... (not tested directly)". Rounds 19-20 are the nearest test.
+  Either cite them or cut the sentence.
+- Summary, What-does-not-fix-it: "an LLM rewriter brings it down to the floor (0.74-0.79)". Write instead: "a 2B
+  rewriter that in practice sent mostly its own short answer (median 8 words) lowers 9B linkage to 0.74-0.79 (the
+  string baseline still reaches 0.83 on one set; floor 0.69-0.74) at −2.8 and −3.5 points, non-inferiority not shown".
+- Add E1 to the Summary in one clause: "without the patient's text the attacker is at chance".
+- Still unchanged from section 6 and section 8: "95% of each record's" (it is a mean); "matches the cloud" (non-inferior at
+  3 points, about 6 on the informative half); "median first at question 4" (conditional on the 47%); Holm covers only
+  the bounded family; the coverage formula is in the pre-registration but not in the Summary.
+
+**Scope.** Unchanged: merge. E2 and the defence frontier make the identity channel the core of a merged paper.
+Coverage there is the closed form plus the teammate's accumulation curves, and inference is collateral inference.
