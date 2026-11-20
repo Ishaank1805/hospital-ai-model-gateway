@@ -27,8 +27,11 @@ including a design that is accurate and passes per-question checks.
   (same sex and age where possible, sharing the diagnoses its questions name where possible; all of these held for
   only 2-10% of sets), the 9B picks the right one 91-92% of the time, against 44% and 74% from the questions and
   options the gateway also sends (chance 10%). On the round-10 set a no-model baseline that counts shared diagnosis
-  names does as well as the 9B (0.926 vs 0.923). Masking unneeded diagnoses lowers the 9B to 83-88%. Linkage needs a
-  registry with diagnosis names: with categories only, the string attacker drops from 0.47 to 0.10.
+  names does as well as the 9B (0.926 vs 0.923). With decoys matched on sex and age the payload still beats the
+  questions and options (0.96 / 0.91 vs 0.69 / 0.74), so this is not age. Masking every diagnosis, medication name and
+  age not in the question costs at most a point but leaves the 9B at 0.89 (the no-model baseline falls to 0.63-0.74):
+  what identifies the patient is clinical content that exact-string masking does not touch. Linkage needs a registry
+  with diagnosis names: with categories only, the string attacker drops from 0.47 to 0.10.
 - **What does not fix it.** Smaller fallbacks, diagnosis masking and Presidio leave most linkage; withholding the
   identifying calls removes the accuracy gain. We detected no diagnosis signal in the per-patient counts of calls and
   escalations (100 patients).
@@ -209,6 +212,15 @@ Attempted defences:
   with probability ≥ 0.5 removes the accuracy gain (−7.75 and −4.0 points). Its linkage against that same attacker is
   low by construction; against the 9B with hard negatives the gated payloads still reach 0.57 and 0.84 among ten.
 - **Diagnosis masking (round 15):** costs −1.5 and −0.25 points and lowers linkage only modestly (above).
+- **Masking diagnoses, medications and ages (round 17):** with decoys matched on sex and age (all same sex and
+  age ± 5 in 99-100% of sets), the 9B identifies the patient from what was sent 0.96 / 0.91 of the time, after
+  diagnosis masking 0.90 / 0.89, after also masking medications 0.91 / 0.89, and after also banding ages into decades
+  0.89 / 0.89 (round-10 set / round 13; questions + options alone 0.69 / 0.74). The strong masking costs −1.0 and −0.8
+  points (non-inferior, H31) but adds nothing over diagnosis masking; it lowers the 9B significantly only on the
+  round-10 set (H30, −0.07). The payload beats the question with sex- and age-matched decoys (H32: +0.27, +0.17), and
+  within round-16 sets whose decoys all share sex and age, so the earlier H26 result was not an age artefact. The
+  residual linkage is read by the 9B but not by the string baseline (0.74 / 0.63 after masking): clinical content
+  such as paraphrased diagnoses, findings and treatments that exact-string masking leaves.
 - **Presidio instead of our redactor:** leaves the surname somewhere in the record for 25% of LongHealth patients
   (ours 0%, using the gateway's own metadata) and destroys 3-5% of diagnosis and medication mentions; not adopted.
 
