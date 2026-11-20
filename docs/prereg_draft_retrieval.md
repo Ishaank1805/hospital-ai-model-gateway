@@ -400,3 +400,12 @@ round-10 set were used before (exploratory); round 13's escalated set is small (
   NON-INFERIOR.
 - Descriptive: the 25% fallback; accuracy on escalated questions; linkage top-1 / top-10 per fallback (Synthetic
   Hospital sets). Evaluation: `scripts/round14_eval.py`.
+
+## Round-14 results
+
+Run f1dfd72a (`reports/draft-retrieval/round14/`). Cascade with 50% fallback − whole-record fallback (H23):
+LongHealth −0.0125 [−0.0325, +0.0075] NON-INFERIOR; round-10 set −0.0175 [−0.0349, −0.0025] NOT SHOWN (by 0.005);
+round 13 −0.0125 [−0.025, 0.0] NON-INFERIOR. 25% fallback: −0.0325, −0.05, −0.025 (all lower bounds below −0.03 or
+excluding 0). Accuracy on escalated questions (whole / 50% / 25%): 0.62 / 0.57 / 0.50; 0.83 / 0.76 / 0.61;
+0.74 / 0.61 / 0.47. Registry linkage barely moves with the fallback (round-10 set top-1 0.468 / 0.464 / 0.466;
+round 13 0.178 / 0.169 / 0.156): it comes from the 5% excerpts and question text, not from the escalations.
