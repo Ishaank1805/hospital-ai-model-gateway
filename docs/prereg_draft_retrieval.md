@@ -439,3 +439,15 @@ ten same-sex, similar-age registry entries for 96.2% of patients with any cloud 
 from questions + options alone for 90.0% (round-10 set) and 92.4% (round 13). Masking lowers only the string attacker
 (top-1 0.468 → 0.278 and 0.178 → 0.115). The question itself, which names one of the patient's diagnoses, is enough
 to single the patient out among ten look-alikes; payload minimisation cannot remove it.
+
+## Presidio check (run f80333d5, CPU on Ada; descriptive, no hypothesis)
+
+`scripts/presidio_check.py`, `reports/draft-retrieval/presidio-check.json`. Whole records; Presidio 2.2.366 default
+analyzer (spaCy en_core_web_lg 3.8.0), every entity replaced by its type. LongHealth (20 patients): patients with the
+surname still present somewhere in the record, Presidio 25% vs ours 0%; first name 5% vs 0%; birth date 0% vs 0%;
+provider surnames left 5% vs 0%. Ours uses the gateway's own patient metadata, so its zero is by construction.
+Synthetic Hospital (400 round-13 patients): provider surnames left 0.03% vs 0.06%; Presidio destroys 3.1% of the
+patient's diagnosis mentions and 4.7% of medication names (ours 0%) and tags 1,356 spans as US driver licences.
+Presidio does not replace the known-identifier redactor; it could only add recall on identifiers the gateway does not
+know (not measurable without annotations). Given round 15 (the question alone identifies the patient), no GPU round
+with Presidio was run.
