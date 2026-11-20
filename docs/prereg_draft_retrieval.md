@@ -545,3 +545,24 @@ Part B, 943 new questions, 100 patients (8-10 each). Local 0.944, cloud whole 0.
 - Escalation pattern: per-patient counts of calls and of whole-record escalations predict diagnosis categories no
   better than chance (2 of 17 and 1 of 17 categories beyond a two-sided 5% permutation null; max |AUC − 0.5| 0.17
   and 0.19).
+
+## Third external review and round 17 (written 2026-11-20, before any round-17 answer)
+
+`reports/disclosure-gateway/REVIEW-3.md`: READY AFTER MINOR EXPERIMENTS (6/10; 7/10 after M1). M1 asks what carries
+the residual linkage after diagnosis masking and whether stronger minimisation stops it.
+
+Round 17 (round-10 Synthetic Hospital set and round 13; patients with a cloud call: 130 and 105). Strong masking on
+top of the round-12 redaction, for text outside the question and options: registry diagnosis names → [CONDITION];
+registry home-medication names (≥ 4 characters) → [MEDICATION] (arm *medmask*); and ages → 10-year bands (arm
+*strongmask*). The cloud 9B answers the strong-masked 5% cut and whole record for every non-confident question;
+strong-masked policy: local if confident or agreeing with the strong-masked cut, else the strong-masked whole record.
+Attack (9B, ten registry entries): decoy rule *dx* (round 16) for medmask and strongmask; decoy rule *sa* (same sex and
+age ± 5 first, then shared named diagnoses) for plain, questions + options, masked, medmask and strongmask.
+Hypotheses (paired patient bootstrap, per set):
+- **H30:** strongmask − plain under *sa* decoys, upper 95% bound below 0 → LOWERS.
+- **H31:** strong-masked cascade − unmasked cascade, lower bound above −0.03 → NON-INFERIOR.
+- **H32:** plain − questions + options under *sa* decoys, lower bound above 0 → the payload identifies beyond the
+  question when decoys match sex and age.
+- Descriptive: medmask and strongmask under *dx* decoys; strongmask − masked, medmask − masked; the no-model baseline;
+  share of *sa* sets with all decoys of the same sex and age ± 5; CPU diagnostic of the round-16 sets split by full
+  match and by decoy sex and age (review 3). Evaluation: `scripts/round17_eval.py`, run on Ada (CPU stage `evalround`).

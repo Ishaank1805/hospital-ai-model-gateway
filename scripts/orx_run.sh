@@ -29,6 +29,12 @@ if [ "$STAGE" = r16eval ]; then  # CPU only: evaluate the committed round-16 out
   cp reports/draft-retrieval/round16/round16-eval.json reports/draft-retrieval/round16/escalation-pattern.json "$D/"
   exit 0
 fi
+if [ "$STAGE" = evalround ]; then  # CPU only: scripts/round${ROUND}_eval.py on committed reports/draft-retrieval/round${ROUND}
+  D="${LH_OUT:-$HOME/lh-disclosure-results}/${ORX_COMMIT:0:12}"; mkdir -p "$D"; R="reports/draft-retrieval/round${ROUND:?}"
+  "$HOME/envs/lh-disclosure/bin/python" "scripts/round${ROUND}_eval.py" "$R" "${SH_DB:-$HOME/datasets/synthetic-hospital/benchmark_v1.3.db}"
+  cp "$R/round${ROUND}-eval.json" "$D/"
+  exit 0
+fi
 if [ "$STAGE" = presidio ]; then  # CPU only; own Python 3.12 env (spaCy does not support the main env's Python),
   # built on node-local /scratch from wheels on the login node (/share1 is not mounted here; Ada's internet is slow)
   W=/scratch/$USER/presidio-wheels V=/scratch/$USER/envs/presidio-$(date +%s)
