@@ -35,8 +35,9 @@ including a design that is accurate and passes per-question checks.
   detectable on round 13. What still identifies the patient is presumably clinical content that exact-string masking
   does not touch (not tested directly). Linkage needs a registry
   with diagnosis names: with categories only, the string attacker drops from 0.47 to 0.10.
-- **What does not fix it.** Smaller fallbacks, diagnosis masking and Presidio leave most linkage; withholding the
-  identifying calls removes the accuracy gain. We detected no diagnosis signal in the per-patient counts of calls and
+- **What does not fix it.** Smaller fallbacks, exact-string masking and Presidio leave most linkage; an LLM rewriter
+  brings it down to the floor set by the questions themselves (0.74-0.79 among ten) but costs about 3 points and the
+  gain over local on one set; withholding the identifying calls removes the accuracy gain. We detected no diagnosis signal in the per-patient counts of calls and
   escalations (100 patients).
 
 All experiments are multiple-choice on fictional (LongHealth, 20 patients) or synthetic (Synthetic Hospital) records,
@@ -227,6 +228,26 @@ Attempted defences:
   the string baseline (0.74 / 0.63 after masking); presumably it comes from clinical content such as paraphrased
   diagnoses, findings and treatments, and from forms the masker misses ("NN y/o", "Age: NN", registry names under six
   characters); no arm tested this directly.
+- **Does the attacker read the text, and with what registry? (round 18)** With an empty payload or another patient's
+  payload the 9B is at chance (0.05-0.14; upper bounds ≤ 0.14), so it reads the text; a no-text heuristic picks the
+  true patient 24-32% of the time from the candidate set alone, which the 9B does not use. With a weaker registry the
+  9B still links: half the diagnoses dropped 0.77-0.88, diagnosis categories only 0.51-0.61 (5-6× chance), unlike the
+  string attacker (0.10).
+- **LLM minimisers (rounds 19-20).** The local 2B, inside the hospital, minimises each redacted payload before it is
+  sent. Asked to rewrite, it mostly wrote a short answer (451 of 556 rewrites under 16 words); asked to select
+  numbered sentences, it picked about one from the cut and three from the record.
+
+  | Defence (round-10 set / round 13) | 9B re-identification, sa decoys | Accuracy | vs cascade |
+  |---|---|---|---|
+  | None (plain payload) | 0.96 / 0.91 | 0.915 / 0.943 | – |
+  | Exact-string masking (round 17) | 0.89 / 0.89 | 0.905 / 0.935 | −1.0 / −0.8 |
+  | 2B rewriter (round 19) | 0.79 / 0.74 | 0.887 / 0.907 | −2.8 [−5.7, 0.0] / −3.5 [−6.0, −1.3] |
+  | 2B sentence selector (round 20) | 0.84 / 0.83 | 0.807 / 0.880 | −10.8 / −6.3 |
+  | Floor: questions + options only | 0.69 / 0.74 | – | – |
+
+  Only the rewriter approaches the floor set by the question itself, and it costs about 3 points (non-inferiority not
+  shown), erasing the gain over local on round 13; the selector is worse on both axes. No defence tested here lowers
+  linkage below what the question reveals without giving up most of the cloud's benefit.
 - **Presidio instead of our redactor:** leaves the surname somewhere in the record for 25% of LongHealth patients
   (ours 0%, using the gateway's own metadata) and destroys 3-5% of diagnosis and medication mentions; not adopted.
 
