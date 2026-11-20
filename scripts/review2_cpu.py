@@ -8,9 +8,9 @@ R3  anonymity sets: per Synthetic Hospital patient, the number of registry entri
 R5  label audit: for "first documented" items (round-13 cc-dx, round-10-set date), the encounter where the diagnosis
     name first appears verbatim vs the ground truth's first encounter; accuracy on the clean subset.
 
-  python scripts/review2_cpu.py <synthetic hospital db> [R1 R3 R5]   -> reports/draft-retrieval/review2-cpu.json\n  (named parts are recomputed; with none, only parts missing from the file)
+  python scripts/review2_cpu.py <synthetic hospital db> [R1 R3 R5 R1w R3k]   -> reports/draft-retrieval/review2-cpu.json\n  (named parts are recomputed; with none, only parts missing from the file)
 """
-import json, random, re, sqlite3, statistics as st, sys
+import json, os, random, re, sqlite3, statistics as st, sys
 from collections import defaultdict
 from pathlib import Path
 
@@ -19,6 +19,7 @@ sys.path.insert(0, str(ROOT / "ported" / "ishaan_7077e6e"))
 sys.path.insert(0, str(ROOT / "scripts"))
 import draft_retrieval as DR  # noqa: E402
 import cascade_conf as CC  # noqa: E402
+import deleg_common as DC  # noqa: E402
 import lh_common as L  # noqa: E402
 import linkage as LK  # noqa: E402
 import review_analyses as RA  # noqa: E402
@@ -202,11 +203,54 @@ def r5(db):
     return out
 
 
+def r1w(db):
+    """R1 in the teammate's measure (session-abstention Part A): share of the patient's clinical words
+    (deleg_common.content_words) covered by the union of what was sent; same policies and orders as R1."""
+    sets = R14.common_rows(db)
+    tau = R14.TAU
+    out = {}
+    for name, rows in (("LongHealth order 0", sets["LH0"]), ("Synthetic Hospital round-10 set", sets["SH10"]),
+                       ("Round 13", sets["R13"])):
+        for r in rows:
+            S = sentence_sets(r)
+            r["S"] = {"all": DC.content_words(r["item"]["documents"]), "gate": DC.content_words(" ".join(S["gate"])),
+                      "d50": DC.content_words(" ".join(S["d50"]))}
+        pol = {"repaired (de-identified whole fallback)": lambda r: (set(), False) if r["conf"] >= tau else
+                   ((r["S"]["gate"], False) if r["L"] == r["Gred"] else (r["S"]["all"], True)),
+               "50% fallback (round 14)": lambda r: (set(), False) if r["conf"] >= tau else
+                   ((r["S"]["gate"], False) if r["L"] == r["Gred"] else (r["S"]["gate"] | r["S"]["d50"], False))}
+        out[name] = accounting(rows, pol)
+    return out
+
+
+def r3k(db):
+    """Effective anonymity set of the string attacker (registry entries scoring at least as high as the patient)."""
+    reg = LK.registry(db)
+    vocab = set().union(*(dx for *_, dx in reg.values()))
+    c15 = CC.rd(R / "round15/cloud.jsonl")
+    prof = R15.profiles(db); mask = R15.masker(prof)
+    out = {}
+    for name, rows in ((k, v) for k, v in R14.common_rows(db).items() if k != "LH0"):
+        ma = {r["item"]["id"]: (L.choice(c15[f"{r['item']['id']}|C-gate-mask"]["text"]), None) for r in rows if r["conf"] < R14.TAU}
+        pids = sorted({r["pid"] for r in rows})
+        res = {}
+        for kind, texts in zip(("plain", "masked", "question+options"), R15.payloads(rows, mask, ma)):
+            ks = []
+            for p in pids:
+                t = texts.get(p, "")
+                hi, ti = LK.ranks(t, p, reg, vocab) if t.strip() else (0, len(reg))
+                ks.append(len(reg) if ti is None else hi + ti)
+            res[kind] = {"patients": len(ks), "median_k": st.median(ks), "share_k1": sum(k == 1 for k in ks) / len(ks),
+                         "share_k_le_10": sum(k <= 10 for k in ks) / len(ks), "share_k_le_100": sum(k <= 100 for k in ks) / len(ks)}
+        out[name] = res
+    return out
+
+
 if __name__ == "__main__":
     db = sys.argv[1]
-    dst = R / "review2-cpu.json"
+    dst = Path(os.environ.get("REVIEW2_OUT", R / "review2-cpu.json"))
     out = json.loads(dst.read_text()) if dst.exists() else {}
-    for name, f in (("R5", r5), ("R1", r1), ("R3", r3)):
+    for name, f in (("R5", r5), ("R1", r1), ("R3", r3), ("R1w", r1w), ("R3k", r3k)):
         if name in sys.argv[2:] or (len(sys.argv) == 2 and name not in out):
             out[name] = f(db)
         print(f"## {name}\n" + json.dumps(out.get(name), indent=1), flush=True)

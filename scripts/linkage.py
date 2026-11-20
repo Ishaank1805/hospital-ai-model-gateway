@@ -36,6 +36,16 @@ def registry(db):
 
 
 def attack(text, true, reg, vocab, use_age=True, use_sex=True):
+    higher, ties = ranks(text, true, reg, vocab, use_age, use_sex)
+    if ties is None:
+        return 1 / len(reg), 10 / len(reg)  # the attacker's filter wrongly excluded the patient: count as a blind guess
+    # random tie-break: the true patient is equally likely at each rank higher+1 .. higher+ties
+    return (1 / ties if higher == 0 else 0.0), max(0, min(ties, 10 - higher)) / ties
+
+
+def ranks(text, true, reg, vocab, use_age=True, use_sex=True):
+    """(entries scoring higher than the true patient, entries tied with it including itself); (None, None) when the
+    age/sex filter excludes the true patient. higher + ties is the attacker's effective anonymity set."""
     t = text.lower()
     found = {d for d in vocab if d in t}
     ages = [int(a) for a in re.findall(r"\b(\d{1,3})-year-old", t)] if use_age else []
@@ -44,11 +54,9 @@ def attack(text, true, reg, vocab, use_age=True, use_sex=True):
     cand = {p: len(found & dx) for p, (age, sx, dx) in reg.items()
             if (sex is None or sx == sex) and (not ages or any(abs(a - age) <= 3 for a in ages))}
     if true not in cand:
-        return 1 / len(reg), 10 / len(reg)  # the attacker's filter wrongly excluded the patient: count as a blind guess
+        return None, None
     s = cand[true]
-    higher, ties = sum(v > s for v in cand.values()), sum(v == s for v in cand.values())
-    # random tie-break: the true patient is equally likely at each rank higher+1 .. higher+ties
-    return (1 / ties if higher == 0 else 0.0), max(0, min(ties, 10 - higher)) / ties
+    return sum(v > s for v in cand.values()), sum(v == s for v in cand.values())
 
 
 def summarise(texts, reg, vocab, **kw):

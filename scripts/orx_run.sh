@@ -16,6 +16,11 @@ if [ -d "/data/$USER/models" ]; then  # the RTX 4090 host keeps data, models and
 fi
 nvidia-smi -L || true
 test -f "$LH_DATA" || { echo "missing LongHealth data at $LH_DATA" >&2; exit 2; }
+if [ "$STAGE" = review2cpu ]; then  # CPU only: review-2 analyses on committed results
+  D="${LH_OUT:-$HOME/lh-disclosure-results}/${ORX_COMMIT:0:12}"; mkdir -p "$D"
+  REVIEW2_OUT="$D/review2-cpu.json" exec "$HOME/envs/lh-disclosure/bin/python" scripts/review2_cpu.py \
+    "${SH_DB:-$HOME/datasets/synthetic-hospital/benchmark_v1.3.db}" ${REVIEW2_PARTS:-R1w R3k}
+fi
 if [ "$STAGE" = presidio ]; then  # CPU only; own Python 3.12 env (spaCy does not support the main env's Python),
   # built on node-local /scratch from wheels on the login node (/share1 is not mounted here; Ada's internet is slow)
   W=/scratch/$USER/presidio-wheels V=/scratch/$USER/envs/presidio-$(date +%s)
