@@ -451,3 +451,25 @@ patient's diagnosis mentions and 4.7% of medication names (ours 0%) and tags 1,3
 Presidio does not replace the known-identifier redactor; it could only add recall on identifiers the gateway does not
 know (not measurable without annotations). Given round 15 (the question alone identifies the patient), no GPU round
 with Presidio was run.
+
+## Second external review and its CPU analyses (2026-11-20)
+
+`reports/disclosure-gateway/REVIEW-2.md`: NOT READY (4/10; 6-7/10 after R1-R5). CPU parts (`scripts/review2_cpu.py`,
+`reports/draft-retrieval/review2-cpu.json`):
+
+- **R1, per-patient accounting over 50 seeded question orders.** The round-12/13 design (redacted gate, de-identified
+  whole-record fallback) on LongHealth order 0 sends the whole de-identified record for 20 of 20 patients; median
+  first whole-record call at question 3; share of the record sent after 1 / 3 / 5 / 10 questions 0.26 / 0.59 / 0.76 /
+  0.94 (all with patient-bootstrap intervals in the file) — the same curve as the unredacted whole-record fallback.
+  The round-14 50% fallback never sends a whole record but reaches 0.47 after 5, 0.69 after 10 and 0.86 after 20.
+  Synthetic Hospital sets have one or two questions per patient: round-10 set 37% of patients get a whole record
+  (final share 0.39); round 13 9.5% (0.11).
+- **R3, attacker knowledge.** String attack top-1 (round-10 set / round 13, unmasked): full registry 0.468 / 0.178;
+  primary diagnoses only 0.475 / 0.185; each registry diagnosis kept with p = 0.5: 0.296 / 0.127; diagnosis
+  categories instead of names: 0.097 / 0.038. Linkage at this level needs a registry with diagnosis names. A strict
+  anonymity-set count is ill-defined here: presence options name four diagnoses the patient does not have, so the
+  true patient fails the subset filter for 16-50% of patients.
+- **R5, label audit.** The diagnosis name almost never appears verbatim in the labelled first note (paraphrased
+  there, named in later problem lists): cc-dx agrees 5, name first appears earlier 12, later 114, absent 69 (of 200);
+  date items 2 / 13 / 87 / 48 (of 150). Dropping the contradicted ("earlier") items: cc-dx cascade − local +0.069
+  [+0.032, +0.112] (all items +0.075); date +0.175 [+0.112, +0.246] (+0.173). Conclusions unchanged.
