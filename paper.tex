@@ -14,8 +14,8 @@
 
 \title{Minimised per Question, Exposed per Patient:\\Coverage, Inference and Identity Leaks in Local--Cloud Clinical Gateways}
 
-% TODO(authors): full names and affiliations. All three authors contributed equally.
-\author{Vikesh Kansal\thanks{\ \ Equal contribution.} \and Ishaan\footnotemark[1] \and Anivarth\footnotemark[1] \\
+% All three authors contributed equally.
+\author{Vikesh Kansal\thanks{\ \ Equal contribution.} \and Ishaan Karan\footnotemark[1] \and Anivarth Varma P\footnotemark[1] \\
   International Institute of Information Technology, Hyderabad}
 
 \begin{document}
@@ -261,7 +261,7 @@ agreement check is itself a disclosure, and the cost is counted per patient.
 agents leak despite instructions \citep{privacylens}, and collaborative decoding can leak through rejected drafts
 \citep{adler}. Our inputs are long records, and our rewriter result shows how far such minimisation goes when the
 question itself is identifying. PrivMeSA argues for accounting across a patient's consultations
-\citep{privmesa}, and ADLER keeps a per-document leakage ledger \citep{adler}; we measure that accumulation
+\citep{privmesa}, and \citet{adler} keep a per-document leakage ledger; we measure that accumulation
 empirically for training-free gateways, alongside inference and identity.
 
 \paragraph{De-identification and re-identification.} Rule-based and neural de-identifiers remove protected health
@@ -292,58 +292,33 @@ on synthetic patients to show that de-identification is not sufficient protectio
 \section*{Acknowledgments}
 Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.
 
-% TODO(bib): entries labelled by a short name (ADLER, AgentDoxx, Beyond Direct Identifiers, DIRI, Disagreement routing,
-% Ensemble de-identification, HaS, MoT cascades, Need to Know, Option-only solvability, PrivacyLens, PrivMeSA,
-% Routing metadata, Synthetic Hospital, TIDE 2.0) carry a descriptive title, not the paper's exact title, and no authors.
-% Fill both in from the arXiv/DOI pages before submission (reports/disclosure-gateway/related-work.md has the links).
 \begin{thebibliography}{30}\itemsep=0pt
-\bibitem[{Adams et~al.(2024)}]{longhealth} Lisa Adams et~al. 2024. LongHealth: A question answering benchmark with
-  long clinical documents. arXiv:2401.14490.
-\bibitem[{ADLER(2026)}]{adler} ADLER: leakage accounting for collaborative decoding. 2026. arXiv:2610.38126.
-\bibitem[{Aggarwal et~al.(2023)}]{automix} Pranjal Aggarwal et~al. 2023. AutoMix: Automatically mixing language
-  models. arXiv:2310.12963.
-\bibitem[{AgentDoxx(2026)}]{agentdoxx} AgentDoxx: re-identification of masked text by search agents. 2026.
-  arXiv:2610.05586.
+\bibitem[{Adams et~al.(2024)}]{longhealth} Lisa Adams, Felix Busch, Tianyu Han, et~al. 2024. LongHealth: A Question Answering Benchmark with Long Clinical Documents. arXiv:2401.14490.
+\bibitem[{Aggarwal et~al.(2023)}]{automix} Pranjal Aggarwal, Aman Madaan, Ankit Anand, et~al. 2023. AutoMix: Automatically Mixing Language Models. arXiv:2310.12963.
 \bibitem[{alphaXiv(2026)}]{openresearch} alphaXiv. 2026. OpenResearch: The local-first harness and workspace for
   research agents. \url{https://github.com/alphaXiv/OpenResearch}.
-\bibitem[{Beyond Direct Identifiers(2026)}]{beyonddirect} Beyond direct identifiers: k-anonymity objectives for
-  query rewriting. 2026. arXiv:2608.09140.
-\bibitem[{Chen et~al.(2023)}]{frugalgpt} Lingjiao Chen, Matei Zaharia, and James Zou. 2023. FrugalGPT: How to use
-  large language models while reducing cost and improving performance. arXiv:2305.05176.
-\bibitem[{DIRI(2024)}]{diri} DIRI: Adversarial patient reidentification with large language models. 2024.
-  arXiv:2410.17035.
-\bibitem[{Disagreement routing(2026)}]{disagreement} Disagreement-guided weak-to-strong routing. 2026.
-  arXiv:2610.22245.
-\bibitem[{Ensemble de-identification(2021)}]{ensembledeid} An ensemble approach to clinical de-identification with
-  surrogate replacement. 2021. \emph{Patterns}. doi:10.1016/j.patter.2021.100255.
-\bibitem[{Fleming et~al.(2024)}]{medalign} Scott~L. Fleming et~al. 2024. MedAlign: A clinician-generated dataset for
-  instruction following with electronic medical records. In \emph{AAAI}. arXiv:2308.14089.
-\bibitem[{Gao et~al.(2023)}]{hyde} Luyu Gao, Xueguang Ma, Jimmy Lin, and Jamie Callan. 2023. Precise zero-shot dense
-  retrieval without relevance labels. In \emph{ACL}. arXiv:2212.10496.
-\bibitem[{HaS(2023)}]{has} Hide and Seek: entity masking and restoration with a local model. 2023. arXiv:2309.03057.
-\bibitem[{Kweon et~al.(2024)}]{ehrnoteqa} Sunjun Kweon et~al. 2024. EHRNoteQA: An LLM benchmark for real-world
-  clinical practice using discharge summaries. arXiv:2402.16040.
-\bibitem[{Li et~al.(2025)}]{papillon} Siyan Li et~al. 2025. PAPILLON: Privacy preservation from internet-based and
-  local language model ensembles. In \emph{NAACL}. arXiv:2410.17127.
-\bibitem[{MoT cascades(2023)}]{motcascade} Large language model cascades with mixture of thought representations.
-  2023. arXiv:2310.03094.
-\bibitem[{Need to Know(2026)}]{needtoknow} Need to Know: reinforcement-learned minimal rewriting before delegation.
-  2026. arXiv:2606.04067.
-\bibitem[{Norgeot et~al.(2020)}]{philter} Beau Norgeot et~al. 2020. Protected health information filter (Philter).
-  \emph{npj Digital Medicine}. doi:10.1038/s41746-020-0258-y.
-\bibitem[{Ong et~al.(2024)}]{routellm} Isaac Ong et~al. 2024. RouteLLM: Learning to route LLMs with preference data.
-  arXiv:2406.18665.
-\bibitem[{Option-only solvability(2026)}]{optiononly} Option-only solvability of multiple-choice exam items. 2026.
-  arXiv:2608.15428.
-\bibitem[{PrivacyLens(2024)}]{privacylens} PrivacyLens: Evaluating privacy norm awareness of language models in
-  action. 2024. arXiv:2409.00138.
-\bibitem[{PrivMeSA(2026)}]{privmesa} PrivMeSA: privacy-aware clinical delegation across linked visits. 2026.
-  arXiv:2609.38458.
-\bibitem[{Routing metadata(2026)}]{routingmeta} Routing decisions as a privacy side channel. 2026. arXiv:2610.09981.
-\bibitem[{Synthetic Hospital(2026)}]{synthhosp} Synthetic Hospital: a benchmark of synthetic longitudinal patients.
-  2026. arXiv:2609.30027.
-\bibitem[{TIDE 2.0(2026)}]{tide2} TIDE 2.0: keyed surrogates and interval-preserving date shifting for clinical text.
-  2026. arXiv:2610.07224.
+\bibitem[{Chen(2026)}]{routingmeta} Teng-Ruei Chen. 2026. Sensitive-Topic Leakage Through LLM Routing Metadata: Measurement and Mitigation. arXiv:2610.09981.
+\bibitem[{Chen et~al.(2023)}]{frugalgpt} Lingjiao Chen, Matei Zaharia, James Zou. 2023. FrugalGPT: How to Use Large Language Models While Reducing Cost and Improving Performance. arXiv:2305.05176.
+\bibitem[{Chen et~al.(2023)}]{has} Yu Chen, Tingxin Li, Huiming Liu, et~al. 2023. Hide and Seek (HaS): A Lightweight Framework for Prompt Privacy Protection. arXiv:2309.03057.
+\bibitem[{Fleming et~al.(2023)}]{medalign} Scott L. Fleming, Alejandro Lozano, William J. Haberkorn, et~al. 2023. MedAlign: A Clinician-Generated Dataset for Instruction Following with Electronic Medical Records. arXiv:2308.14089.
+\bibitem[{Gao et~al.(2022)}]{hyde} Luyu Gao, Xueguang Ma, Jimmy Lin, et~al. 2022. Precise Zero-Shot Dense Retrieval without Relevance Labels. arXiv:2212.10496.
+\bibitem[{Huang et~al.(2026)}]{needtoknow} Xinyue Huang, Xiaochun Cao, Wenyuan Yang. 2026. Need to Know: Contextual-Integrity-Grounded Query Rewriting for Privacy-Conscious LLM Delegation. arXiv:2606.04067.
+\bibitem[{Kweon et~al.(2024)}]{ehrnoteqa} Sunjun Kweon, Jiyoun Kim, Heeyoung Kwak, et~al. 2024. EHRNoteQA: An LLM Benchmark for Real-World Clinical Practice Using Discharge Summaries. arXiv:2402.16040.
+\bibitem[{Li et~al.(2024)}]{papillon} Siyan Li, Vethavikashini Chithrra Raghuram, Omar Khattab, et~al. 2024. PAPILLON: Privacy Preservation from Internet-based and Local Language Model Ensembles. arXiv:2410.17127.
+\bibitem[{Li et~al.(2026)}]{beyonddirect} Siyan Li, Zhou Yu, Julia Hirschberg. 2026. Beyond Direct Identifiers: Probabilistic Privacy Risk Estimation for Privacy-Conscious LLM Query Delegation. arXiv:2608.09140.
+\bibitem[{Morris et~al.(2024)}]{diri} John X. Morris, Thomas R. Campion, Sri Laasya Nutheti, et~al. 2024. DIRI: Adversarial Patient Reidentification with Large Language Models for Evaluating Clinical Text Anonymization. arXiv:2410.17035.
+\bibitem[{Murugadoss et~al.(2021)}]{ensembledeid} Karthik Murugadoss, Ajit Rajasekharan, Bradley Malin, et~al. 2021. Building a best-in-class automated de-identification tool for electronic health records through ensemble learning. \emph{Patterns}. doi:10.1016/j.patter.2021.100255.
+\bibitem[{Noorani et~al.(2026)}]{disagreement} Sima Noorani, Shayan Kiyani, George Pappas, et~al. 2026. Disagreement-Guided Weak-to-Strong Routing. arXiv:2610.22245.
+\bibitem[{Norgeot et~al.(2020)}]{philter} Beau Norgeot, Kathleen Muenzen, Thomas A. Peterson, et~al. 2020. Protected Health Information filter (Philter): accurately and securely de-identifying free-text clinical notes. \emph{npj Digital Medicine}. doi:10.1038/s41746-020-0258-y.
+\bibitem[{Ong et~al.(2024)}]{routellm} Isaac Ong, Amjad Almahairi, Vincent Wu, et~al. 2024. RouteLLM: Learning to Route LLMs with Preference Data. arXiv:2406.18665.
+\bibitem[{Ovcharov(2026)}]{optiononly} Volodymyr Ovcharov. 2026. Gated Against One Model, Open to the Next: Option-Only Solvability in Legal Multiple-Choice Benchmarks. arXiv:2608.15428.
+\bibitem[{Park et~al.(2026)}]{synthhosp} Christine Park, Valerie Chen, Tim Dettmers. 2026. Synthetic Hospital: An Open, Verifiable, Physician-Validated Longitudinal EHR Benchmark. arXiv:2609.30027.
+\bibitem[{Posada et~al.(2026)}]{tide2} Jose D. Posada, Somalee Datta, Priya Desai. 2026. TIDE 2.0: an open, model-agnostic engine for keyed de-identification of clinical notes. arXiv:2610.07224.
+\bibitem[{Shao et~al.(2024)}]{privacylens} Yijia Shao, Tianshi Li, Weiyan Shi, et~al. 2024. PrivacyLens: Evaluating Privacy Norm Awareness of Language Models in Action. arXiv:2409.00138.
+\bibitem[{Wang et~al.(2026)}]{privmesa} Dannong Wang, Yuran Zhang, Bian Sun, et~al. 2026. PrivMeSA: Privacy-Aware Self-Evolving Multi-Agent System for Medicine via Local-Remote LLM Collaboration. arXiv:2609.38458.
+\bibitem[{Wen and Li(2026)}]{agentdoxx} Jianing Wen, Tianshi Li. 2026. AgentDoxx: Agentic Re-identification of Anonymized Text with Web Search. arXiv:2610.05586.
+\bibitem[{Yuan et~al.(2026)}]{adler} Liang Yuan, Xiaohu Du, Ruikun Luo, et~al. 2026. Answer-Only Disclosure: Private-Context LLM Assistance over Web APIs with a Leakage Ledger. arXiv:2610.38126.
+\bibitem[{Yue et~al.(2023)}]{motcascade} Murong Yue, Jie Zhao, Min Zhang, et~al. 2023. Large Language Model Cascades with Mixture of Thoughts Representations for Cost-efficient Reasoning. arXiv:2310.03094.
 \end{thebibliography}
 
 \appendix
