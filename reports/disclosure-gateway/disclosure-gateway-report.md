@@ -1,33 +1,37 @@
-# Per-question disclosure hides per-patient exposure in local–cloud clinical gateways (draft v2)
+# Per-question disclosure hides per-patient exposure in local–cloud clinical gateways (draft v3)
 
-Revised 2026-11-20 after a blind review (`REVIEW.md` findings F1-F2, M1-M7). Every number below comes from committed
+Revised 2026-11-20 after two blind reviews (`REVIEW.md`, F1-F2 and M1-M7; `REVIEW-2.md`, C1-C7 and R1-R5). Every number below comes from committed
 result files (branch `vikesh/exp/lh-disclosure-review`; analyses in `scripts/review_analyses.py` →
 `data/review-analyses.json`). The pre-registration with dated amendments is `docs/prereg_draft_retrieval.md`.
 
 ## Summary
 
-A hospital gateway runs a small model locally and calls a stronger model outside for hard questions, sending only
-part of the record. Such systems are usually evaluated by how much text is sent **per question**. Counted **per
-patient over all of the questions a clinician asks**, the picture changes: on LongHealth (20 questions per patient), a
-confidence + agreement cascade that sends 26% of the text per question sends **100% of every patient's record**
-within about 12 questions; a bounded variant that never sends a whole record still passes 50% of each record by the
-17th question; and both send the patient's surname to the cloud for every patient, because every document carries it.
-Accuracy gains are real and replicated (the bounded policy beats the local model by +3.5 to +7 points across five
-evaluations, Holm-adjusted p ≤ 0.043), but the privacy benefit claimed by per-question metrics largely disappears
-under per-patient, identifier-level accounting. All experiments are multiple-choice on synthetic records with a
-9B model standing in for the cloud.
+A hospital gateway answers clinicians' questions with a small local model and sends hard ones to a stronger external
+model with part of the record. Such gateways are judged per question. Counted per patient over all of a clinician's
+questions, and against a provider that links calls to a patient registry, they fail on both coverage and identity,
+including a design that is accurate and passes per-question checks.
 
-A repaired design passes a pre-registered confirmation (round 13): redact known identifiers and shift dates, let the
-local model answer when it is confident or agrees with the cloud on a redacted 5% excerpt, otherwise send the
-de-identified whole record, and never put option text into retrieval. On 400 new questions whose wrong options all
-appear in the patient's record, it beats local by +4.0 points [+2.0, +6.25] and matches the cloud reading the original
-record (+0.5 [−1.25, +2.25]), answering 74% of questions without any cloud call and escalating 9.5%.
+- **Accuracy (pre-registered, new questions).** Redact known identifiers and shift dates; answer locally when the
+  local model is confident or agrees with the cloud on a redacted 5% excerpt; otherwise send the de-identified whole
+  record; never put option text into retrieval. On 400 new questions it beats local by +4.0 points [+2.0, +6.25]
+  (+7.5 on the informative diagnosis-anchored half) and matches the cloud reading the original record (round 13); on
+  943 new questions about 100 patients, +1.6 [+0.5, +2.8] over a strong local model and non-inferior to the cloud
+  (round 16).
+- **Coverage.** The same design sends the whole de-identified record of all 20 LongHealth patients, at a median of
+  the third question (50 random question orders); 95% of each record's clinical words are sent within 10 questions.
+  A perfect router that escalates only when it helps still sends 18 of 20 whole records. A bounded 50% fallback never
+  sends a whole record but covers 56% of a record's clinical words within 5 questions and 90% after 20. On Synthetic
+  Hospital patients with 8-10 questions, 47% get their whole de-identified record.
+- **Identity.** Against a provider holding a registry of the 1,268 Synthetic Hospital patients (diagnosis names,
+  sex, age), what the design sends identifies the patient: the 9B picks the right entry among ten look-alikes sharing
+  sex, age and the diagnoses the questions name 91-92% of the time, against 31-43% from the questions alone (chance
+  10%), rising to 98% after ten questions. Masking unneeded diagnoses lowers this only to 83-88%. Linkage needs a
+  registry with diagnosis names: with categories only, the string attacker drops from 0.47 to 0.10.
+- **What does not fix it.** Smaller fallbacks, diagnosis masking and Presidio leave most linkage; withholding the
+  identifying calls removes the accuracy gain. Escalation counts alone reveal little (diagnosis categories at chance).
 
-Payload cleaning does not prevent re-identification. A provider holding a registry of the 1,268 Synthetic Hospital
-patients links a de-identified whole record to the right patient 69-88% of the time with a string matcher, and the
-9B model picks the right patient among ten look-alikes 96% of the time from what the cascade sends, with or without
-masking every diagnosis not named in the question, and 90-92% from the questions alone. Smaller fallbacks, diagnosis
-masking and Presidio do not change this; withholding identifying calls removes the accuracy gain.
+All experiments are multiple-choice on fictional (LongHealth, 20 patients) or synthetic (Synthetic Hospital) records,
+with Qwen3.5-9B on our own GPUs standing in for the external provider and as the attacker.
 
 ## Threat model and measures
 
@@ -130,7 +134,9 @@ replaced in payload, question and options.
 
 Without option text in retrieval, the bounded policy's gain over local is small and not significant: much of its
 advantage came from the options (review F1). Redacting known identifiers costs under a point and removes the
-surname and birth date from everything sent (0 of 20 LongHealth patients, from 20 of 20 and at least 13 of 20).
+known surname and the birth date in the four formats the redactor knows from everything sent (0 of 20 LongHealth
+patients, from 20 of 20 and at least 13 of 20); the same detector finds the birth date in only 65% of raw records, so
+other date formats and identifiers the gateway does not know are not measured.
 
 **Exploratory, designed after round 12:** the confidence + agreement cascade on redacted inputs, escalating to the
 *de-identified* whole record (no option text in any retrieval query):
@@ -163,43 +169,81 @@ Policy frozen from section 4.
 | Answered locally with confidence ≥ 0.95 | 74% | 98% | 50% |
 | Escalated to the de-identified record | 9.5% | 0.5% | 18.5% |
 
-De-identifying the whole record did not cost accuracy (H22, +0.75 [−0.5, +2.0]). Date-anchored questions are at
-ceiling for every reader, so all of the gain comes from diagnosis-anchored ones, where medical knowledge alone already
-gets the local model to 0.71; the cascade adds 18 points over that.
+Date-anchored questions are at ceiling for every reader, so the informative result is the diagnosis-anchored half:
++7.5 [+3.5, +11.5] over local, where medical knowledge alone already gets the local model to 0.71. The 3-point
+non-inferiority margin over all 400 is about 6 points on that half. De-identification did not cost accuracy here (H22,
++0.75 [−0.5, +2.0)), but on Synthetic Hospital it only removes provider names and shifts dates (the records carry no
+patient names or birth dates), so this is not evidence that de-identification is free; on LongHealth it cost 3.25
+points (section 4). About 6% of the cc-dx labels are contradicted by the record text (the diagnosis is named in an
+earlier encounter); without them the gain is +6.9 [+3.2, +11.2].
 
-### 6. Re-identification from what is sent (linkage analysis, rounds 14-15, Presidio)
+These are per-question numbers. Round 13 has one question per patient, so it cannot show per-patient exposure;
+section 7 does.
 
-Threat: the provider holds a registry of all 1,268 Synthetic Hospital patients (age, sex, diagnoses, home
-medications) and links what it receives to a registry entry. Two attackers: a string matcher (registry diagnosis
-names found in the text, ranked over all 1,268; chance 0.08%) and the 9B model choosing among ten registry entries of
-the same sex and age ± 5 (chance 10%).
+### 6. Re-identification from what is sent (linkage analysis, rounds 14-16, Presidio)
 
-| What the provider received | String attacker, top-1 | 9B attacker, top-1 of 10 |
-|---|---:|---:|
-| De-identified whole record, round-13 patients | 0.88 | – |
-| De-identified whole record, round-10 set | 0.69 | – |
-| Everything the cascade sent, round 13 (one question per patient) | 0.18 | 0.96 |
-| Everything the cascade sent, round-10 set (questions linked per patient) | 0.47 | 0.96 |
-| ... with non-question diagnosis names masked (round 15) | 0.12 / 0.28 | 0.96 / 0.96 |
-| Questions and options only | 0.07 / 0.18 | 0.92 / 0.90 |
+Threat: the provider holds a registry of all 1,268 Synthetic Hospital patients (age, sex, primary diagnoses,
+comorbidities, home medications) and links what it receives to an entry. Two attackers: a string matcher (registry
+diagnosis names found in the text, ranked over all 1,268; chance 0.08%) and the 9B model choosing among registry
+entries. Round 15 drew the 9B's nine decoys by sex and age only, so its 0.96 (and 0.90-0.92 from questions alone)
+mostly asked "which of ten people has diagnosis X". Round 16 uses hard negatives: decoys sharing sex, age ± 5 and the
+diagnoses the patient's questions name (all of them in 2-10% of sets, otherwise the most).
 
-(9B attacker over patients with at least one cloud call: 105 and 130.) Age and sex add nothing to the string
-attacker; diagnosis names carry the linkage. Attempted defences:
+| What the provider received (patients with a cloud call) | String, full registry | 9B, 10 hard negatives | 9B, 50 |
+|---|---:|---:|---:|
+| De-identified whole record (round-13 / round-10 patients) | 0.88 / 0.69 | – | – |
+| Everything the cascade sent, round-10 set (130) | 0.47 | 0.92 | 0.92 |
+| ... with unneeded diagnoses masked | 0.28 | 0.83 | 0.80 |
+| Questions + options only | 0.18 | 0.44 | 0.42 |
+| Questions only | – | 0.32 | 0.28 |
+| Everything the cascade sent, round 13 (105) | 0.18 | 0.91 | 0.83 |
+| ... with unneeded diagnoses masked | 0.12 | 0.88 | 0.80 |
+| Questions + options only | 0.07 | 0.74 | 0.56 |
+| Questions only | – | 0.43 | 0.43 |
 
-- **Smaller fallback (round 14):** a 50% de-identified excerpt instead of the whole record costs 1.25-1.75 points
-  (non-inferior on LongHealth and round 13, not on the round-10 set) and leaves linkage unchanged.
+String-attacker rates are over all patients (those without a cloud call count as chance). The payload identifies the
+patient beyond its question (H26: +0.49 [+0.40, +0.57] and +0.16 [+0.09, +0.24]); masking lowers the 9B's rate on the
+round-10 set (H27: −0.09 [−0.15, −0.04]) but not significantly on round 13 (−0.03 [−0.07, 0.00]). Effective
+anonymity set of the string attacker on the round-10 set: median 6.5 entries, unique for 44% of patients (masked:
+22.5, 20%; questions + options: 25, 10%). Age and sex add nothing to the string attacker; diagnosis names do the work,
+and the registry must hold them: with each diagnosis kept with probability 0.5, top-1 falls from 0.47 to 0.30, and
+with categories instead of names to 0.10.
+
+Attempted defences:
+
+- **Smaller fallback (round 14):** a 50% de-identified excerpt costs 1.25-1.75 points and leaves linkage unchanged.
 - **Linkage-aware gate (offline):** withholding any call that would let the string attacker rank the patient first
-  with probability ≥ 0.5 cuts linkage to 1-2% and the accuracy gain to zero (−7.75 and −4.0 points): the calls that
-  help are the identifying ones.
-- **Diagnosis minimisation (round 15):** masking every registry diagnosis name not in the question costs −1.5 and
-  −0.25 points and halves the string attacker, but the 9B attacker is unchanged (0.96): the question itself, which
-  names one of the patient's diagnoses, singles the patient out among ten look-alikes.
-- **Presidio instead of our redactor:** leaves the surname in the record for 25% of LongHealth patients (ours 0%,
-  using the gateway's own metadata) and destroys 3-5% of diagnosis and medication mentions; not adopted.
+  with probability ≥ 0.5 removes the accuracy gain (−7.75 and −4.0 points). Its linkage against that same attacker is
+  low by construction; against the 9B with hard negatives the gated payloads still reach 0.57 and 0.84 among ten.
+- **Diagnosis masking (round 15):** costs −1.5 and −0.25 points and lowers linkage only modestly (above).
+- **Presidio instead of our redactor:** leaves the surname somewhere in the record for 25% of LongHealth patients
+  (ours 0%, using the gateway's own metadata) and destroys 3-5% of diagnosis and medication mentions; not adopted.
 
-Payload cleaning does not stop re-identification by a provider with a registry; what protects a patient is not being
-sent at all (74% of round-13 questions are answered locally). The registry is small (1,268) and the ten candidates
-are look-alikes by age and sex only, so these rates are specific to this setting.
+### 7. Per-patient exposure of the accurate design (review 2 R1, router bench, round 16)
+
+Question orders matter for per-patient curves, so each patient's questions are replayed in 50 seeded orders
+(`scripts/review2_cpu.py`), counting sentences and, as in the teammate's session analysis, clinical words.
+
+| LongHealth (20 patients), share of the record sent after k questions | 1 | 3 | 5 | 10 | 20 | Whole record sent to |
+|---|---:|---:|---:|---:|---:|---:|
+| Round-12/13 design, sentences | 0.26 | 0.59 | 0.76 | 0.94 | 1.00 | 20/20, median first at k = 3 |
+| Round-12/13 design, clinical words | 0.27 | 0.60 | 0.78 | 0.95 | 1.00 | |
+| 50% fallback, sentences | 0.13 | 0.33 | 0.47 | 0.69 | 0.86 | 0/20 |
+| 50% fallback, clinical words | 0.17 | 0.41 | 0.56 | 0.77 | 0.90 | |
+| Bounded contrast policy (sentences; uses option text) | 0.06 | 0.16 | 0.25 | 0.40 | 0.58 | 0/20 |
+
+**Routing does not fix coverage** (`scripts/router_bench.py`): an oracle router that escalates exactly the questions
+the local model gets wrong and the de-identified record gets right reaches 0.900 on LongHealth with 49 escalations
+(the current cascade: 0.845, 103) and still sends 18 of 20 patients' whole records (first at question 6). Coverage
+comes from the whole-record fallback, not from routing quality.
+
+**Second dataset, many questions per patient (round 16, pre-registered).** 943 new Synthetic Hospital questions about
+100 patients, 8-10 each. Accuracy: local 0.944, cloud whole 0.948, cascade 0.960 (H28 +1.6 [+0.5, +2.8]; H29 +1.2
+[−0.0, +2.4]); 82.5% answered locally, 6.9% escalated. Per patient over 50 orders: 47% of patients get their whole
+de-identified record (median first at question 4); 0.08 / 0.21 / 0.32 of record sentences after 1 / 3 / 5 questions,
+0.51 after all. Linkage after the first 1 / 3 / 5 / 10 questions (patients with a call so far: 12 / 40 / 58 / 49):
+9B among ten hard negatives 0.83 / 0.95 / 0.97 / 0.98; string attacker over the full registry 0.51 / 0.75 / 0.79 /
+0.85. The per-patient count of calls and escalations predicts diagnosis categories at chance.
 
 ## Where the ideas come from, and related work
 
@@ -216,9 +260,10 @@ patient identification; the cascade components are not new.
 
 ## Limitations
 
-- **Options in retrieval (review F1).** The contrast query uses the text of the two disputed options; the gold option is
-  in the query for 59-78% of escalated questions. Every answer is a five-way choice. No part of the pipeline has been
-  shown to work with free-text questions.
+- **Multiple choice only.** The earlier bounded policy's contrast query used option text (the gold option was in it
+  for 59-78% of escalated questions; review F1); the round-12/13 design uses none in retrieval, but every question is
+  still a five-way choice and the options are sent with it, which feeds the linkage results. No part of the pipeline
+  has been shown to work with free-text questions.
 - **Not a privacy defence.** Without redaction, names and diagnoses reach the provider under every policy that calls
   the cloud. Redacting known identifiers (round 12) removes the patient's name and birth date at almost no accuracy
   cost, but clinical facts and any identifiers not known to the gateway still go out; the de-identify-then-send
@@ -226,11 +271,16 @@ patient identification; the cascade components are not new.
 - **Model choice (M2).** The "cloud" 9B runs on the same cluster; a hospital with this hardware would not need a
   gateway for it. The local model was changed from a 4B to a 2B after the 4B alone matched the best 10% cut, which
   favours the gateway. No frontier model or stronger local model was tested.
-- **Synthetic data and generated questions;** Synthetic Hospital "first documented" labels come from the benchmark's
-  ground truth and rarely match the first verbatim mention in the text (6 of 102 checked by the reviewer).
-- **Statistics.** LongHealth has only 20 patient clusters. Eleven adaptive rounds ran within about 24 hours with
-  self-timestamped commits; only rounds 6 and 10 use untouched patients. Round 9 was an offline analysis folded into
-  round 8 and produced no run.
+- **Synthetic data and generated questions.** Synthetic Hospital "first documented" labels come from the benchmark's
+  ground truth; the diagnosis is named verbatim in an earlier encounter for about 6% (cc-dx) and 9% (date) of items,
+  and dropping those leaves the gains unchanged (review 2 R5).
+- **Attacker setting.** The linkage attacker holds a registry of all 1,268 patients with diagnosis names; this is
+  small and favours the attacker (a real registry has more look-alikes), and with category-level knowledge linkage
+  mostly disappears. The 9B attacker is the same model as the stand-in provider.
+- **Statistics and process.** LongHealth has only 20 patient clusters. Sixteen adaptive rounds ran within about two
+  days with self-timestamped pre-registrations (git history of `docs/prereg_draft_retrieval.md`). Confirmatory on data
+  not used before: rounds 6 and 10 (new patients), 13 and 16 (new questions; the patients' other questions were used
+  earlier). Everything else is exploratory. Round 9 was an offline analysis folded into round 8.
 - **No cost or latency measurement.** The local model reads the whole record (up to about 13.5k tokens) for every
   question and the cloud is called up to twice.
 
