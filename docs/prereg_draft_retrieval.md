@@ -588,9 +588,10 @@ Run 20b9982d (`reports/draft-retrieval/round17/`), evaluated by run 46221ca2 on 
 - **H32 (plain − questions + options, *sa*):** +0.269 [+0.192, +0.346] and +0.171 [+0.095, +0.257]: HOLDS. With
   sex- and age-matched decoys the payload still identifies the patient beyond the question, so H26 was not an age
   artefact.
-- Round-16 diagnostic (dx decoys, 10): H26 holds in every stratum with enough patients, including sets whose decoys all
-  share sex and age ± 5 (+0.353 [+0.206, +0.500] round-10 set; +0.093 [0.000, +0.209] round 13, 43 patients); fully
-  matched sets are too few (5 and 11) to read.
+- Round-16 diagnostic (dx decoys, 10): within sets whose decoys all share sex and age ± 5, plain − questions + options
+  is +0.353 [+0.206, +0.500] on the round-10 set (34 patients) but +0.093 [0.000, +0.209] on round 13 (43 patients),
+  which does not meet the pre-registered rule; H32 (sex- and age-matched decoys for every patient) is the test to cite.
+  Fully matched sets are too few (5 and 11) to read.
 What carries the residual linkage is not exact diagnosis names, medication names or ages: it survives exact-string
 masking of all three and is read by the 9B but not by the string baseline, i.e. clinical content (paraphrased
 diagnoses, findings, treatments) that the registry's diagnosis lists correlate with.

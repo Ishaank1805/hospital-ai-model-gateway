@@ -114,3 +114,35 @@ on gateway payloads (review 2, optional 2) stay optional. The frontier models ar
   bounded/whole-fallback table. Either Holm-adjust the confirmatory family H20-H29 or say it is unadjusted.
 - Limitations, "Attacker setting": also state that the attacker profiles include home medications, and that the
   registry's diagnosis lists are the generator's ground truth, the best case for the attacker.
+
+## After M1 (round 17, commit 60477c1)
+
+**Verdict changes to READY TO DRAFT (workshop).** M1 answered the question it was asked. With decoys matched on sex
+and age (99-100% of sets), the payload still beats questions + options (H32: +0.27 and +0.17). The round-16 split
+shows H26 holds where all decoys match sex and age (+0.35 on the round-10 set). Masking medications and banding ages
+adds nothing over diagnosis masking, under both decoy rules. No further experiment is required for a workshop paper.
+Score: 7/10.
+
+Checked against `round17-eval.json` and the code. Not recomputed: everything needs the SH database.
+
+Code (no blocking bug):
+- `round17.py:75-77`: the medmask payload decides escalation with the strong-masked gate answers, so medmask is not
+  exactly what a medmask-only policy would send. This is documented in the docstring and only touches the descriptive
+  medmask − masked contrast.
+- `round17.py:30`: the age regex covers "NN-year-old", "NN year old" and "age(d) NN", not "NN y/o", "NNyo" or
+  "Age: NN". The diagnosis masker skips registry names under 6 characters (`round15.py`), so short names and
+  abbreviations stay. Either could carry part of the residual linkage.
+
+Claims that overreach in the updated summary and section 6:
+- "Masking every diagnosis, medication name and age" → "masking exact registry diagnosis (≥ 6 characters) and
+  medication names and three age phrasings".
+- "what identifies the patient is clinical content that exact-string masking does not touch" is an inference. No arm
+  isolated it. Write "presumably", and list short names, abbreviations and paraphrases as candidates.
+- "costs at most a point": the point estimates are −1.0 and −0.8, but the round-10 lower bound is −2.9. Report the
+  interval.
+- State the floor: with sex/age decoys, questions + options alone reach 0.69 / 0.74. On the round-10 set, masking
+  removes about a quarter of what the payload adds beyond the question (0.07 of 0.27); on round 13, none is detectable
+  (H30 not shown).
+- Section 6: "H26 holds in every stratum with enough patients, including ... round 13 +0.093 [0.000, +0.209]". A lower
+  bound of 0.000 fails the pre-registered rule. Cite H32 for round 13 instead.
+- Section 6 heading still says "rounds 14-16".
