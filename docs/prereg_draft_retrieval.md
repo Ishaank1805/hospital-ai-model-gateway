@@ -653,3 +653,31 @@ E2, a weaker registry (sa decoys chosen with the full registry; the 9B sees weak
   the string attacker (0.10).
 - Coverage formula (review 4): round-16 escalation rate 0.069; share of patients with a whole-record send 0.470
   observed vs 0.489 predicted by 1 − (1 − e)^n.
+
+## Round-19 results
+
+Run c103019f (`reports/draft-retrieval/round19/`), evaluated by run d9557f71 on Ada (CPU), `round19-eval.json`. The 2B
+mostly answered instead of rewriting: 451 of 556 rewrites are 15 words or fewer (median 8 words; 11-18% of the cut's
+words, 1.5-1.7% of the record's).
+
+| | Round-10 set | Round 13 |
+|---|---:|---:|
+| Accuracy: local / cascade / strong-masked / LLM-minimised | 0.835 / 0.915 / 0.905 / 0.887 | 0.902 / 0.943 / 0.935 / 0.907 |
+| H35, LLM-minimised − cascade | −0.028 [−0.057, 0.000] NOT SHOWN | −0.035 [−0.060, −0.013] NOT SHOWN |
+| LLM-minimised − local | +0.053 [+0.018, +0.084] | +0.005 [−0.020, +0.030] |
+| 9B top-1, sa decoys: plain / strong-masked / LLM-minimised | 0.962 / 0.892 / 0.792 | 0.914 / 0.886 / 0.743 |
+| H36, LLM-minimised − plain | −0.169 [−0.238, −0.108] LOWERS | −0.171 [−0.257, −0.095] LOWERS |
+
+Questions + options alone give 0.692 / 0.743 under the same decoys (round 17), so the minimiser brings linkage to about
+the floor set by what the question itself reveals, at a cost of about 3 points; on round 13 the gain over local is
+gone. Because the rewrites are mostly the 2B's answer, this is a degenerate minimiser.
+
+## Round 20 (written 2026-11-20, before any round-20 answer): an extractive LLM minimiser
+
+Same sets and policy as round 19, but the 2B only selects: it sees the redacted text as numbered sentences and lists
+the numbers needed (at most 8 from the 5% cut, 15 from the whole record); those sentences are sent verbatim. Keys and
+details in `scripts/round20.py`.
+- **H37:** extractive-minimised cascade − cascade, lower bound above −0.03 → NON-INFERIOR.
+- **H38:** extractive-minimised − plain payload (9B, sa decoys), upper bound below 0 → LOWERS.
+- Descriptive: against round 19 and strong masking; share of empty selections; selected share of the input.
+Evaluation: `scripts/round20_eval.py` (round19_eval with the extractive keys), on Ada.
