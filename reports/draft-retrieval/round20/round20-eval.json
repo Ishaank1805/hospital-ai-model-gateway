@@ -1,0 +1,90 @@
+{
+ "SH10": {
+  "accuracy": {
+   "local": 0.835,
+   "cascade": 0.915,
+   "cascade, strong-masked (round 17)": 0.905,
+   "cascade, LLM-minimised": 0.8075
+  },
+  "H35_llm_minus_cascade": [
+   -0.10750000000000007,
+   -0.14171175628447516,
+   -0.07267872061105143
+  ],
+  "llm_minus_local": [
+   -0.027500000000000014,
+   -0.06053806204883348,
+   0.005168293368678957
+  ],
+  "escalated_llm": 0.2275,
+  "rewrite_words_share": {
+   "gate": 0.03131632924531732,
+   "whole": 0.002977229916871553
+  },
+  "attack_sa_top1": {
+   "patients": 130,
+   "LLM-minimised": 0.8384615384615385,
+   "string baseline": 0.8217307692307693,
+   "plain (round 17)": 0.9615384615384616,
+   "strong-masked (round 17)": 0.8923076923076924
+  },
+  "H36_llm_minus_plain": [
+   -0.123076923076923,
+   -0.1769230769230769,
+   -0.06923076923076922
+  ],
+  "llm_minus_strongmask": [
+   -0.053846153846153835,
+   -0.09999999999999998,
+   -0.01538461538461538
+  ],
+  "verdicts": {
+   "H35": "NOT SHOWN",
+   "H36": "LOWERS"
+  }
+ },
+ "R13": {
+  "accuracy": {
+   "local": 0.9025,
+   "cascade": 0.9425,
+   "cascade, strong-masked (round 17)": 0.935,
+   "cascade, LLM-minimised": 0.88
+  },
+  "H35_llm_minus_cascade": [
+   -0.06250000000000004,
+   -0.09000000000000002,
+   -0.03750000000000001
+  ],
+  "llm_minus_local": [
+   -0.022500000000000006,
+   -0.04750000000000002,
+   0.0025000000000000022
+  ],
+  "escalated_llm": 0.115,
+  "rewrite_words_share": {
+   "gate": 0.009258268012843504,
+   "whole": 0.0017427908925884649
+  },
+  "attack_sa_top1": {
+   "patients": 105,
+   "LLM-minimised": 0.8285714285714286,
+   "string baseline": 0.7021957671957672,
+   "plain (round 17)": 0.9142857142857143,
+   "strong-masked (round 17)": 0.8857142857142857
+  },
+  "H36_llm_minus_plain": [
+   -0.08571428571428572,
+   -0.15238095238095234,
+   -0.028571428571428577
+  ],
+  "llm_minus_strongmask": [
+   -0.05714285714285714,
+   -0.1238095238095238,
+   0.0
+  ],
+  "verdicts": {
+   "H35": "NOT SHOWN",
+   "H36": "LOWERS"
+  }
+ }
+}

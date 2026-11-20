@@ -681,3 +681,24 @@ details in `scripts/round20.py`.
 - **H38:** extractive-minimised − plain payload (9B, sa decoys), upper bound below 0 → LOWERS.
 - Descriptive: against round 19 and strong masking; share of empty selections; selected share of the input.
 Evaluation: `scripts/round20_eval.py` (round19_eval with the extractive keys), on Ada.
+
+## Round-20 results, and the end of the experiments
+
+Run 4d404508 (`reports/draft-retrieval/round20/`), evaluated by run 4c5a0627 on Ada (CPU), `round20-eval.json`. The
+2B followed the selection format (median 1 sentence from the cut, 3 from the record; 19 of 278 cut selections empty),
+so the cloud saw 0.3-3% of the words.
+
+| | Round-10 set | Round 13 |
+|---|---:|---:|
+| Accuracy: cascade / rewriter (round 19) / extractive | 0.915 / 0.887 / 0.807 | 0.943 / 0.907 / 0.880 |
+| H37, extractive − cascade | −0.108 [−0.142, −0.073] NOT SHOWN | −0.063 [−0.090, −0.038] NOT SHOWN |
+| Extractive − local | −0.028 [−0.061, +0.005] | −0.023 [−0.048, +0.003] |
+| 9B top-1, sa decoys: plain / rewriter / extractive | 0.962 / 0.792 / 0.838 | 0.914 / 0.743 / 0.829 |
+| H38, extractive − plain | −0.123 [−0.177, −0.069] LOWERS | −0.086 [−0.152, −0.029] LOWERS |
+
+The extractive minimiser is dominated by round 19's rewriter on both axes and falls below the local model on
+accuracy. Neither minimiser keeps the cascade's accuracy (H35 and H37 not shown), so neither gets a confirmation round
+(stopping rule in the conversation log: confirm only a defence worth leading with). The defence frontier on these two
+sets: plain payload 0.91-0.96 linkage at full accuracy; exact-string masking 0.89 at about −1 point; the 2B rewriter
+0.74-0.79 (the questions-and-options floor is 0.69-0.74) at about −3 points; the extractive selector 0.83-0.84 at −6 to
+−11 points.
