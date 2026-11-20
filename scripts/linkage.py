@@ -35,12 +35,12 @@ def registry(db):
     return reg
 
 
-def attack(text, true, reg, vocab):
+def attack(text, true, reg, vocab, use_age=True, use_sex=True):
     t = text.lower()
     found = {d for d in vocab if d in t}
-    ages = [int(a) for a in re.findall(r"\b(\d{1,3})-year-old", t)]
+    ages = [int(a) for a in re.findall(r"\b(\d{1,3})-year-old", t)] if use_age else []
     she, he = len(re.findall(r"\b(she|her)\b", t)), len(re.findall(r"\b(he|his|him)\b", t))
-    sex = "F" if she > 2 * he and she >= 3 else "M" if he > 2 * she and he >= 3 else None
+    sex = None if not use_sex else "F" if she > 2 * he and she >= 3 else "M" if he > 2 * she and he >= 3 else None
     cand = {p: len(found & dx) for p, (age, sx, dx) in reg.items()
             if (sex is None or sx == sex) and (not ages or any(abs(a - age) <= 3 for a in ages))}
     if true not in cand:
@@ -51,8 +51,8 @@ def attack(text, true, reg, vocab):
     return (1 / ties if higher == 0 else 0.0), max(0, min(ties, 10 - higher)) / ties
 
 
-def summarise(texts, reg, vocab):
-    res = [attack(t, p, reg, vocab) if t.strip() else (1 / len(reg), 10 / len(reg)) for p, t in texts.items()]
+def summarise(texts, reg, vocab, **kw):
+    res = [attack(t, p, reg, vocab, **kw) if t.strip() else (1 / len(reg), 10 / len(reg)) for p, t in texts.items()]
     return {"patients": len(res), "expected_top1": sum(a for a, _ in res) / len(res), "share_top10": sum(b for _, b in res) / len(res),
             "chance_top1": 1 / len(reg)}
 

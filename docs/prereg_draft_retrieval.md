@@ -409,3 +409,23 @@ round 13 −0.0125 [−0.025, 0.0] NON-INFERIOR. 25% fallback: −0.0325, −0.0
 excluding 0). Accuracy on escalated questions (whole / 50% / 25%): 0.62 / 0.57 / 0.50; 0.83 / 0.76 / 0.61;
 0.74 / 0.61 / 0.47. Registry linkage barely moves with the fallback (round-10 set top-1 0.468 / 0.464 / 0.466;
 round 13 0.178 / 0.169 / 0.156): it comes from the 5% excerpts and question text, not from the escalations.
+
+## Linkage gate, attack ablation and round 15 (written 2026-11-20, before any round-15 answer)
+
+`scripts/linkage_gate.py` (CPU, existing answers): if the gateway withholds any cloud call that would let the string
+attacker rank the patient first with probability ≥ θ, linkage falls (round-10 set top-1 0.468 → 0.022 at θ = 0.5;
+round 13 0.178 → 0.014) but accuracy falls to the local model's (−7.75 and −4.0 points vs the ungated cascade): the
+calls that help are the identifying ones. Attack ablation: age and sex add nothing; diagnosis names carry the linkage.
+Question and options alone give top-1 0.184 (round-10 set) and 0.073 (round 13).
+
+Round 15 (round-10 Synthetic Hospital set and round 13; both used before, exploratory for accuracy) masks, after the
+round-12 redaction, every registry diagnosis name (≥ 6 characters) that does not occur in the question or options
+with [CONDITION]. For every question the local model is not confident on, the cloud 9B answers the masked 5% cut and
+the masked whole record; masked policy = local if confident or local == masked-cut answer, else masked whole-record
+answer. Attack: per patient with any cloud call, the 9B gets everything sent under the unmasked policy, the masked
+policy, or questions + options only, and ten registry profiles (age, sex, diagnoses, home medications; the patient and
+nine of the same sex and age ± 5, seeded) and names one (chance 0.1).
+- **H24 (per set):** masked cascade − unmasked cascade, lower 95% bound above −0.03 → NON-INFERIOR.
+- **H25 (per set):** LLM attack top-1, masked − unmasked payloads, upper 95% bound below 0 → masking LOWERS linkage.
+- Descriptive: masked cascade vs local and cloud, escalation rate, question-only attack, string attacker on masked
+  payloads. Evaluation: `scripts/round15_eval.py`.
