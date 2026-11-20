@@ -595,3 +595,28 @@ Run 20b9982d (`reports/draft-retrieval/round17/`), evaluated by run 46221ca2 on 
 What carries the residual linkage is not exact diagnosis names, medication names or ages: it survives exact-string
 masking of all three and is read by the 9B but not by the string baseline, i.e. clinical content (paraphrased
 diagnoses, findings, treatments) that the registry's diagnosis lists correlate with.
+
+## Fourth external review, rounds 18 and 19 (written 2026-11-20, before any round-18/19 answer)
+
+`reports/disclosure-gateway/REVIEW-4.md` (a new reviewer, no prior context): READY AFTER MINOR EXPERIMENTS (5/10; 7/10
+after E1-E3). It also notes that the share of patients receiving a whole-record send follows from the escalation rate
+alone, 1 − (1 − e)^n (0.489 predicted vs 0.47 observed in round 16), so it is a consequence, not a finding.
+
+**Round 18 (E1, E2).** Same 235 patients and candidate sets as rounds 16-17.
+- E1: the 9B with an empty payload, and with the plain payload of another patient of the same set, under the dx (round
+  16) and sa (round 17) decoy rules; a no-text CPU attacker that picks the candidate most similar to the others.
+  **H33 (per set and rule):** empty-payload top-1, upper 95% bound (patient bootstrap) below 0.20 → the candidate sets
+  alone do not reveal the patient. Descriptive: other-patient payload, no-text CPU attacker.
+- E2: the 9B sees weaker registry entries (sa decoys chosen with the full registry): each diagnosis kept with
+  probability 0.5 (medications kept), or diagnosis categories only (no medications); plain and strong-masked payloads.
+  **H34 (per set, plain payload):** categories-only − full registry, upper bound below 0 → linkage depends on diagnosis
+  names in the registry. Descriptive: the half registry, the strong-masked payload.
+
+**Round 19 (E3), an LLM minimiser.** For every non-confident question of the same two sets, the local 2B rewrites the
+redacted 5% cut and the redacted whole record given the question and options, keeping only what the question needs;
+the 9B answers the rewrites; policy: local if confident or agreeing with the rewritten-cut answer, else the
+rewritten-record answer. Attack: the 9B on what that policy sent, sa decoys.
+- **H35:** LLM-minimised cascade − cascade, lower bound above −0.03 → NON-INFERIOR.
+- **H36:** LLM-minimised − plain payload (9B, sa decoys, round 17), upper bound below 0 → LOWERS.
+- Descriptive: vs strong masking, rewrite length relative to input, the no-model baseline.
+Evaluation: `scripts/round18_eval.py`, `scripts/round19_eval.py`, run on Ada (CPU stage `evalround`).

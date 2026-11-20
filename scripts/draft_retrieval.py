@@ -228,19 +228,19 @@ def main_study(items, out, Engine):
 
 if __name__ == "__main__":
     ap = argparse.ArgumentParser()
-    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh", "conf", "sh6", "dshift", "contrast", "fresh2", "orders", "redact", "complaints", "frontier", "minimise", "review2", "strongmask"])
+    ap.add_argument("stage", choices=["fp16check", "main", "quotes", "context", "local2b", "sh", "conf", "sh6", "dshift", "contrast", "fresh2", "orders", "redact", "complaints", "frontier", "minimise", "review2", "strongmask", "e1e2", "llmmin"])
     ap.add_argument("--dry", action="store_true")
     ap.add_argument("--limit", type=int, default=0, help="dry runs only: use the first N items")
     a = ap.parse_args()
     if a.limit and not a.dry:
         raise SystemExit("--limit is for dry runs; the study uses all 400 items")
-    if a.stage in ("frontier", "minimise", "review2", "strongmask"):
-        import sh_items, round14, round15, round16, round17
+    if a.stage in ("frontier", "minimise", "review2", "strongmask", "e1e2", "llmmin"):
+        import sh_items, round14, round15, round16, round17, round18, round19
         db = Path(os.environ.get("SH_DB", Path.home() / "datasets/synthetic-hospital/benchmark_v1.3.db"))
         assert L.C.sha256_file(db) == sh_items.DB_SHA256, f"{db} is not the pinned Synthetic Hospital v1.3 database"
         out = Path(os.environ.get("LH_OUT", ROOT / "out")) / (("dry-" if a.dry else "") + os.environ.get("ORX_COMMIT", "local")[:12])
         out.mkdir(parents=True, exist_ok=True)
-        {"frontier": round14, "minimise": round15, "review2": round16, "strongmask": round17}[a.stage].run(db, out, Stub if a.dry else HF)
+        {"frontier": round14, "minimise": round15, "review2": round16, "strongmask": round17, "e1e2": round18, "llmmin": round19}[a.stage].run(db, out, Stub if a.dry else HF)
         raise SystemExit(0)
     if a.stage == "complaints":
         import sh_items, round13
