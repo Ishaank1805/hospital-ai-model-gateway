@@ -16,8 +16,16 @@ if [ -d "/data/$USER/models" ]; then  # the RTX 4090 host keeps data, models and
 fi
 nvidia-smi -L || true
 test -f "$LH_DATA" || { echo "missing LongHealth data at $LH_DATA" >&2; exit 2; }
-if [ "$STAGE" = presidio ]; then  # CPU only, own environment (spaCy does not support the main env's Python)
-  exec "$HOME/envs/presidio/bin/python" scripts/presidio_check.py "${SH_DB:-$HOME/datasets/synthetic-hospital/benchmark_v1.3.db}"
+if [ "$STAGE" = presidio ]; then  # CPU only; own Python 3.12 env (spaCy does not support the main env's Python),
+  # built on node-local /scratch from wheels on the login node (/share1 is not mounted here; Ada's internet is slow)
+  W=/scratch/$USER/presidio-wheels V=/scratch/$USER/envs/presidio-$(date +%s)
+  mkdir -p "$W"
+  rsync -a -e "ssh -i $HOME/.ssh/id_ed25519_mesh -o IdentitiesOnly=yes -o BatchMode=yes -o StrictHostKeyChecking=accept-new" \
+    "${ADA_LOGIN:-172.16.0.7}:/share1/vikeshkansal/presidio-wheels/" "$W/"
+  UV_CACHE_DIR=/scratch/$USER/uv-cache "$HOME/.local/bin/uv" venv -q --python 3.12 "$V"
+  UV_CACHE_DIR=/scratch/$USER/uv-cache VIRTUAL_ENV="$V" "$HOME/.local/bin/uv" pip install -q --offline --no-index --find-links "$W" \
+    numpy presidio-analyzer presidio-anonymizer en_core_web_lg
+  exec "$V/bin/python" scripts/presidio_check.py "${SH_DB:-$HOME/datasets/synthetic-hospital/benchmark_v1.3.db}"
 fi
 # /share1 exists only on the Ada login node: copy shared models to this node's local /scratch (skipped if already there).
 stage_model() {
