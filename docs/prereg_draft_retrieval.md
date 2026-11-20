@@ -305,3 +305,38 @@ the option text of the two disputed answers). The whole record is never sent. Bo
   so round 11 tests robustness to document order, not new questions.
 - Descriptive for both: accuracy against the cloud reading everything, per-patient disclosure (mean share of each
   patient's record sent; patients fully exposed) for the bounded policy and the whole-record fallback, local-error AUC.
+
+## Round-10 and round-11 results
+
+Round 10 (run 6042fd1d, `reports/draft-retrieval/round10/`): H15 BETTER, bounded policy 0.870 vs local 0.835, +0.035
+[+0.0049, +0.0658]; 12% of each patient's record sent; no patient fully exposed. Round 11 (run 317ca2e3,
+`reports/draft-retrieval/round11/`): H16 BETTER in both orders (+0.0675 [+0.035, +0.1025]; +0.070 [+0.0425, +0.0975]);
+57-58% per patient. Round 7 (run 27452078, `reports/draft-retrieval/round7/`): H12 NON-INFERIOR on both datasets.
+
+## Blind review and round 12 (written 2026-11-20, before any round-12 answer)
+
+A blind review (`reports/disclosure-gateway/REVIEW.md`) found, among others: F1, the contrast query uses option text
+(the gold option is in it for 59-78% of escalated questions); F2, identifiers reach the cloud under every policy that
+calls it (confirmed in `review_analyses.py`: the patient's surname for 100% of LongHealth patients under the bounded
+policy); M1, no de-identify-then-send baseline. Round 12 tests fixes on LongHealth order 0 and the round-10 Synthetic
+Hospital set (both used before: exploratory). Local answers are reused; the cloud 9B (Ada 2080 Ti, fp16, two model
+copies) answers:
+
+- C-whole-red and C-gate-red for every item; C-con-red when the local answer (not confident) differs from C-gate-red.
+  Redaction: the patient's known name tokens and birth date (LongHealth metadata) → [PATIENT]/[DOB]; provider names
+  ("Dr. First Last") → Dr. [PROVIDER]; every date shifted by one per-patient offset; applied to payload, question and
+  options.
+- For items the unredacted policy escalates: a short free-text answer from the 5% cut with the question only (no
+  options), then the 20% cut searched with the question + the local model's top candidate + that free-text answer
+  (no option text), answered as multiple choice (C-cfree@0.2).
+
+Hypotheses (paired, patient-cluster bootstrap; per dataset):
+- **H18:** C-whole-red − C-whole, lower bound above −0.03 → NON-INFERIOR (the de-identify-then-send baseline keeps
+  accuracy).
+- **H17:** bounded with option-free contrast − bounded with option contrast, lower bound above −0.03 → NON-INFERIOR.
+- **H19:** redacted bounded policy − local, lower bound above 0 → BETTER.
+- Descriptive: leftover patient surname / birth date in everything the redacted policy sends (LongHealth), each
+  policy against local and the cloud. Evaluation: `scripts/round12_eval.py`.
+
+The multiple-choice answer format and the letter-based disagreement trigger remain; a full free-text pipeline is not
+tested here.
