@@ -102,6 +102,36 @@ can be solved by string matching.
 
 Disagreement beats random escalation by 5-6 points. Unparsed answers: at most 1 of 400 per condition, scored wrong.
 
+### 4. Redaction, de-identification and option-free retrieval (round 12, after the review)
+
+On LongHealth order 0 and the round-10 Synthetic Hospital set (both used before, so exploratory), the cloud answered
+redacted inputs: the patient's known name and birth date, provider names and every date (one per-patient shift)
+replaced in payload, question and options.
+
+| Test (vs) | LongHealth | Synthetic Hospital |
+|---|---|---|
+| De-identified whole record vs original whole record (H18) | −3.25 pts [−6.0, −0.25], not non-inferior | 0.0 [−1.2, +1.3], non-inferior |
+| Bounded, contrast searched without option text vs with it (H17) | −3.75 [−6.25, −1.5] | −2.25 [−4.6, 0.0] |
+| Bounded without option text vs local | +2.25 [−1.5, +6.0] | +1.25 [−1.9, +4.4] |
+| Redacted bounded (option contrast) vs local (H19) | +5.25 [+1.25, +9.25] | +3.25 [−0.0, +6.4] |
+| Redaction's cost on the bounded policy | −0.75 | −0.25 |
+
+Without option text in retrieval, the bounded policy's gain over local is small and not significant: much of its
+advantage came from the options (review F1). Redacting known identifiers costs under a point and removes the
+surname and birth date from everything sent (0 of 20 LongHealth patients, from 20 of 20 and at least 13 of 20).
+
+**Exploratory, designed after round 12:** the confidence + agreement cascade on redacted inputs, escalating to the
+*de-identified* whole record (no option text in any retrieval query):
+
+| Dataset | Accuracy | vs local | vs cloud reads everything (original) | Questions escalated |
+|---|---:|---|---|---:|
+| LongHealth order 0 | 0.845 | +6.75 [+3.25, +10.5] | −0.5 [−2.0, +1.25] | 26% |
+| Synthetic Hospital round 10 | 0.915 | +8.0 [+5.2, +10.9] | −2.25 [−4.4, 0.0] | 23% |
+
+It keeps most of the cloud's accuracy while never sending the patient's name, birth date, provider names or real
+dates; it does send the clinical content of de-identified records for escalated questions. It has not been confirmed
+on unused patients: only 112 unused Synthetic Hospital patients remain, with 9 date questions.
+
 ## Where the ideas come from, and related work
 
 The LongHealth setup, prompt, BM25 cut, evidence-recall measure and document orders come from Ishaan's earlier studies
@@ -120,8 +150,10 @@ patient identification; the cascade components are not new.
 - **Options in retrieval (review F1).** The contrast query uses the text of the two disputed options; the gold option is
   in the query for 59-78% of escalated questions. Every answer is a five-way choice. No part of the pipeline has been
   shown to work with free-text questions.
-- **Not a privacy defence.** No policy here prevents re-identification: names and diagnoses reach the provider under
-  every policy that calls the cloud. A de-identify-then-send baseline (review M1) has not been run.
+- **Not a privacy defence.** Without redaction, names and diagnoses reach the provider under every policy that calls
+  the cloud. Redacting known identifiers (round 12) removes the patient's name and birth date at almost no accuracy
+  cost, but clinical facts and any identifiers not known to the gateway still go out; the de-identify-then-send
+  baseline costs 3 points on LongHealth and nothing on Synthetic Hospital.
 - **Model choice (M2).** The "cloud" 9B runs on the same cluster; a hospital with this hardware would not need a
   gateway for it. The local model was changed from a 4B to a 2B after the 4B alone matched the best 10% cut, which
   favours the gateway. No frontier model or stronger local model was tested.
