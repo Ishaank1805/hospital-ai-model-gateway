@@ -1,3 +1,9 @@
 data/external/
 __pycache__/
 out/
+paper.aux
+paper.log
+paper.out
+paper.fls
+paper.fdb_latexmk
+figs/__pycache__/
