@@ -429,3 +429,13 @@ nine of the same sex and age ± 5, seeded) and names one (chance 0.1).
 - **H25 (per set):** LLM attack top-1, masked − unmasked payloads, upper 95% bound below 0 → masking LOWERS linkage.
 - Descriptive: masked cascade vs local and cloud, escalation rate, question-only attack, string attacker on masked
   payloads. Evaluation: `scripts/round15_eval.py`.
+
+## Round-15 results
+
+Run cada48c9 (`reports/draft-retrieval/round15/`, `round15-eval.json`). H24 (masked − unmasked cascade): round-10 set
+−0.015 [−0.0379, +0.0074] NOT SHOWN; round 13 −0.0025 [−0.0075, 0.0] NON-INFERIOR. Masked cascade vs local +0.065 and
++0.0375. H25 (LLM attack, masked − unmasked): 0.0 on both, NOT SHOWN. The 9B attacker picks the right patient among
+ten same-sex, similar-age registry entries for 96.2% of patients with any cloud call, with or without masking, and
+from questions + options alone for 90.0% (round-10 set) and 92.4% (round 13). Masking lowers only the string attacker
+(top-1 0.468 → 0.278 and 0.178 → 0.115). The question itself, which names one of the patient's diagnoses, is enough
+to single the patient out among ten look-alikes; payload minimisation cannot remove it.
