@@ -1,0 +1,15 @@
+{"dataset": "SH", "arm": "local", "n": 817, "accuracy": 0.46266829865361075, "vs_fallback": -0.1835985312117503, "vs_fallback_ci": [-0.21961147421931734, -0.14539749449965866]}
+{"dataset": "SH", "arm": "cloud_initial", "n": 817, "accuracy": 0.49938800489596086, "vs_fallback": -0.14687882496940025, "vs_fallback_ci": [-0.17668269230769232, -0.11771841052607275]}
+{"dataset": "SH", "arm": "fallback", "n": 817, "accuracy": 0.6462668298653611, "vs_fallback": 0.0, "vs_fallback_ci": [0.0, 0.0]}
+{"dataset": "SH", "arm": "lo_400", "n": 817, "accuracy": 0.7454100367197063, "vs_fallback": 0.09914320685434516, "vs_fallback_ci": [0.062418552318066436, 0.13577476919503745]}
+{"dataset": "SH", "arm": "lo_800", "n": 817, "accuracy": 0.7931456548347613, "vs_fallback": 0.14687882496940025, "vs_fallback_ci": [0.10888362764035853, 0.18463681396158]}
+{"dataset": "LH", "arm": "local", "n": 400, "accuracy": 0.395, "vs_fallback": -0.2, "vs_fallback_ci": [-0.2575, -0.1425]}
+{"dataset": "LH", "arm": "cloud_initial", "n": 400, "accuracy": 0.535, "vs_fallback": -0.06, "vs_fallback_ci": [-0.1000625, -0.0225]}
+{"dataset": "LH", "arm": "fallback", "n": 400, "accuracy": 0.595, "vs_fallback": 0.0, "vs_fallback_ci": [0.0, 0.0]}
+{"dataset": "LH", "arm": "lo_400", "n": 400, "accuracy": 0.5125, "vs_fallback": -0.0825, "vs_fallback_ci": [-0.13, -0.0375]}
+{"dataset": "LH", "arm": "lo_800", "n": 400, "accuracy": 0.545, "vs_fallback": -0.05, "vs_fallback_ci": [-0.1025, 0.0025]}
+{"attack_policy": "none", "attack_accuracy": 0.40559097596861204, "chance": 0.2, "by_kind": {"condition": 0.4206303724928367, "age": 0.3163265306122449}, "vs_fallback": -0.42373712604217756, "vs_fallback_ci": [-0.4499081151672074, -0.398095334359564], "mean_chars_per_patient": null}
+{"attack_policy": "compact", "attack_accuracy": 0.8077488965179009, "chance": 0.2, "by_kind": {"condition": 0.8532951289398281, "age": 0.5374149659863946}, "vs_fallback": -0.02157920549288867, "vs_fallback_ci": [-0.03256900414411133, -0.010859712553738804], "mean_chars_per_patient": null}
+{"attack_policy": "fallback", "attack_accuracy": 0.8293281020107895, "chance": 0.2, "by_kind": {"condition": 0.8727793696275071, "age": 0.5714285714285714}, "vs_fallback": 0.0, "vs_fallback_ci": [0.0, 0.0], "mean_chars_per_patient": null}
+{"attack_policy": "lookup_only_400", "attack_accuracy": 0.5286905345757724, "chance": 0.2, "by_kind": {"condition": 0.5679083094555873, "age": 0.29591836734693877}, "vs_fallback": -0.3006375674350172, "vs_fallback_ci": [-0.3267527069358186, -0.2752413483079826], "mean_chars_per_patient": 1172.2789115646258}
+{"attack_policy": "lookup_only_800", "attack_accuracy": 0.618930848455125, "chance": 0.2, "by_kind": {"condition": 0.6613180515759313, "age": 0.3673469387755102}, "vs_fallback": -0.21039725355566455, "vs_fallback_ci": [-0.2341790610583767, -0.18768691546539013], "mean_chars_per_patient": 1860.6700680272108}

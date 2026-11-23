@@ -1,0 +1,6 @@
+{"patients": 294, "items": 817}
+{"all": {"n": 817, "coverage": 0.6658506731946144, "precision_when_located": 0.9319852941176471, "accuracy_if_unlocated_wrong": 0.620563035495716}, "ci95": {"coverage": [0.6347570722728153, 0.6941524000698945], "precision": [0.9090909090909091, 0.9538461538461539], "accuracy": [0.5898389095415117, 0.6512181643339167]}}
+{"split": "heldout", "n": 177, "coverage": 0.6271186440677966, "precision_when_located": 0.9459459459459459, "accuracy_if_unlocated_wrong": 0.5932203389830508}
+{"split": "public", "n": 132, "coverage": 0.7045454545454546, "precision_when_located": 0.946236559139785, "accuracy_if_unlocated_wrong": 0.6666666666666666}
+{"split": "train", "n": 508, "coverage": 0.6692913385826772, "precision_when_located": 0.9235294117647059, "accuracy_if_unlocated_wrong": 0.6181102362204725}
+{"literal_name_in_chart": {"n": 594, "coverage": 0.9158249158249159, "precision_when_located": 0.9319852941176471, "accuracy_if_unlocated_wrong": 0.8535353535353535}, "no_literal_name": {"n": 223, "coverage": 0.0, "precision_when_located": 0.0, "accuracy_if_unlocated_wrong": 0.0}}
