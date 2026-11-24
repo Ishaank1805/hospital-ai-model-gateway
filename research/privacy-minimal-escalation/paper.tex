@@ -2,6 +2,7 @@
 \usepackage[margin=1in]{geometry}
 \usepackage{amsmath,amssymb}
 \usepackage{booktabs}
+\usepackage{graphicx}
 \usepackage{natbib}
 \usepackage[hidelinks]{hyperref}
 
@@ -184,13 +185,24 @@ Lookup-only, 800, generalised & 79.4 (+14.8) & 53.7 ($-5.8$) & 56.4 ($-26.6$) & 
 With a local reader that cannot read the whole record, the external model's gain comes from being shown the right
 lines, so short evidence costs no accuracy. The recommended policy---lookup-only, 1{,}600 characters,
 generalised---raises Synthetic Hospital accuracy by 19.5 points, matches the current design on LongHealth, lowers
-collateral inference by 20.3 points, and lowers registry re-identification from 83.9\% to 37.7\% while in-set
+collateral inference by 20.3 points, and lowers registry re-identification from 83.9\% to 37.7\% (Figure~\ref{fig:tradeoff}) while in-set
 re-identification falls to the questions' level (90.9\% vs 90.3\%; Table~\ref{tab:weak}). Generalisation itself costs no
 accuracy (84.1\% vs 84.8\%; 58.3\% vs 58.0\%) and removes 11.5 points of collateral inference and 33.8 points of
 registry re-identification at 1{,}600 characters. The remaining in-set linkage is what the questions reveal: each
 chief-complaint question lists five of the patient's own complaints. The 9B still links 76.5\% of patients among ten
 from the generalised payload, indicating identifying clinical content beyond registry names that name-based
 generalisation does not remove.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/tradeoff.pdf}
+\caption{\textbf{Generalised lookup-only evidence is more accurate and leaks less than the current design.} Synthetic
+Hospital accuracy against (a) collateral inference of unsent conditions (chance 20\%) and (b) name-matching
+re-identification over 1{,}268 registry patients, in the weak-reader gateway; numbers next to markers are character
+budgets. Each point is one policy measured once on 817 held-out questions (294 patients); lines connect budgets of one
+policy and are guides. The dotted line in (b) is re-identification from the questions alone.}
+\label{fig:tradeoff}
+\end{figure}
 
 \subsection{Privacy--utility frontier}\label{sec:frontier}
 \begin{table}[t]
@@ -217,12 +229,20 @@ A leave-one-question-out attack did not separate policies (questions alone reach
 do not use it as evidence.
 
 \section{Related work}
-Prompt-privacy methods for local--cloud collaboration sanitise or rewrite each request: HaS~\citep{has} anonymises and
-de-anonymises prompts; PrivScope~\citep{privscope} scopes payloads to the delegated subtask; contextual-integrity
-rewriting~\citep{needtoknow} removes non-essential sensitive spans; PriCon~\citep{pricon} reformulates a task to hide its
-intent. These methods are evaluated one request at a time and, where re-identification is measured, with a single
-attacker. Our results show that per-patient accumulation, attacker choice and payload length change the conclusions.
-Differential privacy~\citep{dwork} gives per-release guarantees but not for free-text evidence that a question requires.
+\paragraph{Privacy in local--cloud collaboration.} Most methods sanitise or rewrite each request before it leaves the
+device: HaS~\citep{has} anonymises and de-anonymises prompts; contextual-integrity rewriting~\citep{needtoknow} removes
+non-essential sensitive spans; PriCon~\citep{pricon} reformulates a task to hide its intent. Closest to our setting,
+PrivScope~\citep{privscope} governs what a hybrid agent sends to a cloud model, accounts for context accumulated from
+prior workflows, and reports re-identification risk as the accuracy with which a single LLM attacker recovers private
+values from the sanitised payload (23.1\% vs 64.3\% unprotected on 100 medical-booking workflows). Our length-confound
+result applies directly to such single-attacker measurements. In edge--cloud collaborative decoding,
+DecodeLeak~\citep{decodeleak} shows that per-step token exposures let a cloud attacker recover private evidence and
+reconstruct context, and argues that privacy should be evaluated over the complete interaction protocol; we make the
+same argument for clinical gateways at the level of a patient's linked questions.
+\paragraph{What we add.} We evaluate per patient rather than per request, against registry re-identification and
+collateral inference together; we show that the choice of attacker reverses the ranking of payload policies; and we
+separate the effect of payload length from that of relevance with a length-matched control. Differential
+privacy~\citep{dwork} gives per-release guarantees but not for free-text evidence that a question requires.
 
 \section{Discussion and limitations}
 \paragraph{Recommendations.} Gateways should (i) send short, question-relevant evidence rather than records or generic
@@ -249,6 +269,8 @@ Experiments in this work were run and tracked with OpenResearch~\citep{openresea
   rewriting for privacy-conscious LLM delegation. 2026. \url{https://www.alphaxiv.org/abs/2606.04067}.
 \bibitem[Wang et al.(2026)]{pricon} Wang, Li, Fan, Zheng and Chang. Ask without telling: Local SLMs consult cloud LLMs
   without revealing task intent. 2026. \url{https://www.alphaxiv.org/abs/2609.32642}.
+\bibitem[DecodeLeak(2026)]{decodeleak} Auditing and mitigating privacy leakage in cloud--edge collaborative decoding.
+  2026. \url{https://www.alphaxiv.org/abs/2608.29111}.
 \bibitem[Dwork and Roth(2014)]{dwork} Dwork and Roth. The algorithmic foundations of differential privacy. 2014.
   \url{https://doi.org/10.1561/0400000042}.
 \bibitem[alphaXiv(2026)]{openresearch} alphaXiv. OpenResearch: The local-first harness and workspace for research
