@@ -1,9 +1,13 @@
-# Privacy-minimal edge–cloud escalation (Anivarth, Nov 2026)
+# Minimisation protects facts, not identities (Anivarth, Nov 2026)
 
 Paper draft: `paper.tex` — *Escalate Evidence, Not Charts: Privacy-Minimal Edge–Cloud Routing for Clinical QA*.
 Edge = Qwen3.5-2B, cloud = Qwen3.5-9B, all runs on Ada (4x 2080 Ti / 1080 Ti), models staged /share1 -> node /scratch.
 
-## Story
+## Story (current, see paper.tex)
+Payload minimisation protects facts (collateral inference) but not identity: any ~1k chars of a record, and on
+chief-complaint questions the questions alone, re-identify the patient; LLM re-id audits are length-confounded.
+
+## Earlier story
 1. Escalating more chart on disagreement is not where patients leak: the short excerpt sent with *every* question is.
 2. Sending the cloud on-site *evidence* (question-matched record lines, dataset-agnostic lookup) instead of chart
    excerpts is more accurate and leaks far less on structured records (Synthetic Hospital), and exposes a measurable
@@ -30,4 +34,11 @@ Edge = Qwen3.5-2B, cloud = Qwen3.5-9B, all runs on Ada (4x 2080 Ti / 1080 Ti), m
 | b127bf40 | ga_guided.py | 2B-guided lookup (term expansion, reranking) |
 | 8f5c4bb9 | priv_attack.py | longitudinal attack across policies |
 | 0fe4c89d | lookup_only.py | lookup-only requests: utility + attack |
-| (running) | hybrid_escalate.py, budget_sweep.py | hybrid policy; budget frontier + leave-one-out attack |
+| 212fed7d | hybrid_escalate.py | hybrid: lookup first, excerpt on disagreement |
+| 6c304ce2 | budget_sweep.py | lookup budget frontier 200-1600 + leave-one-out attack |
+| 80ce80da | vk/round21_22_23_24.py | round 21: evidence escalation inside Vikesh's gateway (accuracy + registry re-id) |
+| b0f4d0a4 | vk/round21_22_23_24.py | round 22: length-matched random-line control |
+| 3ce2468a | vk/round21_22_23_24.py | rounds 23-24: generaliser fix; chunked attacker |
+| 81086969 | r25.py | round 25: short + generalised lookup in weak-reader gateway (utility, collateral, re-id) |
+
+Rounds 21-24 run inside Vikesh's gateway code (branch vikesh/exp/round-17-...), copied under vk/ in the orx repo.

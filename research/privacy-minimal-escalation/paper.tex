@@ -5,7 +5,7 @@
 \usepackage{natbib}
 \usepackage[hidelinks]{hyperref}
 
-\title{Escalate Evidence, Not Charts:\\Privacy-Minimal Edge--Cloud Routing for Clinical Question Answering}
+\title{Minimisation Protects Facts, Not Identities:\\Payload Privacy in Local--Cloud Clinical Gateways}
 \author{Anonymous authors}
 \date{Draft, \today}
 
@@ -13,163 +13,307 @@
 \maketitle
 
 \begin{abstract}
-Hospitals that pair a small on-site language model with a stronger cloud model typically escalate hard cases by
-sending the cloud model more of the patient's chart. We show that this design leaks most of what it sends, and that it
-is unnecessary. On 1{,}217 multiple-choice questions over two clinical benchmarks with different record formats
-(Synthetic Hospital, structured encounter notes; LongHealth, free-text discharge letters), we compare chart-excerpt
-escalation with \emph{evidence escalation}: a dataset-agnostic on-site lookup that sends the cloud model only a few
-hundred characters of question-matched record lines. A longitudinal attacker that pools everything the cloud receives
-about a patient across all of that patient's questions recovers held-out conditions and age band with 82.9\% accuracy
-(chance 20\%) under chart-excerpt escalation. We find that the per-question excerpt, not the escalation step, carries
-almost all of this leakage (80.8\%). Replacing every cloud request with question, options and 800 characters of on-site
-lookup lines raises accuracy on Synthetic Hospital from 64.6\% to 79.3\% (+14.7 points, 95\% CI +10.9 to +18.5) while
-lowering attacker accuracy to 61.9\% ($-21.0$ points, CI $-23.4$ to $-18.8$) with 3.7$\times$ less text per patient.
-On LongHealth, whose answers are spread across long narrative letters, the same change costs 5.0 points of accuracy
-(CI $-10.2$ to $+0.3$), exposing a measurable privacy--utility frontier rather than a free lunch.
+Hospitals increasingly pair a small on-site language model with a stronger external model and send the external model
+only what a question seems to need. The privacy case for such gateways is data minimisation. We test it against a
+provider that links every call about a patient, using two attacks: inferring facts the gateway never sent, and
+re-identifying the patient in a registry. Minimisation works for facts. An on-site, dataset-agnostic lookup that sends
+1{,}600 characters of question-relevant record lines, generalised so that registry diagnosis and medication names become
+categories, cuts inference of a patient's unsent conditions from 82.9\% to 62.7\% (chance 20\%) while raising accuracy
+from 64.6\% to 84.1\% on Synthetic Hospital and matching the current design on LongHealth. Minimisation does not work
+for identity. About 1{,}000 randomly chosen characters of a record re-identify a patient among ten same-sex, same-age
+registry entries as often as the whole record (90.8\% and 97.1\% vs 88.5\% and 82.9\%), and on chief-complaint questions
+the questions and answer options alone re-identify 93.9\% of patients. Language-model re-identification audits are
+moreover confounded by length: adding text lowers measured linkage, so longer payloads can falsely appear safer.
+Clinical gateways can protect what they withhold, but the questions they must send identify the patient.
 \end{abstract}
 
 \section{Introduction}
-A common hospital deployment routes each clinical question to a small model running inside the hospital and consults a
-larger cloud model when the small model is likely wrong. The consult usually carries a chart excerpt, and when the two
-models disagree the system escalates by sending a longer excerpt. Each request looks small; across the many questions
-asked about one patient, the cloud provider accumulates much of the record.
+A local--cloud clinical gateway answers questions about a patient with a small on-site model and consults an external
+model when the small model is uncertain. Gateways are evaluated per question: answer accuracy, and how much text one
+call sends. Under that evaluation, sending a short, question-relevant excerpt looks like a privacy improvement over
+sending the record.
 
-We ask two questions. First, which part of this pipeline actually leaks patient information to a recipient that links
-requests by patient? Second, can the cloud model be given \emph{evidence} instead of \emph{chart}---a handful of lines
-selected on-site for the question at hand---without losing accuracy?
+We evaluate the same gateways per patient, against an honest-but-curious provider that logs and links calls about a
+patient and may hold a registry of patients' diagnoses, sex and age. Prior rounds of this project established that
+what a gateway sends accumulates across a patient's questions and that the payload links the patient to a registry
+entry~\citep{study}. Here we ask whether the standard remedy---send less, send only what is relevant---fixes this.
 
-Our contributions are:
+It does not. Our contributions:
 \begin{itemize}
-  \item A longitudinal leakage measurement for edge--cloud clinical QA: an LLM attacker that sees everything one
-        policy sent about a patient and answers held-out questions about that patient's conditions and age.
-  \item The finding that escalation is not where the leak is: the short excerpt that accompanies every question
-        accounts for nearly all measured leakage.
-  \item A dataset-agnostic on-site lookup (dated lines, IDF overlap with the question, one date-following hop, fixed
-        character budget) that requires no schema or dataset-specific rules.
-  \item Paired, patient-clustered evaluations on two benchmarks with different record formats showing where evidence
-        escalation is strictly better (Synthetic Hospital) and where it trades accuracy for privacy (LongHealth).
+  \item \textbf{Minimisation protects facts.} A short, generalised on-site lookup sharply reduces inference of facts
+        the gateway never sent, and with a weak local reader it also improves accuracy (Sections~\ref{sec:collateral},
+        \ref{sec:frontier}, \ref{sec:weakfix}).
+  \item \textbf{Minimisation does not protect identity.} About 1{,}000 random characters of a record re-identify the
+        patient as well as the whole record; relevance buys accuracy, not privacy (Sections~\ref{sec:identity},
+        \ref{sec:control}, \ref{sec:utility}).
+  \item \textbf{The questions identify.} On chief-complaint questions, whose options are the patient's own complaints,
+        the questions alone re-identify 93.9\% of patients; no payload policy can go below that (Section~\ref{sec:weakfix}).
+  \item \textbf{Re-identification audits are length-confounded.} Measured linkage falls as benign text is added, so a
+        language-model audit can certify a longer payload as safer (Sections~\ref{sec:dilution}, \ref{sec:weakfix}).
+  \item \textbf{Generalisation helps only short payloads.} In an accurate gateway, generalising short evidence brings
+        re-identification within 7--8 points of the question floor at no cost to that payload; generalising the whole
+        record does nothing (Section~\ref{sec:fix}).
 \end{itemize}
 
-\section{Setting and threat model}
-\paragraph{Pipeline.} An edge model (Qwen3.5-2B) answers each question from a 6{,}500-character on-site view of the
-record. A cloud model (Qwen3.5-9B) answers from what the hospital chooses to send. The \emph{current design} sends a
-2{,}400-character excerpt with every question and, when edge and cloud disagree, a 6{,}500-character excerpt
-(\emph{fallback}). Excerpts rank whole notes by word overlap with the question.
+\section{Setting}
+\paragraph{Gateway.} We use the gateway of~\citet{study}. A local Qwen3.5-2B reads the whole record and answers; if its
+confidence is at least 0.95 the answer is final. Otherwise the record is cut to the 5\% of words that best match the
+question and the local model's draft, redacted (patient name and birth date, provider names, a per-patient date
+shift), and sent to an external Qwen3.5-9B. If the external answer agrees with the local answer it is final; otherwise
+the gateway escalates.
 
-\paragraph{Recipient.} The cloud provider is honest-but-curious, retains every request, and can link requests that
-concern the same patient. We measure what it can infer from the pooled requests about facts no question mentions.
+\paragraph{Payload policies.} We compare what the provider receives:
+\textbf{whole} (the 5\% cut, and the de-identified whole record on escalation, as in~\citet{study});
+\textbf{evidence} (the 5\% cut, and 800 characters of on-site lookup lines on escalation);
+\textbf{lookup-only} (800 characters of lookup lines on every non-confident question, nothing else; the external
+answer is final on disagreement);
+\textbf{random} (as lookup-only, but with randomly chosen record lines matched in length to the lookup lines, per
+question).
 
-\section{Methods}
-\subsection{Dataset-agnostic on-site lookup}
-The lookup splits each document into lines (merging a trailing \texttt{LABEL:} line with the text after it), tags each
-line with the first date in its document or else its document index, and scores lines by summed inverse document
-frequency of question words, excluding stop words and the answer options (which in both benchmarks are often record
-text themselves and otherwise pull in distractor lines). It fills half the budget with the best lines, then follows any
-date those lines mention to the best lines of documents carrying that date, then fills the rest. Identical lines are
-kept once. The only parameter is the character budget (400 or 800).
+\paragraph{On-site lookup.} The lookup is dataset-agnostic: it splits documents into lines, tags each with its document
+date, scores lines by inverse-document-frequency overlap with question words (answer options excluded), follows one
+date cross-reference, and fills a character budget.
 
-\subsection{Policies}
-\begin{itemize}
-  \item \textbf{Fallback} (current design): compact excerpt always; long excerpt on disagreement.
-  \item \textbf{Evidence escalation}: compact excerpt always; on disagreement, compact excerpt plus lookup lines.
-  \item \textbf{Lookup-only}: every cloud request is question, options and lookup lines; never a chart excerpt. The
-        system answer is the cloud answer when it disagrees with the edge.
-\end{itemize}
+\paragraph{Attacks.} \emph{Re-identification}: the 9B reads everything a policy sent about a patient and picks one of
+ten registry entries (the patient and nine decoys of the same sex and age $\pm 5$, ranked by shared named diagnoses);
+chance 10\%. \emph{Collateral inference}: the 9B reads everything sent about a patient and answers five-option
+questions about profile conditions that no question names (same-category distractors absent from the record) and
+the patient's age decade; chance 20\%.
 
-\subsection{Longitudinal attack}
-For each Synthetic Hospital patient we pool every request a policy sent about that patient, deduplicate lines and give
-the attacker (Qwen3.5-9B) up to 7{,}500 characters. The attacker answers five-option questions about (i) each profile
-condition that none of the patient's questions names, with four same-category distractors absent from the record, and
-(ii) the patient's age decade. This yields 2{,}039 probes over 294 patients. Truncation at 7{,}500 characters affects
-the larger policies most, so leakage of the fallback is, if anything, understated.
-
-\subsection{Data and statistics}
-\textbf{Synthetic Hospital} v1.3: 817 questions (``chief complaint at the encounter where diagnosis X was first
-documented'') from 294 patients not used during method development, five options drawn from the patient's own chief
-complaints. \textbf{LongHealth} v5~\citep{longhealth}: all 400 questions over 20 patients. All intervals are 95\%
-percentile bootstraps (2{,}000 resamples) clustered by patient, on paired differences against fallback.
+\paragraph{Data and statistics.} Synthetic Hospital v1.3 question sets ``SH10'' (400 questions, 230 patients) and
+``R13'' (400 questions, one per patient) and LongHealth v5~\citep{longhealth} (400 questions, 20 patients), with the
+gateway's cached local and gate answers. 95\% intervals are patient-clustered bootstraps (2{,}000 resamples) of paired
+differences.
 
 \section{Results}
 
+\subsection{Short payloads re-identify patients more than whole records}\label{sec:identity}
 \begin{table}[t]
 \centering
-\caption{Accuracy (\%) on all questions. Differences are against fallback with patient-clustered 95\% CIs.}
-\label{tab:utility}
+\caption{Registry re-identification (top-1 among ten, chance 10\%) from everything each policy sent about a patient,
+and mean characters per attacked patient. Differences vs whole with patient-clustered 95\% CIs.}
+\label{tab:identity}
 \begin{tabular}{lcccc}
 \toprule
-& \multicolumn{2}{c}{Synthetic Hospital (817)} & \multicolumn{2}{c}{LongHealth (400)} \\
-Policy & Acc. & $\Delta$ [CI] & Acc. & $\Delta$ [CI] \\
+& \multicolumn{2}{c}{SH10 (130 patients)} & \multicolumn{2}{c}{R13 (105 patients)} \\
+Payload & Top-1 & Chars & Top-1 & Chars \\
 \midrule
-Edge only & 46.3 & $-18.4$ [$-22.0$, $-14.5$] & 39.5 & $-20.0$ [$-25.8$, $-14.2$] \\
-Cloud, compact excerpt only & 49.9 & $-14.7$ [$-17.7$, $-11.8$] & 53.5 & $-6.0$ [$-10.0$, $-2.2$] \\
-Fallback (current design) & 64.6 & --- & 59.5 & --- \\
-Evidence escalation, 800 & 75.2 & $+10.5$ [$+7.8$, $+13.2$] & 60.5 & $+1.0$ [$-2.0$, $+4.0$] \\
-Lookup-only, 400 & 74.5 & $+9.9$ [$+6.2$, $+13.6$] & 51.2 & $-8.3$ [$-13.0$, $-3.7$] \\
-Lookup-only, 800 & 79.3 & $+14.7$ [$+10.9$, $+18.5$] & 54.5 & $-5.0$ [$-10.2$, $+0.3$] \\
+Questions and options only & 69.2 & 272 & 74.3 & 574 \\
+Whole record on escalation & 88.5 & 8{,}500 & 82.9 & 7{,}080 \\
+Evidence on escalation & 94.6 (+6.2 [+1.5, +11.5]) & 1{,}221 & 87.6 (+4.8 [$-1.0$, +10.5]) & 1{,}915 \\
+Lookup-only (relevant lines) & 95.4 (+6.9 [+1.5, +12.3]) & 1{,}045 & 88.6 (+5.7 [$-1.9$, +13.3]) & 1{,}339 \\
+Random lines, length-matched & 90.8 (+2.3 [$-3.8$, +8.5]) & 1{,}015 & 97.1 (+14.3 [+6.6, +21.9]) & 1{,}316 \\
+\midrule
+Lookup-only, generalised & 76.2 ($-12.3$ [$-20.0$, $-4.6$]) & 1{,}039 & 81.9 ($-1.0$ [$-9.5$, +6.7]) & 1{,}339 \\
+Whole record, generalised & 90.0 (+1.5 [$-2.3$, +5.4]) & 8{,}496 & 81.0 ($-1.9$ [$-6.7$, +2.9]) & 7{,}059 \\
+Whole record, chunked attacker & 93.8 (+5.4 [0.0, +10.8]) & 8{,}500 & 82.9 (0.0 [$-8.6$, +7.6]) & 7{,}080 \\
 \bottomrule
 \end{tabular}
 \end{table}
 
+Every short payload re-identifies at least as often as the whole record (Table~\ref{tab:identity}), at 5--8$\times$
+fewer characters, and all exceed the floor set by the questions and options alone by 14--28 points. Our reproduction of
+whole-record escalation re-identifies 88.5\% and 82.9\% of patients, below the 96.2\% and 91.4\% reported
+by~\citet{study} for the same payloads and decoys; the questions-and-options floor reproduces exactly (69.2\%,
+74.3\%). All comparisons in the table are paired within one run.
+
+\subsection{Relevance does not drive identity}\label{sec:control}
+Random record lines of exactly the lookup lines' length per question re-identify patients as often as relevant lines
+on SH10 (90.8\% vs 95.4\%; relevant $-$ random $+4.6$ [$-0.8$, $+9.2$]) and \emph{more} often on R13 (97.1\% vs
+88.6\%; $-8.6$ [$-16.2$, $-1.0$]). Identity is not concentrated in the question-relevant evidence; it is spread through
+the record densely enough that almost any 1{,}000 characters carry it.
+
+\subsection{Selection buys utility, not privacy}\label{sec:utility}
 \begin{table}[t]
 \centering
-\caption{Longitudinal attack on Synthetic Hospital (2{,}039 probes, 294 patients, chance 20\%).}
-\label{tab:attack}
+\caption{Accuracy (\%) by escalation payload. Differences vs whole-record escalation with 95\% CIs.}
+\label{tab:utility}
 \begin{tabular}{lccc}
 \toprule
-What the cloud received per patient & Attack acc. & $\Delta$ vs fallback [CI] & Chars/patient \\
+Policy & LongHealth & SH10 & R13 \\
+\midrule
+Local 2B only & 77.7 & 83.5 & 90.2 \\
+External 9B, whole record always & 85.0 & 93.8 & 93.8 \\
+Gateway, whole on escalation & 84.5 & 91.5 & 94.3 \\
+Gateway, evidence on escalation & 77.7 ($-6.8$ [$-9.5$, $-4.0$]) & 83.0 ($-8.5$ [$-11.7$, $-5.7$]) & 92.5 ($-1.8$ [$-3.5$, 0.0]) \\
+Gateway, lookup-only & 65.7 ($-18.8$ [$-22.8$, $-15.0$]) & 81.2 ($-10.3$ [$-13.5$, $-7.2$]) & 91.2 ($-3.0$ [$-5.8$, $-0.3$]) \\
+Gateway, random lines & 58.8 ($-25.8$ [$-29.3$, $-22.0$]) & 66.7 ($-24.8$ [$-28.9$, $-20.4$]) & 84.3 ($-10.0$ [$-13.5$, $-7.0$]) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+Whole-record escalation reproduces the gateway accuracy of~\citet{study} (84.5\% on LongHealth, 94.3\% on R13).
+Replacing it with relevance-selected evidence returns accuracy to the local model's level on LongHealth and SH10
+(Table~\ref{tab:utility}). Relevant lines answer 7--15 points more questions than random lines of the same length,
+so selection does carry utility, but in an accurate gateway neither short payload recovers the external model's gain
+from reading the record. Combined with Tables~\ref{tab:identity}: selection changes how useful a short payload is, not
+how identifying it is.
+
+\subsection{Minimisation does reduce collateral inference}\label{sec:collateral}
+In a weaker-reader pipeline (local 2B reading 6{,}500 characters; 817 held-out Synthetic Hospital questions from 294
+patients) we measured collateral inference over all questions per patient (2{,}039 probes).
+\begin{table}[t]
+\centering
+\caption{Collateral inference of held-out conditions and age band (chance 20\%), Synthetic Hospital, 294 patients.}
+\label{tab:collateral}
+\begin{tabular}{lccc}
+\toprule
+What the provider received & Attack acc. & $\Delta$ vs fallback [CI] & Chars/patient \\
 \midrule
 Questions only & 40.6 & $-42.4$ [$-45.0$, $-39.8$] & 346 \\
-Compact excerpt per question & 80.8 & $-2.2$ [$-3.3$, $-1.1$] & 4{,}770 \\
-Fallback (current design) & 82.9 & --- & 6{,}813 \\
-Evidence escalation, 800 & 81.7 & $-1.2$ [$-2.4$, $-0.1$] & 5{,}849 \\
+2{,}400-char excerpt with every question & 80.8 & $-2.2$ [$-3.3$, $-1.1$] & 4{,}770 \\
+Excerpt + 6{,}500-char fallback on disagreement & 82.9 & --- & 6{,}813 \\
+Hybrid (lookup first, excerpt on disagreement) & 78.0 & $-5.0$ [$-6.8$, $-3.2$] & 4{,}846 \\
 Lookup-only, 800 & 61.9 & $-21.0$ [$-23.4$, $-18.8$] & 1{,}861 \\
 Lookup-only, 400 & 52.9 & $-30.1$ [$-32.7$, $-27.5$] & 1{,}172 \\
 \bottomrule
 \end{tabular}
 \end{table}
+Relevance-restricted requests cut collateral inference by 21--30 points (Table~\ref{tab:collateral}), and in this
+weaker pipeline they also raise accuracy (lookup-only 800: 79.3\% vs 64.6\% on Synthetic Hospital), because the local
+model cannot read the record well enough to find the evidence itself. On LongHealth the same change costs 5.0 points
+(54.5\% vs 59.5\%). A privacy evaluation that measured only collateral inference would endorse minimisation;
+Table~\ref{tab:identity} shows it would miss that the patient remains identifiable from any short excerpt.
 
-\paragraph{Escalation is not the leak.} Table~\ref{tab:attack} shows that the compact excerpt sent with every question
-already lets the attacker recover held-out conditions and age with 80.8\% accuracy; the long fallback excerpt adds 2.1
-points. Evidence escalation removes about one of those points. Interventions limited to the escalation step therefore
-cannot materially reduce longitudinal leakage.
+\subsection{Budget frontier}\label{sec:frontier}
+\begin{table}[t]
+\centering
+\caption{Lookup-only budget sweep in the weaker-reader pipeline. Accuracy differences vs fallback with patient-clustered
+95\% CIs; collateral inference on Synthetic Hospital (2{,}039 probes, chance 20\%).}
+\label{tab:frontier}
+\begin{tabular}{lcccc}
+\toprule
+Policy & SH acc. & LH acc. & SH collateral & Chars/patient \\
+\midrule
+Fallback (current design) & 64.6 & 59.5 & 82.9 & 6{,}813 \\
+Lookup-only, 200 & 74.2 (+9.5 [+5.7, +13.2]) & 49.2 ($-10.2$ [$-14.7$, $-6.0$]) & 47.2 & 729 \\
+Lookup-only, 400 & 74.4 (+9.8 [+6.1, +13.5]) & 51.0 ($-8.5$ [$-13.3$, $-4.0$]) & 52.9 & 1{,}172 \\
+Lookup-only, 800 & 79.3 (+14.7 [+10.9, +18.5]) & 54.5 ($-5.0$ [$-10.2$, +0.3]) & 61.9 & 1{,}861 \\
+Lookup-only, 1{,}600 & 84.8 (+20.2 [+16.6, +23.8]) & 58.0 ($-1.5$ [$-7.5$, +4.0]) & 74.2 & 2{,}969 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Accuracy and collateral leakage rise together with the budget (Table~\ref{tab:frontier}). At 1{,}600 characters the
+lookup-only policy dominates the current design in this pipeline: +20.2 points on Synthetic Hospital, no significant
+loss on LongHealth, and 8.7 points less collateral inference ($-8.7$ [$-10.6$, $-6.8$]) with less than half the text.
+A leave-one-question-out attack (answer a held-out question of the patient from what was sent for the patient's other
+questions) did not separate policies: on Synthetic Hospital the questions alone reach 73.7\%, and on LongHealth no
+policy differs significantly from fallback. We report it as a limitation of that attack, not as evidence of privacy.
 
-\paragraph{Evidence beats chart on structured records.} On Synthetic Hospital, evidence escalation at 800 characters
-improves accuracy by 10.5 points over fallback while sending about 770 extra characters per disagreement instead of
-about 4{,}100. Removing the excerpt entirely (lookup-only, 800) is better still: +14.7 points of accuracy and $-21.0$
-points of attacker accuracy.
+\subsection{Is whole-record risk under-measured?}\label{sec:dilution}
+Splitting the whole-record payload into $\sim$1{,}200-character chunks and taking the attacker's majority vote raises
+whole-record re-identification on SH10 from 88.5\% to 93.8\% (+5.4 [0.0, +10.8]), level with random 1{,}000-character
+excerpts (+3.1 [$-3.1$, +9.2]), but leaves R13 unchanged (82.9\%). Single-pass attacks may understate whole-record
+risk on some sets; the evidence is suggestive rather than conclusive, and we do not rely on it.
 
-\paragraph{Narrative records expose a frontier.} On LongHealth, evidence escalation matches fallback, but lookup-only
-loses 5.0 (800) to 8.3 (400) points. The lookup's snippet contains the gold answer text in only 18--23\% of LongHealth
-disagreements versus 89\% on Synthetic Hospital at 800 characters, consistent with answers that are spread across
-narrative text.
+\subsection{Transforming instead of selecting}\label{sec:fix}
+An on-site generaliser replaces registry diagnosis names that the question does not name with their category
+(``[cardiovascular condition]''), registry medication names with ``[medication]'' and ages with 10-year bands.
+\begin{table}[t]
+\centering
+\caption{Effect of generalisation. Re-identification differences are vs the same payload ungeneralised and vs the
+questions-only floor; accuracy differences vs whole-record escalation. Patient-clustered 95\% CIs.}
+\label{tab:fix}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Re-identification} & \multicolumn{2}{c}{Accuracy} \\
+& SH10 & R13 & SH10 & R13 \\
+\midrule
+Lookup-only & 95.4 & 88.6 & 81.2 & 91.2 \\
+Lookup-only, generalised & 76.2 & 81.9 & 80.5 & 91.2 \\
+\quad vs lookup-only & $-19.2$ [$-26.2$, $-12.3$] & $-6.7$ [$-11.4$, $-1.9$] & & \\
+\quad vs questions floor & +6.9 [+0.8, +13.8] & +7.6 [+1.0, +14.3] & & \\
+\quad vs whole escalation & & & $-11.0$ [$-14.5$, $-7.7$] & $-3.0$ [$-6.0$, $-0.3$] \\
+Whole record, generalised & 90.0 & 81.0 & 91.0 & 91.0 \\
+\quad vs whole record & +1.5 [$-2.3$, +5.4] & $-1.9$ [$-6.7$, +2.9] & $-0.5$ [$-2.3$, +1.3] & $-3.3$ [$-5.0$, $-1.8$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+Generalisation removes most of the identity that a short payload carries: re-identification falls by 19.2 points on
+SH10 and 6.7 on R13, to within 7--8 points of the floor set by the questions alone, while accuracy is unchanged
+relative to the same ungeneralised payload (80.5\% vs 81.2\%; 91.2\% vs 91.2\%; LongHealth 66.0\% vs 65.7\%). The same
+generaliser applied to the whole record changes nothing ($+1.5$ and $-1.9$ points): a full record carries identifying
+detail well beyond registry names, consistent with the strong-masking result of~\citet{study}. Transformation
+therefore works only on payloads that are already short---which, in an accurate gateway, are the payloads that give up
+the external model's gain (Table~\ref{tab:fix}, right).
 
-\paragraph{Hybrid policy.} A hybrid that starts lookup-only and adds the compact excerpt only when edge and the
-lookup-only cloud answer disagree is being evaluated; results are not yet measured and are not reported here.
+\subsection{Short and generalised evidence in a weak-reader gateway}\label{sec:weakfix}
+\begin{table}[t]
+\centering
+\caption{Weak-reader gateway, held-out Synthetic Hospital (817 questions, 294 patients) and LongHealth (400). Accuracy
+and collateral differences vs the current design; re-identification over everything sent per patient (chance 10\%).
+Patient-clustered 95\% CIs. $^\dagger$Collateral: question text only; re-identification: questions and options.}
+\label{tab:weakfix}
+\begin{tabular}{lccccc}
+\toprule
+Policy & SH acc. & LH acc. & Collateral & Re-id. & Chars/patient \\
+\midrule
+Questions only$^\dagger$ & --- & --- & 40.6 & 93.9 & 1{,}423 \\
+Current design & 64.6 & 59.5 & 82.9 & 60.2 & 6{,}222 \\
+Lookup-only, 800 & 79.3 & 54.5 & 61.9 & 88.8 & 2{,}910 \\
+Lookup-only, 800, generalised & 79.4 (+14.8) & 53.7 ($-5.8$) & 56.4 ($-26.6$) & 85.7 & 2{,}995 \\
+Lookup-only, 1{,}600 & 84.8 & 58.0 & 74.2 & 79.3 & 4{,}015 \\
+Lookup-only, 1{,}600, generalised & 84.1 (+19.5 [+15.6, +23.1]) & 58.3 ($-1.3$ [$-7.2$, +4.3]) & 62.7 ($-20.3$ [$-22.7$, $-17.7$]) & 76.5 & 4{,}170 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Generalisation costs no accuracy (84.1\% vs 84.8\%; 58.3\% vs 58.0\%) and removes a further 11.5 points of collateral
+inference at 1{,}600 characters (74.2\% $\rightarrow$ 62.7\%). The recommended policy---lookup-only, 1{,}600 characters,
+generalised---beats the current design by 19.5 points on Synthetic Hospital, matches it on LongHealth, and leaks 20.3
+points less about unsent facts (Table~\ref{tab:weakfix}).
 
-\section{Ablations}
-\paragraph{Edge-model guidance.} Letting the 2B propose search terms or rerank candidate lines on-site raises how often
-the snippet contains the gold answer (Synthetic Hospital, 400 characters: 36\% to 70\% with reranking) but does not
-improve accuracy uniformly: reranking helps at 400 characters on Synthetic Hospital (69.4\% vs 64.0\% on
-disagreements) and term expansion helps at 800 characters on LongHealth (60.2\% vs 54.7\%), while the unguided lookup
-remains best on Synthetic Hospital at 800 characters. We report the unguided lookup as the default.
+Re-identification behaves differently. The questions and options alone re-identify 93.9\% of patients, because each
+question's five options are chief complaints from the patient's own record. Every policy sends those questions, so no
+payload can reduce re-identification below what the questions already reveal. Measured re-identification nevertheless
+\emph{falls} as payloads grow (93.9\% at 1{,}423 characters, 60.2\% at 6{,}222), which cannot reflect less information
+about the patient: the added text contains the same questions plus more record. The attacker is diluted by length, as
+in Sections~\ref{sec:identity} and~\ref{sec:dilution}. Language-model re-identification audits should therefore be
+run on the shortest identifying subset of a payload, not on the payload as sent.
 
-\paragraph{Hand-written rules.} A task-specific rule that exploits the benchmark's problem-list structure reaches 93\%
-precision when it fires on held-out Synthetic Hospital questions, but does not transfer and is not part of the method.
-We include it only to show that the evidence escalation gains do not depend on such rules.
+\section{Related work}
+Prompt-privacy methods for local--cloud collaboration sanitise or rewrite each request: HaS~\citep{has} anonymises and
+de-anonymises prompts; PrivScope~\citep{privscope} scopes payloads to the delegated subtask; contextual-integrity
+query rewriting~\citep{needtoknow} removes non-essential sensitive spans; PriCon~\citep{pricon} reformulates a task to
+hide its intent. These methods evaluate one request at a time. Our results show that, for clinical records, the
+per-request notion of ``essential'' content is exactly what links requests to a patient. Differential
+privacy~\citep{dwork} offers per-release guarantees but not for free-text evidence that a question requires.
 
-\section{Limitations}
-Both benchmarks are synthetic or fictional records, and all questions are multiple choice. The attacker is a 9B model
-with a 7{,}500-character view; stronger attackers would raise all leakage numbers. The attack measures inference of
-held-out conditions and age only. We evaluate one model pair (Qwen3.5-2B and 9B).
+\subsection{Transforming instead of selecting}\label{sec:fix}
+\emph{Pending}: an on-site generaliser that replaces registry diagnosis names not named by the question with their
+category, medication names with a placeholder and ages with 10-year bands, applied to lookup lines and to whole-record
+escalation.
+
+\section{Discussion}
+\paragraph{Implication.} Payload minimisation is the right tool for facts and the wrong tool for identity. The
+questions a clinician asks, and almost any short excerpt of the record, identify the patient; what minimisation can
+protect is everything else in the record. Identity protection has to act on the questions and answer options
+themselves, or on the linkability of calls, which we leave to future work.
+\paragraph{Earlier framing.} Sending less text is not de-identification. A clinical record is dense with the fields a
+registry indexes---diagnoses, medications, ages---so almost any excerpt long enough to be useful identifies the patient.
+Shortening alone does not help; generalising alone does not help; only short \emph{and} generalised payloads approach
+the floor that the questions themselves set. Whether that is affordable depends on the local model: in an accurate
+gateway, short payloads forfeit the external model's gain; with a weaker local reader they improve accuracy
+(Section~\ref{sec:frontier}).
+\paragraph{Limitations.} Synthetic and fictional records; one model family; a 9B attacker; registry attack only on
+Synthetic Hospital. The reproduction of whole-record re-identification is lower than the original report, so absolute
+levels differ across software versions, though within-run comparisons are paired.
 
 \section*{Acknowledgments}
 Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.
 
 \begin{thebibliography}{9}
+\bibitem[Kansal et al.(2026)]{study} Kansal, Karan and Varma. Minimised per question, exposed per patient: coverage,
+  inference and identity leaks in local--cloud clinical gateways. Project report, 2026.
 \bibitem[Adams et al.(2025)]{longhealth} Adams et al. LongHealth: A question answering benchmark with long clinical
   documents. 2025. \url{https://doi.org/10.1007/s41666-025-00204-w}.
 \bibitem[HaS(2023)]{has} Hide and Seek (HaS): A lightweight framework for prompt privacy protection. 2023.
   \url{https://arxiv.org/abs/2309.03057}.
+\bibitem[Seeam et al.(2026)]{privscope} Seeam, Li, Yu, Chen and Hu. PrivScope: Task-scoped disclosure control for
+  hybrid agentic systems. 2026. \url{https://www.alphaxiv.org/abs/2605.16630}.
+\bibitem[Huang et al.(2026)]{needtoknow} Huang, Cao and Yang. Need to know: Contextual-integrity-grounded query
+  rewriting for privacy-conscious LLM delegation. 2026. \url{https://www.alphaxiv.org/abs/2606.04067}.
+\bibitem[Wang et al.(2026)]{pricon} Wang, Li, Fan, Zheng and Chang. Ask without telling: Local SLMs consult cloud LLMs
+  without revealing task intent. 2026. \url{https://www.alphaxiv.org/abs/2609.32642}.
 \bibitem[Dwork and Roth(2014)]{dwork} Dwork and Roth. The algorithmic foundations of differential privacy. 2014.
   \url{https://doi.org/10.1561/0400000042}.
 \bibitem[alphaXiv(2026)]{openresearch} alphaXiv. OpenResearch: The local-first harness and workspace for research
