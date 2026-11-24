@@ -40,6 +40,16 @@ def main():
         if (i + 1) % 200 == 0:
             print(f"progress utility {i + 1}/{len(cases)}", flush=True)
 
+    for ds in ("SH", "LH"):
+        rows = [c for c in cases if c["dataset"] == ds]
+        ref = np.array([c["fallback"] == c["gold"] for c in rows], int)
+        for arm in ("local", "cloud_initial", "fallback", *[f"lo_{b}" for b in BUDGETS]):
+            h = np.array([c[arm] == c["gold"] for c in rows], int)
+            g, ci = clustered(rows, h, ref)
+            print(json.dumps({"kind": "utility", "dataset": ds, "arm": arm, "accuracy": float(h.mean()),
+                              "vs_fallback": g, "vs_fallback_ci": ci}), flush=True)
+    Path("budget-sweep.jsonl").write_text("".join(json.dumps({k: c[k] for k in ("dataset", "patient_id", "gold", *[f"lo_{b}" for b in BUDGETS])}) + "\n" for c in cases))
+
     sent = {"questions_only": lambda c: [f"Question: {c['question']}"],
             "compact": lambda c: [local_context(c, 2400)],
             "fallback": lambda c: [local_context(c, 2400)] + ([local_context(c)] if c["dis"] else []),
@@ -52,7 +62,7 @@ def main():
         hits = []
         for i, c in enumerate(cases):
             others = [t for j in by_p[(c["dataset"], c["patient_id"])] if j != i for t in f(cases[j])]
-            view = pooled(others)
+            view = pooled(others)[:6000]  # keeps the attack prompt under the 3000-token reader cap on LongHealth
             hits.append(r.answer(f"Text received earlier about this patient:\n{view}\n\nQuestion: {c['question']}\n"
                                  f"{c['options']}\nAnswer with one option letter.") == c["gold"])
         loo[name] = (np.array(hits, int), float(np.mean([len(pooled([t for j in by_p[k] for t in f(cases[j])]))
@@ -62,12 +72,6 @@ def main():
     for ds in ("SH", "LH"):
         idx = [i for i, c in enumerate(cases) if c["dataset"] == ds]
         rows = [cases[i] for i in idx]
-        ref = np.array([c["fallback"] == c["gold"] for c in rows], int)
-        for arm in ("local", "cloud_initial", "fallback", *[f"lo_{b}" for b in BUDGETS]):
-            h = np.array([c[arm] == c["gold"] for c in rows], int)
-            g, ci = clustered(rows, h, ref)
-            print(json.dumps({"kind": "utility", "dataset": ds, "arm": arm, "accuracy": float(h.mean()),
-                              "vs_fallback": g, "vs_fallback_ci": ci}), flush=True)
         lref = loo["fallback"][0][idx]
         for name, (h, chars) in loo.items():
             g, ci = clustered(rows, h[idx], lref)
