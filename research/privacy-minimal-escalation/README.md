@@ -39,6 +39,7 @@ chief-complaint questions the questions alone, re-identify the patient; LLM re-i
 | 80ce80da | vk/round21_22_23_24.py | round 21: evidence escalation inside Vikesh's gateway (accuracy + registry re-id) |
 | b0f4d0a4 | vk/round21_22_23_24.py | round 22: length-matched random-line control |
 | 3ce2468a | vk/round21_22_23_24.py | rounds 23-24: generaliser fix; chunked attacker |
+| 3657824a | r26.py | round 26: string attackers on rounds 21-25 payloads (CPU) |
 | 81086969 | r25.py | round 25: short + generalised lookup in weak-reader gateway (utility, collateral, re-id) |
 
 Rounds 21-24 run inside Vikesh's gateway code (branch vikesh/exp/round-17-...), copied under vk/ in the orx repo.
