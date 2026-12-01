@@ -1,0 +1,298 @@
+{
+  "changes": {
+    "8": [
+      "Hospital Model Router"
+    ],
+    "5": [
+      "Local hospital AI with selective cloud access to reduce patient-data exposure and API costs."
+    ],
+    "18": [
+      "Cloud-based clinical AI can expose sensitive patient records outside the hospital.",
+      "Patients need confidentiality. Clinicians need reliable AI support for hospital tasks.",
+      "Repeated cloud API calls add ongoing costs and dependence on external services.",
+      "Local capability varies. Redaction can miss identifiers, and pruning can remove important clinical facts."
+    ],
+    "25": [
+      "A hospital gateway that decides which model answers and what patient data it may see.",
+      "For clinicians and hospital IT teams. Prefer local models when they can answer reliably.",
+      "Use cloud models selectively, with privacy checks and only the required evidence.",
+      "Built: local privacy protection, evidence selection and benchmarks. Full routing remains under development."
+    ],
+    "33": [
+      "Separate privacy, evidence selection, retrieval and routing.",
+      "Compare redactors, selectors, retrieval and model pools.",
+      "Measure quality and leakage. Pruning can lose evidence.",
+      "Prefer local answers and restrict cloud use."
+    ],
+    "11": [
+      "Clinician submits a question and record. The full design returns an answer, sources and disclosure details.",
+      "Python pipeline redacts note and question locally, then selects original sentences within a token budget.",
+      "Clinical Presidio protects identifiers. PubMedBERT and Laya select evidence. Empty evidence triggers abstention.",
+      "Planned routing weighs quality, cost and disclosure. Current code blocks cloud approval."
+    ],
+    "87": [
+      "Benchmarked privacy, selection, retrieval and routing.",
+      "Clinical Presidio removed 93.8% of known identifier characters in 100 injected notes. Patterns matched the generator.",
+      "Tuned Laya saved 67.8% of tokens on 300 cases, but downstream QA did not improve.",
+      "Zero-shot Kev routing scored 54.3% versus 57.6% for one model. Textbook retrieval did not reliably help.",
+      "Next: train on model correctness. Validate clinically."
+    ],
+    "60": [
+      "Clinicians could use AI while keeping more patient information inside the hospital.",
+      "Fewer cloud requests and smaller payloads could lower API spending. End-to-end savings are not yet measured.",
+      "Before deployment: clinical review, independent privacy testing, EHR integration and access controls.",
+      "Next: train on model-correctness labels, test specialists and compare with a fixed model per task.",
+      "Measure answer quality, residual leakage, cloud-call rate, tokens, latency and total cost together."
+    ],
+    "44": [
+      "Course faculty, CDiTH and IIIT Hyderabad.",
+      "Open-source model and dataset contributors."
+    ],
+    "45": [
+      "Project update, 29 Oct 2026",
+      "Asclepius clinical-note dataset",
+      "Microsoft Presidio and pyDeid",
+      "PubMedBERT and Laya",
+      "MedRAG / MedCPT; MIRAGE"
+    ],
+    "3": [
+      "Team member names: Ishaan Karan and Anivarth"
+    ],
+    "52": []
+  },
+  "new": [
+    {
+      "x": 59,
+      "y": 1138.0,
+      "w": 610,
+      "h": 30.599999999999998,
+      "text": "FULL GATEWAY DESIGN",
+      "size": 24,
+      "fill": null,
+      "line": null,
+      "dashed": false,
+      "bold": true,
+      "align": "ctr"
+    },
+    {
+      "x": 112,
+      "y": 1177.1,
+      "w": 504,
+      "h": 40.8,
+      "text": "Clinician question + EHR / image",
+      "size": 24,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "arrow": [
+        364,
+        1217.9,
+        364,
+        1233.2
+      ]
+    },
+    {
+      "x": 112,
+      "y": 1233.2,
+      "w": 504,
+      "h": 47.6,
+      "text": "Local intake + task classification\nRouting by quality, cost and disclosure",
+      "size": 20,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": true,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "arrow": [
+        240,
+        1280.8,
+        203,
+        1299.5
+      ]
+    },
+    {
+      "arrow": [
+        487,
+        1280.8,
+        517,
+        1299.5
+      ]
+    },
+    {
+      "x": 66,
+      "y": 1299.5,
+      "w": 274,
+      "h": 49.3,
+      "text": "Local model / clinical tool\nRecord stays on-site",
+      "size": 21,
+      "fill": "E2EFD9",
+      "line": "510604",
+      "dashed": true,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 373,
+      "y": 1299.5,
+      "w": 284,
+      "h": 49.3,
+      "text": "Cloud policy gate\nBlock never-leave data",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": true,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "arrow": [
+        515,
+        1348.8,
+        515,
+        1364.1
+      ]
+    },
+    {
+      "x": 373,
+      "y": 1364.1,
+      "w": 284,
+      "h": 58.65,
+      "text": "Clinical Presidio redaction\nPubMedBERT / Laya selection",
+      "size": 20,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "arrow": [
+        515,
+        1422.75,
+        515,
+        1435.5
+      ]
+    },
+    {
+      "x": 373,
+      "y": 1435.5,
+      "w": 284,
+      "h": 41.65,
+      "text": "Approved cloud model\nMinimal protected payload",
+      "size": 18,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": true,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "arrow": [
+        203,
+        1348.8,
+        203,
+        1489.9
+      ]
+    },
+    {
+      "arrow": [
+        515,
+        1477.15,
+        515,
+        1489.9
+      ]
+    },
+    {
+      "x": 66,
+      "y": 1489.9,
+      "w": 591,
+      "h": 44.199999999999996,
+      "text": "Answer + sources + disclosure record\nOutput checks / abstain or ask clinician",
+      "size": 19,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": true,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 62,
+      "y": 1539.2,
+      "w": 602,
+      "h": 31.45,
+      "text": "Dashed = planned. Current code blocks cloud approval.",
+      "size": 20,
+      "fill": null,
+      "line": null,
+      "dashed": false,
+      "bold": false,
+      "align": "left"
+    },
+    {
+      "x": 766,
+      "y": 647,
+      "w": 1003,
+      "h": 38,
+      "text": "ILLUSTRATIVE PRIVACY AND EVIDENCE SELECTION",
+      "size": 27,
+      "fill": null,
+      "line": null,
+      "dashed": false,
+      "bold": true,
+      "align": "left"
+    },
+    {
+      "x": 766,
+      "y": 691,
+      "w": 475,
+      "h": 130,
+      "text": "Clinical note\nPatient: Priya Nair. MRN: KMC-123458.\nNo fever. Takes warfarin 0.5 mg daily.\nBP 120/80 mmHg. Review in 7 days.",
+      "size": 25,
+      "fill": null,
+      "line": null,
+      "dashed": false,
+      "bold": false,
+      "align": "left"
+    },
+    {
+      "x": 1284,
+      "y": 691,
+      "w": 485,
+      "h": 130,
+      "text": "Protected evidence for a medication question\nTakes warfarin 0.5 mg daily.\nIdentifiers and unrelated sentences omitted.\nKeep the original clinical wording.",
+      "size": 25,
+      "fill": null,
+      "line": null,
+      "dashed": false,
+      "bold": false,
+      "align": "left"
+    },
+    {
+      "arrow": [
+        1240,
+        755,
+        1277,
+        755
+      ]
+    },
+    {
+      "x": 766,
+      "y": 836,
+      "w": 1003,
+      "h": 61,
+      "text": "Local models can retain the record in the full design. Cloud use requires a separate policy decision.\nThis example explains the intended payload, not a validated clinical result.",
+      "size": 24,
+      "fill": null,
+      "line": null,
+      "dashed": false,
+      "bold": false,
+      "align": "left"
+    }
+  ]
+}

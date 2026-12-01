@@ -1,0 +1,62 @@
+{
+  "8": [
+    "Hospital Model Router"
+  ],
+  "5": [
+    "Privacy-aware clinical AI through local model routing, selective disclosure and task-specific context compaction."
+  ],
+  "18": [
+    "Balance clinical quality, privacy and cost.",
+    "For clinicians using records for fact lookup, timelines and summaries, and IT teams managing secure model access.",
+    "Cloud APIs add recurring costs and external data transfer. Local specialists handle suitable requests on-site.",
+    "Our research asks which model should answer, what evidence it needs and what patient information may leave the hospital."
+  ],
+  "25": [
+    "Hospital gateway for local clinical AI and selective cloud access.",
+    "Implemented and benchmarked privacy, selection, retrieval and routing components. The architecture shows their proposed integration."
+  ],
+  "33": [
+    "Privacy: clinical Presidio, pyDeid, regex and Laya PHI classification; 36 fixtures and 100 injected notes. Clinical Presidio removed 93.8% of known PHI characters.",
+    "Learned selection: hybrid PubMedBERT and fine-tuned Laya-421M; 3,000 / 300 / 300 patient splits, threshold calibration and 256-token budgets.",
+    "EMR grounding: scispaCy, BC5CDR, medspaCy, SapBERT/CUIs and one-hop graphs; negation, medication actions, timestamps and structured records.",
+    "MedRAG: BM25 / MedCPT over Textbooks and StatPearls. Laya passage-usefulness fine-tuning used 284,050 labels.",
+    "Jev-RAG: pretrained Laya reranked MedCPT top-100 candidates over 40,221 articles; 3,836 BioASQ-derived test queries; Recall@k, MAP and nDCG.",
+    "Jev/Kev trials: model-card correctness scoring, six MediPhi models, a 20-model MedQA pool and repeated-answer evaluation.",
+    "Disclosure study: nine Qwen/Llama readers, 3,800 patients, task-wise calibration, frozen menus, held-out testing and population-shift evaluation."
+  ],
+  "11": [
+    "Intake assigns the clinical task from a question and prose or structured EMR.",
+    "Presidio/pyDeid protects identifiers. scispaCy/medspaCy and SapBERT ground mentions, negation and clinical events.",
+    "PubMedBERT, Laya or graph/section selection retains relevant source spans within calibrated budgets, with full-record fallback.",
+    "Jev/Kev trials and disclosure menus evaluate model/context choices. The gateway design connects local specialists or protected cloud inference to optional MedRAG evidence, returning answers with sources and disclosure metadata."
+  ],
+  "87": [
+    "Fine-tuned Laya: selection F1 0.487 to 0.605; 67.8% tokens saved; PHI fixture F1 0.881.",
+    "Jev-RAG: paired BioASQ retrieval benchmarks with fixed candidates, FP32 window scoring and bootstrap intervals.",
+    "MedRAG: 7,663 MIRAGE questions; BM25, MedCPT and tuned Laya, with Qwen reader/prompt controls.",
+    "Jev/Kev: specialist and 20-model routing trials; nine Qwen/Llama readers in calibrated disclosure menus.",
+    "EMR compaction: 2,000 synthetic records; 30.26% context reduction and 1.34-point F1 loss, within the aggregate two-point target."
+  ],
+  "60": [
+    "Support privacy-aware clinical assistance through local execution and controlled patient-data disclosure.",
+    "Reduce dependence on cloud APIs through task-appropriate local specialists and compact evidence payloads.",
+    "Extend correctness-trained routing, model-specific context budgets and calibrated local-versus-cloud policies.",
+    "Extend to clinical calculations, imaging and longitudinal summarization.",
+    "Next: clinician-led evaluation, hospital data, EHR integration, access controls and deployment benchmarks."
+  ],
+  "44": [
+    "Course faculty, CDiTH and IIIT Hyderabad.",
+    "Open-source model and dataset contributors."
+  ],
+  "45": [
+    "Asclepius; MIRAGE; MedMentions",
+    "Presidio; pyDeid; PubMedBERT; Laya",
+    "MedRAG; MedCPT; SapBERT",
+    "Jev / Kev; MediPhi; Qwen; Llama",
+    "Committed studies, Oct\u2013Nov 2026"
+  ],
+  "3": [
+    "Team member names: Ishaan Karan, Anivarth and Vikesh"
+  ],
+  "52": []
+}

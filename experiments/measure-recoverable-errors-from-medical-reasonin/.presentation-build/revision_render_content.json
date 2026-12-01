@@ -1,0 +1,283 @@
+{
+  "changes": {
+    "8": [
+      "Hospital Model Router"
+    ],
+    "5": [
+      "Privacy-aware clinical AI through local model routing, selective disclosure and task-specific context compaction."
+    ],
+    "18": [
+      "Balance clinical quality, privacy and cost.",
+      "For clinicians using records for fact lookup, timelines and summaries, and IT teams managing secure model access.",
+      "Cloud APIs add recurring costs and external data transfer. Local specialists handle suitable requests on-site.",
+      "Our research asks which model should answer, what evidence it needs and what patient information may leave the hospital."
+    ],
+    "25": [
+      "Hospital gateway for local clinical AI and selective cloud access.",
+      "Implemented and benchmarked privacy, selection, retrieval and routing components. The architecture shows their proposed integration."
+    ],
+    "33": [
+      "Privacy: clinical Presidio, pyDeid, regex and Laya PHI classification; 36 fixtures and 100 injected notes. Clinical Presidio removed 93.8% of known PHI characters.",
+      "Learned selection: hybrid PubMedBERT and fine-tuned Laya-421M; 3,000 / 300 / 300 patient splits, threshold calibration and 256-token budgets.",
+      "EMR grounding: scispaCy, BC5CDR, medspaCy, SapBERT/CUIs and one-hop graphs; negation, medication actions, timestamps and structured records.",
+      "MedRAG: BM25 / MedCPT over Textbooks and StatPearls. Laya passage-usefulness fine-tuning used 284,050 labels.",
+      "Jev-RAG: pretrained Laya reranked MedCPT top-100 candidates over 40,221 articles; 3,836 BioASQ-derived test queries; Recall@k, MAP and nDCG.",
+      "Jev/Kev trials: model-card correctness scoring, six MediPhi models, a 20-model MedQA pool and repeated-answer evaluation.",
+      "Disclosure study: nine Qwen/Llama readers, 3,800 patients, task-wise calibration, frozen menus, held-out testing and population-shift evaluation."
+    ],
+    "11": [
+      "Intake assigns the clinical task from a question and prose or structured EMR.",
+      "Presidio/pyDeid protects identifiers. scispaCy/medspaCy and SapBERT ground mentions, negation and clinical events.",
+      "PubMedBERT, Laya or graph/section selection retains relevant source spans within calibrated budgets, with full-record fallback.",
+      "Jev/Kev trials and disclosure menus evaluate model/context choices. The gateway design connects local specialists or protected cloud inference to optional MedRAG evidence, returning answers with sources and disclosure metadata."
+    ],
+    "87": [
+      "Fine-tuned Laya: selection F1 0.487 to 0.605; 67.8% tokens saved; PHI fixture F1 0.881.",
+      "Jev-RAG: paired BioASQ retrieval benchmarks with fixed candidates, FP32 window scoring and bootstrap intervals.",
+      "MedRAG: 7,663 MIRAGE questions; BM25, MedCPT and tuned Laya, with Qwen reader/prompt controls.",
+      "Jev/Kev: specialist and 20-model routing trials; nine Qwen/Llama readers in calibrated disclosure menus.",
+      "EMR compaction: 2,000 synthetic records; 30.26% context reduction and 1.34-point F1 loss, within the aggregate two-point target."
+    ],
+    "60": [
+      "Support privacy-aware clinical assistance through local execution and controlled patient-data disclosure.",
+      "Reduce dependence on cloud APIs through task-appropriate local specialists and compact evidence payloads.",
+      "Extend correctness-trained routing, model-specific context budgets and calibrated local-versus-cloud policies.",
+      "Extend to clinical calculations, imaging and longitudinal summarization.",
+      "Next: clinician-led evaluation, hospital data, EHR integration, access controls and deployment benchmarks."
+    ],
+    "44": [
+      "Course faculty, CDiTH and IIIT Hyderabad.",
+      "Open-source model and dataset contributors."
+    ],
+    "45": [
+      "Asclepius; MIRAGE; MedMentions",
+      "Presidio; pyDeid; PubMedBERT; Laya",
+      "MedRAG; MedCPT; SapBERT",
+      "Jev / Kev; MediPhi; Qwen; Llama",
+      "Committed studies, Oct\u2013Nov 2026"
+    ],
+    "3": [
+      "Team member names: Ishaan Karan, Anivarth and Vikesh"
+    ],
+    "52": []
+  },
+  "new": [
+    {
+      "x": 765,
+      "y": 541,
+      "w": 1000,
+      "h": 36,
+      "text": "PROPOSED HOSPITAL GATEWAY",
+      "size": 27,
+      "fill": null,
+      "line": null,
+      "dashed": false,
+      "bold": true,
+      "align": "left"
+    },
+    {
+      "x": 765,
+      "y": 595,
+      "w": 210,
+      "h": 106,
+      "text": "CLINICAL INTAKE\nQuestion + task\nProse / structured EMR",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 1005,
+      "y": 595,
+      "w": 230,
+      "h": 106,
+      "text": "LOCAL PRIVACY\nClinical Presidio\npyDeid / PHI detection",
+      "size": 22,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 1265,
+      "y": 595,
+      "w": 230,
+      "h": 106,
+      "text": "EVIDENCE SELECTION\nPubMedBERT / Laya\nMention + graph / scope",
+      "size": 21,
+      "fill": "E2EFD9",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 1525,
+      "y": 595,
+      "w": 240,
+      "h": 106,
+      "text": "ROUTING POLICIES\nJev / Kev model cards\nCalibrated disclosure menu",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "arrow": [
+        975,
+        648,
+        1005,
+        648
+      ]
+    },
+    {
+      "arrow": [
+        1235,
+        648,
+        1265,
+        648
+      ]
+    },
+    {
+      "arrow": [
+        1495,
+        648,
+        1525,
+        648
+      ]
+    },
+    {
+      "arrow": [
+        1645,
+        701,
+        1645,
+        729
+      ]
+    },
+    {
+      "arrow": [
+        915,
+        729,
+        1645,
+        729
+      ],
+      "plain": true
+    },
+    {
+      "arrow": [
+        915,
+        729,
+        915,
+        760
+      ]
+    },
+    {
+      "arrow": [
+        1260,
+        729,
+        1260,
+        760
+      ]
+    },
+    {
+      "x": 765,
+      "y": 760,
+      "w": 300,
+      "h": 82,
+      "text": "LOCAL SPECIALIST / TOOL\nQwen / Llama / MediPhi\nOn-site record access",
+      "size": 21,
+      "fill": "E2EFD9",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 1110,
+      "y": 760,
+      "w": 300,
+      "h": 82,
+      "text": "CLOUD DISCLOSURE GATE\nPolicy + identifier removal\nTask-specific context budget",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 1455,
+      "y": 760,
+      "w": 310,
+      "h": 82,
+      "text": "APPROVED CLOUD MODEL\nProtected evidence payload\nOptional MedRAG knowledge",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "arrow": [
+        1410,
+        801,
+        1455,
+        801
+      ]
+    },
+    {
+      "arrow": [
+        915,
+        842,
+        915,
+        860
+      ],
+      "plain": true
+    },
+    {
+      "arrow": [
+        1610,
+        842,
+        1610,
+        860
+      ],
+      "plain": true
+    },
+    {
+      "arrow": [
+        915,
+        860,
+        1610,
+        860
+      ],
+      "plain": true
+    },
+    {
+      "arrow": [
+        1275,
+        860,
+        1275,
+        876
+      ]
+    },
+    {
+      "x": 1005,
+      "y": 876,
+      "w": 540,
+      "h": 55,
+      "text": "ANSWER + SOURCE EVIDENCE + DISCLOSURE RECORD\nClinical review / abstention",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    }
+  ]
+}

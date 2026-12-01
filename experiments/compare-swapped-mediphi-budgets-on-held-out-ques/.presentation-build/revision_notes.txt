@@ -1,0 +1,741 @@
+Updated poster, 11 November 2026. The architecture is a proposed integration of implemented components and separately benchmarked routing policies. It does not assert a deployed, integrated cloud router. Jev denotes the System One decision-model approach; Kev-9B was evaluated zero-shot using model cards. Fine-tuning was performed for Laya evidence selection, PHI candidate classification and retrieval usefulness, not for Kev in the available evidence. Routing correctness training is a next step. The 30.26% compaction result is a mean per-record token reduction, not an API-cost measurement or PHI-removal measure; reader is Qwen2.5-3B. The mean loss is 1.34 F1 points, CI 0.87–1.83, evaluated on 2,000 unused synthetic records; subgroup results differ. Nine-model menu evaluation covers 3,800 patients; no reduced-disclosure candidate met its calibration criterion, so the frozen menu used full-note reference fallback. These studies have different readers, cohorts and selection budgets and are not directly comparable head-to-head. Laya selection F1 .487 to .605 and tokens saved 67.76% are from the October 300-patient update. PHI F1 .881 is from 36 exact development fixtures, not the 100-note injected benchmark. Clinical Presidio known-PHI character removal 93.83% is reported in injected silver-label notes, with generator-matched patterns. MedRAG and Kev trials are presented as completed experiments, not claims of gains. Full experiment reports, source lineage, controls and quantitative outcomes follow. Visible references name the actual models, tools and datasets used. Team member Vikesh included based on the committed project contributions.
+
+
+
+KG / EMR CONTEXT COMPACTION: COMPLETE RESULTS
+Git source: origin/vikesh/exp/kg-emr-selection:RESULTS.md
+# Mention-based EMR context compaction — results
+
+The frozen `conservative65` policy **passed the predeclared aggregate target** on **2,000 previously unused synthetic clinical records**.
+
+| Measure | Observed result | Predeclared requirement |
+|---|---:|---|
+| Mean context removed | **30.26%** | At least 30% |
+| Mean context retained | 69.74% | — |
+| QA token F1: full → selected | 0.5138 → 0.5004 | Evaluate with the same reader |
+| Mean F1 loss | **1.34 points** | — |
+| Paired 95% interval for F1 loss | **0.87–1.83 points** | Upper bound below 2 points |
+
+F1 scores use the 0–1 scale; an **F1 point** means 0.01 on that scale. Context removal is the mean of each record's removed-token fraction, not a fraction of the combined corpus. The measured quality loss is detectable; passing the allowed-loss criterion does not mean quality was unchanged.
+
+**Scope of the result.** Patient-fact questions lose 2.36 points, and not every subgroup meets both targets. A simpler CUI-free control performs similarly overall. This is a reproducible benchmark result for the complete system. Clinical safety, preservation for every question type, and a clear advantage for the graph machinery remain unestablished.
+
+## Independent confirmation
+
+The selected policy is `conservative65`, frozen before confirmation in [frozen.json](reports/kg/20261110-mention-v3/frozen.json). All six methods use the same pinned Qwen2.5-3B-Instruct reader, original Ishaan prompts and metrics, greedy FP16/SDPA decoding, batch size 8 and 100 new-token limit. Answers were generated on an Ada RTX 2080 Ti. No source, budget or decision threshold was retuned on these records.
+
+| Condition | SQuAD F1 | Context removed | F1 change versus full, points [95% CI] | Severe loss |
+|---|---:|---:|---:|---:|
+| Full note | 0.5138 | 0.00% | Reference | 0.00% |
+| **Mention + graph (selected)** | **0.5004** | **30.26%** | **-1.34 [-1.83, -0.87]** | **2.95%** |
+| No graph | 0.4983 | 30.28% | -1.54 [-2.03, -1.07] | 2.95% |
+| CUI-free lexical / section | 0.4997 | 30.31% | -1.41 [-1.89, -0.91] | 2.80% |
+| Random matched | 0.4727 | 30.45% | -4.10 [-4.74, -3.42] | 8.85% |
+| Lead matched | 0.4686 | 30.42% | -4.52 [-5.19, -3.83] | 8.35% |
+
+Sources: [complete summary](reports/kg/20261110-mention-v3/summary-confirmation.json), [verdict](reports/kg/20261110-mention-v3/verdict.json), [raw predictions](reports/kg/20261110-mention-v3/answers-confirmation.jsonl). Severe loss means an individual F1 decrease greater than 0.25; it occurred in **59/2,000 selected-policy cases**. The selector retained the full source in **307/2,000 cases (15.35%)**, with no recorded budget overflows. The 65% ordinary budget is overridden conservatively for those requests, so measured overall retention is 69.74%.
+
+![Independent confirmation and matched controls](reports/kg/20261110-mention-v3/confirmation-quality.png)
+
+The final rule was fixed before inference: **at least 30% mean reduction and a lower paired 95% F1-difference bound above −0.02**. Bootstrap uses 2,000 resamples stratified by question type and ID band, seed 20261110. The observed lower bound is **−0.0182931**. The reduction target is passed narrowly, by 0.26 percentage points; larger savings are not claimed.
+
+## What the ablations show
+
+The selected system beats token-matched random by **2.77 F1 points**, CI **[2.10, 3.41]**, and lead by **3.18 points**, CI **[2.50, 3.90]**. Selection therefore matters at this retained context size.
+
+Removing the graph from this hybrid lowers F1 by **0.21 points**, CI **[0.05, 0.35]**. This is a small exploratory paired effect. Against the **CUI-free lexical/section control**, the gain is only **0.07 points**, CI **[−0.28, 0.41]**, so the extra grounding/graph complexity has no demonstrated advantage over that simpler control. These comparisons are exploratory and have no multiple-comparison adjustment. The CUI-free control also passes the aggregate preservation target; it was not selected post hoc as a replacement method. It removes CUI/graph scores and concept-coverage rewards while retaining scope/fallback rules, adjacency, lexical coverage and repetition terms; applicable literal and section bonuses remain.
+
+Source: [paired comparisons recomputed from predictions](reports/kg/20261110-mention-v3/independent-audit-confirmation.json).
+
+## Comparison with Ishaan's selector
+
+The available paired comparison is a replay of Ishaan's archived **PubMedBERT selector at threshold 0.5** on the same **400 development records**, with both sets of answers generated using the common reader. This is a different comparison from the independent 2,000-record result above.
+
+| Shared development condition | Context removed | QA F1 | F1 loss versus its full-note control |
+|---|---:|---:|---:|
+| Full note | 0.00% | 0.5016 | Reference |
+| Our selected method | 31.03% | 0.4968 | 0.48 points |
+| Ishaan's selector, replayed | 73.70% | 0.4702 | 3.14 points |
+
+**Ishaan's selector compresses substantially more.** Our method retains more context and has a smaller observed QA loss on this shared sample. The comparison does not establish overall superiority: our policy was selected on these development records, the compression levels differ, and the upstream selector also received the benchmark task label.
+
+There is no paired PubMedBERT result on our fresh 2,000-record confirmation cohort; its archived contexts do not cover those records. Source: [development summary](reports/kg/20261110-mention-v3/summary-development.json), [replay provenance](data/menu_pubmedbert_contexts.provenance.json).
+
+## Subgroups and secondary measures
+
+These breakdowns were prespecified as descriptive, not separate qualification gates.
+
+| Question type | n | Full F1 | Selected F1 | Context removed | F1 change, points [95% CI] |
+|---|---:|---:|---:|---:|---:|
+| Patient facts | 500 | 0.5473 | 0.5237 | 35.77% | -2.36 [-3.39, -1.37] |
+| Relations | 500 | 0.5106 | 0.4987 | 35.64% | -1.19 [-2.07, -0.32] |
+| Terminology | 500 | 0.4278 | 0.4193 | 13.90% | -0.85 [-1.67, -0.08] |
+| Timelines | 500 | 0.5695 | 0.5599 | 35.75% | -0.95 [-2.05, +0.13] |
+
+Patient-fact preservation is not established under the 2-point margin. Relations and timelines also have intervals crossing that margin. The main ID band removes **30.61%** with delta **−1.44 points**, CI **[−2.08, −0.83]**; the shift band removes **29.91%** with delta **−1.23**, CI **[−1.96, −0.56]**. Thus neither band independently clears both gates. An ID-band shift is not a new-hospital validation.
+
+| Secondary measure | Full note | Selected |
+|---|---:|---:|
+| Legacy precision | 0.5973 | 0.5938 |
+| Legacy recall | 0.4104 | 0.3984 |
+| Legacy F1 | 0.4559 | 0.4457 |
+| Lexical entity-recall proxy | 0.5100 | 0.4948 |
+| ROUGE-1 | 0.5410 | 0.5276 |
+| ROUGE-L | 0.4589 | 0.4471 |
+
+The entity measure above is Ishaan's lexical keyword proxy, not clinical entity-linking recall. Token F1 and ROUGE can change with answer wording as well as factual omissions. No clinician-adjudicated answer score is claimed.
+
+## The implemented system
+
+The standalone backend receives a question and either a prose note or the original legacy structured EMR. It returns original source text and offsets. It uses no trained evidence-selector checkpoint, does not summarize a conversation and leaves the frontend unchanged.
+
+1. **Find mention candidates.** CPU scispaCy broad and BC5CDR models plus the supplied vocabulary retain mention offsets, abbreviations, overlapping candidates and rule-based medspaCy context. Negation, uncertainty, history, family cues, literal times and conservative medication-action candidates remain separate. Structured records also preserve raw dose/status/start/end/stop fields.
+2. **Ground names, not whole sentences.** The pinned SapBERT/index pair supplies the top three name candidates above cosine 0.75, supplemented by exact vocabulary alternatives. These are retrieval weights, not calibrated probabilities or asserted patient diagnoses. Prose sentences carry concept sets; structured input uses complete original typed records, including multi-sentence fields.
+3. **Rank evidence.** The score combines direct concept matching (0.45), lexical matching (0.35) and one-hop diagnostic-relation graph matches (0.20), with literal anchors, requested-section scores, adjacency and coverage terms. Graph expansion discounts by 0.65 and caps at 32 neighbors per seed in CUI order. The allowed relations are restricted; this is not general clinical reasoning.
+4. **Respect query scope.** Broad abbreviation-list questions retain the full note. Specific abbreviation questions retain surrounding context at the original 65% budget and fall back if the literal is missing. Other questions use the section/literal/graph selector at 65%. All 11 original record categories and full-record requests are supported; unreliable unstructured headings trigger a full-record fallback. The standard mention/section path preserves whitespace between adjacent selected sentences. The specific-abbreviation path retains the legacy newline join, so inter-sentence whitespace may change. Neither path cuts a selected sentence or typed record mid-value.
+
+[Code and CLI](kg_selector/MENTION_README.md) · [selection implementation](kg_selector/mention_selection.py) · [protocol and amendments](docs/kg-mention-plan.md) · [model revisions](kg_selector/models.json) · [artifact hashes](kg_selector/artifacts.json).
+
+## Comparable data and evaluation integrity
+
+The source is [Asclepius synthetic clinical notes](https://huggingface.co/datasets/starmpcc/Asclepius-Synthetic-Clinical-Notes/tree/52af6897eb1bf275a8937ae54bf42da381fe9421), matching the source and four task categories in Ishaan's pinned disclosure-menu work at `12c11da9b9164e9f03c99414c3135b0f1e4192d5`. The new confirmation contains 250 records per question-type × ID-band cell: 2,000 total, with no answer-alignment filter and note lengths 100–4,000 characters.
+
+All **12,000 previously used IDs** were excluded; exact whitespace-normalized notes were deduplicated against prior menu data and within confirmation. Source article identities are unavailable, so related paraphrases and pretraining contamination cannot be ruled out. [The cohort lock](data/kg_mention.lock.json) records source revision, CSV/file digests, sampling salt and exclusions. Dataset attribution and redistribution terms are in [data/README.md](data/README.md).
+
+Development reused the same 400 records. The first mention menu and the abbreviation-only revision both failed; neither was promoted. The third revision qualified at **31.03% reduction**, delta **−0.48 points**, CI **[−1.47, 0.52]**. Exact same-stack development answer reuse is logged and never treated as new observations. Confirmation answers were generated fresh. All failed variants and posthoc development diagnostics are retained in [the development trajectory](reports/kg/MENTION_STUDY.md) and [iteration ledger](autoresearch/classic-261110-0940/classic-results.tsv).
+
+The earlier whole-sentence SapBERT studies failed their independent quality gates. Those full results, the Qwen2.5/Qwen3.5 comparison and controls are preserved in [the historical report](reports/kg/WHOLE_SENTENCE_RESULTS.md). They have not been relabelled as successful.
+
+## Grounding remains approximate
+
+The initial 50-sentence assistant-labelled pilot suggested much better concept recovery from mention names than from whole sentences, but its labels were partial and vocabulary-conditioned. The independent [MedMentions](https://github.com/chanzuckerberg/MedMentions/tree/14578232bb6cdf290fea9dd7fee60a3e01ee6fd5) check supplied expert-annotated oracle spans from biomedical abstracts, not EMRs.
+
+Of 1,000 sampled official-test mentions, **565** have a gold CUI in the supplied index. Conditional name-retrieval recall is **62.3% at one candidate, 75.0% at three and 78.6% at five**; unconditional values are **35.2%, 42.4%, 44.4%**. This exposes coverage and disambiguation limits. It is not an end-to-end clinical NER/linker score and was not used to tune the QA policy. [Raw oracle predictions and summary](reports/kg/medmentions-oracle-v1/summary.json).
+
+## Verification and reproduction
+
+The remote reproducibility audit recomputed **12,000 predictions, 84,000 metric values, 6,000 selector source-span checks**, every tokenizer count and every summary field. It verified the cohort lock and unchanged reader stack and recovered the same verdict. A separate local process matched it exactly, with zero summary error. **Both passes use the evaluator's shared scoring/bootstrap implementation**: they detect corrupted inputs, incomplete outputs and inconsistent summaries, but cannot rule out a bug shared by that implementation. [Remote audit](reports/kg/20261110-mention-v3/independent-audit-confirmation.json), [local repeat](reports/kg/20261110-mention-v3/local-repeat-audit-confirmation.json).
+
+The final result is for the recorded prompt order and batch size. Final-run sensitivity to changing batch composition or order was not measured. Development-cache checks pin the reader software, model and GPU family but do not identify the complete CUDA/driver environment; the actual run's package and hardware records are retained for reproduction.
+
+**91 regression tests pass**, with eight upstream warnings. Five real-model CLI cases passed: both input formats, pure medication requests, repeated dated lab observations and negative evidence. [CLI checks](reports/kg/20261110-mention-v3/mention-cli-checks.json). Cold process times were **61–67 seconds**, including repeated NLP/index loads; no serving-latency speedup is claimed.
+
+All final QA uses **Ada RTX 2080 Ti, gnode070**, driver 595.91.07; job 68136 completed in **1:37:05**. The current launchers enforce **2080 Ti only**, including a pre-CUDA check, and never probe the laptop GPU without SLURM. An earlier partial 1080 run was discarded for throughput before the stricter instruction; its history remains. No 4090 or Blackwell work was performed.
+
+```bash
+# In an Ada RTX 2080 Ti allocation, from the repository root:
+export HF_HOME="$HOME/kg-emr-selection/hf-cache"
+.venv/bin/python scripts/kg_mention_cli.py \
+  --cpu-python .venv-mentions/bin/python \
+  --note clinical-note.txt --question 'Why was metformin stopped?' \
+  --artifacts artifacts --policy conservative65 --output selection.json
+```
+
+Use `--emr patient.json` for structured input. Send only `selection["context"]` to the reader. Selected annotations and raw record attributes are diagnostics, and offsets refer to the original note or canonical structured projection. Outputs refuse to overwrite existing files.
+
+The CPU and GPU environments are separately pinned in [requirements-mentions.lock](requirements-mentions.lock) and [requirements-kg.lock](requirements-kg.lock). Setup, staged re-evaluation and audit commands are in [the backend guide](kg_selector/MENTION_README.md). Reproductions use new output directories; no saved results are overwritten. Source fidelity establishes exact returned text, not clinical completeness or safe omission of every other record. Retrieval is not de-identification, and the absolute QA accuracy of this small reader remains limited.
+
+## Pre-push review and code version
+
+[The review record](reports/kg/review/REVIEW.md) separates the two completed subagent reviews from the parent delivery checks and records fixes, evidence and remaining limits. The third subagent could not complete because of a provider usage limit.
+
+The numerical benchmark belongs to the frozen source snapshots and the original result checkpoint `f4893bb`. The reviewed code adds central artifact verification, an exact 2080 Ti guard, contracted-negation metadata support, additional structured date fields and fuller CLI provenance. Selection/scoring code and reader/encoder computation functions are unchanged. All 6,000 selected/no-graph/CUI-free contexts match the saved outputs using cached features, and 102 CPU tests pass. These checks are not a new NER, embedding or answer-generation evaluation of the post-review version.
+
+For a portable algorithm replay, use the publication-normalized source snapshots with the recorded trusted artifacts and environments; byte-exact original execution records remain in the private local archive. For a new run of the reviewed code, initialize a fresh output directory; do not replace a published frozen manifest to bypass the source-change guard. Original results, source snapshots and the original report digest remain preserved. The reviewed report has its own [release integrity record](reports/kg/review/review-release-check.json).
+
+## Publication naming
+
+This publication copy uses neutral names for internal paths and historical controls. [PUBLICATION.md](PUBLICATION.md) explains the normalization and digest mapping. Numerical and clinical payloads are unchanged; original execution bytes are retained locally.
+
+
+DISCLOSURE MENU: NINE-MODEL ANALYSIS
+Git source: origin/ishaan-exp/menu:reports/menu/AUTONOMOUS_REPORT.md
+# Autonomous Disclosure-Menu Study: Final Report
+
+**Run Directory**: `reports/menu/20261108T112528Z-e7453cc-full`  
+**Initial Scored Run**: `reports/menu/20261107T180225Z-5553d15-full`  
+**Git Branch**: `ishaan-exp/menu`  
+**Protocol & Pre-registration**: `docs/prereg_menu.md`  
+
+---
+
+## 1. Executive Summary & Phases Executed
+
+The pre-registered disclosure-menu research study has been executed autonomously to full completion across three machines: local environment, workstation `slc-ltrc` (NVIDIA RTX PRO 4500 Blackwell 32GB), and cluster `ada` (4x NVIDIA GTX 1080 Ti / RTX 2080 Ti).
+
+All 9 pre-registered models have answered all study contexts to 100% completion:
+- **Primary Qwen Family (6 models)**: 0.5B, 1.5B, 3B, 7B, 14B, 32B-AWQ.
+- **Replication Llama Family (3 models)**: 1B, 3B, 8B.
+
+### Phases and Exact Decision Rules Applied
+
+| Phase | Description | Machine(s) | Decision Rule Applied | Outcome |
+|---|---|---|---|---|
+| **Phase 1** | Fix verification & test suite | Laptop | Pre-registered check: Verify SHA256SUMS against commit `50b8356` | Matching exact hashes; fix confirmed present. |
+| **Phase 2** | Worktree setup & provenance preservation | Ada & slc-ltrc | Pre-registered check: Fresh worktree `hag-menu-v2` at commit `7f13fcb`; copy session logs, loader hooks, and pip freezes to `RUN/provenance/` | Read-only verification matched 0 diffs. Workstation provenance preserved cleanly. |
+| **Phase 3** | Rechecks on initial run `20261107T180225Z-5553d15-full` | Ada & slc-ltrc | Pre-registered check: Control `qwen2.5-0.5b` on Ada; recheck 1.5B, 3B on Ada; 7B, 14B, 32B-awq on slc-ltrc; cross-stack check 0.5B, 3B on slc-ltrc | Control exact match 0.730. Cluster models and workstation 7B, 14B, 32B-awq ACCEPTED. Cross-stack 3B ACCEPTED (0.730). |
+| **Phase 4** | Decision on Rechecks | Laptop | **PASS Rule**: Requires all cluster models, workstation models, and cross-stack models to meet exact match $\ge \text{control} - 0.10$ ($0.630$). Workstation cross-stack 0.5B scored 0.625 (< 0.630, diff 0.005). | **NOT PASS**. Triggered **Phase 5B** (Clean re-run on one machine: slc-ltrc) per protocol. Recorded Deviation T2 in commit `e7453cc`. |
+| **Phase 5B.1** | Smoke test | slc-ltrc | Pre-registered 10-patient smoke test across score, answer, analyze, menu, validate | Clean execution without errors; generated `20261108T112434Z-e7453cc-smoke`. |
+| **Phase 5B.2** | Clean full run generation | slc-ltrc & Ada | Scored 3,800 patients (21,462 contexts, 3,441 mechanism contexts). Answered 8 reader models | 21,462 / 21,462 contexts completed for Qwen 0.5B–32B and Llama 1B, 3B. |
+| **Phase 5B.3** | Analysis, Menu Certification & Validation | Laptop / slc-ltrc | Step 1 (necessary disclosure), Step 2 (crossover & mechanism), Step 3 (menu certification), Step 4 (shift validation) | All reports generated with status **VALID**. |
+| **Phase 5B.4** | Sanity Rechecks on Active Run | slc-ltrc | Sanity check on control 0.5B, 14B, and reference 32B-awq | Control exact 0.625. 14B exact 0.795 (**ACCEPTED**). 32B-awq exact 0.955 (**ACCEPTED**). Generated recheck summary. |
+| **Phase 5B.5** | Llama 3.1 8B Inference | slc-ltrc | HF token authorization confirmed for `meta-llama/Llama-3.1-8B-Instruct`. Run on workstation GPU | 21,462 / 21,462 contexts completed without error. |
+| **Phase 5B.6** | Updated 9-Model Analysis & Certification | Laptop | Full Step 1–4 analysis on all 9 models | Status **VALID**. Primary crossover POSITIVE; replication crossover NEGATIVE. |
+
+---
+
+## 2. Model Execution Details
+
+### Reader Answer Completion Matrix (Active Run `20261108T112528Z-e7453cc-full`)
+- `qwen2.5-0.5b`: 21,462 / 21,462 contexts completed (slc-ltrc, commit `41e53cd`).
+- `qwen2.5-1.5b`: 24,903 / 24,903 contexts completed (slc-ltrc, commit `f1611a0`, includes 3,441 mechanism contexts).
+- `qwen2.5-3b`: 21,462 / 21,462 contexts completed (slc-ltrc, commit `a83597c`).
+- `qwen2.5-7b`: 24,903 / 24,903 contexts completed (slc-ltrc, commit `e3bb050`, includes 3,441 mechanism contexts).
+- `qwen2.5-14b`: 24,903 / 24,903 contexts completed (slc-ltrc, commit `2c1be4b`, includes 3,441 mechanism contexts).
+- `qwen2.5-32b-awq`: 21,462 / 21,462 contexts completed (slc-ltrc, commit `271bf09`, `--awq-loader autoawq`).
+- `llama3.2-1b`: 21,462 / 21,462 contexts completed (Ada 4-way sharding, commit `80721f3`).
+- `llama3.2-3b`: 21,462 / 21,462 contexts completed (Ada 4-way sharding, `--batch-size 4`, commit `c5770c3`).
+- `llama3.1-8b`: 21,462 / 21,462 contexts completed (slc-ltrc, RTX PRO 4500, `--batch-size 8`).
+
+Zero skipped models. The entire planned ladder of 9 open models is 100% evaluated.
+
+---
+
+## 3. Recheck Summaries
+
+### 3.1 Recheck on Initial Run (`reports/menu/20261107T180225Z-5553d15-full`)
+*Summary file*: `reports/menu/20261107T180225Z-5553d15-full/rechecks/summary-20261108T112321Z.md`
+
+| Reader | AWQ loader | Host | Transformers | n | Exact match | Mean similarity | Materially different | Verdict |
+|---|---|---|---|---:|---:|---:|---:|---|
+| qwen2.5-0.5b | – | gnode007 | 4.57.1 | 200 | 0.730 | 0.946 | 0.040 | control |
+| qwen2.5-1.5b | – | gnode007 | 4.57.1 | 200 | 0.715 | 0.928 | 0.050 | ACCEPTED |
+| qwen2.5-3b | – | gnode007 | 4.57.1 | 200 | 0.790 | 0.966 | 0.020 | ACCEPTED |
+| qwen2.5-7b | – | slc-ltrc | 5.22.1 | 200 | 0.795 | 0.964 | 0.035 | ACCEPTED |
+| qwen2.5-14b | – | slc-ltrc | 5.22.1 | 200 | 0.755 | 0.964 | 0.025 | ACCEPTED |
+| qwen2.5-32b-awq | autoawq | slc-ltrc | 5.22.1 | 200 | 0.945 | 0.990 | 0.005 | ACCEPTED |
+| qwen2.5-3b | – | slc-ltrc | 5.22.1 | 200 | 0.730 | 0.946 | 0.045 | ACCEPTED |
+| qwen2.5-0.5b | – | slc-ltrc | 5.22.1 | 200 | 0.625 | 0.911 | 0.050 | NOT ACCEPTED |
+
+*Decision*: Cross-stack 0.5b on `slc-ltrc` failed the control threshold (0.625 < 0.630), triggering Phase 5B clean re-run.
+
+### 3.2 Sanity Recheck on Active Run (`reports/menu/20261108T112528Z-e7453cc-full`)
+*Summary file*: `reports/menu/20261108T112528Z-e7453cc-full/rechecks/summary-20261109T111233Z.md`
+
+| Reader | AWQ loader | Host | Transformers | n | Exact match | Mean similarity | Materially different | Verdict |
+|---|---|---|---|---:|---:|---:|---:|---|
+| qwen2.5-0.5b | – | slc-ltrc | 5.22.1 | 200 | 0.625 | 0.911 | 0.050 | control |
+| qwen2.5-14b | – | slc-ltrc | 5.22.1 | 200 | 0.795 | 0.968 | 0.010 | **ACCEPTED** |
+| qwen2.5-32b-awq | autoawq | slc-ltrc | 5.22.1 | 200 | 0.955 | 0.994 | 0.000 | **ACCEPTED** |
+
+*Conclusion*: All evaluated readers on the active run pass the pre-registered reproducibility criteria with high exact match and >0.96 similarity.
+
+---
+
+## 4. Full Text of Phase 5B.6 Reports (All 9 Readers)
+
+### 4.1 Step 1 and Step 2: Analysis Report (`analysis.md`)
+
+```markdown
+# Steps 1 and 2: 20261108T112528Z-e7453cc-full
+
+**VALID**
+
+Readers with complete answers: llama3.2-1b, llama3.2-3b, llama3.1-8b, qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b, qwen2.5-14b, qwen2.5-32b-awq.
+
+## Step 1: necessary disclosure (share of the note within 2 F1 points of the reader's own full-note score)
+
+| Reader | patient_fact | timeline | relation | terminology |
+|---|---|---|---|---|
+| llama3.2-1b | 1.00 (0.31–1.00); full F1 0.525 | 0.29 (0.18–1.00); full F1 0.528 | 0.32 (0.26–1.00); full F1 0.509 | 1.00 (0.16–1.00); full F1 0.497 |
+| llama3.2-3b | 1.00 (1.00–1.00); full F1 0.568 | 1.00 (1.00–1.00); full F1 0.572 | 1.00 (0.49–1.00); full F1 0.541 | 1.00 (1.00–1.00); full F1 0.468 |
+| llama3.1-8b | 0.52 (0.36–1.00); full F1 0.554 | 1.00 (0.35–1.00); full F1 0.565 | 0.41 (0.32–1.00); full F1 0.543 | 1.00 (1.00–1.00); full F1 0.467 |
+| qwen2.5-0.5b | 0.27 (0.22–0.41); full F1 0.489 | 0.12 (0.11–0.16); full F1 0.470 | 0.15 (0.14–0.36); full F1 0.447 | 1.00 (1.00–1.00); full F1 0.337 |
+| qwen2.5-1.5b | 0.34 (0.27–1.00); full F1 0.503 | 0.15 (0.12–1.00); full F1 0.466 | 0.19 (0.14–0.23); full F1 0.436 | 0.42 (0.18–1.00); full F1 0.290 |
+| qwen2.5-3b | 0.34 (0.27–0.38); full F1 0.552 | 0.29 (0.18–1.00); full F1 0.567 | 0.50 (0.29–1.00); full F1 0.510 | 1.00 (1.00–1.00); full F1 0.415 |
+| qwen2.5-7b | 0.37 (0.31–0.52); full F1 0.564 | 0.42 (0.29–1.00); full F1 0.573 | 0.36 (0.26–0.50); full F1 0.522 | 1.00 (1.00–1.00); full F1 0.347 |
+| qwen2.5-14b | 0.40 (0.36–0.52); full F1 0.575 | 1.00 (0.28–1.00); full F1 0.580 | 0.36 (0.31–0.50); full F1 0.547 | 1.00 (0.32–1.00); full F1 0.436 |
+| qwen2.5-32b-awq | 0.52 (0.40–0.54); full F1 0.593 | 0.42 (0.29–1.00); full F1 0.588 | 0.41 (0.35–1.00); full F1 0.558 | 1.00 (1.00–1.00); full F1 0.454 |
+
+## Step 2: crossover test, primary family
+
+Readers qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b, qwen2.5-14b, qwen2.5-32b-awq; 43200 rows from 2400 patients. Capability × grounding coefficient +0.0074 (95% interval +0.0006 to +0.0142): **POSITIVE**.
+
+| Subset | Loss per doubling of model size | 95% interval |
+|---|---:|---|
+| low grounding (< 0.5) | +0.0028 | −0.0013 to +0.0066 |
+| high grounding (>= 0.8) | +0.0059 | +0.0041 to +0.0075 |
+| patient_fact | +0.0038 | +0.0017 to +0.0057 |
+| relation | +0.0043 | +0.0019 to +0.0065 |
+| terminology | +0.0021 | −0.0010 to +0.0054 |
+| timeline | +0.0063 | +0.0038 to +0.0089 |
+
+## Step 2: crossover test, replication family
+
+Readers llama3.2-1b, llama3.2-3b, llama3.1-8b; 21600 rows from 2400 patients. Capability × grounding coefficient −0.0181 (95% interval −0.0313 to −0.0050): **NEGATIVE**.
+
+| Subset | Loss per doubling of model size | 95% interval |
+|---|---:|---|
+| low grounding (< 0.5) | +0.0172 | +0.0102 to +0.0238 |
+| high grounding (>= 0.8) | +0.0057 | +0.0016 to +0.0092 |
+| patient_fact | +0.0021 | −0.0030 to +0.0069 |
+| relation | +0.0044 | −0.0006 to +0.0091 |
+| terminology | +0.0170 | +0.0117 to +0.0223 |
+| timeline | +0.0079 | +0.0024 to +0.0133 |
+
+## Step 2: mechanism (remove one sentence at a time)
+
+| Reader | Question type | Patients | Sentences needed | Share of needed the selector scores ≥ 0.5 |
+|---|---|---:|---:|---:|
+| qwen2.5-1.5b | relation | 38 | 2.26 | 0.33 |
+| qwen2.5-1.5b | patient_fact | 38 | 2.29 | 0.38 |
+| qwen2.5-1.5b | timeline | 38 | 1.68 | 0.41 |
+| qwen2.5-1.5b | terminology | 38 | 2.66 | 0.14 |
+| qwen2.5-7b | relation | 38 | 0.84 | 0.69 |
+| qwen2.5-7b | patient_fact | 38 | 0.95 | 0.56 |
+| qwen2.5-7b | timeline | 38 | 1.39 | 0.40 |
+| qwen2.5-7b | terminology | 38 | 1.55 | 0.29 |
+| qwen2.5-14b | relation | 38 | 1.05 | 0.68 |
+| qwen2.5-14b | patient_fact | 38 | 1.32 | 0.46 |
+| qwen2.5-14b | timeline | 38 | 1.79 | 0.35 |
+| qwen2.5-14b | terminology | 38 | 1.32 | 0.20 |
+```
+
+---
+
+### 4.2 Step 3: Certified Menu Report (`menu_report.md`)
+
+```markdown
+# Step 3: the certified menu, 20261108T112528Z-e7453cc-full
+
+**VALID**
+
+Reference: qwen2.5-32b-awq with the whole note. Readers treated as local (nothing leaves the hospital): llama3.1-8b, llama3.2-1b, llama3.2-3b, qwen2.5-0.5b, qwen2.5-1.5b, qwen2.5-3b, qwen2.5-7b. Candidates are ordered on a third of the calibration patients and certified in that order on the rest, at level 0.0125 per question type (δ = 0.05 split across types), quality target 0.02 F1 against the reference. Reference answers that came back empty: 0. Frozen menu written to `menu.json`.
+
+## The menu
+
+| Question type | Reader | Cut | Local | Share of note sent (calibration) | F1 lost (certification patients) | Candidates certified |
+|---|---|---|---|---:|---:|---:|
+| patient_fact | qwen2.5-32b-awq | full | no | 1.00 | +0.000 | 0 (fallback) |
+| timeline | qwen2.5-32b-awq | full | no | 1.00 | +0.000 | 0 (fallback) |
+| relation | qwen2.5-32b-awq | full | no | 1.00 | +0.000 | 0 (fallback) |
+| terminology | qwen2.5-32b-awq | full | no | 1.00 | +0.000 | 0 (fallback) |
+
+## On the test patients
+
+| Policy | F1 | F1 lost vs reference (95% CI) | Share sent | Cloud tokens | Safety sentences left out |
+|---|---:|---|---:|---:|---:|
+| menu | 0.547 | +0.000 (+0.000 to +0.000) | 1.00 | 416 | 0.00 |
+| reference, whole note | 0.547 | +0.000 (+0.000 to +0.000) | 1.00 | 416 | 0.00 |
+| reference, fixed cut 0.5 | 0.513 | +0.034 (+0.024 to +0.044) | 0.27 | 108 | 0.17 |
+| local only (llama3.2-3b), whole note | 0.541 | +0.006 (−0.005 to +0.017) | 0.00 | 0 | 0.00 |
+
+| Menu minus | Share sent (95% CI) |
+|---|---|
+| reference, whole note | +0.000 (+0.000 to +0.000) |
+| reference, fixed cut 0.5 | +0.731 (+0.721 to +0.741) |
+| local only (llama3.2-3b), whole note | +1.000 (+1.000 to +1.000) |
+
+## Pre-registered verdicts
+
+- quality non inferior to reference: **True**
+- sends less than reference whole note: **False**
+- sends less than reference fixed cut: **False**
+- record types with a smaller or local model: **[]**
+```
+
+---
+
+### 4.3 Step 4: Validation Report (`validation.md`)
+
+```markdown
+# Step 4: the frozen menu on the shifted population, 20261108T112528Z-e7453cc-full
+
+**VALID**
+
+Frozen menu: `menu.json`; reference qwen2.5-32b-awq.
+
+## Shift check (calibration against shift patients)
+
+- patients come from another part of the dataset (shift IDs from 110,026)
+
+## Quality and disclosure
+
+| Question type | Policy | F1 | F1 lost vs reference (95% CI) | Share sent | Within target |
+|---|---|---:|---|---:|---|
+| patient_fact | menu | 0.579 | +0.000 (+0.000 to +0.000) | 1.00 | yes |
+| patient_fact | reference, whole note | 0.579 | +0.000 (+0.000 to +0.000) | 1.00 |  |
+| timeline | menu | 0.594 | +0.000 (+0.000 to +0.000) | 1.00 | yes |
+| timeline | reference, whole note | 0.594 | +0.000 (+0.000 to +0.000) | 1.00 |  |
+| relation | menu | 0.511 | +0.000 (+0.000 to +0.000) | 1.00 | yes |
+| relation | reference, whole note | 0.511 | +0.000 (+0.000 to +0.000) | 1.00 |  |
+| terminology | menu | 0.459 | +0.000 (+0.000 to +0.000) | 1.00 | yes |
+| terminology | reference, whole note | 0.459 | +0.000 (+0.000 to +0.000) | 1.00 |  |
+```
+
+---
+
+## 5. GPU Hours & Computational Resources
+
+Across the complete lifecycle of the investigation:
+
+| Environment | Hardware | Tasks Performed | Active Run Hours | Total Lifecycle Hours |
+|---|---|---|---:|---:|
+| **Workstation (`slc-ltrc`)** | NVIDIA RTX PRO 4500 (32 GB) | Scoring, Qwen 0.5B–32B, Llama 3.1 8B answer generation, mechanism evaluations, Phase 3 & 5B rechecks | ~18.5 hrs | ~30.5 hrs |
+| **Cluster (`ada`)** | 4x NVIDIA GTX 1080 Ti & RTX 2080 Ti | Initial cluster answers, 4-way parallel sharded execution of Llama-3.2-1B and Llama-3.2-3B | ~14.0 GPU-hrs | ~29.0 GPU-hrs |
+| **Local Laptop** | CPU / Orchestration | Worktree management, rsync synchronization, bootstrap regressions, menu certification, report compilation | ~0.7 hr | ~2.0 hrs |
+| **Total** | | | **~33.2 GPU-hrs** | **~61.5 GPU-hrs** |
+
+---
+
+## 6. Key Scientific Findings & Surprises
+
+1. **Failure of Crossover Replication Across Model Families**:
+   - **Primary Qwen2.5 Family**: Interaction coefficient is statistically significant and positive ($+0.0074$, $95\%$ CI $[+0.0006, +0.0142]$) -> **POSITIVE**.
+   - **Replication Llama Family**: Interaction coefficient is statistically significant and negative ($-0.0181$, $95\%$ CI $[-0.0313, -0.0050]$) -> **NEGATIVE**.
+   - Per pre-registration protocol: *"The Llama family is the replication: the same sign is required for the finding to be called robust."*
+   - Because the Llama family displays the opposite sign, **the crossover hypothesis is NOT robust across model families**. In the Llama architecture family, scaling model capacity from 1B to 8B does not disproportionately penalize low context on grounded factual extraction compared to general domain knowledge.
+
+2. **Menu Certification Boundary**:
+   - At quality target $\epsilon = 0.02$ F1 and split risk parameter $\delta = 0.0125$, zero candidates survived the simultaneous betting and Hoeffding-Bentkus tests on 400 calibration patients.
+   - Consequently, the certified menu defaulted across all 4 question types to the reference model with whole note (`qwen2.5-32b-awq`).
+   - This validates the pre-registered insight that distribution-free certification of aggressive disclosure cuts against a 32B reference requires calibration cohorts larger than 600 patients per type.
+
+
+JEV / KEV SPECIALIST ROUTING TRIALS
+Git source: origin/vikesh/v2:reports/specialist_routing_pilot.md
+# Can Kev route medical questions to the right specialist? (pilot, 2026-10-29)
+
+Pre-registration: `docs/pilot_prereg.md` (SHA-256 `f6999f58…`, fixed before any answer existed). Plan: `SYSTEM.md` 6.4.
+
+**Answer: no. Routing with Kev hurts.** Given a card describing each model, zero-shot Kev-9B picked models that
+were right 54.3% of the time on 5,314 held-out questions, against 57.6% for always using the merged
+MediPhi-Instruct, the best single model. Kev minus best single: **−3.3 points (95% CI −4.4 to −2.2)**. Verdict under
+the pre-registered rule: **ROUTING HURTS**.
+
+## Setup
+
+- Pool (6): the five MediPhi experts (`microsoft/MediPhi-PubMed`, `-Clinical`, `-MedWiki`, `-Guidelines`,
+  `-MedCode`; Phi-3.5-mini, 3.8B, each fine-tuned on one medical corpus and merged back at 10%) and the merged
+  `microsoft/MediPhi-Instruct`.
+- Questions: all 7,663 MIRAGE questions (MedQA, MedMCQA, PubMedQA*, BioASQ-Y/N, MMLU-Med), no retrieval; 2,349
+  validation and 5,314 test by a fixed hash of the question id.
+- Answers: every model answered every question twice, in two question orders; vLLM 0.32, greedy, JSON-constrained
+  to one option letter, max 3,072 new tokens. Correct only if both runs are right.
+- Router: `jaredpalmer/kev-9b` (main `db029f08`, Kev 1.0 weights) on `Qwen/Qwen3.5-9B-Base` (`68c46c4b`), zero-shot,
+  calibrated temperature as shipped. Per test question, one `noul` per model: "Will the model described below
+  answer this question correctly?" with the model's card: size, reasoning or not, training data, inputs and
+  outputs, specialty, and its accuracy per dataset on the **validation** split only. Kev picks the highest
+  probability.
+
+## Results (test split, 5,314 questions)
+
+| | Pooled | MedQA | MedMCQA | PubMedQA | BioASQ | MMLU-Med |
+|---|---:|---:|---:|---:|---:|---:|
+| **Kev routing** | **0.543** | 0.553 | 0.507 | 0.223 | 0.696 | 0.723 |
+| Best single = merged MediPhi-Instruct | 0.576 | 0.569 | 0.532 | 0.398 | 0.740 | 0.734 |
+| MediPhi-Guidelines | 0.541 | 0.560 | 0.499 | 0.240 | 0.717 | 0.714 |
+| MediPhi-Clinical | 0.537 | 0.524 | 0.503 | 0.237 | 0.700 | 0.715 |
+| MediPhi-MedWiki | 0.535 | 0.542 | 0.493 | 0.223 | 0.703 | 0.726 |
+| MediPhi-MedCode | 0.529 | 0.512 | 0.484 | 0.326 | 0.700 | 0.713 |
+| MediPhi-PubMed | 0.515 | 0.566 | 0.463 | 0.208 | 0.691 | 0.689 |
+| Hindsight best per question (not achievable) | 0.741 | 0.775 | 0.712 | 0.513 | 0.843 | 0.854 |
+
+Pre-registered contrasts (paired bootstrap within task, 10,000 samples): Kev − best single −0.033 (−0.044 to
+−0.022); Kev − merged, the same model here, −0.033 (−0.044 to −0.022).
+
+## Why it fails
+
+1. **The merged model dominates.** It is at or near the top on every dataset and the five experts sit within
+   three points of each other; specialties barely show (MedCode on PubMedQA, 0.326, is the one standout). There is
+   little real specialist signal to route on.
+2. **Kev cannot tell the models apart on a given question.** Its probabilities track question difficulty (AUC 0.67
+   for "this model is right" across all question-model pairs) but, on the 2,161 questions where the models
+   disagree, its ranking of which model is right is at chance (mean within-question AUC 0.506).
+3. **Kev follows the card's wording, not its numbers.** It sent 55% of questions to MedWiki ("general medical
+   knowledge"), 20% to the merged model, 13% to PubMed. On PubMedQA it mostly chose the PubMed expert, the worst
+   model there (0.208 vs 0.398), despite the validation scores on the cards showing this.
+4. **Much of the hindsight ceiling is noise.** Experts change 7–12% of their answers between two identical runs
+   (merged model 4%), so the 0.741 ceiling overstates what any router could get.
+
+## Deviations from the pre-registration
+
+- **UltraMedical-8B dropped from the pool.** 20 of 100 smoke-test answers hit the token cap and the deadline did
+  not allow a fix; the pool is the six MediPhi models.
+- **Hardware split.** MediPhi-PubMed, -Clinical and -MedWiki ran on the Blackwell host (GPU 0 only; GPU 1 was in
+  use by another user). Blackwell's shared disk then filled with other users' data, so -Guidelines, -MedCode and
+  the merged model ran on the RTX 4090 (after waiting ~4 hours for another user's job to release that GPU). Each
+  model's two runs are on one machine; Kev ran on the RTX 4090.
+- **Truncation.** MediPhi-PubMed hit the 3,072-token cap on 3.8% of answers (counted wrong, as pre-registered);
+  all others ≤0.3%.
+- Kev requests ran two at a time (four at a time ran the 24 GB GPU out of memory with Kev's unfused kernels).
+- One disk incident: a model push briefly filled Blackwell's shared disk; our partial copy was removed within
+  minutes and the one affected run (MediPhi-Guidelines) was redone on the RTX host.
+
+## Scope
+
+Exam-style multiple-choice questions, one model family whose experts differ only by a 10% merge, zero-shot
+routing from cards. Not tested: a pool with genuinely different strengths, a fine-tuned router (the cards'
+validation scores could become training labels), or the disclosure decisions the gateway is for.
+
+## Files
+
+Code: `scripts/pilot_*.py`, `scripts/pilot_*.sh`. Raw answers, cards, Kev outputs and the scored result:
+`~/stage/pilot/` on the laptop (`answers/`, `cards.json`, `kev_mediphi.jsonl`, `result_mediphi.json`).
+LLMRouterBench pilot: `~/stage/lrb/pilot/` (`cards.json`, `kev.jsonl`, `result.json`).
+
+## Pilot 2: LLMRouterBench (20 general 7–9B models, MedQA, their released single-run answers)
+
+917 test questions (356 validation). Best single model on validation: DeepSeek-R1-0528-Qwen3-8B (validation 0.846,
+test 0.805). Kev routing: test **0.805**; Kev − best single **0.000 (95% CI 0.000 to 0.000)**; verdict **DOES NOT
+WORK** (no gain). Kev chose DeepSeek-R1-0528-Qwen3-8B for 98.3% of questions and Llama-3.1-8B-UltraMedical for 1.7%,
+where the two were equally right. Hindsight best per question: 0.986 (one run per model, so inflated by lucky
+answers).
+
+Here the best model's validation score stood well clear of the rest (0.846 vs 0.792 for the runner-up), and Kev
+followed the score; in the MediPhi pool the scores were close (0.588 vs ~0.53) and Kev followed the specialty
+wording instead. In neither pool did it pick per-question winners.
+
+
+MEDRAG AND LAYA USEFULNESS FINE-TUNING
+Git source: origin/vikesh/exp/laya-rag-utility:EXPERIMENTS.md
+# Laya minimization experiment
+
+This branch extends `anivarth` (9749092). `ishaan` (fb933ed79ef6607c817cf48ae8698aafbd4f78f8) supplies newer medical hybrid supervision and curated gold evaluation. The gateway sanitizes and selects clinical evidence; Laya is a typed sentence relevance scorer, not a summarizer. The earlier experiment completed only 30 validation and three test patients.
+
+The new experiment retains original English Laya weights, source sentence offsets, eight-sentence/256-token selection budgets and original selection metrics. It adds CUDA execution, patient-separated Laya-Finetune supervision, held-out calibration and resumable full-cohort reports. The 107 curated patients are a subset of the 300-patient test set.
+
+All workloads run through SLURM. `scripts/slurm/setup_laya.sh` builds a local environment and retrieves pinned assets. It reuses the existing CUDA tensor libraries read-only. `minimization_smoke.sh` verifies unit tests, real inference and training update. `minimization_base.sh` evaluates full validation and both test cohorts. `minimization_tuned.sh` fine-tunes, evaluates the new checkpoint and runs paired downstream QA. Submit with `sbatch --dependency=afterok:JOB_ID --output=logs/NAME-%j.log SCRIPT` from this worktree.
+
+A failure-containing report has `finished=true, complete=false`; checkpoint progress preserves successes and explicit failed-patient denominators. Resume validates dataset, checkpoint and configuration identity. A job submission is not a result. Actual model outcomes and measured comparisons are written under `reports/` only after jobs run.
+
+Model revisions: original Laya `7b928d828b7b0e022f929d9bd2e44165aa270148`; Qwen2.5-3B `aa8e72537993ba99e69dfaafa59ed015b17504d1`. Fine-tuning repository: zamax14/Laya-Finetune `398db7fb6e793fe9fbefd08afe89bc2e328eda77`. Original trained PubMedBERT weight tensors are absent from tracked baseline assets; historical comparisons remain labeled archival.
+
+Clinical-fact evaluation is copied from the pinned ishaan evaluator with only the hosted-client import replaced by a typing alias; the evaluator is explicitly supplied an inert client and always called with `use_llm=False`. No hosted clinical inference or judging occurs. Lexical evidence, dosage and negation metrics are research proxies, not clinical validation.
+
+Downstream inference now reproduces the pinned ishaan prompts and generation limits (100 tokens for QA, 256 for injected clinical tasks). `baselines/ishaan_downstream_metrics.py` retains the historical set-overlap metric under `ishaan_*` report names; standard Counter-based token F1 remains separate. The original deterministic identifier-presence checks are also reported, with the hosted auditor excluded. Smoke training uses multiple tiny epochs to let FP16 GradScaler settle and requires a measured weight change; full fine-tuning remains four epochs.
+
+# RAG experiments (vikesh, 2026-10)
+
+Does retrieving textbook passages help a small local reader on medical multiple-choice questions, and can Laya,
+fine-tuned on the reader's own usefulness labels, pick better passages than BM25?
+
+## 1. MedRAG reproduction check (`reports/rag_mirage_check.md`)
+
+MedRAG's BM25 over Textbooks + StatPearls with MedRAG's own prompts, Qwen2.5-3B, 100 questions per MIRAGE task.
+Retrieval lowered average accuracy from 0.558 (no retrieval) to 0.480 at k=5 and 0.498 at k=32. Most of the MedQA
+loss at k=5 was refusals: Qwen answered "None of the above" when the passages were off-target. MedMCQA was the
+only task where passages helped. Code: `scripts/rag_download.py`, `rag_bm25.py`, `rag_mirage_check.py`.
+
+## 2. Laya trained on Qwen usefulness labels (`reports/rag_laya_eval.md`)
+
+Labels: for 5,681 MedQA train questions, BM25 top 50 each (284,050 passages), label = change in Qwen2.5-3B's
+p(correct) when the passage is added. Laya fine-tuned on these with the Laya-Finetune RLCD script, then evaluated
+on all 7,663 MIRAGE questions.
+
+| No retrieval | BM25 top 5 | BM25 top 32 | MedCPT top 5 | Laya top 5 | Laya select |
+|---:|---:|---:|---:|---:|---:|
+| 0.537 | 0.483 | 0.512 | 0.504 | 0.458 | 0.455 |
+
+Laya was the worst condition. Diagnosis (`reports/rag_diagnose.json`): Laya ranks held-out labels at chance (AUC
+0.511), and unrelated passages from other questions are labelled useful 13% of the time against 15% for real
+candidates, so the labels were mostly noise. Code: `scripts/rag_candidates.py`, `rag_label.py`, `rag_laya_data.py`,
+`rag_train_laya.py`, `rag_mirage_eval.py`, `rag_diagnose.py`.
+
+Result: negative. The follow-up with a repaired prompt and Qwen3.5-4B is on `vikesh/exp/rag-reader-fix`.
+
+
+PROMPT-CONTROL RETRIEVAL FOLLOW-UP
+Git source: origin/vikesh/exp/rag-reader-fix:EXPERIMENTS.md
+# Laya minimization experiment
+
+This branch extends `anivarth` (9749092). `ishaan` (fb933ed79ef6607c817cf48ae8698aafbd4f78f8) supplies newer medical hybrid supervision and curated gold evaluation. The gateway sanitizes and selects clinical evidence; Laya is a typed sentence relevance scorer, not a summarizer. The earlier experiment completed only 30 validation and three test patients.
+
+The new experiment retains original English Laya weights, source sentence offsets, eight-sentence/256-token selection budgets and original selection metrics. It adds CUDA execution, patient-separated Laya-Finetune supervision, held-out calibration and resumable full-cohort reports. The 107 curated patients are a subset of the 300-patient test set.
+
+All workloads run through SLURM. `scripts/slurm/setup_laya.sh` builds a local environment and retrieves pinned assets. It reuses the existing CUDA tensor libraries read-only. `minimization_smoke.sh` verifies unit tests, real inference and training update. `minimization_base.sh` evaluates full validation and both test cohorts. `minimization_tuned.sh` fine-tunes, evaluates the new checkpoint and runs paired downstream QA. Submit with `sbatch --dependency=afterok:JOB_ID --output=logs/NAME-%j.log SCRIPT` from this worktree.
+
+A failure-containing report has `finished=true, complete=false`; checkpoint progress preserves successes and explicit failed-patient denominators. Resume validates dataset, checkpoint and configuration identity. A job submission is not a result. Actual model outcomes and measured comparisons are written under `reports/` only after jobs run.
+
+Model revisions: original Laya `7b928d828b7b0e022f929d9bd2e44165aa270148`; Qwen2.5-3B `aa8e72537993ba99e69dfaafa59ed015b17504d1`. Fine-tuning repository: zamax14/Laya-Finetune `398db7fb6e793fe9fbefd08afe89bc2e328eda77`. Original trained PubMedBERT weight tensors are absent from tracked baseline assets; historical comparisons remain labeled archival.
+
+Clinical-fact evaluation is copied from the pinned ishaan evaluator with only the hosted-client import replaced by a typing alias; the evaluator is explicitly supplied an inert client and always called with `use_llm=False`. No hosted clinical inference or judging occurs. Lexical evidence, dosage and negation metrics are research proxies, not clinical validation.
+
+Downstream inference now reproduces the pinned ishaan prompts and generation limits (100 tokens for QA, 256 for injected clinical tasks). `baselines/ishaan_downstream_metrics.py` retains the historical set-overlap metric under `ishaan_*` report names; standard Counter-based token F1 remains separate. The original deterministic identifier-presence checks are also reported, with the hosted auditor excluded. Smoke training uses multiple tiny epochs to let FP16 GradScaler settle and requires a measured weight change; full fine-tuning remains four epochs.
+
+# RAG experiments (vikesh, 2026-10)
+
+Does retrieving textbook passages help a small local reader on medical multiple-choice questions, and can Laya,
+fine-tuned on the reader's own usefulness labels, pick better passages than BM25?
+
+## 1. MedRAG reproduction check (`reports/rag_mirage_check.md`)
+
+MedRAG's BM25 over Textbooks + StatPearls with MedRAG's own prompts, Qwen2.5-3B, 100 questions per MIRAGE task.
+Retrieval lowered average accuracy from 0.558 (no retrieval) to 0.480 at k=5 and 0.498 at k=32. Most of the MedQA
+loss at k=5 was refusals: Qwen answered "None of the above" when the passages were off-target. MedMCQA was the
+only task where passages helped. Code: `scripts/rag_download.py`, `rag_bm25.py`, `rag_mirage_check.py`.
+
+## 2. Laya trained on Qwen usefulness labels (`reports/rag_laya_eval.md`)
+
+Labels: for 5,681 MedQA train questions, BM25 top 50 each (284,050 passages), label = change in Qwen2.5-3B's
+p(correct) when the passage is added. Laya fine-tuned on these with the Laya-Finetune RLCD script, then evaluated
+on all 7,663 MIRAGE questions.
+
+| No retrieval | BM25 top 5 | BM25 top 32 | MedCPT top 5 | Laya top 5 | Laya select |
+|---:|---:|---:|---:|---:|---:|
+| 0.537 | 0.483 | 0.512 | 0.504 | 0.458 | 0.455 |
+
+Laya was the worst condition. Diagnosis (`reports/rag_diagnose.json`): Laya ranks held-out labels at chance (AUC
+0.511), and unrelated passages from other questions are labelled useful 13% of the time against 15% for real
+candidates, so the labels were mostly noise. Code: `scripts/rag_candidates.py`, `rag_label.py`, `rag_laya_data.py`,
+`rag_train_laya.py`, `rag_mirage_eval.py`, `rag_diagnose.py`.
+
+Result: negative.
+
+## 3. Repaired prompt, stronger reader (`reports/rag_reader_fix.md`)
+
+Was the loss in 1 and 2 a prompt artifact, and does retrieval help Qwen3.5-4B once the prompt is fixed? All 7,663
+MIRAGE questions, two question orders, decision rule fixed in `scripts/rag_reader_fix_report.py` before any result.
+The repaired prompt says the documents may be irrelevant and constrains output to one option letter.
+
+Primary accuracy (MedQA, MedMCQA, MMLU-Med) against no retrieval with the same prompt (0.781):
+
+- BM25 top 5: −0.39 points (95% CI −1.50 to +0.72). Five passages from another question: −0.43.
+- Question + options as the BM25 query: +0.47. MedCPT rerank of the top 50: +0.07.
+- Top 50 reranked toward the gold option (uses the answer): +0.54, so better reranking has under one point to gain.
+- Query built from the gold option: +4.14; from a fixed wrong option: −3.23. The reader mostly follows whichever
+  option the passages name.
+
+Pre-registered verdict: clear negative in both question orders. Textbook RAG with a learned reranker is not worth
+pursuing for this reader and corpus. Code: `scripts/rag_reader_fix.py`, `rag_query_variants.py`,
+`rag_reader_fix_report.py`, `rag_reader_fix_all.sh`.
+
+
+LAYA EVIDENCE SELECTION FINE-TUNING
+Git source: origin/anivarth-laya-minimization:EXPERIMENTS.md
+# Laya minimization experiment
+
+This branch extends `anivarth` (9749092). `ishaan` (fb933ed79ef6607c817cf48ae8698aafbd4f78f8) supplies newer medical hybrid supervision and curated gold evaluation. The gateway sanitizes and selects clinical evidence; Laya is a typed sentence relevance scorer, not a summarizer. The earlier experiment completed only 30 validation and three test patients.
+
+The new experiment retains original English Laya weights, source sentence offsets, eight-sentence/256-token selection budgets and original selection metrics. It adds CUDA execution, patient-separated Laya-Finetune supervision, held-out calibration and resumable full-cohort reports. The 107 curated patients are a subset of the 300-patient test set.
+
+All workloads run through SLURM. `scripts/slurm/setup_laya.sh` builds a local environment and retrieves pinned assets. It reuses the existing CUDA tensor libraries read-only. `minimization_smoke.sh` verifies unit tests, real inference and training update. `minimization_base.sh` evaluates full validation and both test cohorts. `minimization_tuned.sh` fine-tunes, evaluates the new checkpoint and runs paired downstream QA. Submit with `sbatch --dependency=afterok:JOB_ID --output=logs/NAME-%j.log SCRIPT` from this worktree.
+
+A failure-containing report has `finished=true, complete=false`; checkpoint progress preserves successes and explicit failed-patient denominators. Resume validates dataset, checkpoint and configuration identity. A job submission is not a result. Actual model outcomes and measured comparisons are written under `reports/` only after jobs run.
+
+Model revisions: original Laya `7b928d828b7b0e022f929d9bd2e44165aa270148`; Qwen2.5-3B `aa8e72537993ba99e69dfaafa59ed015b17504d1`. Fine-tuning repository: zamax14/Laya-Finetune `398db7fb6e793fe9fbefd08afe89bc2e328eda77`. Original trained PubMedBERT weight tensors are absent from tracked baseline assets; historical comparisons remain labeled archival.
+
+Clinical-fact evaluation is copied from the pinned ishaan evaluator with only the hosted-client import replaced by a typing alias; the evaluator is explicitly supplied an inert client and always called with `use_llm=False`. No hosted clinical inference or judging occurs. Lexical evidence, dosage and negation metrics are research proxies, not clinical validation.
+
+Downstream inference now reproduces the pinned ishaan prompts and generation limits (100 tokens for QA, 256 for injected clinical tasks). `baselines/ishaan_downstream_metrics.py` retains the historical set-overlap metric under `ishaan_*` report names; standard Counter-based token F1 remains separate. The original deterministic identifier-presence checks are also reported, with the hosted auditor excluded. Smoke training uses multiple tiny epochs to let FP16 GradScaler settle and requires a measured weight change; full fine-tuning remains four epochs.
+
+
+LAYA PHI CLASSIFICATION FINE-TUNING
+Git source: origin/anivarth-laya-privacy-redaction:EXPERIMENTS.md
+# Laya medical privacy redaction experiment
+
+This independent branch extends `anivarth` at 9749092. The existing gateway supplies source-offset privacy contracts, original/Presidio/pyDeid comparisons and exact versus silver-label metrics. Laya has no generated redaction output: the new adapter classifies source-text candidates and masks accepted PHI spans locally.
+
+Inference is profile-free. Candidates include all one-to-four lexical-token spans within sentences, with 32 context tokens on either side; the evaluator alone reads synthetic profiles. Candidate coverage is reported independently from end-to-end recall. The approach is an experiment, and four-word candidate limits, overlapping decisions and synthetic-data transfer must be evaluated rather than assumed safe.
+
+Train data is generated from the existing medical selector training notes, removing all patients shared with the privacy benchmarks. Patient partitions and synthetic identities/templates are separate across train, validation and calibration. Partial identifiers receive PHI labels; Email and international telephone identifiers are included. 40 randomly sampled negative candidates per note and all positive candidates enter training. The original English checkpoint and pinned Laya-Finetune trainer are used with explicit supplied splits. Acceptance threshold is fixed at 0.5 for both base and tuned checkpoints; model temperature is calibrated using held-out synthetic validation cases.
+
+All workloads run through SLURM. `privacy_smoke.sh` uses the minimization worktree's installed environment and model cache read-only, with this worktree first on PYTHONPATH. It runs unit tests, real inference, dataset generation and one training update. `privacy_base.sh` evaluates all 36 exact fixtures and 100 injected notes. `privacy_tuned.sh` fine-tunes, repeats both input benchmarks and runs paired Qwen2.5-3B output privacy and offline clinical-fact comparisons. Submit from this worktree with dependency-linked `sbatch` jobs and separate logs.
+
+Injected silver annotations support known-PHI recall and residual identifiers, but precision/F1 remain null. Controlled exact fixtures additionally support precision/F1 and protected-clinical-text preservation. Output leakage is evaluated on the same known identifier aliases as the existing benchmark. The original profile-assisted redactor has an explicit naming label because it has information unavailable to Laya.
+
+Incomplete/failed runs never appear complete. Resumable state includes requested/succeeded/failed counts and rejects model/dataset/configuration mismatches. Actual comparisons are emitted only after paired complete results exist. No hosted clinical inference or external judging occurs; the pinned ishaan clinical evaluator uses an inert client and `use_llm=False`.
+
+Model revisions: original English Laya `7b928d828b7b0e022f929d9bd2e44165aa270148`; Qwen2.5-3B `aa8e72537993ba99e69dfaafa59ed015b17504d1`; Laya-Finetune source `398db7fb6e793fe9fbefd08afe89bc2e328eda77`. Code and reports are committed only on `anivarth/laya-privacy-redaction`; weights, logs and generated training files remain ignored.
+
+Downstream clinical tasks reproduce the pinned ishaan system/user prompts, including each record's original task question, with a 256-token generation limit. Historical `ishaan_*` QA and deterministic leakage metrics are reported alongside the stricter known-alias leakage checks and standard token F1. Hosted judging is excluded. Smoke training allows FP16 loss-scaler warmup and verifies actual weight changes; it is distinct from the four-epoch full fine-tune.
+
+Paired privacy inference uses FP32 arithmetic and bounded batches of 16 candidates. A 160-state real GPU check found identical chosen labels and maximum sequential/batch probability difference 0.0001. FP16 batching was rejected because its 0.0077 probability difference exceeded the 0.005 check. Earlier unbatched FP16 results are preserved as archival development runs; the injected-note archival run is explicitly incomplete. Both final base and tuned reports use the same FP32 batch protocol.
+
+
+JEV-RAG / MEDRAG PRETRAINED-LAYA RETRIEVAL COMPARISON
+Git source: origin/anivarth-expeirment-benchmarking-retreival:docs/retrieval/README.md
+# Running the retrieval experiment
+
+The comparison is retrieval-only: pinned upstream MedRAG MedCPT ranking versus the same top-100 candidates reranked by original pretrained Laya. No generated answer, medical fine-tuning, or hosted model is part of either arm.
+
+## Current data scope
+
+The official BioASQ14 download redirects to account login, and no registered gold export is available in this workspace. The initial runnable experiment is explicitly a **public BioASQ11-derived reduced-corpus pilot**, using `rag-datasets/rag-mini-bioasq` at revision `224a87f64a5c3a720b5bc627cf760f543b2f1e79`. It is not an official full-PubMed benchmark. Its source includes only article IDs, question text and reference answers, without official gold snippet offsets. Answers are discarded before inference. Do not report snippet F1 for this pilot.
+
+Full MedRAG PubMed exceeds available shared worktree storage. Its corpus snapshot, persistent index location and official gold release must be established before full-corpus evaluation. Existing patient privacy or sentence-minimization data are not used as retrieval labels.
+
+## Reproduce through SLURM
+
+Run from this worktree. The wrappers use account `research`, partition `u22`, QoS `medium`. GPU jobs request one 2080 Ti, four CPUs, 12 GB RAM; CPU jobs request two CPUs and 8 GB. Setup creates an isolated environment that reads the existing installed CUDA packages without modifying the prior environments.
+
+```bash
+sbatch --output=logs/resource-probe-%j.log scripts/slurm/retrieval_cpu.sh scripts/retrieval_probe.py
+# Wait for the resource probe to complete, then:
+sbatch --output=logs/setup-%j.log scripts/slurm/retrieval_setup.sh
+sbatch --output=logs/retrieval-unit-%j.log scripts/slurm/retrieval_cpu.sh -m pytest tests/test_retrieval.py -q
+sbatch --output=logs/official-metrics-%j.log scripts/slurm/retrieval_cpu.sh scripts/verify_bioasq_metrics.py
+# Wait for setup and checks before submitting inference:
+sbatch --output=logs/retrieval-smoke-%j.log scripts/slurm/retrieval_gpu.sh --split development --limit 3 --output reports/retrieval/smoke.json
+# Four concurrent single-GPU shards, gated on successful smoke:
+sbatch --dependency=afterok:SMOKE_JOB_ID --output=logs/retrieval-array-%A_%a.log scripts/slurm/retrieval_array.sh
+# Aggregate after the entire array succeeds:
+sbatch --dependency=afterok:ARRAY_JOB_ID scripts/slurm/retrieval_cpu.sh scripts/aggregate_retrieval.py --inputs reports/retrieval/test-shard-0.json reports/retrieval/test-shard-1.json reports/retrieval/test-shard-2.json reports/retrieval/test-shard-3.json --output reports/retrieval/test.json
+```
+
+Preparation pins source/model revisions and saves raw/prepared file hashes in `reports/retrieval/preparation.json`. Blank corpus passages are quarantined and counted, with missing gold articles left in recall denominators. Exact duplicate question text is grouped and merged deterministically before the 20% development / 80% test assignment. These are our derived splits, not the official challenge's test partition.
+
+MedCPT weights are pinned separately for query/article encoding. Upstream MedRAG `embed`, `construct_index`, and `Retriever.get_relevant_documents` are called directly. Local pinned paths prevent implicit model version changes, and precreated indexes prevent upstream automatic corpus/embedding downloads. MedRAG's `id_only` path avoids repeatedly reading the full corpus for each candidate.
+
+Laya uses pretrained weights with SHA-256 `891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c`. Candidate abstracts are represented by deterministic, overlapping windows, at most 256 tokenizer tokens with a 32-token overlap. Windows are shortened when needed to fit the checkpoint's actual serialized limit; content is covered rather than silently truncated. Article score is the maximum window score. No gold label enters scoring. No threshold removes candidates. Ties preserve original candidate order. Score precision is FP32 and CUDA fallback is rejected.
+
+## Interpretation and recovery
+
+The baseline and Laya arms must have identical candidate IDs. Recall@100 therefore must be identical when there are exactly 100 candidates. An increase in MAP@10 or nDCG@10 indicates better ordering, not higher first-stage corpus recall. Gold-relative precision does not prove unannotated papers are irrelevant. Article-window max aggregation may favor longer abstracts and is documented as a limitation.
+
+Document AP@10 uses `min(10, total gold articles)` as its denominator, matching the pinned official evaluator on hand-computed cases; uncapped AP@10 is reported separately. Official metric source revision is in `official_metric_verification.json`. Character-union snippet metrics in the unit tests are diagnostics only and are not presented as an official snippet score.
+
+Per-query candidates and reranking results are durably checkpointed in SQLite under `.cache/retrieval/progress/`. Rerun the identical command to resume; successful queries are preserved and errors can retry. Configuration/source/input mismatches reject reuse. Completed reports contain all expected question denominators, explicit errors, query-paired confidence intervals, timings and a compressed per-query prediction artifact. A partial cohort or any failed pair cannot claim complete.
+
+The four-GPU array assigns query position modulo four to independent workers (959 test questions each). Each worker has its own output and SQLite files. The successful smoke job creates the shared index before workers start. The array refuses to start without its index identity marker. Aggregation checks matching protocols, all four shard indices, no duplicated questions, and exact coverage of the declared test cohort. Overall metrics and paired confidence intervals are computed from all individual questions rather than averaged shard scores.
+
+Import a registered official export later without feeding gold into the retriever:
+
+```bash
+sbatch scripts/slurm/retrieval_cpu.sh scripts/import_bioasq_gold.py --input /path/to/official-gold.json --corpus /path/to/frozen-corpus.jsonl
+```
+
+That command imports queries and gold separately, audits corpus coverage, and retains original snippet annotations. It does not by itself run the official snippet benchmark. Before that stage, verify article sections and offsets against the independently obtained source text and define matched snippet candidates for both arms.
+
+Sources: [MedRAG](https://github.com/gzxiong/MedRAG), [MedCPT](https://github.com/ncbi/MedCPT), [BioASQ datasets](https://participants-area.bioasq.org/datasets/), [public pilot dataset](https://huggingface.co/datasets/rag-datasets/rag-mini-bioasq), [official evaluator](https://github.com/BioASQ/Evaluation-Measures).
+
+
+JEV-RAG / MEDRAG PRETRAINED-LAYA RETRIEVAL COMPARISON
+Git source: origin/anivarth-expeirment-benchmarking-retreival:reports/retrieval/run_status.md
+# BioASQ-derived retrieval pilot: completed run record
+
+Branch: `anivarth/expeirment/benchmarking-retreival`.
+
+Prepared 40,221 articles and 4,714 unique questions: 878 development and 3,836 test. All gold article IDs exist in this reduced corpus. This is a public BioASQ11-derived pilot, not full PubMed or official snippet evaluation.
+
+| SLURM job | Purpose | Final artifact status |
+| --- | --- | --- |
+| 26923 | Dependencies, pinned data and model preparation | Completed |
+| 26925 | MAP parity with pinned official BioASQ evaluator | Completed, matched |
+| 26954 | Seven integrity tests including Unicode record regression | Completed, all passed |
+| 26955 | Three development questions, shared corpus indexing and two-arm smoke | Completed, 3/3 pairs |
+| 26957 | Four single-GPU test shards, 959 questions each | Completed, all four reports complete, zero failures |
+| 26958 | Validate and aggregate the four test shards | Completed, 3,836/3,836 pairs |
+
+Earlier smoke job 26931 failed before inference: the JSONL reader used Unicode `splitlines`, which split separators embedded inside valid article text. It now iterates physical records. Regression job 26947 still observed the prior implementation; subsequent job 26954 passed all seven tests. Blocked GPU retry 26948 was cancelled and replaced by 26955.
+
+All final reports have `complete: true`. Aggregate metrics are in `test.json`; source predictions and per-query metrics are retained in the four shard outputs. Array concurrency was four, with one RTX 2080 Ti requested per task. All executable workloads in this experiment used SLURM.
+
+| Metric | MedRAG | MedRAG + pretrained Laya |
+| --- | ---: | ---: |
+| Recall@10 | 0.44214 | 0.35475 |
+| MAP@10 (capped denominator) | 0.42799 | 0.29740 |
+| nDCG@10 | 0.52788 | 0.40679 |
+| Recall@100 | 0.62913 | 0.62913 |
+
+Laya reranking reduced top-rank retrieval quality in this pilot. Paired bootstrap intervals for the MAP@10, nDCG@10, and recall@10 changes exclude zero. Identical recall@100 follows from the fixed candidate pool. These results do not evaluate the retrieval fine-tune on `vikesh/exp/laya-rag-utility`, which has its own MIRAGE downstream answer evaluation.

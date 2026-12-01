@@ -1,0 +1,52 @@
+{
+  "8": [
+    "Hospital Model Router"
+  ],
+  "5": [
+    "Helping hospitals use local AI and turn to cloud models selectively, with better control over patient data and cost."
+  ],
+  "18": [
+    "AI helps clinicians work with patient records and medical questions. Relying on cloud models adds recurring costs and sends sensitive data outside the hospital.",
+    "Local models offer another option, but different tasks need different capabilities and different amounts of information.",
+    "We asked how to choose the right model while sharing only the patient data it needs."
+  ],
+  "25": [
+    "We are building a gateway for local hospital AI and selective cloud access.",
+    "It brings together the privacy, evidence-selection and routing methods we have tested. The diagram shows the proposed workflow."
+  ],
+  "33": [
+    "We began by asking how much of a patient record a model really needs. We compared simple section filtering with PubMedBERT, then fine-tuned Laya to select evidence relevant to the question.",
+    "At the same time, we tested Presidio and pyDeid and trained Laya to recognise sensitive information. We wanted to protect identities without losing useful clinical details.",
+    "We then asked whether outside medical knowledge could help local models answer more questions. Our MedRAG and Jev-RAG experiments compared retrieving passages with using Laya to judge their relevance and usefulness.",
+    "Better context alone was not enough, so we also explored model choice. We tried Jev/Kev routing across specialists, then compared how Qwen and Llama readers respond to different amounts of context. This helped us build calibrated model-and-context menus.",
+    "To preserve more supporting context, we added mention-based selection with SapBERT and a medical knowledge graph. It links related information while keeping original wording, medication changes and timelines."
+  ],
+  "11": [
+    "A clinician starts with a question and the relevant patient record. The gateway identifies the task and checks what information the request contains.",
+    "Local privacy tools protect identifiers, while evidence selection keeps the parts needed to answer. PubMedBERT, Laya and our mention-based selector offer different ways to do this. MedRAG can supply medical reference passages when needed.",
+    "The proposed router chooses a local specialist or an approved cloud route, balancing answer quality with cost and disclosure. The clinician receives an answer with supporting evidence and a record of what was shared."
+  ],
+  "87": [
+    "Laya fine-tuning improved evidence selection, but not final answers. Clinical Presidio handled identifiers better on injected notes, so we kept it for privacy.",
+    "MedRAG and Jev-RAG did not consistently improve local answers. Jev/Kev also struggled to choose models from their descriptions. This pointed us toward training on actual model performance and calibrating disclosure choices.",
+    "We therefore explored more conservative selection. Our latest method removed about 30% of context on 2,000 synthetic records, with a 1.34-point QA F1 loss, within our study target."
+  ],
+  "60": [
+    "Our aim is to make clinical AI easier for hospitals to use while keeping more patient information on-site. Choosing local models where they are suitable can also reduce dependence on cloud APIs.",
+    "The next step is to bring these components together and train routing decisions using evidence of how each model performs. We also want to extend the workflow to clinical calculations, imaging and longer patient histories.",
+    "Working with clinicians and hospital data will help us refine the system for real workflows, alongside EHR integration and appropriate access controls."
+  ],
+  "44": [
+    "We thank the course faculty, CDiTH and IIIT Hyderabad, and the open-source research community."
+  ],
+  "45": [
+    "Asclepius, MIRAGE and MedMentions",
+    "Presidio, pyDeid, PubMedBERT and Laya",
+    "MedRAG, MedCPT and SapBERT",
+    "Jev/Kev, MediPhi, Qwen and Llama"
+  ],
+  "3": [
+    "Team member names: Anivarth Varma, Vikesh Kansal, Ishaan Karan"
+  ],
+  "52": []
+}

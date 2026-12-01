@@ -1,0 +1,275 @@
+{
+  "changes": {
+    "8": [
+      "Hospital Model Router"
+    ],
+    "5": [
+      "Privacy-aware clinical AI through local model routing, selective disclosure and task-specific context compaction."
+    ],
+    "18": [
+      "Clinical AI can help with patient records, medical questions and summaries, but cloud calls add recurring costs and external data transfer.",
+      "Clinicians need reliable answers, while hospitals need control over what patient information leaves their systems.",
+      "Local models offer an alternative, but their strengths and information needs vary by task.",
+      "We study which model should answer each request and how much patient context it needs."
+    ],
+    "25": [
+      "We are building a gateway for local hospital AI and selective cloud access.",
+      "It brings together the privacy, evidence-selection and routing methods we have tested. The diagram shows the proposed workflow."
+    ],
+    "33": [
+      "We began by asking how much of a record a model needs. We compared section filtering, PubMedBERT and fine-tuned Laya. On the curated comparison, PubMedBERT led with evidence F1 of 0.672.",
+      "We also wanted to protect identities without removing clinical facts. We compared Presidio, pyDeid and Laya redaction. Clinical Presidio led on injected notes with 93.8% known-PHI character removal.",
+      "We then tried MedRAG and Jev-RAG to strengthen local answers using outside knowledge. Laya reranking did not improve the retrieval baseline. On BioASQ-derived queries, MedCPT led with Recall@10 of 44.2%.",
+      "We initially tested zero-shot Jev/Kev routing to assess whether model descriptions were sufficient. The strongest approach remained a single MediPhi model, with accuracy of 57.6%.",
+      "We then explored calibrated menus and more conservative mention-based selection to retain supporting facts. The chosen compaction policy met the aggregate quality target while removing 30.26% of context."
+    ],
+    "11": [
+      "A clinician submits a question and the relevant patient record. The gateway identifies the task and available evidence.",
+      "Local privacy tools protect identifiers. PubMedBERT, Laya or mention-based selection retains relevant source text, with fuller context when needed.",
+      "The proposed router chooses a local specialist or an approved cloud route using model performance and disclosure limits. MedRAG can provide medical reference passages.",
+      "The clinician receives an answer with supporting evidence and a record of what information was shared."
+    ],
+    "87": [
+      "Clinical Presidio removed 93.8% of known PHI characters on injected notes, supporting its selection for privacy protection.",
+      "Laya fine-tuning improved evidence selection, but this did not translate into better final answers.",
+      "MedRAG and Jev-RAG did not consistently improve answers, so retrieval must be judged by downstream quality.",
+      "We initially evaluated zero-shot Jev/Kev routing. On MediPhi it achieved 54.3% versus 57.6% for the best single model; on MedQA it tied the best model at 80.5%. These results favour training routers on actual model outputs."
+    ],
+    "60": [
+      "Train routing on repeated model outputs and calibrate disclosure limits.",
+      "Integrate the modules, then validate with clinicians and hospital records."
+    ],
+    "44": [
+      "We thank the course faculty, CDiTH and IIIT Hyderabad, and the open-source research community."
+    ],
+    "45": [
+      "Asclepius, MIRAGE and MedMentions",
+      "Presidio, pyDeid, PubMedBERT and Laya",
+      "MedRAG, MedCPT and SapBERT",
+      "Jev/Kev, MediPhi, Qwen and Llama"
+    ],
+    "3": [
+      "Team member names: Anivarth Varma, Vikesh Kansal, Ishaan Karan"
+    ],
+    "52": []
+  },
+  "new": [
+    {
+      "x": 765,
+      "y": 541,
+      "w": 1000,
+      "h": 36,
+      "text": "PROPOSED HOSPITAL GATEWAY",
+      "size": 27,
+      "fill": null,
+      "line": null,
+      "dashed": false,
+      "bold": true,
+      "align": "left"
+    },
+    {
+      "x": 765,
+      "y": 595,
+      "w": 210,
+      "h": 106,
+      "text": "CLINICAL INTAKE\nQuestion + task\nProse / structured EMR",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 1005,
+      "y": 595,
+      "w": 230,
+      "h": 106,
+      "text": "LOCAL PRIVACY\nClinical Presidio\npyDeid / PHI detection",
+      "size": 22,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 1265,
+      "y": 595,
+      "w": 230,
+      "h": 106,
+      "text": "EVIDENCE SELECTION\nPubMedBERT / Laya\nMention + graph / scope",
+      "size": 21,
+      "fill": "E2EFD9",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 1525,
+      "y": 595,
+      "w": 240,
+      "h": 106,
+      "text": "ROUTING POLICIES\nJev / Kev model cards\nCalibrated disclosure menu",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "arrow": [
+        975,
+        648,
+        1005,
+        648
+      ]
+    },
+    {
+      "arrow": [
+        1235,
+        648,
+        1265,
+        648
+      ]
+    },
+    {
+      "arrow": [
+        1495,
+        648,
+        1525,
+        648
+      ]
+    },
+    {
+      "arrow": [
+        1645,
+        701,
+        1645,
+        729
+      ]
+    },
+    {
+      "arrow": [
+        915,
+        729,
+        1645,
+        729
+      ],
+      "plain": true
+    },
+    {
+      "arrow": [
+        915,
+        729,
+        915,
+        760
+      ]
+    },
+    {
+      "arrow": [
+        1260,
+        729,
+        1260,
+        760
+      ]
+    },
+    {
+      "x": 765,
+      "y": 760,
+      "w": 300,
+      "h": 82,
+      "text": "LOCAL SPECIALIST / TOOL\nQwen / Llama / MediPhi\nOn-site record access",
+      "size": 21,
+      "fill": "E2EFD9",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 1110,
+      "y": 760,
+      "w": 300,
+      "h": 82,
+      "text": "CLOUD DISCLOSURE GATE\nPolicy + identifier removal\nTask-specific context budget",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "x": 1455,
+      "y": 760,
+      "w": 310,
+      "h": 82,
+      "text": "APPROVED CLOUD MODEL\nProtected evidence payload\nOptional MedRAG knowledge",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    },
+    {
+      "arrow": [
+        1410,
+        801,
+        1455,
+        801
+      ]
+    },
+    {
+      "arrow": [
+        915,
+        842,
+        915,
+        860
+      ],
+      "plain": true
+    },
+    {
+      "arrow": [
+        1610,
+        842,
+        1610,
+        860
+      ],
+      "plain": true
+    },
+    {
+      "arrow": [
+        915,
+        860,
+        1610,
+        860
+      ],
+      "plain": true
+    },
+    {
+      "arrow": [
+        1275,
+        860,
+        1275,
+        876
+      ]
+    },
+    {
+      "x": 1005,
+      "y": 876,
+      "w": 540,
+      "h": 55,
+      "text": "ANSWER + SOURCE EVIDENCE + DISCLOSURE RECORD\nClinical review / abstention",
+      "size": 21,
+      "fill": "FFFFFF",
+      "line": "510604",
+      "dashed": false,
+      "bold": false,
+      "align": "ctr"
+    }
+  ]
+}

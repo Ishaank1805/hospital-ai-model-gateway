@@ -1,0 +1,41 @@
+{
+"8":["Hospital Model Router"],
+"5":["Privacy-aware clinical AI through local model routing, selective disclosure and task-specific context compaction."],
+"18":[
+"Clinical AI can help with patient records, medical questions and summaries, but cloud calls add recurring costs and external data transfer.",
+"Clinicians need reliable answers, while hospitals need control over what patient information leaves their systems.",
+"Local models offer an alternative, but their strengths and information needs vary by task.",
+"We study which model should answer each request and how much patient context it needs."
+],
+"25":[
+"We are building a gateway for local hospital AI and selective cloud access.",
+"It brings together the privacy, evidence-selection and routing methods we have tested. The diagram shows the proposed workflow."
+],
+"33":[
+"We began by asking how much of a record a model needs. We compared section filtering, PubMedBERT and fine-tuned Laya. On the curated comparison, PubMedBERT led with evidence F1 of 0.672.",
+"We also wanted to protect identities without removing clinical facts. We compared Presidio, pyDeid and Laya redaction. Clinical Presidio led on injected notes with 93.8% known-PHI character removal.",
+"We then tried MedRAG and Jev-RAG to strengthen local answers using outside knowledge. Laya reranking did not improve the retrieval baseline. On BioASQ-derived queries, MedCPT led with Recall@10 of 44.2%.",
+"We initially tested zero-shot Jev/Kev routing to assess whether model descriptions were sufficient. The strongest approach remained a single MediPhi model, with accuracy of 57.6%.",
+"We then explored calibrated menus and more conservative mention-based selection to retain supporting facts. The chosen compaction policy met the aggregate quality target while removing 30.26% of context."
+],
+"11":[
+"A clinician submits a question and the relevant patient record. The gateway identifies the task and available evidence.",
+"Local privacy tools protect identifiers. PubMedBERT, Laya or mention-based selection retains relevant source text, with fuller context when needed.",
+"The proposed router chooses a local specialist or an approved cloud route using model performance and disclosure limits. MedRAG can provide medical reference passages.",
+"The clinician receives an answer with supporting evidence and a record of what information was shared."
+],
+"87":[
+"Clinical Presidio removed 93.8% of known PHI characters on injected notes, supporting its selection for privacy protection.",
+"Laya fine-tuning improved evidence selection, but this did not translate into better final answers.",
+"MedRAG and Jev-RAG did not consistently improve answers, so retrieval must be judged by downstream quality.",
+"We initially evaluated zero-shot Jev/Kev routing. On MediPhi it achieved 54.3% versus 57.6% for the best single model; on MedQA it tied the best model at 80.5%. These results favour training routers on actual model outputs."
+],
+"60":[
+"Train routing on repeated model outputs and calibrate disclosure limits.",
+"Integrate the modules, then validate with clinicians and hospital records."
+],
+"44":["We thank the course faculty, CDiTH and IIIT Hyderabad, and the open-source research community."],
+"45":["Asclepius, MIRAGE and MedMentions","Presidio, pyDeid, PubMedBERT and Laya","MedRAG, MedCPT and SapBERT","Jev/Kev, MediPhi, Qwen and Llama"],
+"3":["Team member names: Anivarth Varma, Vikesh Kansal, Ishaan Karan"],
+"52":[]
+}
