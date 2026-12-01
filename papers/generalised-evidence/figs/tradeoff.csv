@@ -1,9 +1,0 @@
-policy,family,budget,sh_accuracy,collateral,registry_reid
-fallback,current,,0.6463,0.8293,0.8388
-hybrid,hybrid,,0.8042,0.7798,
-lo_200,lookup,200,0.7417,0.4723,
-lo_400,lookup,400,0.7442,0.5287,
-lo_800,lookup,800,0.7931,0.6189,0.7266
-lo_1600,lookup,1600,0.8482,0.7420,0.7152
-lookgen_800,generalised,800,0.7944,0.5635,0.5647
-lookgen_1600,generalised,1600,0.8409,0.6268,0.3769

@@ -1,8 +1,0 @@
-{
-  "source_run": "reports/kg/20261110-kg-refine-v1",
-  "scope": "Same 400 development patients, same extraction/features, not additional independent observations.",
-  "sha256": {
-    "extractions-development.jsonl": "9bb45d927f900f3ed8f33cd70898cdb39488babe391c6b6c9a31521c3d3dfcf0",
-    "features-development.jsonl": "9cadc4313a2e4067eff66b170cc203784d34d058fc7bfbdc877513dbbb43024e"
-  }
-}
