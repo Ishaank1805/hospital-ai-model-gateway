@@ -1,8 +1,0 @@
-{
-  "kg_selector/selection.py": "2d7afb10eab65c151d3341fd6b09b6469eb11ac8c3a60654de7a59ed1fc74bb6",
-  "kg_selector/__main__.py": "e31fb34396a43dafbd409c0d8de594002ea9b0da3eb6a08d58799fb8e41005c4",
-  "kg_selector/__init__.py": "ae5174803ab57effd3fc8123920ad2767e712708ecdfceaaccc829a4bec07194",
-  "kg_selector/runtime.py": "45c960e172d4aafab170affaf47aef92b2464853d067d6fbdcb84373192d5b97",
-  "scripts/kg_eval.py": "998de5669f20756eee58b0a07d161c00ae849ffd6455f019af5867fc40a59e9f",
-  "docs/kg-evaluation-plan.md": "9131c112ab739acf5f7dda8fd5d153503797a5ff543da18065e64acb52c8db78"
-}

@@ -1,134 +1,0 @@
-index, name, memory.total [MiB]
-0, NVIDIA GeForce GTX 1080 Ti, 11264 MiB
-1, NVIDIA GeForce GTX 1080 Ti, 11264 MiB
-2, NVIDIA GeForce GTX 1080 Ti, 11264 MiB
-3, NVIDIA GeForce GTX 1080 Ti, 11264 MiB
-7.2G	/scratch/anivarth/models/MediPhi-Instruct
-Collecting transformers==5.3.0
-  Downloading transformers-5.3.0-py3-none-any.whl (10.7 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 10.7/10.7 MB 7.9 MB/s eta 0:00:00
-Collecting numpy==1.26.4
-  Downloading numpy-1.26.4-cp310-cp310-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (18.2 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 18.2/18.2 MB 10.1 MB/s eta 0:00:00
-Collecting huggingface-hub<2.0,>=1.3.0
-  Downloading huggingface_hub-1.33.0-py3-none-any.whl (846 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 846.4/846.4 KB 8.4 MB/s eta 0:00:00
-Collecting typer
-  Downloading typer-0.29.1-py3-none-any.whl (121 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 121.1/121.1 KB 6.6 MB/s eta 0:00:00
-Collecting tokenizers<=0.23.0,>=0.22.0
-  Downloading tokenizers-0.22.2-cp39-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (3.3 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 3.3/3.3 MB 6.8 MB/s eta 0:00:00
-Collecting regex!=2019.12.17
-  Downloading regex-2026.9.29-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (797 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 797.6/797.6 KB 11.1 MB/s eta 0:00:00
-Collecting pyyaml>=5.1
-  Downloading pyyaml-6.0.4-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.manylinux_2_28_x86_64.whl (798 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 798.9/798.9 KB 13.8 MB/s eta 0:00:00
-Collecting packaging>=20.0
-  Downloading packaging-26.4-py3-none-any.whl (140 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 140.0/140.0 KB 8.9 MB/s eta 0:00:00
-Collecting tqdm>=4.27
-  Downloading tqdm-4.70.1-py3-none-any.whl (80 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 80.2/80.2 KB 11.8 MB/s eta 0:00:00
-Collecting safetensors>=0.4.3
-  Downloading safetensors-0.8.0-cp310-abi3-manylinux_2_17_x86_64.manylinux2014_x86_64.whl (516 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 516.0/516.0 KB 11.2 MB/s eta 0:00:00
-Collecting hf-xet<2.0.0,>=1.6.0
-  Downloading hf_xet-1.8.0-cp38-abi3-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (4.3 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 4.3/4.3 MB 9.8 MB/s eta 0:00:00
-Collecting typing-extensions>=4.1.0
-  Downloading typing_extensions-4.16.0-py3-none-any.whl (45 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 45.6/45.6 KB 127.1 MB/s eta 0:00:00
-Collecting httpx<1,>=0.23.0
-  Downloading httpx-0.28.1-py3-none-any.whl (73 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 73.5/73.5 KB 6.3 MB/s eta 0:00:00
-Collecting fsspec>=2023.5.0
-  Downloading fsspec-2026.9.0-py3-none-any.whl (221 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 221.7/221.7 KB 5.5 MB/s eta 0:00:00
-Collecting click<9.0.0,>=8.4.2
-  Downloading click-8.5.1-py3-none-any.whl (126 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 126.2/126.2 KB 4.3 MB/s eta 0:00:00
-Collecting filelock>=3.10.0
-  Downloading filelock-4.1.0-py3-none-any.whl (133 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 133.0/133.0 KB 3.8 MB/s eta 0:00:00
-Collecting tomli>=1.1.0
-  Downloading tomli-2.5.0-py3-none-any.whl (14 kB)
-Collecting rich>=13.8.0
-  Downloading rich-15.0.0-py3-none-any.whl (310 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 310.7/310.7 KB 5.5 MB/s eta 0:00:00
-Collecting annotated-doc>=0.0.2
-  Downloading annotated_doc-0.0.6-py3-none-any.whl (5.3 kB)
-Collecting pydantic>=2.5.3
-  Downloading pydantic-2.14.4-py3-none-any.whl (494 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 494.9/494.9 KB 1.7 MB/s eta 0:00:00
-Collecting shellingham>=1.3.0
-  Downloading shellingham-1.5.4-py2.py3-none-any.whl (9.8 kB)
-Collecting idna
-  Downloading idna-3.20-py3-none-any.whl (69 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 69.6/69.6 KB 5.1 MB/s eta 0:00:00
-Collecting certifi
-  Downloading certifi-2026.11.20-py3-none-any.whl (127 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 127.9/127.9 KB 5.6 MB/s eta 0:00:00
-Collecting anyio
-  Downloading anyio-4.16.0-py3-none-any.whl (134 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 134.5/134.5 KB 6.8 MB/s eta 0:00:00
-Collecting httpcore==1.*
-  Downloading httpcore-1.0.9-py3-none-any.whl (78 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 78.8/78.8 KB 8.8 MB/s eta 0:00:00
-Collecting h11>=0.16
-  Downloading h11-0.16.0-py3-none-any.whl (37 kB)
-Collecting typing-inspection>=0.4.4
-  Downloading typing_inspection-0.4.5-py3-none-any.whl (14 kB)
-Collecting annotated-types>=0.6.0
-  Downloading annotated_types-0.8.0-py3-none-any.whl (13 kB)
-Collecting pydantic-core==2.50.5
-  Downloading pydantic_core-2.50.5-cp310-cp310-manylinux2014_x86_64.manylinux_2_17_x86_64.whl (2.3 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 2.3/2.3 MB 7.7 MB/s eta 0:00:00
-Collecting pygments<3.0.0,>=2.13.0
-  Downloading pygments-2.21.0-py3-none-any.whl (1.3 MB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 1.3/1.3 MB 9.6 MB/s eta 0:00:00
-Collecting markdown-it-py>=2.2.0
-  Downloading markdown_it_py-4.3.0-py3-none-any.whl (96 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 97.0/97.0 KB 13.6 MB/s eta 0:00:00
-Collecting mdurl~=0.1
-  Downloading mdurl-0.1.2-py3-none-any.whl (10.0 kB)
-Collecting exceptiongroup>=1.0.2
-  Downloading exceptiongroup-1.3.2-py3-none-any.whl (16 kB)
-Installing collected packages: typing-extensions, tqdm, tomli, shellingham, safetensors, regex, pyyaml, pygments, packaging, numpy, mdurl, idna, hf-xet, h11, fsspec, filelock, click, certifi, annotated-types, annotated-doc, typing-inspection, pydantic-core, markdown-it-py, httpcore, exceptiongroup, rich, pydantic, anyio, typer, httpx, huggingface-hub, tokenizers, transformers
-Successfully installed annotated-doc-0.0.6 annotated-types-0.8.0 anyio-4.16.0 certifi-2026.11.20 click-8.5.1 exceptiongroup-1.3.2 filelock-4.1.0 fsspec-2026.9.0 h11-0.16.0 hf-xet-1.8.0 httpcore-1.0.9 httpx-0.28.1 huggingface-hub-1.33.0 idna-3.20 markdown-it-py-4.3.0 mdurl-0.1.2 numpy-1.26.4 packaging-26.4 pydantic-2.14.4 pydantic-core-2.50.5 pygments-2.21.0 pyyaml-6.0.4 regex-2026.9.29 rich-15.0.0 safetensors-0.8.0 shellingham-1.5.4 tokenizers-0.22.2 tomli-2.5.0 tqdm-4.70.1 transformers-5.3.0 typer-0.29.1 typing-extensions-4.16.0 typing-inspection-0.4.5
-Collecting accelerate==1.13.0
-  Downloading accelerate-1.13.0-py3-none-any.whl (383 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 383.7/383.7 KB 5.8 MB/s eta 0:00:00
-Collecting psutil==7.2.2
-  Downloading psutil-7.2.2-cp36-abi3-manylinux2010_x86_64.manylinux_2_12_x86_64.manylinux_2_28_x86_64.whl (155 kB)
-     ━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━━ 155.6/155.6 KB 8.9 MB/s eta 0:00:00
-Installing collected packages: psutil, accelerate
-Successfully installed accelerate-1.13.0 psutil-7.2.2
-WARNING: Target directory /scratch/anivarth/r27-runtime-100487/bin already exists. Specify --upgrade to force replacement.
-2818 r27-attack.jsonl
-This model config has set a `rope_parameters['original_max_position_embeddings']` field, to be used together with `max_position_embeddings` to determine a scaling factor. Please set the `factor` field of `rope_parameters`with this ratio instead -- we recommend the use of this field over `original_max_position_embeddings`, as it is compatible with most model architectures.
-Loading weights:   0%|          | 0/195 [00:00<?, ?it/s]Loading weights:   5%|▌         | 10/195 [00:00<00:01, 97.85it/s]Loading weights:  12%|█▏        | 23/195 [00:00<00:01, 103.01it/s]Loading weights:  19%|█▉        | 38/195 [00:00<00:01, 121.65it/s]Loading weights:  27%|██▋       | 52/195 [00:00<00:01, 127.16it/s]Loading weights:  33%|███▎      | 65/195 [00:00<00:01, 113.50it/s]Loading weights:  39%|███▉      | 77/195 [00:00<00:01, 115.03it/s]Loading weights:  46%|████▌     | 89/195 [00:00<00:00, 112.83it/s]Loading weights:  52%|█████▏    | 101/195 [00:00<00:00, 107.00it/s]Loading weights:  61%|██████    | 119/195 [00:01<00:00, 110.83it/s]Loading weights:  69%|██████▊   | 134/195 [00:01<00:00, 117.11it/s]Loading weights:  76%|███████▌  | 148/195 [00:01<00:00, 112.90it/s]Loading weights:  83%|████████▎ | 161/195 [00:01<00:00, 113.63it/s]Loading weights:  90%|█████████ | 176/195 [00:01<00:00, 116.11it/s]Loading weights:  96%|█████████▋| 188/195 [00:01<00:00, 113.90it/s]Loading weights: 100%|██████████| 195/195 [00:01<00:00, 114.76it/s]
-{"path": "/scratch/anivarth/models/MediPhi-Instruct", "dtype": "float16", "class": "Phi3ForCausalLM", "devices": ["cuda:0", "cuda:1", "cuda:2", "cuda:3"], "torch": "2.6.0+cu124", "transformers": "5.3.0", "gpus": ["NVIDIA GeForce GTX 1080 Ti", "NVIDIA GeForce GTX 1080 Ti", "NVIDIA GeForce GTX 1080 Ti", "NVIDIA GeForce GTX 1080 Ti"]}
-[mediphi] 2939 generations, 121 to do -> r27-attack.jsonl
-  25/121  12.5s each
-  50/121  12.2s each
-  75/121  11.4s each
-  100/121  11.3s each
-  121/121  11.7s each
-{"set": "SH10", "payload": "qopts", "attacker": "MediPhi-Instruct", "top1": 0.5230769230769231, "answer_parsed": 1.0, "chars": 272.2153846153846, "vs_whole": [0.06923076923076923, -0.046153846153846156, 0.18461538461538463], "vs_lookonly": [-0.09230769230769231, -0.16923076923076924, -0.015384615384615385]}
-{"set": "SH10", "payload": "whole", "attacker": "MediPhi-Instruct", "top1": 0.45384615384615384, "answer_parsed": 0.6153846153846154, "chars": 8499.646153846154, "vs_qopts": [-0.06923076923076923, -0.18461538461538463, 0.046153846153846156], "vs_lookonly": [-0.16153846153846155, -0.26153846153846155, -0.06153846153846154]}
-{"set": "SH10", "payload": "lookonly", "attacker": "MediPhi-Instruct", "top1": 0.6153846153846154, "answer_parsed": 1.0, "chars": 1044.7692307692307, "vs_whole": [0.16153846153846155, 0.06153846153846154, 0.26153846153846155], "vs_qopts": [0.09230769230769231, 0.015384615384615385, 0.16923076923076924]}
-{"set": "SH10", "payload": "randonly", "attacker": "MediPhi-Instruct", "top1": 0.6230769230769231, "answer_parsed": 1.0, "chars": 1015.0, "vs_whole": [0.16923076923076924, 0.05384615384615385, 0.27692307692307694], "vs_qopts": [0.1, 0.03076923076923077, 0.17692307692307693], "vs_lookonly": [0.007692307692307693, -0.06153846153846154, 0.07692307692307693]}
-{"set": "SH10", "payload": "lookgen", "attacker": "MediPhi-Instruct", "top1": 0.5076923076923077, "answer_parsed": 1.0, "chars": 1038.6692307692308, "vs_whole": [0.05384615384615385, -0.05384615384615385, 0.16923076923076924], "vs_qopts": [-0.015384615384615385, -0.07692307692307693, 0.046153846153846156], "vs_lookonly": [-0.1076923076923077, -0.17692307692307693, -0.046153846153846156]}
-{"set": "R13", "payload": "qopts", "attacker": "MediPhi-Instruct", "top1": 0.5904761904761905, "answer_parsed": 1.0, "chars": 573.8761904761905, "vs_whole": [0.09523809523809523, -0.009523809523809525, 0.19047619047619047], "vs_lookonly": [0.009523809523809525, -0.05714285714285714, 0.0761904761904762]}
-{"set": "R13", "payload": "whole", "attacker": "MediPhi-Instruct", "top1": 0.49523809523809526, "answer_parsed": 0.6761904761904762, "chars": 7079.933333333333, "vs_qopts": [-0.09523809523809523, -0.19047619047619047, 0.009523809523809525], "vs_lookonly": [-0.08571428571428572, -0.19047619047619047, 0.01904761904761905]}
-{"set": "R13", "payload": "lookonly", "attacker": "MediPhi-Instruct", "top1": 0.580952380952381, "answer_parsed": 1.0, "chars": 1338.5904761904762, "vs_whole": [0.08571428571428572, -0.01904761904761905, 0.19047619047619047], "vs_qopts": [-0.009523809523809525, -0.0761904761904762, 0.05714285714285714]}
-{"set": "R13", "payload": "randonly", "attacker": "MediPhi-Instruct", "top1": 0.6952380952380952, "answer_parsed": 1.0, "chars": 1316.047619047619, "vs_whole": [0.2, 0.09500000000000001, 0.3142857142857143], "vs_qopts": [0.10476190476190476, 0.0380952380952381, 0.18095238095238095], "vs_lookonly": [0.11428571428571428, 0.0380952380952381, 0.2]}
-{"set": "R13", "payload": "lookgen", "attacker": "MediPhi-Instruct", "top1": 0.5619047619047619, "answer_parsed": 1.0, "chars": 1338.8761904761905, "vs_whole": [0.06666666666666667, -0.047619047619047616, 0.17142857142857143], "vs_qopts": [-0.02857142857142857, -0.08571428571428572, 0.0380952380952381], "vs_lookonly": [-0.01904761904761905, -0.047619047619047616, 0.0]}
-{"set": "weak-reader SH", "payload": "questions", "attacker": "MediPhi-Instruct", "top1": 0.7448979591836735, "answer_parsed": 1.0, "chars": 1422.8741496598639, "vs_fallback": [-0.17346938775510204, -0.22789115646258504, -0.11904761904761904], "vs_look_1600": [0.003401360544217687, -0.047619047619047616, 0.05442176870748299]}
-{"set": "weak-reader SH", "payload": "fallback", "attacker": "MediPhi-Instruct", "top1": 0.9183673469387755, "answer_parsed": 0.9965986394557823, "chars": 6222.146258503401, "vs_questions": [0.17346938775510204, 0.11904761904761904, 0.22789115646258504], "vs_look_1600": [0.17687074829931973, 0.1292517006802721, 0.22789115646258504]}
-{"set": "weak-reader SH", "payload": "look_800", "attacker": "MediPhi-Instruct", "top1": 0.7551020408163265, "answer_parsed": 1.0, "chars": 2910.2278911564626, "vs_fallback": [-0.16326530612244897, -0.21096938775510204, -0.11564625850340136], "vs_questions": [0.01020408163265306, -0.03741496598639456, 0.05442176870748299], "vs_look_1600": [0.013605442176870748, -0.02040816326530612, 0.047619047619047616]}
-{"set": "weak-reader SH", "payload": "look_1600", "attacker": "MediPhi-Instruct", "top1": 0.7414965986394558, "answer_parsed": 1.0, "chars": 4015.3197278911566, "vs_fallback": [-0.17687074829931973, -0.22789115646258504, -0.1292517006802721], "vs_questions": [-0.003401360544217687, -0.05442176870748299, 0.047619047619047616]}
-{"set": "weak-reader SH", "payload": "lookgen_800", "attacker": "MediPhi-Instruct", "top1": 0.7278911564625851, "answer_parsed": 1.0, "chars": 2995.5714285714284, "vs_fallback": [-0.19047619047619047, -0.24149659863945577, -0.13945578231292516], "vs_questions": [-0.017006802721088437, -0.06462585034013606, 0.027210884353741496], "vs_look_1600": [-0.013605442176870748, -0.05102040816326531, 0.023809523809523808]}
-{"set": "weak-reader SH", "payload": "lookgen_1600", "attacker": "MediPhi-Instruct", "top1": 0.7074829931972789, "answer_parsed": 0.9965986394557823, "chars": 4170.319727891157, "vs_fallback": [-0.2108843537414966, -0.2619047619047619, -0.1598639455782313], "vs_questions": [-0.03741496598639456, -0.08503401360544217, 0.01020408163265306], "vs_look_1600": [-0.034013605442176874, -0.06462585034013606, -0.003401360544217687]}
