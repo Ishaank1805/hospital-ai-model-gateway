@@ -1,0 +1,179 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\title{Escalate Evidence, Not Charts:\\Privacy-Minimal Edge--Cloud Routing for Clinical Question Answering}
+\author{Anonymous authors}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hospitals that pair a small on-site language model with a stronger cloud model typically escalate hard cases by
+sending the cloud model more of the patient's chart. We show that this design leaks most of what it sends, and that it
+is unnecessary. On 1{,}217 multiple-choice questions over two clinical benchmarks with different record formats
+(Synthetic Hospital, structured encounter notes; LongHealth, free-text discharge letters), we compare chart-excerpt
+escalation with \emph{evidence escalation}: a dataset-agnostic on-site lookup that sends the cloud model only a few
+hundred characters of question-matched record lines. A longitudinal attacker that pools everything the cloud receives
+about a patient across all of that patient's questions recovers held-out conditions and age band with 82.9\% accuracy
+(chance 20\%) under chart-excerpt escalation. We find that the per-question excerpt, not the escalation step, carries
+almost all of this leakage (80.8\%). Replacing every cloud request with question, options and 800 characters of on-site
+lookup lines raises accuracy on Synthetic Hospital from 64.6\% to 79.3\% (+14.7 points, 95\% CI +10.9 to +18.5) while
+lowering attacker accuracy to 61.9\% ($-21.0$ points, CI $-23.4$ to $-18.8$) with 3.7$\times$ less text per patient.
+On LongHealth, whose answers are spread across long narrative letters, the same change costs 5.0 points of accuracy
+(CI $-10.2$ to $+0.3$), exposing a measurable privacy--utility frontier rather than a free lunch.
+\end{abstract}
+
+\section{Introduction}
+A common hospital deployment routes each clinical question to a small model running inside the hospital and consults a
+larger cloud model when the small model is likely wrong. The consult usually carries a chart excerpt, and when the two
+models disagree the system escalates by sending a longer excerpt. Each request looks small; across the many questions
+asked about one patient, the cloud provider accumulates much of the record.
+
+We ask two questions. First, which part of this pipeline actually leaks patient information to a recipient that links
+requests by patient? Second, can the cloud model be given \emph{evidence} instead of \emph{chart}---a handful of lines
+selected on-site for the question at hand---without losing accuracy?
+
+Our contributions are:
+\begin{itemize}
+  \item A longitudinal leakage measurement for edge--cloud clinical QA: an LLM attacker that sees everything one
+        policy sent about a patient and answers held-out questions about that patient's conditions and age.
+  \item The finding that escalation is not where the leak is: the short excerpt that accompanies every question
+        accounts for nearly all measured leakage.
+  \item A dataset-agnostic on-site lookup (dated lines, IDF overlap with the question, one date-following hop, fixed
+        character budget) that requires no schema or dataset-specific rules.
+  \item Paired, patient-clustered evaluations on two benchmarks with different record formats showing where evidence
+        escalation is strictly better (Synthetic Hospital) and where it trades accuracy for privacy (LongHealth).
+\end{itemize}
+
+\section{Setting and threat model}
+\paragraph{Pipeline.} An edge model (Qwen3.5-2B) answers each question from a 6{,}500-character on-site view of the
+record. A cloud model (Qwen3.5-9B) answers from what the hospital chooses to send. The \emph{current design} sends a
+2{,}400-character excerpt with every question and, when edge and cloud disagree, a 6{,}500-character excerpt
+(\emph{fallback}). Excerpts rank whole notes by word overlap with the question.
+
+\paragraph{Recipient.} The cloud provider is honest-but-curious, retains every request, and can link requests that
+concern the same patient. We measure what it can infer from the pooled requests about facts no question mentions.
+
+\section{Methods}
+\subsection{Dataset-agnostic on-site lookup}
+The lookup splits each document into lines (merging a trailing \texttt{LABEL:} line with the text after it), tags each
+line with the first date in its document or else its document index, and scores lines by summed inverse document
+frequency of question words, excluding stop words and the answer options (which in both benchmarks are often record
+text themselves and otherwise pull in distractor lines). It fills half the budget with the best lines, then follows any
+date those lines mention to the best lines of documents carrying that date, then fills the rest. Identical lines are
+kept once. The only parameter is the character budget (400 or 800).
+
+\subsection{Policies}
+\begin{itemize}
+  \item \textbf{Fallback} (current design): compact excerpt always; long excerpt on disagreement.
+  \item \textbf{Evidence escalation}: compact excerpt always; on disagreement, compact excerpt plus lookup lines.
+  \item \textbf{Lookup-only}: every cloud request is question, options and lookup lines; never a chart excerpt. The
+        system answer is the cloud answer when it disagrees with the edge.
+\end{itemize}
+
+\subsection{Longitudinal attack}
+For each Synthetic Hospital patient we pool every request a policy sent about that patient, deduplicate lines and give
+the attacker (Qwen3.5-9B) up to 7{,}500 characters. The attacker answers five-option questions about (i) each profile
+condition that none of the patient's questions names, with four same-category distractors absent from the record, and
+(ii) the patient's age decade. This yields 2{,}039 probes over 294 patients. Truncation at 7{,}500 characters affects
+the larger policies most, so leakage of the fallback is, if anything, understated.
+
+\subsection{Data and statistics}
+\textbf{Synthetic Hospital} v1.3: 817 questions (``chief complaint at the encounter where diagnosis X was first
+documented'') from 294 patients not used during method development, five options drawn from the patient's own chief
+complaints. \textbf{LongHealth} v5~\citep{longhealth}: all 400 questions over 20 patients. All intervals are 95\%
+percentile bootstraps (2{,}000 resamples) clustered by patient, on paired differences against fallback.
+
+\section{Results}
+
+\begin{table}[t]
+\centering
+\caption{Accuracy (\%) on all questions. Differences are against fallback with patient-clustered 95\% CIs.}
+\label{tab:utility}
+\begin{tabular}{lcccc}
+\toprule
+& \multicolumn{2}{c}{Synthetic Hospital (817)} & \multicolumn{2}{c}{LongHealth (400)} \\
+Policy & Acc. & $\Delta$ [CI] & Acc. & $\Delta$ [CI] \\
+\midrule
+Edge only & 46.3 & $-18.4$ [$-22.0$, $-14.5$] & 39.5 & $-20.0$ [$-25.8$, $-14.2$] \\
+Cloud, compact excerpt only & 49.9 & $-14.7$ [$-17.7$, $-11.8$] & 53.5 & $-6.0$ [$-10.0$, $-2.2$] \\
+Fallback (current design) & 64.6 & --- & 59.5 & --- \\
+Evidence escalation, 800 & 75.2 & $+10.5$ [$+7.8$, $+13.2$] & 60.5 & $+1.0$ [$-2.0$, $+4.0$] \\
+Lookup-only, 400 & 74.5 & $+9.9$ [$+6.2$, $+13.6$] & 51.2 & $-8.3$ [$-13.0$, $-3.7$] \\
+Lookup-only, 800 & 79.3 & $+14.7$ [$+10.9$, $+18.5$] & 54.5 & $-5.0$ [$-10.2$, $+0.3$] \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[t]
+\centering
+\caption{Longitudinal attack on Synthetic Hospital (2{,}039 probes, 294 patients, chance 20\%).}
+\label{tab:attack}
+\begin{tabular}{lccc}
+\toprule
+What the cloud received per patient & Attack acc. & $\Delta$ vs fallback [CI] & Chars/patient \\
+\midrule
+Questions only & 40.6 & $-42.4$ [$-45.0$, $-39.8$] & 346 \\
+Compact excerpt per question & 80.8 & $-2.2$ [$-3.3$, $-1.1$] & 4{,}770 \\
+Fallback (current design) & 82.9 & --- & 6{,}813 \\
+Evidence escalation, 800 & 81.7 & $-1.2$ [$-2.4$, $-0.1$] & 5{,}849 \\
+Lookup-only, 800 & 61.9 & $-21.0$ [$-23.4$, $-18.8$] & 1{,}861 \\
+Lookup-only, 400 & 52.9 & $-30.1$ [$-32.7$, $-27.5$] & 1{,}172 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\paragraph{Escalation is not the leak.} Table~\ref{tab:attack} shows that the compact excerpt sent with every question
+already lets the attacker recover held-out conditions and age with 80.8\% accuracy; the long fallback excerpt adds 2.1
+points. Evidence escalation removes about one of those points. Interventions limited to the escalation step therefore
+cannot materially reduce longitudinal leakage.
+
+\paragraph{Evidence beats chart on structured records.} On Synthetic Hospital, evidence escalation at 800 characters
+improves accuracy by 10.5 points over fallback while sending about 770 extra characters per disagreement instead of
+about 4{,}100. Removing the excerpt entirely (lookup-only, 800) is better still: +14.7 points of accuracy and $-21.0$
+points of attacker accuracy.
+
+\paragraph{Narrative records expose a frontier.} On LongHealth, evidence escalation matches fallback, but lookup-only
+loses 5.0 (800) to 8.3 (400) points. The lookup's snippet contains the gold answer text in only 18--23\% of LongHealth
+disagreements versus 89\% on Synthetic Hospital at 800 characters, consistent with answers that are spread across
+narrative text.
+
+\paragraph{Hybrid policy.} A hybrid that starts lookup-only and adds the compact excerpt only when edge and the
+lookup-only cloud answer disagree is being evaluated; results are not yet measured and are not reported here.
+
+\section{Ablations}
+\paragraph{Edge-model guidance.} Letting the 2B propose search terms or rerank candidate lines on-site raises how often
+the snippet contains the gold answer (Synthetic Hospital, 400 characters: 36\% to 70\% with reranking) but does not
+improve accuracy uniformly: reranking helps at 400 characters on Synthetic Hospital (69.4\% vs 64.0\% on
+disagreements) and term expansion helps at 800 characters on LongHealth (60.2\% vs 54.7\%), while the unguided lookup
+remains best on Synthetic Hospital at 800 characters. We report the unguided lookup as the default.
+
+\paragraph{Hand-written rules.} A task-specific rule that exploits the benchmark's problem-list structure reaches 93\%
+precision when it fires on held-out Synthetic Hospital questions, but does not transfer and is not part of the method.
+We include it only to show that the evidence escalation gains do not depend on such rules.
+
+\section{Limitations}
+Both benchmarks are synthetic or fictional records, and all questions are multiple choice. The attacker is a 9B model
+with a 7{,}500-character view; stronger attackers would raise all leakage numbers. The attack measures inference of
+held-out conditions and age only. We evaluate one model pair (Qwen3.5-2B and 9B).
+
+\section*{Acknowledgments}
+Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.
+
+\begin{thebibliography}{9}
+\bibitem[Adams et al.(2025)]{longhealth} Adams et al. LongHealth: A question answering benchmark with long clinical
+  documents. 2025. \url{https://doi.org/10.1007/s41666-025-00204-w}.
+\bibitem[HaS(2023)]{has} Hide and Seek (HaS): A lightweight framework for prompt privacy protection. 2023.
+  \url{https://arxiv.org/abs/2309.03057}.
+\bibitem[Dwork and Roth(2014)]{dwork} Dwork and Roth. The algorithmic foundations of differential privacy. 2014.
+  \url{https://doi.org/10.1561/0400000042}.
+\bibitem[alphaXiv(2026)]{openresearch} alphaXiv. OpenResearch: The local-first harness and workspace for research
+  agents. 2026. \url{https://github.com/alphaXiv/OpenResearch}.
+\end{thebibliography}
+
+\end{document}

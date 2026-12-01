@@ -1,9 +1,0 @@
-task,sample_size,exact_verbatim_pct,high_confidence_span_pct,moderate_confidence_span_pct,mean_token_overlap,mean_evidence_compression_ratio
-Relation Extraction,75,0.0,10.7,40.0,0.404,0.089
-Temporal Information Extraction,75,0.0,9.3,52.0,0.45,0.086
-Paraphrasing,75,0.0,1.3,20.0,0.314,0.089
-Coreference Resolution,75,1.3,1.3,37.3,0.367,0.088
-Summarization,75,0.0,1.3,13.3,0.309,0.092
-Abbreviation Expansion,75,0.0,1.3,29.3,0.325,0.086
-Question Answering,75,0.0,1.3,50.7,0.419,0.088
-Named Entity Recognition,75,0.0,0.0,12.0,0.269,0.098

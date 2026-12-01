@@ -1,5 +1,0 @@
-{
-  "complete": false,
-  "status": "not_run_cpu_temperature_constraint",
-  "reason": "Output privacy pilot exceeded the CPU temperature limit; downstream QA was not started."
-}
