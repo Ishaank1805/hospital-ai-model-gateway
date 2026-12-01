@@ -1,6 +1,0 @@
-{
-  "source_run": "reports/kg/20261110-mention-v1-2080",
-  "artifact": "mentions-development.jsonl.gz",
-  "sha256": "13bb5411c0e88110c2f4ad5bb7994e6755122407d2f4f807d21dec64af72f4e8",
-  "scope": "Unchanged CPU models/extraction implementation and identical development inputs; new selection features and QA are evaluated separately"
-}

@@ -1,12 +1,0 @@
-gnode020
-name, driver_version
-NVIDIA GeForce GTX 1080 Ti, 570.211.01
-Loading weights:   0%|          | 0/199 [00:00<?, ?it/s]Loading weights:  33%|███▎      | 66/199 [00:00<00:00, 629.54it/s]Loading weights:  65%|██████▍   | 129/199 [00:00<00:00, 579.08it/s]Loading weights:  94%|█████████▍| 188/199 [00:00<00:00, 580.02it/s]Loading weights: 100%|██████████| 199/199 [00:00<00:00, 597.30it/s]
-[1mBertModel LOAD REPORT[0m from: cambridgeltl/SapBERT-from-PubMedBERT-fulltext
-Key                     | Status     |  | 
-------------------------+------------+--+-
-embeddings.position_ids | UNEXPECTED |  | 
-
-Notes:
-- UNEXPECTED:	can be ignored when loading from different task/architecture; not ok if you expect identical arch.
-Linked candidates for 416 unique mention strings and 50 sentences
