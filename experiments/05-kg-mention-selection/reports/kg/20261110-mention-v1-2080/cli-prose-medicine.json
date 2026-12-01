@@ -1,0 +1,628 @@
+{
+  "context": "Medications:\nMetformin 500 mg twice daily is continued.\nAspirin 81 mg was stopped after gastrointestinal bleeding.",
+  "spans": [
+    [
+      158,
+      170
+    ],
+    [
+      171,
+      213
+    ],
+    [
+      214,
+      272
+    ]
+  ],
+  "tokens": 30,
+  "budget": 91,
+  "over_budget": false,
+  "fallback": null,
+  "fraction": 0.7,
+  "policy": "mention70",
+  "scores": [
+    0.0,
+    0.0,
+    0.0,
+    0.04539836441690086,
+    0.45398364416900855,
+    0.04539836441690086,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0,
+    0.0
+  ],
+  "use_graph": true,
+  "lexical_only": false,
+  "original_tokens": 131,
+  "selected_features": [
+    {
+      "span": [
+        158,
+        170
+      ],
+      "direct": 0.23107476482001907,
+      "graph": 0.0,
+      "lexical": 1.0
+    },
+    {
+      "span": [
+        171,
+        213
+      ],
+      "direct": 0.0,
+      "graph": 0.0,
+      "lexical": 0.0
+    },
+    {
+      "span": [
+        214,
+        272
+      ],
+      "direct": 0.0,
+      "graph": 0.0,
+      "lexical": 0.0
+    }
+  ],
+  "selected_mentions": [
+    {
+      "mention_id": "note:m17",
+      "text": "Medications",
+      "start": 158,
+      "end": 169,
+      "sentence_id": 4,
+      "sources": [
+        "scispacy_broad"
+      ],
+      "detector_labels": [
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          158,
+          169
+        ]
+      ],
+      "link_text": "Medications",
+      "alias_cui_candidates": [],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": false,
+        "chemical_detector": false
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [
+        {
+          "cui": "C3469597",
+          "score": 0.8182458281517029,
+          "in_graph": true
+        },
+        {
+          "cui": "C0013227",
+          "score": 0.8088414669036865,
+          "in_graph": true
+        },
+        {
+          "cui": "C1290952",
+          "score": 0.8012053966522217,
+          "in_graph": true
+        }
+      ],
+      "linked_cui": null
+    },
+    {
+      "mention_id": "note:m18",
+      "text": "Metformin",
+      "start": 171,
+      "end": 180,
+      "sentence_id": 5,
+      "sources": [
+        "dictionary",
+        "scispacy_bc5cdr",
+        "scispacy_broad"
+      ],
+      "detector_labels": [
+        "CHEMICAL",
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          171,
+          180
+        ]
+      ],
+      "link_text": "Metformin",
+      "alias_cui_candidates": [
+        "C0025598"
+      ],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": true,
+        "chemical_detector": true
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [
+        {
+          "cui": "C0025598",
+          "score": 0.9709575176239014,
+          "in_graph": true
+        },
+        {
+          "cui": "C0771790",
+          "score": 0.8390191793441772,
+          "in_graph": true
+        },
+        {
+          "cui": "C0770893",
+          "score": 0.834158182144165,
+          "in_graph": true
+        }
+      ],
+      "linked_cui": null
+    },
+    {
+      "mention_id": "note:m19",
+      "text": "500",
+      "start": 181,
+      "end": 184,
+      "sentence_id": 5,
+      "sources": [
+        "dictionary"
+      ],
+      "detector_labels": [
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          181,
+          184
+        ]
+      ],
+      "link_text": "500",
+      "alias_cui_candidates": [
+        "C3816747"
+      ],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": false,
+        "chemical_detector": false
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [],
+      "linked_cui": null
+    },
+    {
+      "mention_id": "note:m20",
+      "text": "twice",
+      "start": 188,
+      "end": 193,
+      "sentence_id": 5,
+      "sources": [
+        "dictionary"
+      ],
+      "detector_labels": [
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          188,
+          193
+        ]
+      ],
+      "link_text": "twice",
+      "alias_cui_candidates": [
+        "C1720725"
+      ],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": false,
+        "chemical_detector": false
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [],
+      "linked_cui": null
+    },
+    {
+      "mention_id": "note:m21",
+      "text": "twice daily",
+      "start": 188,
+      "end": 199,
+      "sentence_id": 5,
+      "sources": [
+        "dictionary"
+      ],
+      "detector_labels": [
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          188,
+          199
+        ]
+      ],
+      "link_text": "twice daily",
+      "alias_cui_candidates": [
+        "C0585361"
+      ],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": false,
+        "chemical_detector": false
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [],
+      "linked_cui": null
+    },
+    {
+      "mention_id": "note:m22",
+      "text": "daily",
+      "start": 194,
+      "end": 199,
+      "sentence_id": 5,
+      "sources": [
+        "dictionary"
+      ],
+      "detector_labels": [
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          194,
+          199
+        ]
+      ],
+      "link_text": "daily",
+      "alias_cui_candidates": [
+        "C0332173"
+      ],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": false,
+        "chemical_detector": false
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [],
+      "linked_cui": null
+    },
+    {
+      "mention_id": "note:m23",
+      "text": "Aspirin",
+      "start": 214,
+      "end": 221,
+      "sentence_id": 6,
+      "sources": [
+        "dictionary",
+        "scispacy_bc5cdr",
+        "scispacy_broad"
+      ],
+      "detector_labels": [
+        "CHEMICAL",
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          214,
+          221
+        ]
+      ],
+      "link_text": "Aspirin",
+      "alias_cui_candidates": [
+        "C0004057"
+      ],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": true,
+        "chemical_detector": true
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [
+        {
+          "cui": "C1626413",
+          "score": 0.9530637264251709,
+          "in_graph": true
+        },
+        {
+          "cui": "C0004057",
+          "score": 0.9148640036582947,
+          "in_graph": true
+        },
+        {
+          "cui": "C0360476",
+          "score": 0.9022802114486694,
+          "in_graph": true
+        }
+      ],
+      "linked_cui": null
+    },
+    {
+      "mention_id": "note:m24",
+      "text": "was",
+      "start": 228,
+      "end": 231,
+      "sentence_id": 6,
+      "sources": [
+        "dictionary"
+      ],
+      "detector_labels": [
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          228,
+          231
+        ]
+      ],
+      "link_text": "was",
+      "alias_cui_candidates": [
+        "C0043194",
+        "C1421478",
+        "C1555640",
+        "C1565156"
+      ],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": false,
+        "chemical_detector": false
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [],
+      "linked_cui": null
+    },
+    {
+      "mention_id": "note:m25",
+      "text": "after",
+      "start": 240,
+      "end": 245,
+      "sentence_id": 6,
+      "sources": [
+        "dictionary"
+      ],
+      "detector_labels": [
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          240,
+          245
+        ]
+      ],
+      "link_text": "after",
+      "alias_cui_candidates": [
+        "C0231290"
+      ],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": false,
+        "chemical_detector": false
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [],
+      "linked_cui": null
+    },
+    {
+      "mention_id": "note:m26",
+      "text": "gastrointestinal bleeding",
+      "start": 246,
+      "end": 271,
+      "sentence_id": 6,
+      "sources": [
+        "dictionary",
+        "scispacy_bc5cdr",
+        "scispacy_broad"
+      ],
+      "detector_labels": [
+        "DISEASE",
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          246,
+          271
+        ]
+      ],
+      "link_text": "gastrointestinal bleeding",
+      "alias_cui_candidates": [
+        "C0017181"
+      ],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": false,
+        "chemical_detector": false
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [
+        {
+          "cui": "C1534478",
+          "score": 0.9724860191345215,
+          "in_graph": true
+        },
+        {
+          "cui": "C0017181",
+          "score": 0.9214721918106079,
+          "in_graph": true
+        },
+        {
+          "cui": "C0235325",
+          "score": 0.8254325985908508,
+          "in_graph": true
+        }
+      ],
+      "linked_cui": null
+    },
+    {
+      "mention_id": "note:m27",
+      "text": "bleeding",
+      "start": 263,
+      "end": 271,
+      "sentence_id": 6,
+      "sources": [
+        "dictionary"
+      ],
+      "detector_labels": [
+        "ENTITY"
+      ],
+      "original_proposal_spans": [
+        [
+          263,
+          271
+        ]
+      ],
+      "link_text": "bleeding",
+      "alias_cui_candidates": [
+        "C0019080"
+      ],
+      "abbreviation_definition_span": null,
+      "context_flags": {
+        "is_negated": false,
+        "is_uncertain": false,
+        "is_historical": false,
+        "is_hypothetical": false,
+        "is_family": false
+      },
+      "modifiers": [],
+      "experiencer": "unresolved",
+      "sentence_time_expressions": [],
+      "medication_type_hint": {
+        "ontology_ingredient_role": false,
+        "chemical_detector": false
+      },
+      "medication_event_candidates": [],
+      "candidate_cuis": [],
+      "linked_cui": null
+    }
+  ],
+  "model_pins": {
+    "qwen25": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "qwen35": {
+      "model": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+    },
+    "reader": {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "sapbert": {
+      "model": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+      "revision": "090663c3ae57bf35ffe4d0d468a2a88d03051a4d"
+    }
+  },
+  "query_concept_groups": [
+    {
+      "C3469597": 0.4807023661477225,
+      "C0013227": 0.4538327625819615,
+      "C1290952": 0.4320154190063476
+    }
+  ],
+  "source": "/home2/vikeshkansal/kg-emr-selection/tests/fixtures/kg_note.txt",
+  "source_format": "note",
+  "prediction_source_hashes": {
+    "kg_selector/mention_selection.py": "8c1f4e71c95525efafba4300c95d6a8523659a4af9fa9e4ed2cf3185079caf25",
+    "kg_selector/mention_grounding.py": "dd9ccc081246d6c40351166e36a69cf77ba13f68f27666626ed330f1973eeed1",
+    "scripts/kg_mention_cli.py": "5771e38f69847072c216d7268352c4bdf0e98a7c9c56ab4bceca0aa0f461308d"
+  }
+}

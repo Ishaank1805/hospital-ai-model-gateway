@@ -1,0 +1,38 @@
+{
+  "total_audited": 99,
+  "full_support_rate_pct": 49.49,
+  "partial_support_rate_pct": 50.51,
+  "unsupported_rate_pct": 0.0,
+  "mean_distinctive_entity_coverage_pct": 85.49,
+  "mean_sentence_precision_pct": 97.81,
+  "mean_spurious_sentence_rate_pct": 2.19,
+  "per_task_breakdown": [
+    {
+      "Task": "Question Answering",
+      "Samples": 33,
+      "Full Support (%)": 45.5,
+      "Partial Support (%)": 54.5,
+      "Unsupported (%)": 0.0,
+      "Distinctive Entity Coverage (%)": 84.4,
+      "Sentence Precision (%)": 99.2
+    },
+    {
+      "Task": "Relation Extraction",
+      "Samples": 33,
+      "Full Support (%)": 48.5,
+      "Partial Support (%)": 51.5,
+      "Unsupported (%)": 0.0,
+      "Distinctive Entity Coverage (%)": 85.0,
+      "Sentence Precision (%)": 97.5
+    },
+    {
+      "Task": "Temporal Information Extraction",
+      "Samples": 33,
+      "Full Support (%)": 54.5,
+      "Partial Support (%)": 45.5,
+      "Unsupported (%)": 0.0,
+      "Distinctive Entity Coverage (%)": 87.1,
+      "Sentence Precision (%)": 96.7
+    }
+  ]
+}

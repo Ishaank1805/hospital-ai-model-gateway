@@ -1,0 +1,16 @@
+__pycache__/
+*.pyc
+.venv/
+.venv-mentions/
+artifacts/
+hf-cache/
+
+# LaTeX build files
+*.aux
+*.fdb_latexmk
+*.fls
+*.log
+*.nav
+*.out
+*.snm
+*.toc

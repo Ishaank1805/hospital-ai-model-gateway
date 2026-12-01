@@ -1,0 +1,22 @@
+{
+  "unique_alias": {
+    "targets": 40,
+    "whole_sentence_at20": 4,
+    "ner_at1": 32,
+    "ner_at5": 37,
+    "ner_exact_link_at1": 31,
+    "ner_exact_link_at5": 35,
+    "union_at1": 34,
+    "union_at5": 39
+  },
+  "ambiguous_alias": {
+    "targets": 25,
+    "whole_sentence_at20": 1,
+    "ner_at1": 22,
+    "ner_at5": 23,
+    "ner_exact_link_at1": 22,
+    "ner_exact_link_at5": 23,
+    "union_at1": 23,
+    "union_at5": 24
+  }
+}

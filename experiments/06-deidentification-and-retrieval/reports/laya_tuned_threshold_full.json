@@ -1,0 +1,103 @@
+{
+  "selected_threshold": 0.2,
+  "chosen": {
+    "threshold": 0.2,
+    "f1": 0.6187203651413341,
+    "recall": 0.7631870763970289,
+    "patients": 150
+  },
+  "trials": [
+    {
+      "threshold": 0.1,
+      "f1": 0.600256138501211,
+      "recall": 0.8574722828456673,
+      "patients": 150
+    },
+    {
+      "threshold": 0.2,
+      "f1": 0.6187203651413341,
+      "recall": 0.7631870763970289,
+      "patients": 150
+    },
+    {
+      "threshold": 0.3,
+      "f1": 0.6188772800860198,
+      "recall": 0.694638994632799,
+      "patients": 150
+    },
+    {
+      "threshold": 0.4,
+      "f1": 0.6014703720008819,
+      "recall": 0.6290518287272248,
+      "patients": 150
+    },
+    {
+      "threshold": 0.5,
+      "f1": 0.5895474757434858,
+      "recall": 0.5880523667381141,
+      "patients": 150
+    },
+    {
+      "threshold": 0.6,
+      "f1": 0.5691865355625957,
+      "recall": 0.552980096126935,
+      "patients": 150
+    },
+    {
+      "threshold": 0.7,
+      "f1": 0.5055210767291939,
+      "recall": 0.4775888030001659,
+      "patients": 150
+    },
+    {
+      "threshold": 0.8,
+      "f1": 0.40692235050600767,
+      "recall": 0.35281599287672616,
+      "patients": 150
+    },
+    {
+      "threshold": 0.9,
+      "f1": 0.013333333333333334,
+      "recall": 0.013333333333333334,
+      "patients": 150
+    }
+  ],
+  "validation_manifest": {
+    "dataset": "data/laya_generated/calibration_notes.jsonl",
+    "dataset_sha256": "1785ba30663bbbeb7d547c1a281bec564c51f8026f6858521b103a3c7c54e2b3",
+    "python": "3.12.4",
+    "platform": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+    "packages": {
+      "laya": "0.3.21",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0"
+    },
+    "settings": {
+      "dataset": "data/laya_generated/calibration_notes.jsonl",
+      "model_path": "checkpoints/laya_minimization",
+      "output": "reports/laya_tuned_calibration_full.json",
+      "threshold": 0.4,
+      "threshold_file": null,
+      "limit": null
+    },
+    "model_sha256": "8b285154d7695a78ca36fb71c9d76b6f9550e8439cd6e41a73b4ca15d940f665",
+    "model_configuration_files": {
+      "encoder/config.json": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+      "rl_agent_config.json": "49c90f8274cf5f3f7a603951bfc5b020d0a56ac07c3abdf269ae9031b3173b35",
+      "tokenizer/tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+      "tokenizer/tokenizer_config.json": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12",
+      "training.json": "9e41db2aaa8719fb115bb5372251759587d2850db18a9c44a919c2a4e7197856"
+    },
+    "tokenizer_files": {
+      "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+      "tokenizer_config.json": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86"
+    },
+    "protocol_files": {
+      "clinical_gateway/selection.py": "f81909849a87bee55843ca3d72f11913814152c3ccd87e26166fa11d8b631d9e",
+      "clinical_gateway/metrics.py": "8a7fa757fd009562baf4a483b070b5fba30161a45f0a237fb6053c99dae21810",
+      "scripts/run_laya_selection.py": "6f7d72f89a274f812333c2067be7f60884a21be0f5afc6df82d3be7f80b733ae"
+    },
+    "token_budget": 256
+  }
+}

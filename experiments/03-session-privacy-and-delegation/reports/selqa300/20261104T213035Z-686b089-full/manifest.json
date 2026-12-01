@@ -1,0 +1,53 @@
+{
+  "identity": {
+    "experiment": "selqa300",
+    "prereg": "docs/prereg_selector_qa_300.md",
+    "git_commit": "686b0897e2ef3e06724be46b0473d5afbab70a23",
+    "dry_run": false,
+    "limit": null,
+    "conditions": [
+      "full_note",
+      "section_minimizer",
+      "pubmedbert_selector",
+      "random_matched",
+      "lead_matched",
+      "laya_tuned",
+      "laya_base"
+    ],
+    "data": {
+      "sha256": "96840ce02c138146631a37065486b80c083be789b3b3914cd064aa914a0f63a4",
+      "patients": 300
+    },
+    "selector": {
+      "weights_sha256": {
+        "model.safetensors": "6d99b9de921c8be6048ba248ec6970b506554c72dd232dff66b54152f1fe7ab5"
+      },
+      "eval_metrics_matches_fb933ed": true
+    },
+    "laya": {
+      "laya_tuned": {
+        "sha256": "5e6216bfbc2f2be24ae07740bb5708485fb6dd201045fbcc5e0d0c18792fc5c1",
+        "report_dataset_sha256": "96840ce02c138146631a37065486b80c083be789b3b3914cd064aa914a0f63a4",
+        "hash_matches": true
+      },
+      "laya_base": {
+        "sha256": "75d22c8a1c977f6d1b56ea6d1edd5072ab465bf1457e55440054909235e770b5",
+        "report_dataset_sha256": "96840ce02c138146631a37065486b80c083be789b3b3914cd064aa914a0f63a4",
+        "hash_matches": true
+      }
+    },
+    "settings": {
+      "max_new_tokens": 100,
+      "selector_threshold": 0.5,
+      "empty_placeholder": "[NO TASK EVIDENCE IDENTIFIED]",
+      "baseline_seed": 20261105,
+      "repeat_check_pairs": 30
+    },
+    "reader": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "dtype": "float16"
+    }
+  },
+  "created_utc": "20261104T213035Z"
+}

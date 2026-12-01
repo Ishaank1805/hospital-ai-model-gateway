@@ -1,0 +1,42 @@
+{
+  "policy": "conservative65",
+  "scope": "Synthetic source-fidelity/function checks, not general clinical accuracy; fresh-process wall time includes all model loads",
+  "cpu_python": "/home2/vikeshkansal/kg-emr-selection/.venv-mentions/bin/python",
+  "rows": [
+    {
+      "case": "structured-medicine",
+      "passed": true,
+      "seconds": 62.65352882258594,
+      "original_tokens": 159,
+      "selected_tokens": 26
+    },
+    {
+      "case": "prose-medicine",
+      "passed": true,
+      "seconds": 64.1420177090913,
+      "original_tokens": 131,
+      "selected_tokens": 30
+    },
+    {
+      "case": "structured-labs",
+      "passed": true,
+      "seconds": 60.84159758873284,
+      "original_tokens": 159,
+      "selected_tokens": 103
+    },
+    {
+      "case": "prose-labs",
+      "passed": true,
+      "seconds": 66.5645580617711,
+      "original_tokens": 131,
+      "selected_tokens": 85
+    },
+    {
+      "case": "prose-negative",
+      "passed": true,
+      "seconds": 62.19107473408803,
+      "original_tokens": 131,
+      "selected_tokens": 80
+    }
+  ]
+}

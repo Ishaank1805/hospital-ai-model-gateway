@@ -1,0 +1,5 @@
+{
+  "complete": false,
+  "status": "stopped_cpu_temperature",
+  "error": "CPU reached 88.1 C during the first Qwen2.5-0.5B generation; 85 C hard stop. No completed output metrics. No retry performed."
+}

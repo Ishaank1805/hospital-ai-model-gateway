@@ -1,0 +1,10 @@
+{
+  "source_run": "reports/kg/20261110-mention-v1",
+  "reason": "Only reader hardware changed; partial GTX1080Ti FP16 QA discarded as a timing failure; every reader answer regenerated on RTX2080Ti",
+  "files": {
+    "mentions-development.jsonl.gz": "13bb5411c0e88110c2f4ad5bb7994e6755122407d2f4f807d21dec64af72f4e8",
+    "features-development.jsonl": "65284e6234d288ed26fc39729eb66e2095b37320dd2ad69907204bfb18e6d8fa",
+    "candidate-cache-development.json": "66da67246394b799f00ee4b1b958364f21f4eb6273ba406a429013cfc5ce3e88",
+    "contexts-development.jsonl": "be5befa407fd8625efced2add24aa0c7483ea95426ead0058177a1f5b0e2b6bc"
+  }
+}

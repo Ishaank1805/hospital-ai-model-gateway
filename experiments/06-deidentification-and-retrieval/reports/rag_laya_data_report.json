@@ -1,0 +1,23 @@
+{
+  "positive_delta": 0.1,
+  "splits": {
+    "validation": {
+      "questions": 284,
+      "cases": 14148,
+      "useful": 1641,
+      "dropped_overlong": 52
+    },
+    "calibration": {
+      "questions": 284,
+      "cases": 14196,
+      "useful": 1831,
+      "dropped_overlong": 4
+    },
+    "train": {
+      "questions": 5113,
+      "cases": 92557,
+      "useful": 36385,
+      "dropped_overlong": 33
+    }
+  }
+}

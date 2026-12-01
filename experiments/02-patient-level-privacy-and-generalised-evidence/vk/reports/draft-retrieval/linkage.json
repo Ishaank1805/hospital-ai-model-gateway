@@ -1,0 +1,26 @@
+{
+ "round 13, policy (one question per patient)": {
+  "patients": 400,
+  "expected_top1": 0.17800314045023455,
+  "share_top10": 0.23025119336128522,
+  "chance_top1": 0.0007886435331230284
+ },
+ "round 13, de-identified whole record": {
+  "patients": 400,
+  "expected_top1": 0.8825650630914826,
+  "share_top10": 0.9160006309148265,
+  "chance_top1": 0.0007886435331230284
+ },
+ "round-12 SH set, policy (linked across questions)": {
+  "patients": 230,
+  "expected_top1": 0.46789767130695975,
+  "share_top10": 0.518750770140441,
+  "chance_top1": 0.0007886435331230284
+ },
+ "round-12 SH set, de-identified whole record": {
+  "patients": 230,
+  "expected_top1": 0.691686229902641,
+  "share_top10": 0.8933837944546442,
+  "chance_top1": 0.0007886435331230284
+ }
+}

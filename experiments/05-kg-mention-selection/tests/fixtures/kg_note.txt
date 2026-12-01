@@ -1,0 +1,16 @@
+Discharge Summary
+
+Medical History:
+The patient has type 2 diabetes mellitus and attends regular outpatient follow-up.
+There is no family history of stroke.
+
+Medications:
+Metformin 500 mg twice daily is continued.
+Aspirin 81 mg was stopped after gastrointestinal bleeding.
+
+Laboratory Results:
+The RBS was 90 mg/dL on 2024-01-01 and 120 mg/dL on 2024-02-01.
+
+Follow-up:
+No fever was reported over the last four days.
+No new neurological symptoms were reported during follow-up.

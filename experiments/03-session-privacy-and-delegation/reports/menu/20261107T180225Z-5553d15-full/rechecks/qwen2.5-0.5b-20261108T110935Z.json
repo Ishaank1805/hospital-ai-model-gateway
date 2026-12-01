@@ -1,0 +1,1430 @@
+{
+  "summary": {
+    "reader": "qwen2.5-0.5b",
+    "awq_loader": null,
+    "n": 200,
+    "exact": 0.73,
+    "similarity": 0.9457855000000002,
+    "materially_different": 0.02,
+    "utc": "20261108T110935Z",
+    "code_commit": "e3ce04416676debe3e5e1fbd6d9c1933e7f5ee85",
+    "run_commit": "5553d15f9b9d4c39bf40a334c9edf35f3443a821",
+    "dirty_paths": [],
+    "host": "gnode007",
+    "engine": {
+      "engine": "hf",
+      "reader": "qwen2.5-0.5b",
+      "source": "Qwen/Qwen2.5-0.5B-Instruct",
+      "loader": "transformers",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775",
+      "dtype": "bfloat16",
+      "transformers": "4.57.1",
+      "torch": "2.9.0+cu126",
+      "gpus": [
+        "NVIDIA GeForce GTX 1080 Ti"
+      ]
+    }
+  },
+  "rows": [
+    {
+      "key": "1f3c8d89e3b6a82f8ae41af5ebec6738117524b9f6df93617d51b61f3806f19f",
+      "stored": "The timeline for the flapless implant placement procedure and postoperative evaluation was as follows:\n\n1. Postoperative evaluation showed satisfactory healing and no adverse signs or symptoms.\n2. The procedure was performed on [specific date].\n3. No complications were noted during the procedure.\n4. The patient's condition improved after the procedure.\n5. The discharge summary indicates that the procedure was completed successfully with no further issues reported.",
+      "new": "The timeline for the flapless implant placement procedure and postoperative evaluation was as follows:\n\n1. Postoperative evaluation showed satisfactory healing and no adverse signs or symptoms.\n2. The procedure was performed on [specific date].\n3. No complications were noted during the procedure.\n4. The patient's condition improved after the procedure.\n5. The discharge summary indicates that the patient is being evaluated for further follow-up procedures.",
+      "exact": false,
+      "similarity": 0.8696
+    },
+    {
+      "key": "c9e59128370f673326e64841272e1a688a18259f88fe78635fd69fdbbc8d63e3",
+      "stored": "Direct laryngoscopy is used to examine the structures within the larynx, including the vocal cords and arytenoid cartilages. The undigested food particles found at the laryngeal inlet during this procedure likely refer to debris or foreign matter that may have been ingested by the patient while eating or drinking. This could include saliva, food residue, or other particles that were not swallowed but remain in the airway.",
+      "new": "Direct laryngoscopy is used to examine the structures within the larynx, including the vocal cords and arytenoid cartilages. The undigested food particles found at the laryngeal inlet during this procedure likely refer to debris or foreign matter that may have been ingested by the patient while eating or drinking. This could include saliva, food residue, or other particles that were not swallowed but remain in the airway.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "a4c6e562b071584625f78e9a7dc4844055b970679e6184e02e899a3321e95b73",
+      "stored": "The result of the fine needle aspiration performed on the patient's right parotid gland was that it contained no visible cells or fluid. The subsequent decision made regarding treatment was to perform a superficial parotidectomy.",
+      "new": "The result of the fine needle aspiration performed on the patient's right parotid gland was that it contained no visible cells or fluid. The subsequent decision made regarding treatment was to perform a superficial parotidectomy.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "f0ed2f526297b83d78c10a6020f13a81128c1665f838a1bc3be600afefdf6cd1",
+      "stored": "Atypical femoral fracture (AFF)",
+      "new": "Atypical femoral fracture (AFF)",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "b1dbebff0fe20a83f05fb6ca9df9ab007375cdef1341c76c7b8e9c269a15a3e4",
+      "stored": "The clinical diagnosis for the patient's hospitalization was an enucleated eye, which is a type of corneal transplant. The treatment given included enucleation of the right eye for cosmetic improvement due to blindness and loss of vision. Following this procedure, a histological examination revealed that the tissue removed from the right eye was normal, indicating no signs of inflammation or infection.",
+      "new": "The clinical diagnosis for the patient's hospitalization was an enucleated eye, which is a type of corneal transplant. The treatment given included enucleation of the right eye for cosmetic improvement due to blindness and loss of vision. Following the procedure, a histological examination revealed that the tissue removed from the right eye was normal, indicating no signs of infection or inflammation.",
+      "exact": false,
+      "similarity": 0.9903
+    },
+    {
+      "key": "6bd5140bd6b86d2dafde9a4bd646c3b84d4c19b78b3e1cf1da55be4a0ee1471e",
+      "stored": "The patient underwent surgical excision of the retroperitoneal mass four months ago.",
+      "new": "The patient underwent surgical excision of the retroperitoneal mass four months ago.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "fea8148a13d4296f0ca554fc5a08d6c4085eb092facc3eca1cde1895720f690d",
+      "stored": "13 months",
+      "new": "13 months",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "777df72e2ff3880ed476064000b4e29a3435a9641ea5342f66569343fa9e1bc7",
+      "stored": "Hematemesis and melena were due to dilated small bowel loops and multiple jejunal diverticula. The patient received treatment with antispasmodics and antibiotics.",
+      "new": "Hematemesis and melena were due to dilated small bowel loops and multiple jejunal diverticula. The patient received treatment with antispasmodics and antibiotics.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "f120ef38729a3f90952c419a80fdfd82cdb4b550f3ad9e60ae1fac1bd1b79e70",
+      "stored": "Duodenal Ileus (DUI) - D-I; Apcoptosis - A-P",
+      "new": "Duodenal Ileus (DUI) - D-I; Apcoptis (AP) - A-P-Co-PT-SI",
+      "exact": false,
+      "similarity": 0.7692
+    },
+    {
+      "key": "cf1552c097c0f58976b75bbcb27a1cab200e1bb20700197183e62ff40c433879",
+      "stored": "In this discharge summary, the following abbreviations are commonly used:\n\n1. Stable - This indicates that the patient's condition has not worsened since their last visit.\n2. Further Medical Advice - This refers to the next steps or recommendations for the patient's health care needs after their current treatment.\n3. Orthopedic Department - This is the name of the specific medical facility where the patient received their initial treatment for the tumor.\n4. Tumor - This is the name of the type of cancer",
+      "new": "In this discharge summary, the following abbreviations are commonly used:\n\n1. Stable - This indicates that the patient's condition has not worsened since their last visit.\n2. Further Medical Advice - This refers to the next steps or recommendations for the patient's health care needs after their current treatment.\n3. Orthopedic Department - This is the name of the specific medical facility where the patient received their initial treatment for the tumor.\n4. Tumor - This is the name of the type of cancer",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "5389e2ee17b5809fea51a0c9b7bf545a703b6e90d469d22978cb4bee3c98123e",
+      "stored": "No, there are no abbreviations requiring expansion in this discharge summary. The key terms are \"PET/CT\" for Positron Emission Tomography Computed Tomography and \"recurrence\" referring to the return of disease.",
+      "new": "No, there are no abbreviations requiring expansion in this discharge summary. The key terms are \"PET/CT\" for Positron Emission Tomography Computed Tomography and \"recurrence\" referring to the return of disease.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "7ad70e4818a09afd600cc5f3c8e937c772290c485a80283ea013d4079aa28367",
+      "stored": "The expanded forms of \"PPA\" and \"RI\" in the context of the patient's diagnosis of duplicate palmar arch are \"superficial proper palmar arteries\" and \"deep proper palmar arteries,\" respectively.",
+      "new": "The expanded forms of \"PPA\" and \"RI\" in the context of the patient's diagnosis of duplicate palmar arch are \"superficial PPA\" and \"deep RI.\"",
+      "exact": false,
+      "similarity": 0.8085
+    },
+    {
+      "key": "1a195f021b1b3dd46a39e81a7658da893fdbc258b80e93ea2b32a0c512f3ae57",
+      "stored": "The patient underwent adjuvant chemotherapy in the postoperative period, with 6 cycles administered. This temporal information is extracted from the documentation.",
+      "new": "The patient underwent adjuvant chemotherapy in the postoperative period, with 6 cycles administered. This extraction provides temporal information about when the treatment occurred.",
+      "exact": false,
+      "similarity": 0.7368
+    },
+    {
+      "key": "eb35129b7daf2b746d42f13b6275a80e8590ad6735fabf654b6416906aee226f",
+      "stored": "The expanded forms of the abbreviated medical terms used in the hospital course and hospital course summary related to the patient's pacemaker procedure and diagnosis include:\n\n1. **Pacemaker Placement**\n2. **Transvenous Pacemaker Insertion**\n3. **Right Ventricular Septal Pacemaker Placement**\n\nThese terms reflect the procedures performed by the healthcare team during the patient's pacemaker procedure and their placement on the heart.",
+      "new": "The expanded forms of the abbreviated medical terms used in the hospital course and hospital course summary related to the patient's pacemaker procedure and diagnosis include:\n\n1. **Pacemaker Placement**\n2. **Transvenous Pacemaker Insertion**\n3. **Right Ventricular Septal Pacemaker Placement**\n\nThese terms reflect the surgical procedures performed by the healthcare provider during the patient's pacemaker procedure.",
+      "exact": false,
+      "similarity": 0.92
+    },
+    {
+      "key": "5d454c9f76cd3fc46601007705b612a81e2503e66f7959346ee9a66da79622d8",
+      "stored": "Uterine malignancy: UC, Chemotherapy: Cisplatin, Doxorubicin",
+      "new": "Uterine malignancy: UC, Chemotherapy: Cisplatin, Doxorubicin, Vincristine, Paclitaxel",
+      "exact": false,
+      "similarity": 0.8571
+    },
+    {
+      "key": "4abf6770ed1ff900562722705dc8c7134cdf8d1dcf8a1e3a7a4f4c81ec3096d6",
+      "stored": "Paraphus plana vitrectomy, par plana lensectomy, epiretinal membrane peeling, partial retinal incision, endophotocoagulation, and silicone oil tamponade.",
+      "new": "Paraphus plana vitrectomy, par plana lensectomy, epiretinal membrane peeling, partial retinal incision, endophotocoagulation, and silicone oil tamponade.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "1c7041c5c47133b4197a21fca3fb811e52f0ccee547fcc068a527ce3e0dfd270",
+      "stored": "The patient was hospitalized due to symptoms of weakness, dizziness, and chest discomfort. They were treated with an ICD and discharged on sotalol.",
+      "new": "The patient was hospitalized due to symptoms of weakness, dizziness, and chest discomfort. They were treated with an ICD and discharged on sotalol.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "41a49801d5269b25326278969b15328c39d2fa1b88f63db05f63fa174c3b3001",
+      "stored": "In this discharge summary, the following abbreviations related to the patient's treatment require expansion:\n\n- Arterial: Arteriovenous (e.g., CVP)\n- High Flow: Hyperbaric Oxygen Therapy (HFT)",
+      "new": "In this discharge summary, the following abbreviations related to the patient's treatment require expansion:\n\n- Arterial: Arteriovenous (e.g., CVP)\n- High Flow: Hyperbaric Oxygen Therapy (HFT) or Hyperbaric Oxygen Concentration (HBOT)\n\nThese terms are crucial for understanding the specific treatments administered by the healthcare provider.",
+      "exact": false,
+      "similarity": 0.7213
+    },
+    {
+      "key": "a18d6343eca7a1213943ecbf6173e6e248e418e18e140d871a11bc8f6d0a3c71",
+      "stored": "The patient's extended submandibular abscess is related to the subsequent hepatic abscess identified via an abdominal CT scan through the process of diagnosis.",
+      "new": "The patient's extended submandibular abscess is related to the subsequent hepatic abscess identified via an abdominal CT scan through the process of diagnosis.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "56672c48a9d8a693bc1cdcb13b4895913c7b2afdf4a84ec9e35f85b9566bde37",
+      "stored": "The catheter fragment was surgically removed 2 years ago due to the potential risk of hematoma and abscess formation in the setting of chemotherapy-associated pancytopenia.",
+      "new": "The catheter fragment was surgically removed 2 years ago due to the potential risk of hematoma and abscess formation in the setting of chemotherapy-associated pancytopenia.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "f68de1872bb2a2857247cd748816cfe9c36cdcc28f90e77e331801d67dfe26e5",
+      "stored": "Chronic cholecystitis",
+      "new": "Chronic cholecystitis",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "838b55916de1746cb57575a45e46ded067c6f5450f7adf39c177d4164ffa8ddb",
+      "stored": "The patient was diagnosed with liver fluke infestation when they were diagnosed with it. The treatment was initiated with triclabendazole at a dose of 10-12 mg/kg for 1-2 days, and the symptoms improved, and biochemical values returned to normal. Temporal information can be extracted as the treatment started (1-2 days) and ended (1-2 days).",
+      "new": "The patient was diagnosed with liver fluke infestation when they were diagnosed with it. The treatment was initiated with triclabendazole at a dose of 10-12 mg/kg for 1-2 days, and the symptoms improved, and biochemical values returned to normal. Temporal information can be extracted as the treatment started (1-2 days) and ended (after improvement in symptoms).",
+      "exact": false,
+      "similarity": 0.94
+    },
+    {
+      "key": "8af6d1fa6a1896c8163facf111eefcff8eae622eeaeaf9d88140b84e610bd1ed",
+      "stored": "The patient developed conductive dysphasia and memory impairment six hours after the surgery. It took 36 hours for her symptoms to resolve with Dexamethasone.",
+      "new": "The patient developed conductive dysphasia and memory impairment six hours after the surgery. It took 36 hours for her symptoms to resolve with Dexamethasone.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "33576127a44b4a143f839a5d1c8a45013715ffacbda8b7c45366bfe9f2acd357",
+      "stored": "VPA, TPM, VGA, OXC, oral prednisone, SCN2A mutation.",
+      "new": "VPA, TPM, VGA, OXC, oral prednisone, SCN2A mutation.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "f112bbdbb338790f19b6ece786dca13669c4dcaf5a1924292971bbbe25d653ba",
+      "stored": "The multidrug anti-TB regimen was prescribed for 6 months and was completed.",
+      "new": "The multidrug anti-TB regimen was prescribed for 6 months and was completed.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "a947009495eb7d478d6a31aee1be3bd85e10e96f973d3f9382f29293f3623d94",
+      "stored": "Confusion on admission is associated with eye closure sensitivity with the tendency for generalized seizure.",
+      "new": "Confusion on admission is associated with eye closure sensitivity with the tendency for generalized seizure.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "ad6a64b2f95e2ecb82f6775450f86206f3346eef41cf420f80079e03d99fd035",
+      "stored": "No Head-Up Tilt Test Results, Supine Blood Pressure 112/61 mmHg, Heart Rate 62 bpm, No Hypertension, No Cerebral Hypoperfusion",
+      "new": "No Head-Up Tilt Test Results, Hypertensive Crisis, Cerebral Hypoperfusion, Neurogenic Orthostatic Hypotension",
+      "exact": false,
+      "similarity": 0.4516
+    },
+    {
+      "key": "a8a291cfc254e96184faa0b5680665ab5ea53beda856f6f29de01df980a0cdea",
+      "stored": "The duration between the patient's admission to and discharge from the hospital is 7 days.",
+      "new": "The duration between the patient's admission to and discharge from the hospital is 7 days.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "5cc0ce60d25c913b7dda291bc25795b3ebe2fd2087bc2933822eeb37dc9c374f",
+      "stored": "Corneal thinning, MRSA infection, 2.0-mm area, 80% corneal thinning, irregularities of the epithelium.",
+      "new": "Corneal thinning, MRSA infection, 2.0-mm area, 80% corneal thinning, irregularities of the epithelium",
+      "exact": false,
+      "similarity": 1.0
+    },
+    {
+      "key": "6f77cdb4519ef6465a8276e91bc3056cd2123b4da9aebbbdf25ec1f0e9499a8c",
+      "stored": "PIT-1 positive plurihormonal adenoma expressed GH, TSH, and alpha-subunit.",
+      "new": "PIT-1 positive plurihormonal adenoma expressed GH, TSH, and alpha-subunit.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "a85a9cb181c6f1128220157ad63e6886f2acd9ceab3e371281267813dfb9ce37",
+      "stored": "The cause of death for the patient was candida albicans infection in the sputum culture.",
+      "new": "The cause of death for the patient was candida albicans infection in the sputum culture.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "443e08d4e72f07b891eebd6f6770c93d5ea80577b1795750a56dadb059961e35",
+      "stored": "The patient presented with difficulty placing her dentures, a painful lump towards the back of the tongue, and a 20-pound unintentional weight loss. The tumor was initially diagnosed as a stage T4N2C1M0 oral cavity and BOT carcinoma due to its size and spread to other areas.",
+      "new": "The patient presented with difficulty placing her dentures, a painful lump towards the back of the tongue, and a 20-pound unintentional weight loss. The tumor was initially diagnosed as a stage T4N2C1M0 oral cavity and BOT carcinoma due to its size and spread to other areas.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "09799473ba8fa3635b474a77712b81f8b73a661887bb4956825d672d662cbef7",
+      "stored": "The cystic tumor in the head of the pancreas is related to the diagnosis of a mixed type IPMC with partial microinvasion. This relationship can be inferred from the information that the tumor was found in the ventral pancreas of the pancreas divisum, which suggests it originates from the head of the pancreas. The presence of both well-differentiated adenocarcinoma and partial microinvasion indicates that this tumor likely represents a more advanced form of the disease rather than a",
+      "new": "The cystic tumor in the head of the pancreas is related to the diagnosis of a mixed type IPMC with partial microinvasion. This relationship can be inferred from the information that the tumor was found in the ventral pancreas of the pancreas divisum, which suggests it originates from the head of the pancreas. The presence of both well-differentiated adenocarcinoma and partial microinvasion indicates that this tumor likely represents a more advanced form of the disease rather than a",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "52624040d6915454f22a8021befbbaf87be17c9c7eb2b876a62fa76f67490c74",
+      "stored": "Enteric duplication cyst",
+      "new": "Enteric duplication cyst",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "6a620c12ba50212dd642e8f87e9d71499a99ae3f0c8fe17abff59632eb81630e",
+      "stored": "The patient was instructed to follow up with neurosurgery and OMFS within two weeks and one week after discharge, respectively.",
+      "new": "The patient was instructed to follow up with neurosurgery and OMFS within two weeks and one week after discharge, respectively.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "f46720d021df32e292e56d250a0e1752381bd757c56410ea8d97915dad198bac",
+      "stored": "Certainly! Here's an expanded version of the abbreviations:\n\n- Post-procedure arteriogram: Post-stenting arteriography\n- Widespread: Widely distributed\n- Stenotic segment: Narrowed section\n- Basilar artery: Anterior cerebral artery\n- DSA: Digital subtraction angiography\n- Modified Rankin scale: Modified Barthel Index score\n- Restenosis: Re-narrowing of an existing blood vessel\n- Intimal hyperplasia: Increased",
+      "new": "Certainly! Here's an expanded version of the abbreviations:\n\n- Post-procedure arteriogram: Post-stenting arteriography\n- Widespread: Widely distributed\n- Stenotic segment: Narrowed or blocked section\n- Basilar artery: Anterior cerebral artery\n- DSA: Digital subtraction angiography\n- Modified Rankin scale: Modified Barthel Index score\n- Restenosis: Re-narrowing of an already narrowed vessel\n- Intimal hyperplasia",
+      "exact": false,
+      "similarity": 0.9176
+    },
+    {
+      "key": "afe87809568de03324257e7ed38bfb456a26bf7ae88b91ec99e27e45b9143618",
+      "stored": "The patient's G6PD deficiency diagnosis led to the development of immune hemolysis after receiving the third dose of methylene blue.",
+      "new": "The patient's G6PD deficiency diagnosis led to the development of immune hemolysis after receiving the third dose of methylene blue.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "89404f921f6d34c0960fd4db59fbf4cd3bd6517169faa16cacd0f48faec9f37f",
+      "stored": "The patient underwent an emergency clipping of the ruptured ACoA aneurysm through left-side pterional craniotomy. Follow-up cerebral angiography revealed a remnant aneurysm behind the surgical clip that had regressed almost completely after 12 months. A recommendation to monitor the remaining tiny aneurysm with digital subtraction angiography (DSA) after 12 months was made.",
+      "new": "The patient underwent an emergency clipping of the ruptured ACoA aneurysm through left-side pterional craniotomy. Follow-up cerebral angiography revealed a remnant aneurysm behind the surgical clip that had regressed almost completely after 12 months. A recommendation to monitor the remaining tiny aneurysm with digital subtraction angiography (DSA) after 12 months was made.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "b4d74aa8161072f25b43761cadaabc5e1664d86de2d394c1f35efa1ac2dea556",
+      "stored": "The patient is scheduled to follow-up with the medical team for further evaluation to determine the cause of the discrepant serology test results.",
+      "new": "The patient is scheduled to follow-up with the medical team for further evaluation to determine the cause of the discrepant serology test results.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "e3a7e7e7fe5b810b2e31f3330a35a5363a748ce86639985f5228d929d0048e2e",
+      "stored": "The cause of the patient's acute rhabdomyolysis was statin-induced necrotizing myopathy. The treatment initiated included intravenous hydration, methylprednisone, and intravenous immunoglobulin. Despite these interventions, the patient's condition continued to deteriorate, leading to acute renal failure, acute tubular necrosis, and encephalopathy.",
+      "new": "The cause of the patient's acute rhabdomyolysis was statin-induced necrotizing myopathy. The treatment initiated included intravenous hydration, methylprednisone, and intravenous immunoglobulin. Despite these interventions, the patient's condition continued to deteriorate, leading to acute renal failure, acute tubular necrosis, and encephalopathy.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "cacc67fb92d7bdb774312fc8e0c1d5bb70441cb49a1358b1c8b1e9622b18bb6c",
+      "stored": "10 days",
+      "new": "10 days",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "cb754451e492180cd9b54fbff53afb8bae73b63c4b741def2719e953246d972b",
+      "stored": "The patient's symptoms included one-year history of scalp swelling and a six-month history of cervical swelling, which prompted the FNAC to be performed due to the presence of melanin in one of the slides stained by Fontana Masson.",
+      "new": "The patient's symptoms included one-year history of scalp swelling and a six-month history of cervical swelling, which prompted the FNAC to be performed due to the presence of melanin in one of the slides stained by Fontana Masson.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "f0d73ca8e11e582129a1d7804bcdd9dbb8008f67fe4d39665077e219ad33999f",
+      "stored": "Adult-Onset Still's Disease",
+      "new": "Adult-Onset Still's Disease",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "4f843f22a42ac3f573cac412a5ea53c498595c20019f05ebe06b13c35717d9ed",
+      "stored": "The patient's large vessel vasculitis was related to the corticosteroid and methotrexate treatments, as they were initiated after the PET scan indicated diffuse, intense FDG uptake consistent with a large vessel vasculitis.",
+      "new": "The patient's large vessel vasculitis was related to the corticosteroid and methotrexate treatments.",
+      "exact": false,
+      "similarity": 0.5641
+    },
+    {
+      "key": "332da7cdf73955ebebafb7df0e5ff9d0402768e45a3512d40514499bd1f0362e",
+      "stored": "Posterior spinal arthrodesis",
+      "new": "Posterior spinal arthrodesis",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "66d0cce9920b89ddd293fa09e071a0bcd051b3b1a41db7c194f8379dbe2d1638",
+      "stored": "Yes, the patient was diagnosed with cor triatriatum sinister during admission. The diagnosis was planned for laparoscopic ovarian mass excision under anesthesia. No further recommendations or treatments were given at the time of discharge.",
+      "new": "Yes, the patient was diagnosed with cor triatriatum sinister during admission. The diagnosis was planned for laparoscopic ovarian mass excision under anesthesia. No further recommendations or treatments were given at the time of discharge.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "759541c288343d55da61ee0f53e94471c8534910d3384f8a02d9543e366eb85d",
+      "stored": "The diagnosis of the patient ten months after surgery was metastatic myoepithelial carcinoma of the parotid gland. Metastasis was also found in the lung, parotid gland, and preauricular region.",
+      "new": "The diagnosis of the patient's metastatic melanoma was ten months after surgery, and it was found in the lung, parotid gland, and preauricular region.",
+      "exact": false,
+      "similarity": 0.7391
+    },
+    {
+      "key": "fbc18e0a8b2b3510b1778fbae7b4fcea25e0211333991f905ac999bfb01350a0",
+      "stored": "The symptoms reported by the patient before being diagnosed with multiple painful tumors lasted for 8 years.",
+      "new": "The symptoms reported by the patient before being diagnosed with multiple painful tumors lasted for 8 years.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "c972291dd5d57f84cd13ca284d86c797083ef9a723934b7aca152d87d1a40a32",
+      "stored": "The GASHEE lotion formulation led to a significant reduction in hair shedding and new hair growth within three months, with the patient's hair loss stopping and new hair growing again over the following period.",
+      "new": "The GASHEE lotion formulation led to a significant reduction in hair shedding and new hair growth within three months, with the patient's hair loss stopping and new hair growing again over the following period.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "b4112490c6bcfda3d6526d0479f300e6254e74404bc1ef5faa55eac05add2d20",
+      "stored": "The patient's elevated blood urea nitrogen (BUN) and creatinine levels suggest that they may have been exposed to Zika Virus (ZIKV), which can cause kidney damage. This relationship is supported by the findings from the relation extraction analysis of the discharge summary.",
+      "new": "The patient's elevated blood urea nitrogen (BUN) and creatinine levels suggest that they may have been exposed to Zika Virus (ZIKV), which can lead to kidney damage. This relationship is supported by the findings from the relation extraction analysis of the discharge summary.",
+      "exact": false,
+      "similarity": 0.961
+    },
+    {
+      "key": "0558d97d04fa5c0232211530d389d99edeceb71a7f1024fd7eacaac049ce2bbc",
+      "stored": "Alveolar Soft-Part Sarcoma (ASPS)",
+      "new": "Alveolar Soft-Part Sarcoma (ASPS)",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "92cedc4a3f6ee111cdbaca913c5f11d555887c826b8474039a94e701936db892",
+      "stored": "Dasatinib was used as part of the initial treatment regimen for this patient with acute myeloid leukemia (AML) and monocytic features. The patient received a 7+3 cytarabine-based induction regimen followed by additional daily doses of dasatinib starting on day 7.",
+      "new": "Dasatinib was used as part of the initial treatment regimen for this patient with acute myeloid leukemia (AML) and monocytic features.",
+      "exact": false,
+      "similarity": 0.7018
+    },
+    {
+      "key": "1d86bdc484038143ca20cc56e5c1fcee7d3970fe930060033144b1e543c42a66",
+      "stored": "The patient's symptoms of masculinization were present for approximately two years before admission to the Gynecology department.",
+      "new": "The patient's symptoms of masculinization were present for approximately two years before admission to the Gynecology department.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "957c796feb335a70b64187c94f005864cd6935a44bac8e0ce77e1b592e1d82ac",
+      "stored": "The primary reason for the emergency caesarean section was severe intrauterine growth restriction (IUGR) at 33 weeks gestation. The patient survived for 72 hours post-surgery.",
+      "new": "The primary reason for the emergency caesarean section was severe intrauterine growth restriction (IUGR) at 33 weeks gestation. The patient survived and weighed 3.7 kg at 3 months post-surgery.",
+      "exact": false,
+      "similarity": 0.7917
+    },
+    {
+      "key": "54da6022e416fa832664087241f81cf1ca61d43244d4c54d8fffe8f1cff911e1",
+      "stored": "No, there are no abbreviations used in the discharge summary related to the patient's diagnosis and treatment that need to be expanded. The summary focuses solely on the patient's diagnosis (acute appendicitis) and treatment recommendations (emergency surgery).",
+      "new": "No, there are no abbreviations used in the discharge summary related to the patient's diagnosis and treatment that need to be expanded.",
+      "exact": false,
+      "similarity": 0.7547
+    },
+    {
+      "key": "490e4117c0c147fd89f8d0fa00e28c20bc63c6cfda5c50a7675c8d5dbf79f61c",
+      "stored": "The patient's viral diagnosis was SARS-CoV-2 (coronavirus), and the laboratory test used to confirm it was RT PCR from nasopharyngeal swab.",
+      "new": "The patient's viral diagnosis was SARS-CoV-2 (coronavirus), and the laboratory test used to confirm it was RT PCR from nasopharyngeal swab.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "999324d3135d99f18885cab6e908d15c47eb7a9883a3181c21125283920a8c7f",
+      "stored": "Combined spinal and epidural anesthetic technique",
+      "new": "Combined spinal and epidural anesthetic technique",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "afb46c52ba0b8b3c5d6a5febdb1055c65bbd1100924e34c0289bbedf6cd53f25",
+      "stored": "Primary ES/PNET of the left renal pelvis was diagnosed and treated with adjuvant chemotherapy with Adriamycin and Ifosfamide.",
+      "new": "Primary ES/PNET of the left renal pelvis was diagnosed and treated with adjuvant chemotherapy with Adriamycin and Ifosfamide.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "092293d94f907dcb085ca91a76f0c36303b3c2cc197fd6885e4a2b3eb01fc3b4",
+      "stored": "The oropharyngeal defect was reconstructed using a combination of the buccinator myomucosal flap and the buccal fat pad flap.",
+      "new": "The oropharyngeal defect was reconstructed using a combination of the buccinator myomucosal flap and the buccal fat pad flap.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "9d765a75e2e6a831e82d49923d7cfeacf13af1ef2950e5e0341fbc79927fd5ba",
+      "stored": "The patient's symptoms led to the admission due to coffee ground emesis, acid reflux, and other gastrointestinal issues. Treatment for GOO was initiated immediately upon admission. The discharge summary does not contain temporal information about when the treatment for GOO was initiated.",
+      "new": "The patient's symptoms led to the admission due to coffee ground emesis, acid reflux, and other gastrointestinal issues. Treatment for GOO was initiated immediately upon admission. The discharge summary does not contain temporal information about when the treatment for GOO was initiated.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "ce0f3559778a0fbbf9f02540a5ad9065d9a253a121e9e434bc4d7c470dc40a26",
+      "stored": "Persistent Sternotomy Pain Syndrome (PSPS) primarily caused chest pain during the patient's daily activities, leading to the diagnosis based on the evaluation of their perception of sensitive skin areas.",
+      "new": "Persistent Sternotomy Pain Syndrome (PSPS) primarily caused chest pain during the patient's daily activities, leading to the diagnosis based on the evaluation of their perception of sensitive skin areas.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "dd9d93d7daf5ab91c802090f9de916b93c3054dafd13875f0f68721c9171f6fa",
+      "stored": "Posterior displacement of sideburns requires expansion in the discharge summary.",
+      "new": "Posterior displacement of sideburns requires expansion in the discharge summary.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "a95c09777b605cbe2536349201d55487cc9a83dd98b20c97f86e809a40c1085b",
+      "stored": "The patient received intravenous methylprednisolone for 3 days before switching to prednisone. The increase in ascites was attributed to the steroids, but subsequent attempts at steroid reduction led to continued ascites despite tapering to less than 10 mg daily.",
+      "new": "The patient received intravenous methylprednisolone for 3 days before switching to prednisone. The increase in ascites was attributed to the steroids, but subsequent attempts at steroid reduction led to continued ascites despite tapering to less than 10 mg daily.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "e91aa679d2f26da1cf9de0bd836528c30c0317677c5406a899768b901f2a4257",
+      "stored": "A re-intervention due to symptomatic status was recommended.",
+      "new": "A re-intervention due to symptomatic status was recommended.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "d3a2ad56bac49d109c0aa7fc42d817c9420da2429d364faab063b35c0b3c77c5",
+      "stored": "The patient was clinically diagnosed with recurrent meningeal hemangiopericytoma in 2018 and received treatment including Gamma-knife therapy and a craniotomy.",
+      "new": "The patient was clinically diagnosed with recurrent meningeal hemangiopericytoma in 2018 and received treatment including Gamma-knife therapy and a craniotomy.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "676d1f689a0d1239a7f31315bf8ebdc1624a4feefcaa54167fc0c950d5263365",
+      "stored": "According to the discharge summary, the patient was discharged from our clinic with plans for follow-up.",
+      "new": "According to the discharge summary, the patient was discharged from our clinic with plans for follow-up.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "18af229b09636d6daa62e01447017763ae00a5f2d8222b91aa2b366b932eb10e",
+      "stored": "MRI and F-18 FDG-PET/CT scans were performed to rule out malignant diseases.",
+      "new": "MRI and F-18 FDG-PET/CT scans were performed to rule out malignant diseases.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "da5d1911bce8b8d547a818666dfb18e1532cdcdbc97feee366399db9950cbf5a",
+      "stored": "During induction, the patient received remifentanil, and during maintenance, he received desflurane.",
+      "new": "During induction, the patient received remifentanil, and during maintenance, he received desflurane.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "05a9096fc0b4299b04dc28a37f0bcd1b0f8d13c3b70ea7ea73ad5fe95f52618b",
+      "stored": "The patient's hepatitis B diagnosis was related to the start of hemodialysis, as indicated by the discharge summary where it states \"Hemodialysis was started, and the patient was diagnosed with hepatitis B.\"",
+      "new": "The patient's hepatitis B diagnosis was related to the start of hemodialysis, as indicated by the discharge summary where it states \"Hemodialysis was started, and the patient was diagnosed with hepatitis B.\"",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "5fcf1aebaa3ab63353148aa0a655a34b967808f1b986b642fd57dce3a60c4746",
+      "stored": "The patient was diagnosed with a subcutaneous mass in the left loin four months ago, and the recommended treatment plan after initial response to sunitinib included palliative first-line therapy of sunitinib for three cycles.",
+      "new": "The patient was diagnosed with a subcutaneous mass in the left loin four months ago, and the recommended treatment plan after initial response to sunitinib included palliative first-line therapy of sunitinib for three cycles.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "2773d7dce39bbe61398d5b9a53d8062e11b27384d3051d5a181899105a87eeea",
+      "stored": "The patient's chronic colonization with Staphylococcus aureus, Stenotrophomonas maltophilia, and Pseudomonas aeruginosa is related to the oral antibiotics (trimethoprim/sulfamethoxazole, doxycycline) and intravenous regimens (piperacillin/tazobactam, tobramycin) used during their hospital course.",
+      "new": "The patient's chronic colonization with Staphylococcus aureus, Stenotrophomonas maltophilia, and Pseudomonas aeruginosa is related to the oral antibiotics (trimethoprim/sulfamethoxazole, doxycycline) and intravenous regimens (piperacillin/tazobactam, tobramycin) used during their hospital course.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "7f037aac8f86bcf66629e75f7db6aa408e4425009ae3fa26aa6e28b22b1392d0",
+      "stored": "The relationship between the foreign object found in the oropharynx and the patient's symptoms is that it likely caused the nausea, vomiting, and foreign body sensation.",
+      "new": "The relationship between the foreign object found in the oropharynx and the patient's symptoms is that it likely caused the nausea, vomiting, and foreign body sensation.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "533e20bd1cee0d7c9eb62a57f4497b3bfbaac2ea08dd5a88579dea938e6795f2",
+      "stored": "Acute/subacute ischemic stroke and recent use of oral contraceptive pills containing combination estrogen/progesterone.",
+      "new": "Acute/subacute ischemic stroke and recent use of oral contraceptive pills containing combination estrogen/progesterone.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "7b78a960ba9bed8f32d051cb24d08b9cfc3bf99a8640c8141a898984d12f688a",
+      "stored": "Expanded form of abbreviated terms:\n- Seropositive Rheumatoid Arthritis (RA)\n- Hydroxychloroquine (HCQ)\n- Methotrexate (MTX)\n- Leflunomide\n- Pauci-immune focal necrotizing glomerulonephritis\n- Moderate chronic damage\n- Microscopic polyangiitis (MPA)\n- Median delay of 10.5 years (range 4-43 years)\n- Renal biopsy revealed",
+      "new": "Expanded form of abbreviated terms:\n- Seropositive Rheumatoid Arthritis (RA)\n- Hydroxychloroquine (HCQ)\n- Methotrexate (MTX)\n- Leflunomide\n- Pauci-immune focal necrotizing glomerulonephritis\n- Moderate chronic damage\n- Microscopic polyangiitis (MPA)\n- Median delay of 10.5 years (range 4-43 years)\n- Renal biopsy",
+      "exact": false,
+      "similarity": 0.9855
+    },
+    {
+      "key": "ff19dbf1a4bdc8969aea224562e4ba668edc10b5f6ee703703fca79ce6970fc5",
+      "stored": "Mild proliferation of collateral vessels from the distal internal carotid artery is associated with a progressive vascular occlusive process, which may be indicative of Moyamoya disease.",
+      "new": "Mild proliferation of collateral vessels from the distal internal carotid artery is associated with a progressive vascular occlusive process, which may be indicative of Moyamoya disease.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "a46e31d468032ccbb5e17c8cb8c72c55026b4df96224448710dcbc43726bbd5f",
+      "stored": "The reason for adjusting the antibiotic therapy was because the first pus culture revealed Prevotella bivia, which was not previously identified in the patient's previous cultures. The second pus culture confirmed the presence of multiple bacteria, including Prevotella spp. and Streptococcus agalactiae spp.",
+      "new": "The reason for adjusting the antibiotic therapy was because the first pus culture revealed Prevotella bivia, which was not previously identified in the patient's previous cultures. The second pus culture confirmed the presence of multiple bacteria, including Prevotella spp. and Streptococcus agalactiae spp.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "f2c7e1481b255b4f6e33765dd48a6928b1555ff48f09ac61332b8d9bd984f24a",
+      "stored": "Complications experienced by the patient after the administration of HBOC-201 included asymptomatic methemoglobinemia, left lower lobe pneumonia, Klebsiella and Enterococcus species infection, and cardiac arrest due to tissue ischemia. The treatments given for these complications were ascorbic acid (for methemoglobinemia), IV methylene blue (for pneumonia), and piperacillin/tazobactam (for urinary tract infections).",
+      "new": "Complications experienced by the patient after the administration of HBOC-201 included asymptomatic methemoglobinemia, left lower lobe pneumonia, Klebsiella and Enterococcus species infection, and cardiac arrest due to tissue ischemia. The treatments given for these complications were ascorbic acid (for methemoglobinemia), IV methylene blue (for pneumonia), and piperacillin/tazobactam (for urinary tract infections).",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "8579f6d60ca7732bf2cfd5826246fe874f51df648cc17b409b0aedac59abcf0e",
+      "stored": "The 55-year-old male patient was admitted to the hospital due to a painless perianal mass. Following surgery, the patient was discharged with no further treatment required.",
+      "new": "The 55-year-old male patient was admitted to the hospital due to a painless perianal mass. Following surgery, the patient was discharged with no further treatment required. The primary treatment was removal of the peri-anal mass, which was confirmed by postoperative pathology as having cystic appearance and vascular signals, with immunohistochemical results indicating positive CD34 and vimentin.",
+      "exact": false,
+      "similarity": 0.6111
+    },
+    {
+      "key": "5f1100471470bbdfa7d755778e5001f2615c15708e5a1436c2b9e69cb68eb985",
+      "stored": "The proposed treatment plan included two phases:\n\n1. **First Phase**: To correct the arch alignment by moving the palatally placed tooth labially and preventing pulp exposure.\n2. **Third Phase**: To retentive grooves on mesiopalatal and distopalatal aspects for additional retention and esthetic composite resin restoration.\n\nThis treatment plan successfully corrected the patient's arch alignment and restored esthetics while preserving the vitality of the tooth.",
+      "new": "The proposed treatment plan included two phases:\n\n1. **First Phase**: To correct the arch alignment by moving the palatally placed tooth labially and preventing pulp exposure.\n2. **Third Phase**: To retentive grooves on mesiopalatal and distopalatal aspects for additional retention and esthetic composite resin restoration.\n\nThis treatment plan successfully corrected the patient's arch alignment and restored esthetics while preserving the vitality of the tooth.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "9ab50f08cab4ef27e1e53d899ea87999044a76b75f0e0664509264a6cb128fa0",
+      "stored": "\"ANAPHYLAXIC REACTION, ANAPHYLACTIC, ANAPHYLAXMIC, ANAPHYLAXMATIC, ANAPHYLAXIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC,",
+      "new": "\"ANAPHYLAXIC REACTION, ANAPHYLACTIC, ANAPHYLAXMIC, ANAPHYLAXMATIC, ANAPHYLAXIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC, ANAPHYLACTIC,",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "5d1462b6d84181d55a0783ccb6138a2d3f1311a80c58cab716c4354fbc1c4456",
+      "stored": "The hospital course and treatment plan for this female patient with a latent phase of labor at gestational week 40+6 included:\n\n1. Administering additional fluids, antibiotics, and LMWH (low molecular weight heparin) to stabilize her clinical condition.\n2. Gradually improving her clinical condition.\n3. Successfully extubating her on HD 15.\n4. Discharging her from the hospital on HD 19 after 2 days of monitoring for respiratory distress, fever",
+      "new": "The hospital course and treatment plan for this female patient with a latent phase of labor at gestational week 40+6 included:\n\n1. Administering additional fluids, antibiotics, and LMWH (low molecular weight heparin) to stabilize her clinical condition.\n2. Gradually improving her clinical condition.\n3. Successfully extubating her on HD 15.\n4. Discharging her from the hospital on HD 19 after 2 days of monitoring for respiratory distress, fever",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "caae926af5ab85d1c5e2b3a00e5fa57babc7a2ac8fe7efd08789424a0f5c695d",
+      "stored": "Yes, there is evidence suggesting a possible correlation between the patient's hyperkalemia-related bradyarrhythmia and the use of Nicorandil, as indicated by the potassium channel syndrome.",
+      "new": "Yes, there is evidence suggesting a possible correlation between the patient's hyperkalemia-related bradyarrhythmia and the use of Nicorandil, as indicated by the potassium channel syndrome.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "3269fd24fcb356616a3d3fbd4ad0d54f4782489d94399bf0d13561fa443716d4",
+      "stored": "The principal diagnosis in the given discharge summary is Bronchiectasis and interstitial fibrosis. The recommended follow-up for the patient is to be referred to a primary care physician for continued monitoring and management of their condition.",
+      "new": "The principal diagnosis in the given discharge summary is Bronchiectasis and interstitial fibrosis. The recommended follow-up for the patient is to be referred to a primary care physician for continued monitoring and management of their condition.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "04eb7cc0ac4abd2cf8b43967351af63d2334b8544cb39a6bf00820000a246d59",
+      "stored": "The relationship between the patient's 'cholecysto-choledocholithiasis' and the 'dilated intrahepatic bile duct' that led to 'laparotomy utilizing a right subcostal incision under general anesthesia' and 'cholecystectomy and cholangioduodenostomy' is as follows:\n\n1. Cholecysto-choledocholithiasis - This condition involves the formation of gallstones within the gallbladder or its ducts",
+      "new": "The relationship between the patient's 'cholecysto-choledocholithiasis' and the 'dilated intrahepatic bile duct' that led to 'laparotomy utilizing a right subcostal incision under general anesthesia' and 'cholecystectomy and cholangioduodenostomy' is as follows:\n\n1. Cholecysto-choledocholithiasis - This condition involves the formation of gallstones within the gallbladder or its ducts",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "a611da97b870cc994d42de226be1e109e40fedddd50f7ed638717fa90115df7a",
+      "stored": "Transcatheter therapy was performed for the patient's LV PSA, and it was verified by left ventriculography (LVG) that the plug position was complete.",
+      "new": "Transcatheter therapy was performed for the patient's LV PSA, and it was verified by left ventriculography (LVG) that the plug position was complete.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "03df92980ebf6aacd90169a98ab442cb134d0aec60ca7da9f25d9c01b8f63056",
+      "stored": "The patient was admitted to the ophthalmology clinic on [specific date] and discharged on [specific date].",
+      "new": "The patient was admitted to the ophthalmology clinic on [specific date] and discharged on [specific date].",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "83aa84aa947e396348894e84939959c673316ec91fb4c4d7e76813c754304505",
+      "stored": "The diagnosis of Wolfram syndrome was made after a thorough diagnostic evaluation, including a muscle biopsy showing multiple heteroplasmic deletions suggestive of a mitochondrial disorder. The genetic testing for other disorders like OPA1, MELAS, MERFF, LHON, and NARP was negative, but sequencing of the patient's DNA through targeted exome revealed a homozygous c.1672C > T (p.R558C) missense mutation in exon 8",
+      "new": "The diagnosis of Wolfram syndrome was made after a thorough diagnostic evaluation, including a muscle biopsy showing multiple heteroplasmic deletions suggestive of a mitochondrial disorder. The genetic testing for other disorders like OPA1, MELAS, MERFF, LHON, and NARP was negative, but sequencing of the patient's DNA through targeted exome revealed a homozygous c.1672C > T (p.R558C) missense mutation in exon 8",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "067807940763376b6191aa78969f3c3e7fcf9986e8982b8a03ffaabadb1e1652",
+      "stored": "The biopsy results of the bladder nodule were related to the diagnosis of secondary vulvar Paget's disease by showing that it had been previously diagnosed with vulvar Paget's disease.",
+      "new": "The biopsy results of the bladder nodule were related to the diagnosis of secondary vulvar Paget's disease by showing that it had been previously diagnosed with vulvar Paget's disease.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "cec52d03b83c93a1e44dd401fe4cd2762e6166094b4364bf2b69734fa148d398",
+      "stored": "Expanded forms of the abbreviations used in the hospital course and treatment outcomes of the discharge summary for a 9-month-old male patient who was diagnosed with CHS in the accelerated phase and HLH-2004 treatment protocol were:\n\n- CHS (Chronic Henoch-Schönlein Purpura)\n- HLH-2004 (High-Low-High)\n\nThe stem cell transplantation has also been recommended.",
+      "new": "Expanded forms of the abbreviations used in the hospital course and treatment outcomes of the discharge summary for a 9-month-old male patient who was diagnosed with CHS in the accelerated phase and HLH-2004 treatment protocol were:\n\n- CHS (Chronic Henoch-Schönlein Purpura)\n- HLH-2004 (High-Low-High)\n\nThe stem cell transplantation has also been recommended.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "0aae72b4c701c574a20d7cb4bd1787d26654dd884b9f4ea1c6701cf8990b428c",
+      "stored": "The patient's symptoms began approximately six weeks ago and persisted for more than two months before being treated with pregabalin and methylprednisolone.",
+      "new": "The patient's symptoms began approximately six weeks ago and persisted for more than two months before being treated with pregabalin and methylprednisolone.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "bc9d14d209c00559c545d96708d067b9826fdd801b398a08d1097a2e1846b678",
+      "stored": "The diagnosis was a melanocytic nevus, and the identification of an aggregate of nevus cells within a lymphatic vessel of the upper dermis was noted as a lymphatic nevus cell embolus.",
+      "new": "The diagnosis was a melanocytic nevus, and the identification was an aggregate of nevus cells within a lymphatic vessel of the upper dermis.",
+      "exact": false,
+      "similarity": 0.8293
+    },
+    {
+      "key": "e725424c6373ffc113444c5f3f5336aa56247788a66367174062f700f7027aef",
+      "stored": "Primary hypereosinophilic syndrome (PHS) was diagnosed after discovering pulmonary embolism (PE) and DVT in the left mid-femoral-to-popliteal and posterior tibial veins. The patient received heparin therapy for PE and DVT, followed by low-molecular-weight heparin for 1 month, which was gradually switched to warfarin. After 9 months of warfarin treatment, the patient was switched to aspirin for over one",
+      "new": "Primary hypereosinophilic syndrome (PHS) was diagnosed after discovering pulmonary embolism (PE) and DVT in the left mid-femoral-to-popliteal and posterior tibial veins. The patient received hirudin therapy for PE and was treated with low-molecular-weight heparin for 1 month before switching to warfarin. After 9 months of warfarin treatment, the patient was switched to aspirin for over one year.",
+      "exact": false,
+      "similarity": 0.8807
+    },
+    {
+      "key": "ea63556bce2f4adac1084a355d5c286fa6e31ce5cc6b7eef9145e3e8345bc412",
+      "stored": "ICU stands for Intensive Care Unit.",
+      "new": "ICU stands for Intensive Care Unit.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "2e826d94275d8941d62da9c334641bca01064be82a6b7d2b480c8b314e68377b",
+      "stored": "The patient's urgent CT scan was conducted on the following date: \"the next day\". The diagnosis of the CT scan as reported in the discharge summary is: \"a 25 mm × 25 mm aneurysm of the left hepatic artery with minimal extravasation of contrast into the abdominal cavity\".",
+      "new": "The patient's urgent CT scan was conducted on the following date: \"the next day\". The diagnosis of the CT scan as reported in the discharge summary is: \"a 25 mm × 25 mm aneurysm of the left hepatic artery with minimal extravasation of contrast into the abdominal cavity\".",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "bf073ccc75cedbb37f2f3acfd6cd41388bbf806db201e0d275af2cb564b629f6",
+      "stored": "The diagnosis was a 15-by-10 by 6 cm abdominal mass, likely due to ileal damage from caecum, colon, and ileum repair. The surgical treatment included segmentary resection and primary anastomosis for ileal damage, followed by colon and caecum repair with primary sutures.",
+      "new": "The diagnosis was a 15-by-10 by 6 cm abdominal mass, likely due to ileal damage from caecum, colon, and ileum repair. The surgical treatment included segmentary resection and primary anastomosis for ileal damage, followed by colon and caecum repair with primary sutures.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "41eab5e4022c61e44ba59c599bdbaeb63b0786eb4969b213bdd369e44fb760ff",
+      "stored": "Patient's date of discharge from the hospital was 21 days after transplant.",
+      "new": "Patient's date of discharge from the hospital was 21 days after transplant.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "7a845e6579fe8d24920cb74ce62f3c0602845472e679c2f303ea34d70d8bac3f",
+      "stored": "According to the relation extraction analysis of the discharge summary, the patient's bilateral PTE secondary to COVID-19 pneumonia and hyperinflammatory state indicates that the two conditions were related.",
+      "new": "According to the relation extraction analysis of the discharge summary, the patient's bilateral PTE secondary to COVID-19 pneumonia and hyperinflammatory state indicates that the two conditions were related.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "de3632eed62266e6d04cecc0969b3e8d454e1c38319624472e8de3b53e5e69dc",
+      "stored": "The histopathologic examination of the shave biopsy showed pseudoepitheliomatous hyperplasia of the epidermis, granulomatous inflammation with multinuclear giant cells and occasional damaged elastic fibers in the superficial and mid-dermis, and periodic acid-Schiff, Gram, and acid-fast bacilli stains were negative. This confirmed the patient's diagnosis of PGA.",
+      "new": "The histopathologic examination of the shave biopsy showed pseudoepitheliomatous hyperplasia of the epidermis, granulomatous inflammation with multinuclear giant cells and occasional damaged elastic fibers in the superficial and mid-dermis, and periodic acid-Schiff, Gram, and acid-fast bacilli stains were negative. This confirmed the patient's diagnosis of PGA.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "5bc7e3074c915b1083c39430e2a5ee613f44336c9897f24c18660952c57bbd4f",
+      "stored": "Yes, the discharge summary mentions \"Chiari net\" as a benign variant of the Thebesian valve.",
+      "new": "Yes, the discharge summary mentions \"Chiari net\" and \"Thebesian valve.\" These terms refer to congenital heart defects where the heart has an abnormal shape or structure.",
+      "exact": false,
+      "similarity": 0.4571
+    },
+    {
+      "key": "fe00022a02211a8b888e75da7ce3cec57aef2b44f48ef635b9c905bfda39f491",
+      "stored": "Silicosis and tuberculosis are related diagnoses as they both involve lung conditions caused by exposure to silica dust and other airborne particles.",
+      "new": "Silicosis and tuberculosis are related diagnoses as they both involve lung conditions caused by exposure to silica dust and other airborne particles.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "a595a17c987dfcb8fde3cc1eada08efacdc9b89f4e4014833b28387527586519",
+      "stored": "Intraventricular hemorrhage, subarachnoid hemorrhage, and intracranial parenchymal hemorrhage were observed, along with bilateral cerebellar edema, which necessitated intravenous mannitol and anti-hypertensive medication to manage the hemorrhages.",
+      "new": "Intraventricular hemorrhage, subarachnoid hemorrhage, and intracranial parenchymal hemorrhage were observed, along with bilateral cerebellar edema, which necessitated intravenous mannitol and anti-hypertensive medication to manage the hemorrhages.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "fbebcd957e86fcea1a619fdb48195d6388c4e9d763ce25f4c813cdeb4141ec0e",
+      "stored": "Infliximab was used to treat the patient's pyoderma gangrenosum, and it was administered at intervals of 2 weeks for 6 weeks.",
+      "new": "Infliximab was used to treat the patient's pyoderma gangrenosum, and it was administered at intervals of 2-6 weeks.",
+      "exact": false,
+      "similarity": 0.8649
+    },
+    {
+      "key": "edd8ef82b0dc7e0b86b380f29459483e304962a074e97c1086bbb4b0ad7f3d31",
+      "stored": "The patient experienced a novel brain lesion in October 2019, and the overall efficacy of pyrotinib was 15 months.",
+      "new": "The patient experienced a novel brain lesion in October 2019, and the overall efficacy of pyrotinib was 15 months.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "7c6fd5b58346ff01ce04f67a701baaa704ee40eb7cff64b61c01d333fa4deae5",
+      "stored": "Frankel C1 status, Tokuhashi score, SINS, prostate cancer",
+      "new": "Frankel C1 status, Tokuhashi score, SINS, prostate cancer",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "0d772c9b28d369163b7320dd14f804e768ecc6a3974c44b566293a2a7182b339",
+      "stored": "Based on the information provided in the discharge summary, the following abbreviations related to the patient's diagnosis or treatment could benefit from being expanded for a better understanding:\n\n- ARA: American Rheumatism Association\n- ACR-EULAR: American College of Rheumatology/European League Against Rheumatism Collaborative Initiative\n- KCOMWEL: Korean Workers' Compensation & Welfare Service\n\nThese abbreviations are commonly used in healthcare documentation and can provide additional context about the patient's condition and treatment",
+      "new": "Based on the information provided in the discharge summary, the following abbreviations related to the patient's diagnosis or treatment could benefit from being expanded for a better understanding:\n\n- ARA: American Rheumatism Association\n- ACR-EULAR: American College of Rheumatology/European League Against Rheumatism Collaborative Initiative\n- KCOMWEL: Korean Workers' Compensation & Welfare Service\n\nThese abbreviations are commonly used in healthcare documentation and can provide additional context about the patient's condition and treatment",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "732366535b6ccddce87819c4a5d0daf0400e3851901f2d0e74146f6c5b51d62f",
+      "stored": "The patient underwent bilateral mastectomy and completed a year of monthly trastuzumab during her hospital stay. Temporal information can be extracted from the discharge summary as it provides specific dates when these procedures were performed.",
+      "new": "The patient underwent bilateral mastectomy and completed a year of monthly trastuzumab during her hospital stay. Temporal information can be extracted from the discharge summary as it provides specific dates when these procedures were performed.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "3860259bb3362c6486e1edb738234ebe916625886614da517e3ea55defdecf7e",
+      "stored": "The surgical procedure performed was periodontal flap surgery along with hemisection. The outcome was good healing, and there were no signs of mobility post-surgery.",
+      "new": "The surgical procedure performed was periodontal flap surgery along with hemisection. The outcome was good healing, and there were no signs of mobility post-surgery.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "a608ea6b82be79cb295fb21c972012a1e1943a5b7a462760b7fdab6105e5f0be",
+      "stored": "Yes, there are some abbreviations in the discharge summary that require expansion:\n\n- **Bartonella henselae** - This is the name of the bacteria causing the immune complex-mediated glomerulonephritis.\n- **Doxycycline** - A common antibiotic used to treat infections.\n- **Rifampicin** - Another commonly prescribed antibiotic.\n- **Right internal jugular tunneled dialysis catheter** - Indicates that the patient received this procedure during their",
+      "new": "Yes, there are some abbreviations in the discharge summary that require expansion:\n\n- **Bartonella henselae** - This is the name of the bacteria causing the infection.\n- **Doxycycline** - A common antibiotic used to treat bacterial infections.\n- **Rifampicin** - Another commonly used antibiotic for treating bacterial infections.\n- **Internal jugular tunneled dialysis catheter** - A device used for intravenous access in patients with renal failure.",
+      "exact": false,
+      "similarity": 0.7
+    },
+    {
+      "key": "9ee45539c0cdd7577595b399053bda0970dceb1a7a3ba249cc9aa1ad83b56695",
+      "stored": "The relationship between the patient's bilateral knee pain, diagnosed as osteochondritis dissecans (OCD), and the surgical intervention performed on the left knee with autogenous cylindrical osteochondral graft transplantation after 11 months is that the surgery was necessary due to the presence of OCD in the left knee.",
+      "new": "The relationship between the patient's bilateral knee pain, diagnosed as osteochondritis dissecans (OCD), and the surgical intervention performed on the left knee with autogenous cylindrical osteochondral graft transplantation after 11 months is that the surgery was necessary due to the presence of OCD in the left knee.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "97841b5ffc1a457e8acceef06e82ec6ee236eac330e4f67417c722a615dedb9b",
+      "stored": "The patient underwent a series of investigations and treatments during their hospitalization:\n\n1. Metabolic investigations (brain MRI) revealed persistent marked hypermethioninemia.\n2. Further metabolic investigations (repeat brain MRI) showed significant improvement in brain maturation with residual mild delayed myelination.\n3. After switching to methionine-restricted diet, liver function and methionine levels improved dramatically within 2 weeks.\n4. He received lansoprazole, cyproheptadine,",
+      "new": "The patient underwent multiple investigations and treatments during their hospitalization:\n\n1. Metabolic investigations (brain MRI) revealed persistent marked hypermethioninemia.\n2. Further metabolic investigations (repeat brain MRI) showed significant improvement in brain maturation with residual mild delayed myelination.\n3. After a dramatic improvement of all liver functions and methionine levels within 2 weeks of methionine restriction, he was switched to bottle and puree feeds.\n4. He received lansoprazole,",
+      "exact": false,
+      "similarity": 0.813
+    },
+    {
+      "key": "71d6bd1dd85836115cbc18709b850f630b47e438286f758314d3ccfc272388c3",
+      "stored": "The abbreviations that were expanded in the given discharge summary are \"FEV1\" (FVC) for Forced Expiratory Volume in One Second and \"PRED\" for Prednisone.",
+      "new": "The abbreviations that were expanded in the given discharge summary are \"FEV1\" (FVC) for Forced Expiratory Volume in One Second and \"PDS\" (Prednisone) for Prednisone.",
+      "exact": false,
+      "similarity": 0.9333
+    },
+    {
+      "key": "654fba215b5a2813878485a43b601a0828f97d83d39102ea316aba8176095faf",
+      "stored": "Acute onset epigastric pain, melanotic stools, hypotension, antrectomy with Billroth II reconstruction, excessive drainage of ascitic and serous fluids from the wound site, VAC dressing, spironolactone, concentrated nutritional supplementation, 2-month follow-up.",
+      "new": "Acute onset epigastric pain, melanotic stools, hypotension, antrectomy with Billroth II reconstruction, excessive drainage of ascitic and serous fluids from the wound site, VAC dressing, spironolactone, concentrated nutritional supplementation, 2-month follow-up.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "61b87ce406293e1deb4f2cdf6b416419efd814ac8925436b59c16ec8f617be8b",
+      "stored": "The patient's hospital course timeline involved several key events:\n\n1. Admission: The patient was admitted due to hematemesis and melena.\n2. Adjuvant Chemoradiation: Following this, persistent hiccups were reported and imaging studies revealed mesenteric mass and liver metastasis.\n3. Discontinuation of Ramucirumab: After discontinuing ramucirumab due to a TIA, the patient's performance status deteriorated and he was deemed not a chemotherapy",
+      "new": "The patient's hospital course timeline involved several key events:\n\n1. Admission: The patient was admitted due to hematemesis and melena.\n2. Adjuvant Chemoradiation: Following this, persistent hiccups were reported and imaging studies revealed mesenteric mass and liver metastasis.\n3. Palliative Chemotherapy: The patient received palliative chemotherapy with paclitaxel and ramucirumab.\n4. Discontinuation of Ramucirumab: However,",
+      "exact": false,
+      "similarity": 0.7963
+    },
+    {
+      "key": "197d347abab28be57e4d25b1e8c091ef63e322eb85966b4de8b77d324b3da44e",
+      "stored": "In the discharge summary, the following abbreviations are used:\n\n- PCT: Prophylactic Cephalosporin Therapy\n- MPT: Metronidazole Injection\n- CPT: Prophylactic Cephalosporin Therapy\n- MPT: Metronidazole Injection\n\nThese abbreviations represent different aspects of the patient's treatment plan and indicate that the patient received both prophylactic cephalosporins (MPT) and metronidazole",
+      "new": "In the discharge summary, the following abbreviations are used:\n\n- PCT: Prophylactic Cephalosporin Therapy\n- MCT: Metronidazole Injection\n- CPT: Prophylactic Cephalosporin Therapy\n- MCT: Metronidazole Injection\n\nThese abbreviations represent different aspects of the patient's treatment plan and indicate that the patient received both prophylactic cephalosporins (MCT) and metronidazole",
+      "exact": false,
+      "similarity": 0.9268
+    },
+    {
+      "key": "edd27140e56b5dce33db9bc63681fa522e5e5f8bb494d62eacd5480b20c4c126",
+      "stored": "Yes, there is temporal information suggesting a correlation between the patient's chronic pain and her ASD subtype diagnosis. The note states that \"Her somatic discomfort and pain remitted somewhat when she was away from school.\" This indicates that the onset of her symptoms occurred after being absent from school, suggesting a potential temporal relationship between the two conditions.",
+      "new": "Yes, there is temporal information suggesting a correlation between the patient's chronic pain and her ASD subtype diagnosis. The note states that \"Her somatic discomfort and pain remitted somewhat when she was away from school.\" This indicates that the onset of her symptoms occurred after being away from school, suggesting a potential temporal relationship between the two conditions.",
+      "exact": false,
+      "similarity": 0.9808
+    },
+    {
+      "key": "891a0298504aa87e255330f5af9baf5bcc8f985fe6e37f24066983ddb5ec9334",
+      "stored": "The patient's genetic variation causing dysmyelination and her delayed psychomotor development, hyperactivity, and aggressive behavior were related through a chromosomal rearrangement, specifically a de novo r(22) (p11.2;q13) chromosome alteration.",
+      "new": "The patient's genetic variation causing dysmyelination and her delayed psychomotor development, hyperactivity, and aggressive behavior were related through a chromosomal rearrangement (de novo r(22) (p11.2;q13)).",
+      "exact": false,
+      "similarity": 0.9388
+    },
+    {
+      "key": "010fbb812ed1ee315eea9460c5085eb774c20fc99aa2aa8933745dbb7c8cd359",
+      "stored": "Postoperative day 6",
+      "new": "Postoperative day 6",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "1280c9c244f78bb06927aa54c9a4308ff9605bdf1a1d4ae63f2c30673d838f05",
+      "stored": "The patient was treated with INP-therapy (intravenous nitroprusside) for 8 weeks, which resulted in significant improvements in clinical signs such as leg ulcer healing and changes in SPP measurements.",
+      "new": "The patient was treated with INP-therapy (intravenous nitroprusside) for 8 weeks, which resulted in significant improvements in clinical signs such as leg ulcer healing and changes in SPP measurements.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "4f932fde5c5c308ebd0c7c98e3e00bd70b4208bee8cdf65df76634eabe170d4f",
+      "stored": "Upper gastrointestinal endoscopy follow-up appointment",
+      "new": "Upper gastrointestinal endoscopy follow-up appointment",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "7c065f3ab098a5d338c01880ac86042164606bd7b60dafc1805f0494f6ce5a35",
+      "stored": "The patient presented with acute back pain for three days, which prompted a hospitalization due to their condition. The treatment plan included prednisolone in doses of 5 to 10 mg/day for allergic asthma and recurrent episodes of allergic bronchopulmonary aspergillosis (ABPA).",
+      "new": "The patient presented with acute back pain for three days, which prompted a hospitalization due to their condition. The treatment plan included prednisolone in doses of 5 to 10 mg/day for allergic asthma and recurrent episodes of allergic bronchopulmonary aspergillosis (ABPA).",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "27f4fc2ccdbb162bd5f636dfffc5d08f2253e019e0c7d03428f82be8655df43e",
+      "stored": "The patient was hospitalized for 1 month due to idiopathic intracranial hypertension (IIH). During this time, they underwent a computed tomography (CT) scan, a lumbar puncture (LP), and an ultrasound to monitor their condition.",
+      "new": "The patient was hospitalized for 1 month due to idiopathic intracranial hypertension (IIH). During this time, they underwent a computed tomography (CT) scan, a lumbar puncture (LP), and an ultrasound to monitor their condition.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "d38dabaaa68eee5fb32b73f2ef4de8c81ae293619540bbb687c09075c5768c12",
+      "stored": "Based on the information provided in the discharge summary, the following relationships can be extracted through relation extraction:\n\n1. **Metastasis**: The patient has been diagnosed with a metastasized well-differentiated pancreatic neuroendocrine tumor (PanNET). This indicates that the tumor has spread beyond its original location within the pancreas.\n\n2. **Radiation Therapy**: The patient received intra-arterial 4-GBq Lu-177/4-GBq yttrium (Y",
+      "new": "Based on the information provided in the discharge summary, the following relationships can be extracted through relation extraction:\n\n1. **Metastasis**: The patient has been diagnosed with a metastasized well-differentiated pancreatic neuroendocrine tumor (PanNET). This indicates that the tumor has spread beyond its original location within the pancreas.\n\n2. **Radiation Therapy**: The patient received intra-arterial 4-GBq Lu-177/4-GBq yttrium (Y",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "af322b4182a69daab7e32aec0420aa74cad15e210ef0172a5b059dcbf6222d61",
+      "stored": "The patient had an initial diagnosis of ameloblastic fibroma (AF), which was 2 years ago when they were referred for further management.",
+      "new": "The patient had an initial diagnosis of ameloblastic fibroma (AF), which was then confirmed as odontogenic sarcoma upon further investigation.",
+      "exact": false,
+      "similarity": 0.5789
+    },
+    {
+      "key": "5f885182060f46b6156e469298d20b775e37666b21ad493fb4c5a25f1506bc00",
+      "stored": "Certainly! Here’s an expanded version of the relevant information:\n\n**Discharge Summary:**\n- **Patient:** 33-year-old male with left scalp mass, later diagnosed with unclassifiable mesenchymal sarcoma with NTRK1 gene translocation.\n- **Diagnosis:** Unclassifiable mesenchymal sarcoma with NTRK1 gene translocation, subsequently metastasized and involved the skin.\n- **Treatment:** Started crizotinib, experienced side effects",
+      "new": "Certainly! Here’s an expanded version of the relevant information:\n\n**Discharge Summary:**\n- **Patient:** 33-year-old male with left scalp mass, later diagnosed with unclassifiable mesenchymal sarcoma with NTRK1 gene translocation.\n- **Diagnosis:** Unclassifiable mesenchymal sarcoma with NTRK1 gene translocation, subsequently metastasized and involved the skin.\n- **Treatment:** Started crizotinib, experienced side effects",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "dfb7533dec64d5007f3e23e66db4d51f0126f8cf956cbb76099c6e62a37c0fcc",
+      "stored": "The abbreviation \"discharge summaries\" refers to the detailed reports or notes provided by healthcare providers after patients have completed their treatment. The discharge instructions include specific details about what needs to be done next, such as follow-up evaluations and instructions for continued spiritual development.",
+      "new": "The abbreviation \"discharge summaries\" refers to the detailed reports or notes provided by healthcare providers after patients have completed their treatment. The discharge instructions include specific details about what needs to be done next, such as follow-up evaluations and instructions for continued spiritual development.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "50578150c9b3cad978328656e9c20e905fed7ec54de7cf26205152d5fbdc50be",
+      "stored": "Based on the MRI and FDG-PET findings, the possible neurological diagnosis of the patient is probable Multiple System Atrophy (MSA). The final diagnosis of probable MSA was confirmed on the basis of the clinical presentation, which includes global aphasia, bulbar syndrome, hypomimia, symmetrical bradykinesia, rigidity, hyperreflexia, bilateral Babinski sign, gait and limb ataxia, and postural instability.",
+      "new": "Based on the MRI and FDG-PET findings, the possible neurological diagnosis of the patient is probable Multiple System Atrophy (MSA). The final diagnosis of probable MSA was confirmed on the basis of the clinical presentation, which includes global aphasia, bulbar syndrome, hypomimia, symmetrical bradykinesia, rigidity, hyperreflexia, bilateral Babinski sign, gait and limb ataxia, and postural instability.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "081ddf279cea55660a64595553f57f258afb574a8805ac7e5dcca16c3cf12dda",
+      "stored": "The patient presented with symptoms of nausea, decreased oral intake, intermittent chest pain, and generalized weakness. Diagnostic tests included a bilateral pleural effusion and mild patchy opacities on a chest X-ray, along with a positive urine culture growing E. coli. The patient received intravenous ceftriaxone for clinical improvement and was discharged home after five days.",
+      "new": "The patient presented with symptoms of nausea, decreased oral intake, intermittent chest pain, and generalized weakness. Diagnostic tests included a bilateral pleural effusion and mild patchy opacities on a chest X-ray, along with a positive urine culture growing E. coli. The patient received intravenous ceftriaxone, leading to clinical improvement and discharge from the hospital.",
+      "exact": false,
+      "similarity": 0.8776
+    },
+    {
+      "key": "758ba3cf95297cafa91f725bc8aa57fdee32d0327b542f3a51a25acb6a6150d6",
+      "stored": "Tonsillitis",
+      "new": "Tonsillitis",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "ef6ec929848a957419fca6d84bffa03570c9e0726efd17e5550c476720847f87",
+      "stored": "Mechanical complication of acute inferolateral myocardial infarction with right ventricular compromise, diagnosed due to severe ventricular dysfunction, interventricular defect, and HF, resulted in cardiac defibrillator implantation as recommended by cardiologists.",
+      "new": "Mechanical complication of acute inferolateral myocardial infarction with right ventricular compromise, diagnosed due to severe ventricular dysfunction, interventricular defect, and HF, resulted in cardiac defibrillator implantation as recommended by cardiologists.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "e954871e0bb1798e9fc5b72bce990eb3fc34555ccf2fcf5c7f51a57c089ebcbf",
+      "stored": "The diagnosis was osteomyelitis and pyoarthritis caused by P. brasiliensis infection. The treatment included fluconazole administration and continued fluconazole treatment as prescribed by the healthcare provider.",
+      "new": "The diagnosis was osteomyelitis and pyoarthritis caused by P. brasiliensis infection. The treatment included fluconazole administration and continued fluconazole treatment as prescribed by the healthcare provider.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "fd5209d49e1eee3ac5cd90484cc128dd71e3c4c8123a6963d63c6d5548167635",
+      "stored": "The expanded forms of the medical abbreviations used in the genetic testing results and diagnosis of the patient's congenital hypothyroidism were:\n\n- DUOXA2: Duodenal ulcer-associated thyroid-stimulating hormone receptor alpha\n- DUOX2: Duodenal ulcer-associated thyroid-stimulating hormone receptor beta\n\nThese abbreviations represent the specific genes and proteins involved in the patient's condition.",
+      "new": "The expanded forms of the medical abbreviations used in the genetic testing results and diagnosis of the patient's congenital hypothyroidism in the given discharge summary include:\n\n- DUOXA2: Duodenal ulcer-associated thyroid-stimulating hormone receptor alpha\n- DUOX2: Duodenal ulcer-associated thyroid-stimulating hormone receptor beta\n\nThese abbreviations refer to specific genes involved in thyroid function and metabolism.",
+      "exact": false,
+      "similarity": 0.8315
+    },
+    {
+      "key": "cfa00d47757ccd7318cf4487112357b326732a76397d65345436823977980e68",
+      "stored": "In the discharge summary, the following abbreviations related to the patient's medical history and diagnosis require expansion:\n\n1. **SJS** - Systemic Sjögren's Syndrome\n2. **Generalized Muscle Stiffness** - Gastrocnemius muscle spasm\n3. **OSA** - Obstructive Sleep Apnea",
+      "new": "In the discharge summary, the following abbreviations related to the patient's medical history and diagnosis required expansion:\n\n1. **OSA (Obstructive Sleep Apnea)** - Refers to breathing problems during sleep where air is blocked by tissues in the throat.\n2. **CPAP (Continuous Positive Airway Pressure)** - A device used to maintain open airways during sleep to prevent snoring and sleep apnea.\n3. **Hypothyroidism** - An underactive thyroid gland leading",
+      "exact": false,
+      "similarity": 0.4444
+    },
+    {
+      "key": "59b5c10514fd84029d80de3df3736dba1efdcc4f6b9b8ec9222094ed26b70452",
+      "stored": "Based on the discharge summary, the patient underwent preoperative intra-arterial chemotherapy and radical surgery. The treatment plan included superselective intra-arterial infusion chemotherapy with cisplatin (150 mg) every week for three cycles. After three cycles, the surgical defect was reconstructed using a partially double-folded free radial forearm flap. The patient was recommended for adjuvant radiotherapy but declined. Neither recurrence nor metastasis were found two years 6 months after surgery. The miniplate",
+      "new": "Based on the discharge summary, the patient underwent preoperative intra-arterial chemotherapy and radical surgery. Superselective intra-arterial infusion chemotherapy with cisplatin (150 mg) was performed every week for three cycles. The surgical defect was reconstructed using a partially double-folded free radial forearm flap. The patient was recommended for adjuvant radiotherapy but declined. Neither recurrence nor metastasis was found 2 years 6 months postoperatively. The miniplate remains stable, and",
+      "exact": false,
+      "similarity": 0.8548
+    },
+    {
+      "key": "b6bc563c817bb8daf8e0424b5909c850a5784146736c1109b609983ae114420b",
+      "stored": "The tumor observed on the patient's umbilical cord during delivery was described as composed of small and arborizing vessels in a background of myxoid stroma.",
+      "new": "The tumor observed on the patient's umbilical cord during delivery was described as composed of small and arborizing vessels in a background of myxoid stroma.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "32db61d5c2a780b708e950460ff9d4c583b21d1c7b0c2553827c9f5bf1b57be9",
+      "stored": "The temporal information extracted from the discharge summary related to the patient's hospital evaluation, diagnostic findings, treatment, and referral includes:\n\n1. The patient was admitted to the hospital for further evaluation.\n2. Hypothyroidism-related myopathy was initially suspected and the levothyroxine dose was increased to 50 μg/day.\n3. Rheumatoid factor levels were elevated, indicating the possibility of rheumatoid arthritis.\n4. Physical therapy was initiated and referred to a rheumatologist",
+      "new": "The temporal information extracted from the discharge summary related to the patient's hospital evaluation, diagnostic findings, treatment, and referral includes:\n\n1. The patient was admitted to the hospital for further evaluation.\n2. Hypothyroidism-related myopathy was initially suspected and the levothyroxine dose was increased to 50 μg/day.\n3. Rheumatoid factor levels were elevated, indicating the possibility of rheumatoid arthritis.\n4. Physical therapy was initiated and referred to a rheumatologist",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "019f3249ff695be56e141920dc8b9685d1a87bf6c5fca0db777ae7c484c505f6",
+      "stored": "The patient's treatment procedures went well, and the treatment was successful, resulting in improved oral health. The patient was continually monitored for recovery and good oral health.",
+      "new": "The patient's treatment procedures went well, and the treatment was successful, resulting in improved oral health. The patient was continually monitored for recovery and good oral health.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "7367708329eced8601f1342b32e0f7d682d21283e01d9d2a6d9d3390a412b8fd",
+      "stored": "The patient's presumptive diagnosis of catatonia, volume loss on head CT, and the heterozygous mutation for PSEN1 c.1292 C > A are related as follows:\n\n- The patient had a presumptive diagnosis of catatonia (presumably from the head CT).\n- Volume loss on head CT suggests that the patient's cognitive function was severely impaired.\n- The heterozygous mutation for PSEN1 c.1292 C > A indicates",
+      "new": "The patient's presumptive diagnosis of catatonia, volume loss on head CT, and the heterozygous mutation for PSEN1 c.1292 C > A are related as follows:\n\n- The patient had a presumptive diagnosis of catatonia (presumably from the head CT).\n- Volume loss on head CT suggests that the patient's cognitive function was severely impaired.\n- The heterozygous mutation for PSEN1 c.1292 C > A indicates",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "356d3f4768b58270e9992f87a9825ce35f485b4214a339670ebcb3484434f6bb",
+      "stored": "The suspected diagnosis of the patient was aortic valvulopathy due to non-bacterial thrombotic endocarditis (NBTE), and the timeline of events related to this diagnosis was:\n\n1. The patient presented with a systolic-diastolic murmur at the second right intercostal space.\n2. The diagnosis of NBTE was initially suspected in the setting of primary antiphospholipid syndrome (APLS).\n3. The patient was started on anticoagulation with",
+      "new": "The suspected diagnosis of the patient was aortic valvulopathy due to non-bacterial thrombotic endocarditis (NBTE), which occurred secondary to primary antiphospholipid syndrome (APLS). The timeline of events related to this diagnosis included:\n\n1. Presentation: The patient presented with a systolic-diastolic murmur at the second right intercostal space.\n2. Initial diagnosis: Cardiovascular examination revealed a systolic-diastolic murmur best heard at the",
+      "exact": false,
+      "similarity": 0.6981
+    },
+    {
+      "key": "037740bc3901a946cc3e723d2745333a5489b9c0222ba23bfe627769a9d99b50",
+      "stored": "CK7, PAX-8, p16, p53",
+      "new": "CK7, PAX-8, p16, p53",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "64b0a4124e32dbdbf521b0ac4e5a4acf4d1aabd19a7af77363dcca8960928ef3",
+      "stored": "The patient was diagnosed with diffuse glomerulosclerosis and nodular glomerulosclerosis (Kimmelstiel-Wilson). The treatment plan included spironolactone and allopurinol.",
+      "new": "The patient was diagnosed with diffuse glomerulosclerosis and nodular glomerulosclerosis (Kimmelstiel-Wilson). The treatment plan included spironolactone and allopurinol.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "dfe55f64a924372a7e097324db64081c26e24c343c286093e774c89612cecb66",
+      "stored": "The diagnosis was L3-L4 discitis and osteomyelitis, and the treatment plan included delaying antibiotic administration until blood culture results were available, followed by a 6-week course of Ampicillin with rapid clinical improvement and normalization of CRP.",
+      "new": "The diagnosis was L3-L4 discitis and osteomyelitis, and the treatment plan included an MRI with gadolinium confirmation, delayed antibiotic administration, and a 6-week course of Ampicillin followed by ongoing clinical recovery and no recurrence of disease.",
+      "exact": false,
+      "similarity": 0.6769
+    },
+    {
+      "key": "3de26ca71ee0bba07def524ad97489664723fd2cde000c25b7e2137f89651bf7",
+      "stored": "Takayasu arteritis was diagnosed and treated with pain relief medication, heart rate control medication, and blood pressure control medication.",
+      "new": "Takayasu arteritis was diagnosed and treated with pain relief medication, heart rate control medication, and blood pressure control medication.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "29a3cbc42727593147d2d897a318c7d4cd74b9f389800b51f944238e82a92767",
+      "stored": "The patient initially presented with symptoms of dull abdominal and back pain, discomfort after eating, fatigue, and recent weight loss. Further diagnostic tests revealed markedly increased levels of carcinoembryonic antigen and carbohydrate antigen 125, and a large pancreatic cancer with liver metastasis. The initial surgical plan was not feasible due to the tumor's size, metastasis, and involvement of nearby blood vessels. Following the initial evaluation, the patient underwent a genetic test, percutaneous biopsy for the primary lesion",
+      "new": "The patient initially presented with symptoms of dull abdominal and back pain, discomfort after eating, fatigue, and recent weight loss. Further diagnostic tests revealed markedly increased levels of carcinoembryonic antigen and carbohydrate antigen 125, and a large pancreatic cancer with liver metastasis. The initial surgical plan was not feasible due to the tumor's size, metastasis, and involvement of nearby blood vessels. Following the initial evaluation, the patient underwent a genetic test, percutaneous biopsy for the primary lesion",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "1c08f1864e8ea150d1130d428d0bb6ccb54376be63ed47b0b6a655fc64ceefe3",
+      "stored": "The nasopharyngeal swab test for SARS-CoV-2 infection was extracted from the discharge summary regarding the infant's condition after birth.",
+      "new": "The nasopharyngeal swab test for SARS-CoV-2 infection was extracted from the discharge summary regarding the infant's condition after birth.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "94fd5d58fe113dae90b00ba44ccd48007eb5638352d32e0e0abeea91d44f74b9",
+      "stored": "In the discharge summary, the following abbreviations were expanded:\n\n- BRAF: Refers to the gene mutation that is present in the patient's tumor cells.\n- Vemurafenib: Refers to the drug used to treat the patient's cancer.\n- Left axilla: Refers to the area where the patient had their lymph nodes removed during surgery.",
+      "new": "In the discharge summary, the following abbreviations were expanded:\n\n- BRAF: Refers to the gene mutation that is present in the patient's tumor cells.\n- Vemurafenib: A specific medication used to treat LCH patients who have been treated with vemurafenib.\n- Left axilla: The area where the patient had palliative radiation therapy performed earlier.",
+      "exact": false,
+      "similarity": 0.6977
+    },
+    {
+      "key": "2b0f92ceafcd5576f92a424ff86baa4ced22853a024e16c590f8f97c0054dbba",
+      "stored": "Expanded forms of the abbreviations used in the diagnostic results, brain MRI results, and treatment sections of the discharge summary include:\n\n- ANA: Anti-neutrophil cytoplasmic antibodies\n- ACA: Antinuclear antibodies\n- ANCA: Autoantibodies against complement components\n- TGAB: Transient granulomatous vasculitis\n- ATPO: Anti-thymocyte globulin antibody\n- dsDNA: Desmoglein-related protein DNA\n\nThese terms",
+      "new": "Expanded forms of the abbreviations used in the diagnostic results, brain MRI results, and treatment sections of the discharge summary include:\n\n- ANA = Anti-neutrophil cytoplasmic antibodies\n- ACA = Anti-cyclic citrullinated peptide antibodies\n- ANCA = Anti-nuclear antibody\n- TGAB = Transient granulomatous vasculitis associated with autoimmune disease\n- ATPO = Antithrombin III protein\n- dsDNA = Desmoglein",
+      "exact": false,
+      "similarity": 0.7727
+    },
+    {
+      "key": "0db2ccf5d78e3bf2f654c901d7894551c4968fca59fd3f155e25d86dc1e00eb4",
+      "stored": "The intervention used to manage the patient's hyperkalemia included blood transfusion with potassium removal filter, glucose insulin therapy, and the induction of Bakri balloon tamponade. The timing of these interventions is not explicitly mentioned in the discharge summary but can be inferred from the context where they were initiated during surgery.",
+      "new": "The intervention used to manage the patient's hyperkalemia included blood transfusion with potassium removal filter, glucose insulin therapy, and the induction of Bakri balloon tamponade. The timing of these interventions is not explicitly mentioned in the discharge summary but can be inferred from the context that they were part of the comprehensive management plan for perioperative hyperkalemia.",
+      "exact": false,
+      "similarity": 0.8632
+    },
+    {
+      "key": "3b3691feae16fdbaa79c7891aa35ba65d9b2ead22f8c880dc6e86d4808802521",
+      "stored": "The patient was diagnosed with chronic eosinophilic pneumonia (CEP) and received an empirical antiviral regimen including high-dose glucocorticoids, inhaled corticosteroids, long-acting β2-agonists, and montelukast.",
+      "new": "The patient was diagnosed with chronic eosinophilic pneumonia (CEP) and received an empirical antiviral regimen including high-dose glucocorticoids, inhaled corticosteroids, long-acting β2-agonists, and montelukast.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "fd38f27d6d630ab447eda83589f49df0197e844077051458b4b10ea83ae70f9d",
+      "stored": "The suspected diagnosis of the patient was non-bacterial thrombotic endocarditis (NBTE), which occurred in the setting of primary antiphospholipid syndrome (APLS). The timeline of events related to this diagnosis included:\n\n1. Presentation: The patient presented with a systolic-diastolic murmur best heard at the second right intercostal space.\n2. Transthoracic echocardiogram: An irregular ovoid laminated mass was found firmly attached to the a",
+      "new": "The suspected diagnosis of the patient was non-bacterial thrombotic endocarditis (NBTE), which occurred in the setting of primary antiphospholipid syndrome (APLS). The timeline of events related to this diagnosis included:\n\n1. Presentation: The patient presented with a systolic-diastolic murmur best heard at the second right intercostal space.\n2. Transthoracic echocardiogram: An irregular ovoid laminated mass was found firmly attached to the a",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "bda55cebda9e3b7f691a2e1910c8dba871e3ddec4b8fb03603ed146089fe9f3e",
+      "stored": "Based on the discharge summary, several key insights can be extracted about the patient's information needs and dissatisfaction:\n\n1. **Information Needs**: The patient expresses a clear need for information regarding their disease and the expected improvements following the bypass surgery.\n2. **Decision-Making Dissatisfaction**: There is a significant dissatisfaction with making decisions independently due to a lack of knowledge about the disease and its expected outcomes.\n3. **Quality of Life Concerns**: The patient highlights concerns about the severity of their disease and the",
+      "new": "Based on the discharge summary, several key insights can be extracted about the patient's information needs and dissatisfaction:\n\n1. **Information Needs**: The patient expresses a clear need for information regarding their disease and the expected improvements following the bypass surgery.\n2. **Decision-Making Dissatisfaction**: There is a significant dissatisfaction with making decisions independently due to a lack of knowledge about the disease and its expected outcomes.\n3. **Quality of Life Concerns**: The patient highlights concerns about the severity of their disease and the",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "ac9b59e0cf8dc898e0164cfe5dcf6683256c042c1642e9cb016bf4d11adf493d",
+      "stored": "Wilson's Disease Expanded Forms:\n\n1. Ceruloplasmin: CERU\n2. 24-hour Urinary Copper Excretion: UCR\n3. Kayser-Fleischer Rings: KFR\n4. Zinc: ZINN\n5. Trientine: TRIN\n6. Liver Transplant Evaluation: LTE\n\nThese abbreviations were used in the context of the patient's medical history and treatment plan for Wilson's disease.",
+      "new": "Wilson's Disease Expanded Forms:\n- Ceruloplasmin: CERU\n- Trientine: TTR\n- Kayser-Fleischer Rings: KFR",
+      "exact": false,
+      "similarity": 0.3636
+    },
+    {
+      "key": "dddfdd40ae15fb986ff2c34d36e4a88788ffd72bcf2ccfb48a1ef66a1f387b7b",
+      "stored": "The patient was diagnosed with keratosis follicularis, a skin condition characterized by white patches on the buccal mucosa and crusty lips. Treatment included mouth rinses with antiseptic solutions, topical steroids, and vitamin A supplements to manage symptoms.",
+      "new": "The patient was diagnosed with keratosis follicularis, a skin condition characterized by white patches on the buccal mucosa and crusty lips. Treatment included mouth rinses with antiseptics, topical steroids, and vitamin A supplements to manage symptoms.",
+      "exact": false,
+      "similarity": 0.9538
+    },
+    {
+      "key": "66a6745733ea997c731d45f9f2cfe9c9c34138e408d46f85386cd2cbcd697cca",
+      "stored": "The patient was diagnosed with right-sided traumatic OAS (Ocular Motor Asymmetry Syndrome) associated with right-sided orbital and zygomatic fractures. The treatment plan included 3 days of pulsed 1-g intravenous methylprednisolone therapy without clinical improvement, followed by an endoscopic optic nerve and orbital apex decompression, which involved removing a fractured fragment and thinning the bony optic canal. After surgery, the patient received 5 days of pulsed 1-g cortic",
+      "new": "The patient was diagnosed with right-sided traumatic OAS (Ocular Motor Asymmetry Syndrome) associated with right-sided orbital and zygomatic fractures. The treatment plan included 3 days of pulsed 1-g intravenous methylprednisolone therapy without clinical improvement, followed by an endoscopic optic nerve and orbital apex decompression, and 5 days of pulsed 1-g corticosteroid therapy.",
+      "exact": false,
+      "similarity": 0.8545
+    },
+    {
+      "key": "f1f99e57633279cdc8bd503d2d422ec5eaa05ad59c9aa02a815f85603c407128",
+      "stored": "The patient's primary complaint was fever associated with chills and rigors for 3 weeks. It was diagnosed as malaria due to the presence of ring forms of P. falciparum with occasional gametocytes in peripheral blood smear. The treatment plan included amputation of toes, which was followed by a surgical procedure under total i.v. anesthesia.",
+      "new": "The patient's primary complaint was fever associated with chills and rigors for 3 weeks. It was diagnosed as malaria due to the presence of ring forms of P. falciparum with occasional gametocytes in peripheral blood smear. The treatment plan included amputation of toes, which was followed by a surgical procedure under total i.v. anesthesia.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "f5f351fd9707357ade3d0784842b57a7becdf6e78724663dbf71cf99e60163b2",
+      "stored": "In the hospital course section, the abbreviated terms used for the patient's cancer treatment included:\n\n- Stage IV: IV\n- Large cell lung cancer: LCLC\n- Pemetrexed: MPE\n- Lobaplatin: LOP\n- Endosta: ENZ\n\nExpanded forms of these abbreviations are:\n\n- Stage IV: IVM\n- Large cell lung cancer: LCLC\n- Pemetrexed: MPX\n- Lobaplatin: LOP",
+      "new": "In the hospital course section, the abbreviated terms used for the patient's cancer treatment included:\n\n- Stage IV: IV\n- Large cell lung cancer: LCLC\n- Pemetrexed: MPE\n- Lobaplatin: LOP\n- Endosta: ENZ\n\nExpanded forms of these abbreviations are:\n\n- Stage IV: IVM\n- Large cell lung cancer: LCLC\n- Pemetrexed: MPX\n- Lobaplatin: LOP",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "8d7148282b077a69d50542d12b3e0c46da08f744aba3b999374ce562348cf33b",
+      "stored": "The patient received triple-weekly docetaxel, lapatinib, and trastuzumab as her first-line treatment. Following this initial course, she was maintained on dual HER2-blocking therapy.",
+      "new": "The patient received triple-weekly docetaxel, lapatinib, and trastuzumab as her first-line treatment. Following this initial course, she was maintained on dual HER2-blocking therapy.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "ff5dac4bb4d72de952b034586ff9b026aa1eab3d51ca8da0425eeee09d70f05d",
+      "stored": "Tiapride was correlated with the patient's depressive symptoms in the given discharge summary. After discontinuing tiapride, the patient reported a rapid decline in depressive symptoms.",
+      "new": "Tiapride was correlated with the patient's depressive symptoms in the given discharge summary. After discontinuing tiapride, the patient reported a rapid decline in depressive symptoms.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "efdb6e5fedddca9f16910e8cfb6b43c395f8067ae91c7a06be8b468ead63b7da",
+      "stored": "The patient was taking oral topiramate for migraine prophylaxis. Discontinuing the medication led to the improvement of her condition seen during follow-up.",
+      "new": "The patient was taking oral topiramate for migraine prophylaxis. Discontinuing the medication led to the improvement of her condition seen during follow-up.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "19d7e9c179b99e302b2662d0adcd9af68d6d246603e67ca75189f6aff4ad4803",
+      "stored": "The possible diagnosis was Miller-Fisher syndrome, and the treatment plan included plasmapheresis and intravenous immunoglobulin.",
+      "new": "The possible diagnosis was Miller-Fisher syndrome, and the treatment plan included plasmapheresis and intravenous immunoglobulin.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "f568d7ee465fd4f7699517602cc0ef9ec1a052662b512446cfe43d81556537e7",
+      "stored": "Based on the discharge summary provided, there is no direct mention of the patient's symptoms being related to positive RT-PCR for SARS-CoV-2. The summary focuses on the patient's clinical characteristics rather than her health status post-infection. Therefore, it does not provide information about the relationship between her symptoms and the RT-PCR result.",
+      "new": "Based on the discharge summary provided, there is no direct mention of the patient's symptoms being related to positive RT-PCR for SARS-CoV-2. The summary focuses on the patient's clinical characteristics rather than her health status post-infection. Therefore, it does not provide information about the relationship between her symptoms and the RT-PCR result.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "d8084bcd021d28b1a07b16679ff00979c8b1b3ef5156f618f54adf5c0d3808ca",
+      "stored": "The timeline of events during the patient's hospital course and subsequent follow-up plan can be extracted using temporal information extraction techniques as follows:\n\n1. Admission: The patient was admitted to the hospital following a traffic accident with severe pain in the right shoulder.\n2. Emergency Room Imaging: Radiographic evaluation in the emergency room showed a comminuted fracture of the clavicle and coracoid.\n3. Pain Assessment: The patient underwent pain assessment using the visual analog scale (VAS) score and preoperative",
+      "new": "The timeline of events during the patient's hospital course and subsequent follow-up plan can be extracted using temporal information extraction techniques as follows:\n\n1. Admission: The patient was admitted to the hospital following a traffic accident with severe pain in the right shoulder.\n2. Emergency Room Imaging: Radiographic evaluation in the emergency room showed a comminuted fracture of the clavicle and coracoid.\n3. Pain Assessment: The patient underwent pain assessment using the visual analog scale (VAS) score and preoperative",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "20ad464870ce346652604cfa0973ee5089937f25de8691e60510d4ee7b139ef5",
+      "stored": "The discharge summary indicates a relationship between the patient's symptoms of frequent urination and pelvic pain and the diagnosis of chronic pelvic pain syndrome (IC/PBS).",
+      "new": "The discharge summary indicates a relationship between the patient's symptoms of frequent urination and pelvic pain and the diagnosis of chronic pelvic pain syndrome (IC/PBS).",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "919360cad23a89eab431a83d2ad0db1c546b5f258784d1528665976ed32978ba",
+      "stored": "The possible diagnosis was Miller-Fisher syndrome, and the treatment plan included plasmapheresis and intravenous immunoglobulin.",
+      "new": "The possible diagnosis was Miller-Fisher syndrome, and the treatment plan included plasmapheresis and intravenous immunoglobulin.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "1874ec0186c8c62d46bff5ff7cbf0867275af4b4ec3b5e54dce04d5990db746a",
+      "stored": "The patient's ARMC5 gene detected a germline mutation (ARMC5 germline mutation) and a somatic mutation in one nodule from the right adrenal gland. The results of genetic screening in the patient's two children were negative.",
+      "new": "The patient's ARMC5 gene detected a germline mutation (ARMC5 germline mutation) and a somatic mutation in one nodule from the right adrenal gland. The results of genetic screening in the patient's two children were negative.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "7926587a30d1c7f12b603118b66d02fde2c1351617f6838d60e635714acf8f11",
+      "stored": "C1-INH-SC therapy precedes berotralstat monotherapy and follows RUCONEST® therapy.",
+      "new": "C1-INH-SC therapy precedes berotralstat monotherapy and follows RUCONEST® therapy.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "8880c4e881730e69557ef44a3c1ada952dbcf9d15713dba7ad70454d27cf8f9b",
+      "stored": "The medication that triggered the patient's hemoglobinuria and intravascular hemolysis was rifampin. To improve their renal function, the patient received hemodialysis sessions.",
+      "new": "The medication that triggered the patient's hemoglobinuria and intravascular hemolysis was rifampin. To improve their renal function, the patient received hemodialysis sessions.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "d3c86722d46d3a312d6f33b5e44daedf9669c0fa0cc81d1df17b69f6fa3d436c",
+      "stored": "In the discharge summary, the important abbreviations that need expansion include:\n\n- \"HFrP\" (Complete Healing)\n- \"CPR\" (Clinical Review)\n- \"ICU\" (Intensive Care Unit)",
+      "new": "In the discharge summary, the important abbreviations that need expansion include:\n\n- \"HFrP\" (Complete Healing)\n- \"CPR\" (Clinical Review)\n- \"ICU\" (Intensive Care Unit)",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "81ed41d43f0f234c970217b13e5c26b994152fcd8bb88c474b58acadce4b949e",
+      "stored": "The patient was admitted to the hospital at 15 days old.",
+      "new": "The patient was admitted to the hospital at 15 days old.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "4a59211b93f4ec44d5b5dda360f8cf4cb5bfeed9e9f5000ed8bd8e5a273fb145",
+      "stored": "Yes, there is one abbreviation used in the discharge summary that needs expansion:\n\nAppendicitis (Acute Appendicitis)",
+      "new": "Yes, there is one abbreviation used in the discharge summary that needs expansion:\n\nAppendicitis (Acute Appendicitis)",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "e14cae10c40ac4458ec3258a2ded8f5e8b33a298df0f46fdf0dd7a1f7d6971cd",
+      "stored": "Relation Extraction: Wide mouth and compromised feeding → Mild hyperplasia of the mandible",
+      "new": "Relation Extraction: Wide mouth and compromised feeding → Mild hyperplasia of the mandible",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "258439025d5d74578b39795c014358f0f137e0bfda13a5a9b97eab106517f57f",
+      "stored": "The urine organic acid analysis by GCMS revealed a high level of 3-MGA, 3-MG, and 3-HIVA, which suggested an elevated urinary excretion of these metabolites. This contributed to the clinical diagnosis of the patient as she exhibited encephalopathic features due to elevated levels of 3-MGA, 3-MG, and 3-HIVA.",
+      "new": "The urine organic acid analysis by GCMS revealed a high level of 3-MGA, 3-MG, and 3-HIVA, which suggested a possible neurotoxicity from the dengue virus infection. This contributed to the clinical diagnosis as it indicated an elevated level of organophosphate metabolites that could be contributing to the patient's symptoms.",
+      "exact": false,
+      "similarity": 0.6118
+    },
+    {
+      "key": "3f0f366696a3fe332a5a19032ab6beece3d23fc950cfb34e79b8961e22b0cb27",
+      "stored": "In the discharge summary, the following abbreviations related to the surgical procedure on the patient's knee should be expanded:\n\n- Panalok Loop: Depuy-Mitek\n- Depuy-Mitek: Norwood, MA\n- Bioabsorbable suture: Nonabsorbable suture",
+      "new": "In the discharge summary, the following abbreviations related to the surgical procedure done on the patient's knee should be expanded:\n\n- Panalok Loop: Depuy-Mitek\n- Depuy-Mitek: Norwood, MA\n- Bioabsorbable suture: Nonabsorbable suture",
+      "exact": false,
+      "similarity": 0.9804
+    },
+    {
+      "key": "a764a7c62c3fe6443152135273ec7d4173465f74b769cdf1d3e7078de829ffb6",
+      "stored": "In the discharge summary, the following abbreviations related to the patient's hospital course and diagnosis require expansion for a more thorough understanding of the case:\n\n1. **Septicemia**: This term is used to describe an infection that has spread from one part of the body to another, often resulting in systemic inflammation and organ failure.\n   \n2. **Pump Thrombosis**: This condition involves the formation of blood clots within the heart muscle (ventricles), leading to reduced blood flow and",
+      "new": "In the discharge summary, the following abbreviations related to the patient's hospital course and diagnosis require expansion for a more thorough understanding of the case:\n\n1. **Septicemia**: This term is used to describe an infection that has spread from one part of the body to another, often resulting in systemic inflammation and organ dysfunction.\n   \n2. **Pump Thrombosis**: This refers to the formation of blood clots within the heart muscle (ventricles), which can lead to complications such",
+      "exact": false,
+      "similarity": 0.8806
+    },
+    {
+      "key": "993d0a071c1acbe58d402ebc7fb2a1e3a763cd53ac54db4e20fbb51fc1ec7e6f",
+      "stored": "The patient's right wrist pain was diagnosed as osteonecrosis of the distal pole of the scaphoid bone, and conservative management, including analgesics and regular follow-up appointments, was provided.",
+      "new": "The patient's right wrist pain was diagnosed as osteonecrosis of the distal pole of the scaphoid bone, and conservative management included analgesics and regular follow-up appointments.",
+      "exact": false,
+      "similarity": 0.9167
+    },
+    {
+      "key": "035cd3d15bad7f2cbadb8c467ba2345253c65f1dc52e5c982dc2bb572b5e7311",
+      "stored": "The sigmoid colon and bladder wall were identified during the exploratory laparotomy of the patient with fecaluria and pneumaturia.",
+      "new": "The sigmoid colon and bladder wall were identified during the exploratory laparotomy.",
+      "exact": false,
+      "similarity": 0.7692
+    },
+    {
+      "key": "273b1b138a01c9ff907eae7c7f39599fb4dd3e3ed21cb2a20054fc85611ab1de",
+      "stored": "CSCORe, SCORTEN, SJS, SJS-SCORTEN",
+      "new": "CSCORe, SCORTEN, SJS",
+      "exact": false,
+      "similarity": 0.8571
+    },
+    {
+      "key": "1918264167e2a2b51d0d596518f09d892e0085e7fa96a60b54f593d8da04e076",
+      "stored": "During hemodialysis therapy for severe lithium intoxication, the patient exhibited several abnormalities including sinus bradycardia, sinus arrest, ventricular escape, supraventricular tachycardia, and spontaneous cardioversion.",
+      "new": "During hemodialysis therapy for severe lithium intoxication, the patient exhibited several abnormalities including sinus bradycardia, sinus arrest, ventricular escape, supraventricular tachycardia, and spontaneous cardioversion.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "f04f71a032a760ffa698353aefccc5b45ee39723b4f8c373311ce3609e7cf086",
+      "stored": "In the discharge summary, several abbreviations can be expanded for better understanding:\n\n- TKA (Takotsubo cardiomyopathy)\n- ACS (Acute Coronary Syndrome)\n- RAS (Rate-Controlled Aspirin)\n- PTCA (Percutaneous Transluminal Coronary Angioplasty)",
+      "new": "In the discharge summary, several abbreviations can be expanded for better understanding:\n\n- TKA (Takotsubo cardiomyopathy)\n- ACS (Acute Coronary Syndrome)\n- RAS (Rate-Controlled Aspirin)\n- PRA (Pulmonary Artery Congenital Anomaly)\n- CTA (Computed Tomography Angiography)\n- CTCA (CT Coronary Angiography)",
+      "exact": false,
+      "similarity": 0.7333
+    },
+    {
+      "key": "3b1249e089d781fa0ceeaa8455ae18bc3c47ea6910c542526fb4b6af9e17d885",
+      "stored": "In the discharge summary, the following abbreviations can be expanded for better readability and understanding:\n\n1. **LI-RADS** - Liver Intactness Rating System\n2. **HCC** - Hepatic Carcinoma\n3. **TACE** - Transcatheter Arterial Chemoembolization",
+      "new": "In the discharge summary, the following abbreviations can be expanded for better readability and understanding:\n\n1. **LI-RADS** - Liver Intactness Rating System\n2. **HCC** - Hepatic Carcinoma\n3. **TACE** - Transcatheter Arterial Chemoembolization",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "c2dd15b510381436e7d07a36184913d537484030327ae66a29606bfc592bdf71",
+      "stored": "Midazolam, fentanyl, and rocuronium were used for anesthesia during the mitral valve replacement, tricuspid annuloplasty, and maze surgery.",
+      "new": "Midazolam, fentanyl, and rocuronium were used for anesthesia during the mitral valve replacement, tricuspid annuloplasty, and maze surgery.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "5b161199541842f7dd3895fd161782c6949e4464af2f3d2bb51dd23aaf1d0ab4",
+      "stored": "Celecoxib was initiated in January 2010 and resulted in a resolution of all lung nodules.",
+      "new": "Celecoxib was initiated in January 2010 and resulted in a resolution of all lung nodules.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "5585eedce7a3b9878eecc56f416bff481cc8956165487d020e9249fdb8048734",
+      "stored": "Based on the clinical data presented in the discharge summary, the patient was diagnosed with Familial Mediterranean Fever (FMF) and received long-term treatment with colchicine (1 mg/day) to manage symptoms.",
+      "new": "Based on the clinical data presented in the discharge summary, the patient was diagnosed with Familial Mediterranean Fever (FMF) and received long-term treatment with colchicine (1 mg/day) to manage symptoms.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "348e357913a3bb34517eb72dd9a8a727d76e99b993cda8441a9ec9610aa8a41d",
+      "stored": "The abnormal clinical findings leading to the diagnosis of an inflammatory myofibroblastic tumor (IMT) in this patient included:\n\n1. Significant leukocytosis (2850/mm³), indicating inflammation or infection.\n2. Elevated hemoglobin levels (5.6 g/dl), suggesting anemia.\n3. Low fibrinogen levels (0.55 g/l), indicative of bleeding.\n4. Hypotension around the tumor margin, suggestive of vascular compromise.\n5",
+      "new": "The abnormal clinical findings leading to the diagnosis of an inflammatory myofibroblastic tumor (IMT) in this patient included:\n\n1. Significant leukocytosis (2850/mm³), indicating inflammation or infection.\n2. Elevated hemoglobin levels (5.6 g/dl), suggesting anemia.\n3. Low fibrinogen levels (0.55 g/l), indicative of bleeding.\n4. Hypotension around the tumor margin, suggestive of vascular compromise.\n5",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "1d5d26088e8752c5d18b6d0ff0fefbaa80af5dd4475ef828edcf7a822b0a8c35",
+      "stored": "The patient's diagnosis was pheochromocytoma and the treatment included phenoxybenzamine and propranolol.",
+      "new": "The patient's diagnosis was pheochromocytoma and the treatment included phenoxybenzamine and propranolol.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "cb9d77275126825c022535535f1d75ab05ceb421d996c5c2bd4a3f7534d879b1",
+      "stored": "Yes, there are some abbreviations related to the patient's diagnosis and treatment that were expanded in this discharge summary. These include:\n\n- Bilateral: Both sides\n- Anterior: On the side\n- Shoulder: The part of the upper arm where the elbow meets the hip\n- Dislocation: A separation of the ball and socket of the shoulder joint\n- Pendulum: A swinging motion\n- Seizure: A condition characterized by abnormal electrical activity in the brain\n- Rheumat",
+      "new": "Yes, there are some abbreviations related to the patient's diagnosis and treatment that were expanded in this discharge summary. These include:\n\n- Bilateral: Both sides\n- Anterior: On the side\n- Shoulder: The part of the upper arm where the elbow meets the hip\n- Dislocation: A separation of the ball and socket of the shoulder joint\n- Pendulum: A swinging motion\n- Seizure: A temporary loss of consciousness caused by abnormal electrical activity in the brain",
+      "exact": false,
+      "similarity": 0.931
+    },
+    {
+      "key": "dd06572053559873968c23b5bab0c87c261af84c0f296d4fcbeb7cf9b4982736",
+      "stored": "The left hepatectomy was performed in October 2019. The resection specimen contained an 11.0 cm tan, variegated hemorrhagic tumor with cystic degeneration. The neck ultrasound showed no focal abnormalities to suggest metastatic disease from a primary thyroid malignancy.",
+      "new": "The left hepatectomy was performed in October 2019. The resection specimen contained an 11.0 cm tan, variegated hemorrhagic tumor with cystic degeneration. The neck ultrasound showed no focal abnormalities to suggest metastatic disease from a primary thyroid malignancy.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "3c1613842761f0b8bc60fc2545f2262a4023f5bea969634d68a20e2741f5b4db",
+      "stored": "Cyclosporine and methotrexate were abbreviated as \"cyclosporine\" and \"methotrexate.\"",
+      "new": "Cyclosporine and methotrexate were abbreviated as \"cyclosporine\" and \"methotrexate.\"",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "a77d3ccddd71a07ea1e153de836f6b97d1348e843aae69212c36d375fe41b910",
+      "stored": "Clear-cell RCC (Renal Cell Carcinoma) and open right radical nephrectomy",
+      "new": "Clear-cell RCC (Renal Cell Carcinoma) and open right radical nephrectomy",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "790349489ffea0398fae0467db3a683ab947d24d13be08613084fb3e44f9061a",
+      "stored": "According to the discharge summary, the following surgical procedures were performed to remove the dental units:\n\n1. Du 28\n2. Du 38\n3. Du 48\n\nThe displaced DU 18 was located in the maxillary sinus.",
+      "new": "According to the discharge summary, the following surgical procedures were performed to remove the dental units:\n\n1. Du 28\n2. Du 38\n3. Du 48\n\nThe displaced DU 18 was located in the maxillary sinus.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "e050f65d6e44a4dad9520753235c8fa2e0e5f887ed21ddd07f2389490901f646",
+      "stored": "The patient's acute right-sided weakness, memory loss, and ongoing symptoms of mental fogginess and difficulty with memory and executive functioning with the COVID-19 diagnosis are related through the following relationships:\n\n1. **Acute Right-Sided Weakness**: This symptom is directly linked to the presence of COVID-19.\n2. **Memory Loss**: Memory loss is also closely associated with the COVID-19 diagnosis.\n3. **Ongoing Symptoms of Mental Fogginess and Difficulty with Memory",
+      "new": "The patient's acute right-sided weakness, memory loss, and ongoing symptoms of mental fogginess and difficulty with memory and executive functioning with the COVID-19 diagnosis are related through the following relationships:\n\n1. **Acute Right-Sided Weakness**: This symptom is directly linked to the presence of COVID-19.\n2. **Memory Loss**: Memory loss is also closely associated with the COVID-19 diagnosis.\n3. **Ongoing Symptoms of Mental Fogginess and Difficulty with Memory",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "7564784601f6e5394afea2ef14522d093d73cc9a153caec22ec961d6d8f010e8",
+      "stored": "The patient received therapeutic phlebotomy for hemochromatosis, with 500 or 1,000 ml of whole blood withdrawn every 1-5 weeks.",
+      "new": "The patient received therapeutic phlebotomy for hemochromatosis, with 500 or 1,000 ml of whole blood withdrawn every 1-5 weeks.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "65ec1988a104d1960fe403101b2867baa4bfb2a5b6321fbadde48862ed031e18",
+      "stored": "The patient was diagnosed with stroke mimic in acute onset of focal epilepsy with impaired awareness. The treatment plan included oral anti-epileptic therapy, followed by extensive laboratory, cardiological, systemic vasculitis, and cancer screening, along with neuroimaging changes disappearing at a follow-up MRI 20 days after onset.",
+      "new": "The patient was diagnosed with stroke mimic in acute onset of focal epilepsy with impaired awareness. The treatment plan included oral anti-epileptic therapy, followed by extensive laboratory, cardiological, systemic vasculitis, and cancer screening, along with neuroimaging changes disappearing at a follow-up MRI 20 days after onset.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "841debc0638381e9f63890252d96b35d180002c6d9d66d045c794dfaecb6e24e",
+      "stored": "The clinical diagnosis for the patient's hospitalization was a corneal staphyloma. Following enucleation of the affected eye, the histological examination result was that the fibrous tissue in the lens was labeled by antibodies against collagen type I and ASMA.",
+      "new": "The clinical diagnosis for the patient's hospitalization was a corneal staphyloma. Following enucleation of the affected eye, the histological examination result showed that the fibrous tissue in the lens was labeled by antibodies against collagen type I and ASMA. This indicates the presence of the process of tissue repair.",
+      "exact": false,
+      "similarity": 0.8611
+    },
+    {
+      "key": "9c5fdc0b069d2c4d9c8d7df41983613c331a3c3081b3736ba0f041c4a2ca3aca",
+      "stored": "The patient was diagnosed with demyelinating polyradiculoneuropathy in lower limbs. During their hospital stay, they received intravenous methylprednisolone and prednisone, with subsequent regain of ambulatory function, although sensory abnormalities and urinary retention persisted.",
+      "new": "The patient was diagnosed with demyelinating polyradiculoneuropathy in lower limbs. During their hospital stay, they received intravenous methylprednisolone and prednisone, with subsequent regain of ambulatory function, although sensory abnormalities and urinary retention persisted.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "41951e9d4b418ecc5e130afb70b02d776ad43787254152adf4f1fbf599cc0da8",
+      "stored": "The patient's hospital course lasted approximately 4 weeks, with an intensive care unit stay of 2 weeks before being discharged.",
+      "new": "The patient's hospital course lasted approximately 4 weeks, with an intensive care unit stay of 2 weeks before being discharged.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "8ac59d85b5b82e552a32c622215b85a3f4e415032777d14fd78eff1130cef3a7",
+      "stored": "Between the first arthroscopic synovectomy (April) and the second (October), there was a 4-month gap. There was no significant improvement in the patient's condition between these two procedures.",
+      "new": "Between the first arthroscopic synovectomy and the second one, there was a 4-month gap. There was no significant improvement in the patient's condition between these two procedures.",
+      "exact": false,
+      "similarity": 0.9362
+    },
+    {
+      "key": "cbe0b4b9ee68ef9b3676a6bcbbbd684c3d165a2b3f7e43482836f5302945284a",
+      "stored": "The patient initially reported darkening of urine and associated symptoms such as pale stools, nausea, and a rapid weight loss of 30 lbs within a month.",
+      "new": "The patient initially reported darkening of urine and associated symptoms such as pale stools, nausea, and a rapid weight loss of 30 lbs within a month.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "70387989a962dae9b3ae05b464b149a8d85fac72dd2f22a04bf7a281a1590210",
+      "stored": "Mercury intoxication resulting in severe neurological manifestations, neurogenic dysphagia, recurrent pneumonia, and altered coagulation and platelet dysfunction.",
+      "new": "Mercury intoxication resulting in severe neurological manifestations, neurogenic dysphagia, recurrent pneumonia, and altered coagulation and platelet dysfunction.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "5a8de51b6e958be16670057edf34a4f1c79529c1fdff636e3b4f2304a07668a2",
+      "stored": "The patient's heel ulcer, the ulcer on the flexure of the right ankle, and the sacral and external malleolar ulcers all healed following treatment with bosentan.",
+      "new": "The patient's heel ulcer, the ulcer on the flexure of the right ankle, and the sacral and external malleolar ulcers all healed following treatment with bosentan.",
+      "exact": true,
+      "similarity": 1.0
+    },
+    {
+      "key": "12ac13962bd5adc87fb051196c150afe799d37aaa804c52881ebf88919a43c95",
+      "stored": "Severe vitD deficiency and calcium malabsorption result in insufficiency fractures of the ischium, ilium ramus, and left femur, with reduced lumbar spine and hip bone mineral density.",
+      "new": "Severe vitD deficiency and calcium malabsorption result in insufficiency fractures of the ischium, ilium ramus, and left femur, with reduced lumbar spine and hip bone mineral density.",
+      "exact": true,
+      "similarity": 1.0
+    }
+  ]
+}

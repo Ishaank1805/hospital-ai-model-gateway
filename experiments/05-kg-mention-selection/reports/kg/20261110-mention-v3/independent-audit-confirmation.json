@@ -1,0 +1,54 @@
+{
+  "patients": 2000,
+  "predictions": 12000,
+  "metric_values_recomputed": 84000,
+  "selector_source_span_checks": 6000,
+  "all_token_counts_recomputed": true,
+  "all_summary_fields_recomputed": true,
+  "maximum_summary_absolute_error": 0.0,
+  "current_prediction_sources_match_snapshot": true,
+  "data_sha256": "254eca85c70b7db184bf97df539a6f7b9f4b83068e78d75ecfa7895031369bca",
+  "input_hashes": {
+    "contexts-confirmation.jsonl": "91a1dca76f7b984f5d7f710d6e83006a3fd2097e9dfe7da27bc4f73d09766d14",
+    "answers-confirmation.jsonl": "6da7fe1a0d1fcbfca1fb48a982e0d56b55306aabb8748d4368a32c824ab93a62",
+    "summary-confirmation.json": "e782cf40aac4291895b34b3082b1e6c33efaf6e712c2fe9b2b0b68d6c7a14838"
+  },
+  "independent_verdict_passed": true,
+  "paired_comparisons": {
+    "full_note": {
+      "mean_diff": -0.013370350000000001,
+      "ci_low": -0.01829308125,
+      "ci_high": -0.008655671250000002,
+      "n": 2000,
+      "resamples": 2000
+    },
+    "lead_matched": {
+      "mean_diff": 0.03184745,
+      "ci_low": 0.024979195,
+      "ci_high": 0.03895333874999999,
+      "n": 2000,
+      "resamples": 2000
+    },
+    "lexical_only": {
+      "mean_diff": 0.0007091499999999994,
+      "ci_low": -0.0028024887500000006,
+      "ci_high": 0.004102183749999998,
+      "n": 2000,
+      "resamples": 2000
+    },
+    "no_graph": {
+      "mean_diff": 0.0020791,
+      "ci_low": 0.0005234762499999998,
+      "ci_high": 0.0035481987499999994,
+      "n": 2000,
+      "resamples": 2000
+    },
+    "random_matched": {
+      "mean_diff": 0.0276764,
+      "ci_low": 0.02103240375,
+      "ci_high": 0.034064405,
+      "n": 2000,
+      "resamples": 2000
+    }
+  }
+}

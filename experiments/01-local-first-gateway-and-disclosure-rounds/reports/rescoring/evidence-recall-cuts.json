@@ -1,0 +1,162 @@
+{
+ "question@0.02": {
+  "query": "question",
+  "share": 0.02,
+  "n": 373,
+  "mean_evidence_recall": 0.3363224897604213,
+  "all_evidence_kept": 0.225201072386059,
+  "mean_words_sent": 0.0337067506072853
+ },
+ "question@0.05": {
+  "query": "question",
+  "share": 0.05,
+  "n": 373,
+  "mean_evidence_recall": 0.44562029311257123,
+  "all_evidence_kept": 0.2868632707774799,
+  "mean_words_sent": 0.07544464390072667
+ },
+ "question@0.1": {
+  "query": "question",
+  "share": 0.1,
+  "n": 373,
+  "mean_evidence_recall": 0.5378841026645531,
+  "all_evidence_kept": 0.3378016085790885,
+  "mean_words_sent": 0.14743263743518256
+ },
+ "question@0.2": {
+  "query": "question",
+  "share": 0.2,
+  "n": 373,
+  "mean_evidence_recall": 0.6451909105997551,
+  "all_evidence_kept": 0.4075067024128686,
+  "mean_words_sent": 0.2852059686151657
+ },
+ "question@0.3": {
+  "query": "question",
+  "share": 0.3,
+  "n": 373,
+  "mean_evidence_recall": 0.7340077674809755,
+  "all_evidence_kept": 0.4959785522788204,
+  "mean_words_sent": 0.408286363984569
+ },
+ "question+options@0.02": {
+  "query": "question+options",
+  "share": 0.02,
+  "n": 373,
+  "mean_evidence_recall": 0.67210392351677,
+  "all_evidence_kept": 0.4932975871313673,
+  "mean_words_sent": 0.03237803668115215
+ },
+ "question+options@0.05": {
+  "query": "question+options",
+  "share": 0.05,
+  "n": 373,
+  "mean_evidence_recall": 0.7647277625452991,
+  "all_evidence_kept": 0.5817694369973191,
+  "mean_words_sent": 0.07322560405463238
+ },
+ "question+options@0.1": {
+  "query": "question+options",
+  "share": 0.1,
+  "n": 373,
+  "mean_evidence_recall": 0.8151157781463875,
+  "all_evidence_kept": 0.6219839142091153,
+  "mean_words_sent": 0.13883430282751508
+ },
+ "question+options@0.2": {
+  "query": "question+options",
+  "share": 0.2,
+  "n": 373,
+  "mean_evidence_recall": 0.8605124808560137,
+  "all_evidence_kept": 0.6595174262734584,
+  "mean_words_sent": 0.2692038522156128
+ },
+ "question+options@0.3": {
+  "query": "question+options",
+  "share": 0.3,
+  "n": 373,
+  "mean_evidence_recall": 0.8901245564806244,
+  "all_evidence_kept": 0.6970509383378016,
+  "mean_words_sent": 0.39166063172349175
+ },
+ "question+correct@0.02": {
+  "query": "question+correct",
+  "share": 0.02,
+  "n": 373,
+  "mean_evidence_recall": 0.6293927725129876,
+  "all_evidence_kept": 0.48525469168900803,
+  "mean_words_sent": 0.032853452838865566
+ },
+ "question+correct@0.05": {
+  "query": "question+correct",
+  "share": 0.05,
+  "n": 373,
+  "mean_evidence_recall": 0.6966650683258856,
+  "all_evidence_kept": 0.5201072386058981,
+  "mean_words_sent": 0.07404395753089406
+ },
+ "question+correct@0.1": {
+  "query": "question+correct",
+  "share": 0.1,
+  "n": 373,
+  "mean_evidence_recall": 0.7430410183643585,
+  "all_evidence_kept": 0.5415549597855228,
+  "mean_words_sent": 0.14313870569104367
+ },
+ "question+correct@0.2": {
+  "query": "question+correct",
+  "share": 0.2,
+  "n": 373,
+  "mean_evidence_recall": 0.8016059763464919,
+  "all_evidence_kept": 0.5844504021447721,
+  "mean_words_sent": 0.2775880685046525
+ },
+ "question+correct@0.3": {
+  "query": "question+correct",
+  "share": 0.3,
+  "n": 373,
+  "mean_evidence_recall": 0.8499892810554018,
+  "all_evidence_kept": 0.6407506702412868,
+  "mean_words_sent": 0.39977498082498786
+ },
+ "question+wrong@0.02": {
+  "query": "question+wrong",
+  "share": 0.02,
+  "n": 373,
+  "mean_evidence_recall": 0.5143903692412595,
+  "all_evidence_kept": 0.32707774798927614,
+  "mean_words_sent": 0.032706544131570814
+ },
+ "question+wrong@0.05": {
+  "query": "question+wrong",
+  "share": 0.05,
+  "n": 373,
+  "mean_evidence_recall": 0.612981190470327,
+  "all_evidence_kept": 0.41823056300268097,
+  "mean_words_sent": 0.07371039767473786
+ },
+ "question+wrong@0.1": {
+  "query": "question+wrong",
+  "share": 0.1,
+  "n": 373,
+  "mean_evidence_recall": 0.696168718990417,
+  "all_evidence_kept": 0.4906166219839142,
+  "mean_words_sent": 0.1394074711146244
+ },
+ "question+wrong@0.2": {
+  "query": "question+wrong",
+  "share": 0.2,
+  "n": 373,
+  "mean_evidence_recall": 0.7722501999828653,
+  "all_evidence_kept": 0.5522788203753352,
+  "mean_words_sent": 0.2704979674107426
+ },
+ "question+wrong@0.3": {
+  "query": "question+wrong",
+  "share": 0.3,
+  "n": 373,
+  "mean_evidence_recall": 0.8297342494032922,
+  "all_evidence_kept": 0.6193029490616622,
+  "mean_words_sent": 0.3940394219976961
+ }
+}

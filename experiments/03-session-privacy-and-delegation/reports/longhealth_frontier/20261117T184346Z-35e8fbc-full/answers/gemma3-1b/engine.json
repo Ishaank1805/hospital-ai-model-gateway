@@ -1,0 +1,14 @@
+{
+  "engine": "hf",
+  "reader": "gemma3-1b",
+  "source": "google/gemma-3-1b-it",
+  "loader": "transformers",
+  "revision": null,
+  "dtype": "bfloat16",
+  "transformers": "5.22.1",
+  "torch": "2.11.0+cu128",
+  "gpus": [
+    "NVIDIA RTX PRO 4500 Blackwell"
+  ],
+  "first_shard_utc": "20261117T185906Z"
+}

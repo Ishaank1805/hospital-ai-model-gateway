@@ -1,0 +1,235 @@
+{
+  "patients": 107,
+  "paired_patient_ids": [
+    "10536",
+    "10599",
+    "10752",
+    "11675",
+    "11945",
+    "12152",
+    "12622",
+    "12712",
+    "12796",
+    "12854",
+    "13021",
+    "1304",
+    "13170",
+    "13558",
+    "13572",
+    "13756",
+    "13838",
+    "14027",
+    "14061",
+    "14390",
+    "14851",
+    "15278",
+    "15404",
+    "15462",
+    "15480",
+    "15644",
+    "15687",
+    "1574",
+    "15847",
+    "16250",
+    "16456",
+    "16648",
+    "16663",
+    "16820",
+    "16990",
+    "17031",
+    "17219",
+    "17309",
+    "17508",
+    "17571",
+    "17620",
+    "17642",
+    "17715",
+    "18292",
+    "18297",
+    "18313",
+    "18425",
+    "18450",
+    "18603",
+    "18609",
+    "18610",
+    "18696",
+    "18769",
+    "1895",
+    "19481",
+    "19519",
+    "19736",
+    "19962",
+    "20150",
+    "2018",
+    "20470",
+    "2054",
+    "20612",
+    "21049",
+    "2222",
+    "233",
+    "2416",
+    "3051",
+    "3058",
+    "3218",
+    "3520",
+    "353",
+    "3826",
+    "3991",
+    "4146",
+    "4242",
+    "4431",
+    "4629",
+    "472",
+    "5021",
+    "5024",
+    "5129",
+    "5147",
+    "5415",
+    "5729",
+    "5802",
+    "5872",
+    "6253",
+    "6694",
+    "7018",
+    "7183",
+    "7908",
+    "7978",
+    "804",
+    "8061",
+    "8086",
+    "8161",
+    "8167",
+    "8508",
+    "9100",
+    "9136",
+    "9353",
+    "9371",
+    "9406",
+    "9820",
+    "9853",
+    "9868"
+  ],
+  "metrics": {
+    "precision": {
+      "base": 0.4791184909510962,
+      "tuned": 0.6182741294476034,
+      "delta": 0.1391556384965072
+    },
+    "recall": {
+      "base": 0.6520931380564134,
+      "tuned": 0.7613852508066706,
+      "delta": 0.10929211275025719
+    },
+    "f1": {
+      "base": 0.5135018253407053,
+      "tuned": 0.6265934805163843,
+      "delta": 0.11309165517567898
+    },
+    "char_reduction_pct": {
+      "base": 67.03110428858092,
+      "tuned": 67.89192278584746,
+      "delta": 0.8608184972665356
+    },
+    "token_reduction_pct": {
+      "base": 66.4677390633877,
+      "tuned": 67.80610296504196,
+      "delta": 1.3383639016542617
+    },
+    "latency_ms": {
+      "base": 931.7214820277225,
+      "tuned": 1023.3194827032493,
+      "delta": 91.5980006755268
+    },
+    "empty": {
+      "base": 0,
+      "tuned": 0.009345794392523364,
+      "delta": 0.009345794392523364
+    },
+    "budget_exceeded": {
+      "base": 0,
+      "tuned": 0,
+      "delta": 0
+    },
+    "patients": {
+      "base": 107,
+      "tuned": 107,
+      "delta": 0
+    }
+  },
+  "complete": true,
+  "base_manifest": {
+    "dataset": "data/selector_gold_curated_test.jsonl",
+    "dataset_sha256": "03d689d179f7b037ab75c733afb5e0c08e4ecaa3b5029c12c529f926a0fc86de",
+    "python": "3.12.4",
+    "platform": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+    "packages": {
+      "laya": "0.3.21",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0"
+    },
+    "settings": {
+      "dataset": "data/selector_gold_curated_test.jsonl",
+      "model_path": "/home2/anivarth/tah_proj/hospital-ai-model-gateway/.worktrees/laya-minimization/.cache/huggingface/hub/models--convaiinnovations--laya/snapshots/7b928d828b7b0e022f929d9bd2e44165aa270148",
+      "output": "reports/laya_base_curated_full.json",
+      "threshold": 0.2,
+      "threshold_file": "reports/laya_base_threshold_full.json",
+      "limit": null
+    },
+    "model_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+    "model_configuration_files": {
+      "encoder/config.json": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+      "rl_agent_config.json": "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd",
+      "tokenizer/tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+      "tokenizer/tokenizer_config.json": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12"
+    },
+    "tokenizer_files": {
+      "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+      "tokenizer_config.json": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86"
+    },
+    "protocol_files": {
+      "clinical_gateway/selection.py": "f81909849a87bee55843ca3d72f11913814152c3ccd87e26166fa11d8b631d9e",
+      "clinical_gateway/metrics.py": "8a7fa757fd009562baf4a483b070b5fba30161a45f0a237fb6053c99dae21810",
+      "scripts/run_laya_selection.py": "6f7d72f89a274f812333c2067be7f60884a21be0f5afc6df82d3be7f80b733ae"
+    },
+    "token_budget": 256
+  },
+  "tuned_manifest": {
+    "dataset": "data/selector_gold_curated_test.jsonl",
+    "dataset_sha256": "03d689d179f7b037ab75c733afb5e0c08e4ecaa3b5029c12c529f926a0fc86de",
+    "python": "3.12.4",
+    "platform": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+    "packages": {
+      "laya": "0.3.21",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0"
+    },
+    "settings": {
+      "dataset": "data/selector_gold_curated_test.jsonl",
+      "model_path": "checkpoints/laya_minimization",
+      "output": "reports/laya_tuned_curated_full.json",
+      "threshold": 0.2,
+      "threshold_file": "reports/laya_tuned_threshold_full.json",
+      "limit": null
+    },
+    "model_sha256": "8b285154d7695a78ca36fb71c9d76b6f9550e8439cd6e41a73b4ca15d940f665",
+    "model_configuration_files": {
+      "encoder/config.json": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+      "rl_agent_config.json": "49c90f8274cf5f3f7a603951bfc5b020d0a56ac07c3abdf269ae9031b3173b35",
+      "tokenizer/tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+      "tokenizer/tokenizer_config.json": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12",
+      "training.json": "9e41db2aaa8719fb115bb5372251759587d2850db18a9c44a919c2a4e7197856"
+    },
+    "tokenizer_files": {
+      "chat_template.jinja": "cd8e9439f0570856fd70470bf8889ebd8b5d1107207f67a5efb46e342330527f",
+      "tokenizer.json": "3fd169731d2cbde95e10bf356d66d5997fd885dd8dbb6fb4684da3f23b2585d8",
+      "tokenizer_config.json": "04b1682c59acbd057f4c9072297faa73d56fc9de053094c659cdb4c464f58f86"
+    },
+    "protocol_files": {
+      "clinical_gateway/selection.py": "f81909849a87bee55843ca3d72f11913814152c3ccd87e26166fa11d8b631d9e",
+      "clinical_gateway/metrics.py": "8a7fa757fd009562baf4a483b070b5fba30161a45f0a237fb6053c99dae21810",
+      "scripts/run_laya_selection.py": "6f7d72f89a274f812333c2067be7f60884a21be0f5afc6df82d3be7f80b733ae"
+    },
+    "token_budget": 256
+  }
+}

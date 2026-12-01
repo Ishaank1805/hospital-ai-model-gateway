@@ -1,0 +1,37 @@
+{
+ "LongHealth, ours": {
+  "first": 0.0,
+  "surname": 0.0,
+  "dob": 0.0,
+  "providers_left": 0.0,
+  "words_removed": 0.0
+ },
+ "LongHealth, presidio": {
+  "first": 0.05,
+  "surname": 0.25,
+  "dob": 0.0,
+  "providers_left": 0.05,
+  "words_removed": 0.010724455754890444
+ },
+ "Synthetic Hospital, ours": {
+  "providers_left": 0.000625,
+  "dx_destroyed": 0.0,
+  "meds_destroyed": 0.0,
+  "words_removed": 0.0032700738919625503
+ },
+ "Synthetic Hospital, presidio": {
+  "providers_left": 0.0003125,
+  "dx_destroyed": 0.03148124098124098,
+  "meds_destroyed": 0.04675009018759019,
+  "words_removed": 0.02053882675785148
+ },
+ "presidio entity counts": {
+  "DATE_TIME": 34010,
+  "PERSON": 5069,
+  "US_DRIVER_LICENSE": 1356,
+  "LOCATION": 797,
+  "NRP": 294,
+  "PHONE_NUMBER": 46,
+  "URL": 6
+ }
+}

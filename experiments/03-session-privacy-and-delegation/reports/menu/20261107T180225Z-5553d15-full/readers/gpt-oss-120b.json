@@ -1,0 +1,20 @@
+{
+  "engine": "groq",
+  "reader": "gpt-oss-120b",
+  "model": "openai/gpt-oss-120b",
+  "revision": null,
+  "truncation": "first 100 tokens of Qwen/Qwen2.5-3B-Instruct@aa8e7253",
+  "user_agent": "hospital-ai-model-gateway-menu/1.0",
+  "reasoning_effort": "low",
+  "include_reasoning": false,
+  "temperature": 0.0,
+  "max_completion_tokens": 1024,
+  "spec": {
+    "api": "groq",
+    "model": "openai/gpt-oss-120b",
+    "family": "gpt-oss",
+    "params_b": 120.0,
+    "hosted": true
+  },
+  "first_shard_utc": "20261107T180918Z"
+}

@@ -1,0 +1,21 @@
+{
+  "task": "medical_minimization",
+  "branch": "anivarth/laya-minimization",
+  "setup_job": 22219,
+  "asset_download_job": 22314,
+  "superseded_download_jobs": [22219, 22302],
+  "smoke_job": 22343,
+  "superseded_smoke_jobs": [22252],
+  "smoke_complete": true,
+  "base_full_job": 22267,
+  "finetune_and_evaluation_job": 22270,
+  "data_preparation_job": 22284,
+  "token_preflight_job": 22307,
+  "qa_download_job": 22351,
+  "superseded_qa_download_jobs": [22303],
+  "regression_job": 22334,
+  "final_regression_job": 24195,
+  "regression_result": {"passed": 51, "deselected_integration": 3},
+  "experiment_complete": true,
+  "note": "All full selection, training, downstream, and regression reports completed; see laya_run_summary.md."
+}

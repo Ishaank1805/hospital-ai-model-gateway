@@ -1,0 +1,82 @@
+{
+ "order1": {
+  "n": 400,
+  "patients": 20,
+  "escalated": 97,
+  "accuracy": {
+   "local": 0.7825,
+   "policy": 0.85,
+   "cloud whole": 0.85
+  },
+  "policy_minus_local": [
+   0.06750000000000005,
+   0.03500000000000001,
+   0.10250000000000005
+  ],
+  "policy_minus_whole": [
+   7.285838599102591e-19,
+   -0.03250000000000002,
+   0.03250000000000001
+  ],
+  "verdict": "BETTER",
+  "per_patient": {
+   "bounded policy": {
+    "accuracy": 0.85,
+    "patient_share_mean": 0.5798688280371098,
+    "patients_over_half": 0.85,
+    "patients_whole": 0.0,
+    "words_per_question": 0.06292176378677448,
+    "questions_with_cloud_call": 0.5475
+   },
+   "whole-record fallback": {
+    "accuracy": 0.8575,
+    "patient_share_mean": 1.0,
+    "patients_over_half": 1.0,
+    "patients_whole": 1.0,
+    "words_per_question": 0.25756235584983667,
+    "questions_with_cloud_call": 0.5475
+   }
+  },
+  "local_error_auc": 0.8697440417171606
+ },
+ "order2": {
+  "n": 400,
+  "patients": 20,
+  "escalated": 96,
+  "accuracy": {
+   "local": 0.79,
+   "policy": 0.86,
+   "cloud whole": 0.8575
+  },
+  "policy_minus_local": [
+   0.07000000000000002,
+   0.042500000000000024,
+   0.09750000000000003
+  ],
+  "policy_minus_whole": [
+   0.0025000000000000022,
+   -0.025000000000000012,
+   0.0325
+  ],
+  "verdict": "BETTER",
+  "per_patient": {
+   "bounded policy": {
+    "accuracy": 0.86,
+    "patient_share_mean": 0.5693749743915563,
+    "patients_over_half": 0.7,
+    "patients_whole": 0.0,
+    "words_per_question": 0.06235380521018072,
+    "questions_with_cloud_call": 0.535
+   },
+   "whole-record fallback": {
+    "accuracy": 0.8675,
+    "patient_share_mean": 1.0,
+    "patients_over_half": 1.0,
+    "patients_whole": 1.0,
+    "words_per_question": 0.25449408190574846,
+    "questions_with_cloud_call": 0.535
+   }
+  },
+  "local_error_auc": 0.8491561181434599
+ }
+}

@@ -1,0 +1,16 @@
+{
+  "contexts_sha256": "2dc523948f19c928c12ecd9ee746092ffc7205884e58a41a47e054280cf6e5d6",
+  "reader": {
+    "model": "Qwen/Qwen2.5-3B-Instruct",
+    "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+    "torch": "2.11.0+cu126",
+    "transformers": "5.5.4",
+    "gpu": "NVIDIA GeForce RTX 2080 Ti",
+    "dtype": "float16",
+    "attention": "sdpa",
+    "do_sample": false,
+    "model_class": "Qwen2ForCausalLM"
+  },
+  "batch_size": 8,
+  "max_new_tokens": 100
+}

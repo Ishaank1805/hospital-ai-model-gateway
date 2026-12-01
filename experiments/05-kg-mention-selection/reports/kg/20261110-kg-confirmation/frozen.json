@@ -1,0 +1,56 @@
+{
+  "method": "coverage70_blocks",
+  "policy": {
+    "terminology": 0.7,
+    "broad": 0.7,
+    "other": 0.7,
+    "blocks": true,
+    "diversity": 0.25,
+    "coverage": 0.25
+  },
+  "development": {
+    "n": 400,
+    "f1": 0.4887105,
+    "mean_share": 0.6835095250292794,
+    "delta": {
+      "mean_diff": -0.012372750000000002,
+      "ci_low": -0.02511408125,
+      "ci_high": -0.0001391250000000084,
+      "n": 400,
+      "resamples": 2000
+    },
+    "reduction_ci": {
+      "mean_diff": 0.31649047497072064,
+      "ci_low": 0.3117454677293325,
+      "ci_high": 0.32282368024528013,
+      "n": 400,
+      "resamples": 2000
+    },
+    "large_degradation_rate": 0.04,
+    "empty_contexts": 0,
+    "budget_overflows": 0,
+    "metrics": {
+      "squad_f1": 0.4887105,
+      "legacy_precision": 0.603162,
+      "legacy_recall": 0.3820825,
+      "legacy_f1": 0.43677750000000004,
+      "entity_recall": 0.47316725,
+      "rouge1": 0.5141175,
+      "rougeL": 0.42771025
+    }
+  },
+  "status": "Unqualified development candidate; independent confirmation is required",
+  "development_confidence_gate_passed": false,
+  "nomination_rule": "Highest development F1 among point-loss <=0.02 and mean reduction >=30%; ties smaller share then name",
+  "development_source": "reports/kg/20261110-kg-refine-diversity",
+  "development_answers_sha256": "033c45e09f2508fa1209f3870161932ee268b5d9d36b92bc8b5c4a4b33c3fa8d",
+  "source_hashes": {
+    "kg_selector/refinement.py": "94e8520a6f02872c08b765e4874561aa312987b9a238be8d1f58b5566c48ab0c",
+    "kg_selector/selection.py": "f8a224686f36b843ada33479574e47169d79a3ecdf00fb43d0a1c3bf5b08a73d",
+    "kg_selector/runtime.py": "a664903f02793e11f68b1da8652262607e48680537541af722f80dd662cc031d",
+    "kg_selector/models.json": "0631ce7b07d9882bbcde7b656e4026037a932c09a2f35cdaf39cf4b76e49e3ec",
+    "scripts/kg_refine.py": "85822175a5aedb8a2e675153a7d93aae8238248088d320e68c1d193abb16bb5f"
+  },
+  "final_success_rule": "All 1920 confirmation patients; lower paired 95% F1 CI > -0.02 and mean reduction >=30%; no retuning",
+  "frozen_utc": "2026-11-10T04:30:04Z"
+}

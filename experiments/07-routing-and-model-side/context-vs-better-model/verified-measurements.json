@@ -1,0 +1,1318 @@
+[
+  {
+    "run": "bb6b21c8-94f1-4970-90a8-49bd4693eb20",
+    "log_line": 1,
+    "measurement": {
+      "snapshot": "c05014f",
+      "benchmark_commit": "479922279ce8fa528fe2cd87d854c6a2f8365d21",
+      "oracle": "retrospective, no matched call or disclosure constraint"
+    }
+  },
+  {
+    "run": "bb6b21c8-94f1-4970-90a8-49bd4693eb20",
+    "log_line": 2,
+    "measurement": {
+      "task": "T1",
+      "strict_choice": false,
+      "items": 400,
+      "patients": 20,
+      "fixed_accuracy": {
+        "local": 0.62,
+        "whole": 0.845,
+        "cut": 0.825,
+        "facts": 0.7025,
+        "decompose": 0.515
+      },
+      "paired_against_cut": {
+        "local": {
+          "rescue": 15,
+          "regression": 97
+        },
+        "whole": {
+          "rescue": 22,
+          "regression": 14
+        },
+        "facts": {
+          "rescue": 18,
+          "regression": 67
+        },
+        "decompose": {
+          "rescue": 17,
+          "regression": 141
+        }
+      },
+      "oracle_gain_over_cut": {
+        "all_actions": {
+          "gain": 0.1125,
+          "patient_bootstrap_95ci": [
+            0.09,
+            0.135
+          ]
+        },
+        "without_whole_chart": {
+          "gain": 0.095,
+          "patient_bootstrap_95ci": [
+            0.0725,
+            0.115
+          ]
+        }
+      }
+    }
+  },
+  {
+    "run": "bb6b21c8-94f1-4970-90a8-49bd4693eb20",
+    "log_line": 3,
+    "measurement": {
+      "task": "T1",
+      "strict_choice": true,
+      "items": 398,
+      "patients": 20,
+      "fixed_accuracy": {
+        "local": 0.6557788944723618,
+        "whole": 0.8693467336683417,
+        "cut": 0.8492462311557789,
+        "facts": 0.7261306532663316,
+        "decompose": 0.5201005025125628
+      },
+      "paired_against_cut": {
+        "local": {
+          "rescue": 17,
+          "regression": 94
+        },
+        "whole": {
+          "rescue": 22,
+          "regression": 14
+        },
+        "facts": {
+          "rescue": 17,
+          "regression": 66
+        },
+        "decompose": {
+          "rescue": 16,
+          "regression": 147
+        }
+      },
+      "oracle_gain_over_cut": {
+        "all_actions": {
+          "gain": 0.10804020100502512,
+          "patient_bootstrap_95ci": [
+            0.08270676691729323,
+            0.13283208020050125
+          ]
+        },
+        "without_whole_chart": {
+          "gain": 0.09045226130653267,
+          "patient_bootstrap_95ci": [
+            0.06766917293233082,
+            0.11335012594458438
+          ]
+        }
+      }
+    }
+  },
+  {
+    "run": "bb6b21c8-94f1-4970-90a8-49bd4693eb20",
+    "log_line": 4,
+    "measurement": {
+      "task": "T3",
+      "strict_choice": false,
+      "items": 400,
+      "patients": 20,
+      "fixed_accuracy": {
+        "local": 0.335,
+        "whole": 0.97,
+        "cut": 0.9575,
+        "facts": 0.72,
+        "decompose": 0.92
+      },
+      "paired_against_cut": {
+        "local": {
+          "rescue": 2,
+          "regression": 251
+        },
+        "whole": {
+          "rescue": 7,
+          "regression": 2
+        },
+        "facts": {
+          "rescue": 8,
+          "regression": 103
+        },
+        "decompose": {
+          "rescue": 6,
+          "regression": 21
+        }
+      },
+      "oracle_gain_over_cut": {
+        "all_actions": {
+          "gain": 0.035,
+          "patient_bootstrap_95ci": [
+            0.015,
+            0.0575
+          ]
+        },
+        "without_whole_chart": {
+          "gain": 0.0275,
+          "patient_bootstrap_95ci": [
+            0.01,
+            0.0475
+          ]
+        }
+      }
+    }
+  },
+  {
+    "run": "bb6b21c8-94f1-4970-90a8-49bd4693eb20",
+    "log_line": 5,
+    "measurement": {
+      "task": "T3",
+      "strict_choice": true,
+      "items": 400,
+      "patients": 20,
+      "fixed_accuracy": {
+        "local": 0.3,
+        "whole": 0.9675,
+        "cut": 0.955,
+        "facts": 0.72,
+        "decompose": 0.92
+      },
+      "paired_against_cut": {
+        "local": {
+          "rescue": 1,
+          "regression": 263
+        },
+        "whole": {
+          "rescue": 7,
+          "regression": 2
+        },
+        "facts": {
+          "rescue": 9,
+          "regression": 103
+        },
+        "decompose": {
+          "rescue": 7,
+          "regression": 21
+        }
+      },
+      "oracle_gain_over_cut": {
+        "all_actions": {
+          "gain": 0.035,
+          "patient_bootstrap_95ci": [
+            0.015,
+            0.0575
+          ]
+        },
+        "without_whole_chart": {
+          "gain": 0.0275,
+          "patient_bootstrap_95ci": [
+            0.01,
+            0.0475
+          ]
+        }
+      }
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 122,
+    "measurement": {
+      "items": 100,
+      "patients": 20,
+      "additional_words": 96,
+      "readers": [
+        "Qwen/Qwen2.5-0.5B-Instruct",
+        "Qwen/Qwen2.5-1.5B-Instruct"
+      ],
+      "study": "oracle passage factorial pilot"
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 124,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 125,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-0.5B-Instruct",
+      "condition": "base",
+      "accuracy": 0.49
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 126,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-0.5B-Instruct",
+      "condition": "control",
+      "accuracy": 0.47
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 127,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-0.5B-Instruct",
+      "condition": "evidence",
+      "accuracy": 0.69
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 128,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 129,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-1.5B-Instruct",
+      "condition": "base",
+      "accuracy": 0.55
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 130,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-1.5B-Instruct",
+      "condition": "control",
+      "accuracy": 0.52
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 131,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-1.5B-Instruct",
+      "condition": "evidence",
+      "accuracy": 0.84
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 132,
+    "measurement": {
+      "contrast": "small_evidence_vs_control",
+      "rescues": 27,
+      "regressions": 5,
+      "gain": 0.22,
+      "patient_bootstrap_95ci": [
+        0.14,
+        0.3
+      ]
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 133,
+    "measurement": {
+      "contrast": "large_evidence_vs_control",
+      "rescues": 34,
+      "regressions": 2,
+      "gain": 0.32,
+      "patient_bootstrap_95ci": [
+        0.24,
+        0.41
+      ]
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 134,
+    "measurement": {
+      "contrast": "reader_swap_same_excerpt",
+      "rescues": 18,
+      "regressions": 12,
+      "gain": 0.06,
+      "patient_bootstrap_95ci": [
+        -0.04,
+        0.15
+      ]
+    }
+  },
+  {
+    "run": "41719f4f-021d-4080-bb95-9c6d75e1cc24",
+    "log_line": 135,
+    "measurement": {
+      "contrast": "reader_by_evidence_interaction",
+      "gain": 0.1,
+      "patient_bootstrap_95ci": [
+        0.01,
+        0.2
+      ],
+      "rescue_overlap_among_small_base_errors": {
+        "evidence_only": 15,
+        "swap_only": 9,
+        "both": 9,
+        "neither": 18
+      }
+    }
+  },
+  {
+    "run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+    "log_line": 1,
+    "measurement": {
+      "study": "LongHealth patient-held-out routing development",
+      "items": 398,
+      "cohort": "82d34d9da47ab279d7aa89a6bdf298c0ac79f1e506e1dd0a3ea69a1ad5e2cb45",
+      "quota_each": 0.25,
+      "window_words": 96
+    }
+  },
+  {
+    "run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+    "log_line": 2,
+    "measurement": {
+      "gpu": "NVIDIA GeForce GTX 1080 Ti",
+      "torch": "2.6.0+cu124"
+    }
+  },
+  {
+    "run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+    "log_line": 4,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  },
+  {
+    "run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+    "log_line": 15,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  },
+  {
+    "run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+    "log_line": 21,
+    "measurement": {
+      "policy": "random",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5778894472361809,
+      "action_counts": {
+        "accept": 202,
+        "escalate": 98,
+        "retrieve": 98
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.01256281407035176,
+        "patient_bootstrap_95ci": [
+          -0.022670025188916875,
+          0.047979797979797977
+        ]
+      }
+    }
+  },
+  {
+    "run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+    "log_line": 22,
+    "measurement": {
+      "policy": "confidence_cascade",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5653266331658291,
+      "action_counts": {
+        "escalate": 98,
+        "accept": 202,
+        "retrieve": 98
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.0,
+        "patient_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+    "log_line": 23,
+    "measurement": {
+      "policy": "signed_swap_cascade",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5753768844221105,
+      "action_counts": {
+        "retrieve": 98,
+        "escalate": 98,
+        "accept": 202
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.010050251256281407,
+        "patient_bootstrap_95ci": [
+          -0.01507537688442211,
+          0.035
+        ]
+      }
+    }
+  },
+  {
+    "run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+    "log_line": 24,
+    "measurement": {
+      "policy": "joint_routing",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5728643216080402,
+      "action_counts": {
+        "retrieve": 98,
+        "escalate": 98,
+        "accept": 202
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.007537688442211055,
+        "patient_bootstrap_95ci": [
+          -0.017721518987341773,
+          0.0375
+        ]
+      }
+    }
+  },
+  {
+    "run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+    "log_line": 25,
+    "measurement": {
+      "policy": "joint_with_provenance",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5778894472361809,
+      "action_counts": {
+        "retrieve": 98,
+        "escalate": 98,
+        "accept": 202
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.01256281407035176,
+        "patient_bootstrap_95ci": [
+          -0.010075566750629723,
+          0.0375
+        ]
+      }
+    }
+  },
+  {
+    "run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+    "log_line": 26,
+    "measurement": {
+      "policy": "matched_oracle",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.7110552763819096,
+      "action_counts": {
+        "retrieve": 98,
+        "escalate": 98,
+        "accept": 202
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.1457286432160804,
+        "patient_bootstrap_95ci": [
+          0.11027568922305764,
+          0.17794486215538846
+        ]
+      }
+    }
+  },
+  {
+    "run": "3a50ad1d-e652-432d-9d12-00df8f2c4ad5",
+    "log_line": 1,
+    "measurement": {
+      "source_run": "7f1950de-cd8e-4e64-a79b-c967418006b6",
+      "benchmark": "82d34d9da47ab279d7aa89a6bdf298c0ac79f1e506e1dd0a3ea69a1ad5e2cb45",
+      "study": "exploratory held-out replay with answer-option support"
+    }
+  },
+  {
+    "run": "3a50ad1d-e652-432d-9d12-00df8f2c4ad5",
+    "log_line": 2,
+    "measurement": {
+      "policy": "random",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5778894472361809,
+      "action_counts": {
+        "accept": 202,
+        "escalate": 98,
+        "retrieve": 98
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.01256281407035176,
+        "patient_bootstrap_95ci": [
+          -0.022670025188916875,
+          0.047979797979797977
+        ]
+      }
+    }
+  },
+  {
+    "run": "3a50ad1d-e652-432d-9d12-00df8f2c4ad5",
+    "log_line": 3,
+    "measurement": {
+      "policy": "confidence_cascade",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5653266331658291,
+      "action_counts": {
+        "escalate": 98,
+        "accept": 202,
+        "retrieve": 98
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.0,
+        "patient_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "run": "3a50ad1d-e652-432d-9d12-00df8f2c4ad5",
+    "log_line": 4,
+    "measurement": {
+      "policy": "signed_swap_cascade",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5753768844221105,
+      "action_counts": {
+        "retrieve": 98,
+        "escalate": 98,
+        "accept": 202
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.010050251256281407,
+        "patient_bootstrap_95ci": [
+          -0.01507537688442211,
+          0.035
+        ]
+      }
+    }
+  },
+  {
+    "run": "3a50ad1d-e652-432d-9d12-00df8f2c4ad5",
+    "log_line": 5,
+    "measurement": {
+      "policy": "joint_routing",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5728643216080402,
+      "action_counts": {
+        "retrieve": 98,
+        "escalate": 98,
+        "accept": 202
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.007537688442211055,
+        "patient_bootstrap_95ci": [
+          -0.017721518987341773,
+          0.0375
+        ]
+      }
+    }
+  },
+  {
+    "run": "3a50ad1d-e652-432d-9d12-00df8f2c4ad5",
+    "log_line": 6,
+    "measurement": {
+      "policy": "joint_with_provenance",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5778894472361809,
+      "action_counts": {
+        "retrieve": 98,
+        "escalate": 98,
+        "accept": 202
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.01256281407035176,
+        "patient_bootstrap_95ci": [
+          -0.010075566750629723,
+          0.0375
+        ]
+      }
+    }
+  },
+  {
+    "run": "3a50ad1d-e652-432d-9d12-00df8f2c4ad5",
+    "log_line": 7,
+    "measurement": {
+      "policy": "matched_oracle",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.7110552763819096,
+      "action_counts": {
+        "retrieve": 98,
+        "escalate": 98,
+        "accept": 202
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.1457286432160804,
+        "patient_bootstrap_95ci": [
+          0.11027568922305764,
+          0.17794486215538846
+        ]
+      }
+    }
+  },
+  {
+    "run": "3a50ad1d-e652-432d-9d12-00df8f2c4ad5",
+    "log_line": 8,
+    "measurement": {
+      "policy": "answer_option_evidence",
+      "items": 398,
+      "patients": 20,
+      "accuracy": 0.5904522613065326,
+      "action_counts": {
+        "escalate": 98,
+        "retrieve": 98,
+        "accept": 202
+      },
+      "external_chart_words": 18816,
+      "vs_confidence": {
+        "gain": 0.02512562814070352,
+        "patient_bootstrap_95ci": [
+          0.0,
+          0.0525
+        ]
+      }
+    }
+  },
+  {
+    "run": "044c88fb-a78b-479d-a793-fc8e27943275",
+    "log_line": 1,
+    "measurement": {
+      "task": "shortlist top-grade chart evidence selection",
+      "revision": "911f34c4ac65a508543c4b3b90c373a0cd16534d",
+      "train": 569,
+      "test": 199,
+      "words_per_preview": 12
+    }
+  },
+  {
+    "run": "044c88fb-a78b-479d-a793-fc8e27943275",
+    "log_line": 2,
+    "measurement": {
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "torch": "2.6.0+cu124"
+    }
+  },
+  {
+    "run": "044c88fb-a78b-479d-a793-fc8e27943275",
+    "log_line": 4,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  },
+  {
+    "run": "044c88fb-a78b-479d-a793-fc8e27943275",
+    "log_line": 25,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  },
+  {
+    "run": "044c88fb-a78b-479d-a793-fc8e27943275",
+    "log_line": 36,
+    "measurement": {
+      "policy": "random",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.45226130653266333,
+      "action_counts": {
+        "accept": 101,
+        "escalate": 49,
+        "retrieve": 49
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": -0.01507537688442211,
+        "patient_bootstrap_95ci": [
+          -0.08040201005025126,
+          0.05527638190954774
+        ]
+      }
+    }
+  },
+  {
+    "run": "044c88fb-a78b-479d-a793-fc8e27943275",
+    "log_line": 37,
+    "measurement": {
+      "policy": "confidence_cascade",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.46733668341708545,
+      "action_counts": {
+        "accept": 101,
+        "retrieve": 49,
+        "escalate": 49
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": 0.0,
+        "patient_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "run": "044c88fb-a78b-479d-a793-fc8e27943275",
+    "log_line": 38,
+    "measurement": {
+      "policy": "signed_swap_cascade",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.4623115577889447,
+      "action_counts": {
+        "escalate": 49,
+        "accept": 101,
+        "retrieve": 49
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": -0.005025125628140704,
+        "patient_bootstrap_95ci": [
+          -0.06532663316582915,
+          0.05527638190954774
+        ]
+      }
+    }
+  },
+  {
+    "run": "044c88fb-a78b-479d-a793-fc8e27943275",
+    "log_line": 39,
+    "measurement": {
+      "policy": "joint_routing",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.4723618090452261,
+      "action_counts": {
+        "escalate": 49,
+        "accept": 101,
+        "retrieve": 49
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": 0.005025125628140704,
+        "patient_bootstrap_95ci": [
+          -0.05025125628140704,
+          0.06030150753768844
+        ]
+      }
+    }
+  },
+  {
+    "run": "044c88fb-a78b-479d-a793-fc8e27943275",
+    "log_line": 40,
+    "measurement": {
+      "policy": "joint_with_provenance",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.4723618090452261,
+      "action_counts": {
+        "escalate": 49,
+        "accept": 101,
+        "retrieve": 49
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": 0.005025125628140704,
+        "patient_bootstrap_95ci": [
+          -0.05025125628140704,
+          0.06030150753768844
+        ]
+      }
+    }
+  },
+  {
+    "run": "044c88fb-a78b-479d-a793-fc8e27943275",
+    "log_line": 41,
+    "measurement": {
+      "policy": "matched_oracle",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.7185929648241206,
+      "action_counts": {
+        "retrieve": 49,
+        "escalate": 49,
+        "accept": 101
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": 0.25125628140703515,
+        "patient_bootstrap_95ci": [
+          0.19597989949748743,
+          0.31155778894472363
+        ]
+      }
+    }
+  },
+  {
+    "run": "adca9410-80ab-48c2-acec-2346be5bb9ec",
+    "log_line": 1,
+    "measurement": {
+      "source": "044c88fb-a78b-479d-a793-fc8e27943275",
+      "train": 569,
+      "test": 199,
+      "feature_map": "fixed degree-two with training standardized clipping at five"
+    }
+  },
+  {
+    "run": "adca9410-80ab-48c2-acec-2346be5bb9ec",
+    "log_line": 2,
+    "measurement": {
+      "policy": "random",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.45226130653266333,
+      "action_counts": {
+        "accept": 101,
+        "escalate": 49,
+        "retrieve": 49
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": -0.01507537688442211,
+        "patient_bootstrap_95ci": [
+          -0.08040201005025126,
+          0.05527638190954774
+        ]
+      }
+    }
+  },
+  {
+    "run": "adca9410-80ab-48c2-acec-2346be5bb9ec",
+    "log_line": 3,
+    "measurement": {
+      "policy": "confidence_cascade",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.46733668341708545,
+      "action_counts": {
+        "accept": 101,
+        "retrieve": 49,
+        "escalate": 49
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": 0.0,
+        "patient_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "run": "adca9410-80ab-48c2-acec-2346be5bb9ec",
+    "log_line": 4,
+    "measurement": {
+      "policy": "signed_swap_cascade",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.5025125628140703,
+      "action_counts": {
+        "retrieve": 49,
+        "escalate": 49,
+        "accept": 101
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": 0.035175879396984924,
+        "patient_bootstrap_95ci": [
+          -0.020100502512562814,
+          0.10050251256281408
+        ]
+      }
+    }
+  },
+  {
+    "run": "adca9410-80ab-48c2-acec-2346be5bb9ec",
+    "log_line": 5,
+    "measurement": {
+      "policy": "joint_routing",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.5125628140703518,
+      "action_counts": {
+        "retrieve": 49,
+        "escalate": 49,
+        "accept": 101
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": 0.04522613065326633,
+        "patient_bootstrap_95ci": [
+          -0.01507537688442211,
+          0.11055276381909548
+        ]
+      }
+    }
+  },
+  {
+    "run": "adca9410-80ab-48c2-acec-2346be5bb9ec",
+    "log_line": 6,
+    "measurement": {
+      "policy": "joint_with_provenance",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.5125628140703518,
+      "action_counts": {
+        "retrieve": 49,
+        "escalate": 49,
+        "accept": 101
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": 0.04522613065326633,
+        "patient_bootstrap_95ci": [
+          -0.01507537688442211,
+          0.11055276381909548
+        ]
+      }
+    }
+  },
+  {
+    "run": "adca9410-80ab-48c2-acec-2346be5bb9ec",
+    "log_line": 7,
+    "measurement": {
+      "policy": "matched_oracle",
+      "items": 199,
+      "patients": 199,
+      "accuracy": 0.7185929648241206,
+      "action_counts": {
+        "retrieve": 49,
+        "escalate": 49,
+        "accept": 101
+      },
+      "external_chart_words": 2940,
+      "vs_confidence": {
+        "gain": 0.25125628140703515,
+        "patient_bootstrap_95ci": [
+          0.19597989949748743,
+          0.31155778894472363
+        ]
+      }
+    }
+  },
+  {
+    "run": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+    "log_line": 1,
+    "measurement": {
+      "task": "shortlist top-grade chart evidence selection",
+      "revision": "911f34c4ac65a508543c4b3b90c373a0cd16534d",
+      "train": 569,
+      "test": 141,
+      "words_per_preview": 12
+    }
+  },
+  {
+    "run": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+    "log_line": 2,
+    "measurement": {
+      "gpu": "NVIDIA GeForce RTX 2080 Ti",
+      "torch": "2.6.0+cu124"
+    }
+  },
+  {
+    "run": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+    "log_line": 4,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-0.5B-Instruct",
+      "revision": "7ae557604adf67be50417f59c2c2f167def9a775"
+    }
+  },
+  {
+    "run": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+    "log_line": 23,
+    "measurement": {
+      "reader": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    }
+  },
+  {
+    "run": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+    "log_line": 33,
+    "measurement": {
+      "policy": "random",
+      "items": 141,
+      "patients": 141,
+      "accuracy": 0.48936170212765956,
+      "action_counts": {
+        "escalate": 35,
+        "accept": 71,
+        "retrieve": 35
+      },
+      "external_chart_words": 2100,
+      "vs_confidence": {
+        "gain": 0.07092198581560284,
+        "patient_bootstrap_95ci": [
+          0.0,
+          0.14893617021276595
+        ]
+      }
+    }
+  },
+  {
+    "run": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+    "log_line": 34,
+    "measurement": {
+      "policy": "confidence_cascade",
+      "items": 141,
+      "patients": 141,
+      "accuracy": 0.41843971631205673,
+      "action_counts": {
+        "accept": 71,
+        "retrieve": 35,
+        "escalate": 35
+      },
+      "external_chart_words": 2100,
+      "vs_confidence": {
+        "gain": 0.0,
+        "patient_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "run": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+    "log_line": 35,
+    "measurement": {
+      "policy": "signed_swap_cascade",
+      "items": 141,
+      "patients": 141,
+      "accuracy": 0.41843971631205673,
+      "action_counts": {
+        "accept": 71,
+        "retrieve": 35,
+        "escalate": 35
+      },
+      "external_chart_words": 2100,
+      "vs_confidence": {
+        "gain": 0.0,
+        "patient_bootstrap_95ci": [
+          -0.0851063829787234,
+          0.0851063829787234
+        ]
+      }
+    }
+  },
+  {
+    "run": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+    "log_line": 36,
+    "measurement": {
+      "policy": "joint_routing",
+      "items": 141,
+      "patients": 141,
+      "accuracy": 0.41843971631205673,
+      "action_counts": {
+        "retrieve": 35,
+        "accept": 71,
+        "escalate": 35
+      },
+      "external_chart_words": 2100,
+      "vs_confidence": {
+        "gain": 0.0,
+        "patient_bootstrap_95ci": [
+          -0.07801418439716312,
+          0.07092198581560284
+        ]
+      }
+    }
+  },
+  {
+    "run": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+    "log_line": 37,
+    "measurement": {
+      "policy": "joint_with_provenance",
+      "items": 141,
+      "patients": 141,
+      "accuracy": 0.41843971631205673,
+      "action_counts": {
+        "retrieve": 35,
+        "accept": 71,
+        "escalate": 35
+      },
+      "external_chart_words": 2100,
+      "vs_confidence": {
+        "gain": 0.0,
+        "patient_bootstrap_95ci": [
+          -0.07801418439716312,
+          0.07092198581560284
+        ]
+      }
+    }
+  },
+  {
+    "run": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+    "log_line": 38,
+    "measurement": {
+      "policy": "matched_oracle",
+      "items": 141,
+      "patients": 141,
+      "accuracy": 0.7021276595744681,
+      "action_counts": {
+        "retrieve": 35,
+        "accept": 71,
+        "escalate": 35
+      },
+      "external_chart_words": 2100,
+      "vs_confidence": {
+        "gain": 0.28368794326241137,
+        "patient_bootstrap_95ci": [
+          0.2127659574468085,
+          0.3617021276595745
+        ]
+      }
+    }
+  },
+  {
+    "run": "a258905d-a7a5-4d45-8e8d-34476cf2de90",
+    "log_line": 1,
+    "measurement": {
+      "source": "044c88fb-a78b-479d-a793-fc8e27943275",
+      "items": 199,
+      "fixed_accuracy": {
+        "accept": 0.5276381909547738,
+        "retrieve": 0.4120603015075377,
+        "escalate": 0.4472361809045226
+      },
+      "vs_accept": {
+        "retrieve": {
+          "rescues": 12,
+          "regressions": 35,
+          "gain": -0.11557788944723618,
+          "patient_bootstrap_95ci": [
+            -0.18090452261306533,
+            -0.05025125628140704
+          ]
+        },
+        "escalate": {
+          "rescues": 30,
+          "regressions": 46,
+          "gain": -0.08040201005025126,
+          "patient_bootstrap_95ci": [
+            -0.1658291457286432,
+            0.010050251256281407
+          ]
+        }
+      },
+      "rescue_overlap": {
+        "repair=0,swap=0": 56,
+        "repair=0,swap=1": 26,
+        "repair=1,swap=0": 8,
+        "repair=1,swap=1": 4
+      }
+    }
+  },
+  {
+    "run": "a258905d-a7a5-4d45-8e8d-34476cf2de90",
+    "log_line": 2,
+    "measurement": {
+      "source": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+      "items": 141,
+      "fixed_accuracy": {
+        "accept": 0.4326241134751773,
+        "retrieve": 0.3617021276595745,
+        "escalate": 0.524822695035461
+      },
+      "vs_accept": {
+        "retrieve": {
+          "rescues": 9,
+          "regressions": 19,
+          "gain": -0.07092198581560284,
+          "patient_bootstrap_95ci": [
+            -0.14184397163120568,
+            0.0
+          ]
+        },
+        "escalate": {
+          "rescues": 35,
+          "regressions": 22,
+          "gain": 0.09219858156028368,
+          "patient_bootstrap_95ci": [
+            -0.0070921985815602835,
+            0.19858156028368795
+          ]
+        }
+      },
+      "rescue_overlap": {
+        "repair=0,swap=0": 42,
+        "repair=0,swap=1": 29,
+        "repair=1,swap=1": 6,
+        "repair=1,swap=0": 3
+      }
+    }
+  },
+  {
+    "run": "51437641-00e4-45d4-b440-f8a9dbaf5a22",
+    "log_line": 1,
+    "measurement": {
+      "source": "044c88fb-a78b-479d-a793-fc8e27943275",
+      "items": 199,
+      "accuracy": 0.5276381909547738,
+      "accept_accuracy": 0.5276381909547738,
+      "action_counts": {
+        "accept": 199,
+        "retrieve": 0,
+        "escalate": 0
+      },
+      "vs_accept": {
+        "gain": 0.0,
+        "patient_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  },
+  {
+    "run": "51437641-00e4-45d4-b440-f8a9dbaf5a22",
+    "log_line": 2,
+    "measurement": {
+      "source": "eda92112-aae0-4c0d-a10e-a54ebc745a31",
+      "items": 141,
+      "accuracy": 0.4326241134751773,
+      "accept_accuracy": 0.4326241134751773,
+      "action_counts": {
+        "accept": 141,
+        "retrieve": 0,
+        "escalate": 0
+      },
+      "vs_accept": {
+        "gain": 0.0,
+        "patient_bootstrap_95ci": [
+          0.0,
+          0.0
+        ]
+      }
+    }
+  }
+]

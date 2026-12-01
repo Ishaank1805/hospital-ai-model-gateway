@@ -1,0 +1,104 @@
+{
+  "token_f1": {
+    "selector_vs_full_note": {
+      "mean_diff": -0.0037,
+      "ci_lower": -0.0168,
+      "ci_upper": 0.0096,
+      "std_err": 0.0067,
+      "significant": false
+    },
+    "selector_vs_section_minimizer": {
+      "mean_diff": 0.0055,
+      "ci_lower": -0.0084,
+      "ci_upper": 0.0191,
+      "std_err": 0.007,
+      "significant": false
+    },
+    "selector_vs_base_laya": {
+      "mean_diff": 0.0242,
+      "ci_lower": 0.0097,
+      "ci_upper": 0.0387,
+      "std_err": 0.0074,
+      "significant": true
+    },
+    "selector_vs_tuned_laya": {
+      "mean_diff": 0.0182,
+      "ci_lower": 0.0046,
+      "ci_upper": 0.0324,
+      "std_err": 0.0071,
+      "significant": true
+    }
+  },
+  "entity_recall": {
+    "selector_vs_full_note": {
+      "mean_diff": 0.0055,
+      "ci_lower": -0.0129,
+      "ci_upper": 0.0238,
+      "std_err": 0.0092,
+      "significant": false
+    },
+    "selector_vs_section_minimizer": {
+      "mean_diff": 0.0169,
+      "ci_lower": -0.0027,
+      "ci_upper": 0.0363,
+      "std_err": 0.0099,
+      "significant": false
+    },
+    "selector_vs_base_laya": {
+      "mean_diff": 0.0493,
+      "ci_lower": 0.0296,
+      "ci_upper": 0.0687,
+      "std_err": 0.0099,
+      "significant": true
+    },
+    "selector_vs_tuned_laya": {
+      "mean_diff": 0.0307,
+      "ci_lower": 0.0134,
+      "ci_upper": 0.049,
+      "std_err": 0.0091,
+      "significant": true
+    }
+  },
+  "comparative_summary": [
+    {
+      "Method": "1. Full Clinical Note",
+      "Input Tokens (Avg)": 381.3,
+      "Token Reduction (%)": 0.0,
+      "Clinical Entity Recall (%)": 59.72,
+      "Token F1 (Mean)": 0.529,
+      "F1 Diff vs Full Note [95% CI]": "0.0000 (Reference)"
+    },
+    {
+      "Method": "2. Rule Section Minimizer",
+      "Input Tokens (Avg)": 349.0,
+      "Token Reduction (%)": 8.56,
+      "Clinical Entity Recall (%)": 58.57,
+      "Token F1 (Mean)": 0.5198,
+      "F1 Diff vs Full Note [95% CI]": "+0.0055 [-0.0084, +0.0191]"
+    },
+    {
+      "Method": "3. Base Laya (Zero-Shot)",
+      "Input Tokens (Avg)": 249.0,
+      "Token Reduction (%)": 53.3,
+      "Clinical Entity Recall (%)": 55.34,
+      "Token F1 (Mean)": 0.5012,
+      "F1 Diff vs Full Note [95% CI]": "-0.0278"
+    },
+    {
+      "Method": "4. Tuned Laya (Supervised)",
+      "Input Tokens (Avg)": 234.1,
+      "Token Reduction (%)": 56.11,
+      "Clinical Entity Recall (%)": 57.19,
+      "Token F1 (Mean)": 0.5071,
+      "F1 Diff vs Full Note [95% CI]": "-0.0219"
+    },
+    {
+      "Method": "5. Learned Task Selector (PubMedBERT)",
+      "Input Tokens (Avg)": 105.2,
+      "Token Reduction (%)": 70.93,
+      "Clinical Entity Recall (%)": 60.26,
+      "Token F1 (Mean)": 0.5253,
+      "F1 Diff vs Full Note [95% CI]": "-0.0037 [-0.0168, +0.0096]"
+    }
+  ]
+}

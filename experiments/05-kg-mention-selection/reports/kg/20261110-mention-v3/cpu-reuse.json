@@ -1,0 +1,6 @@
+{
+  "source_run": "reports/kg/20261110-mention-v2",
+  "artifact": "mentions-development.jsonl.gz",
+  "sha256": "13bb5411c0e88110c2f4ad5bb7994e6755122407d2f4f807d21dec64af72f4e8",
+  "scope": "Unchanged CPU extraction and development inputs; new query-scope/selection policy evaluated separately"
+}

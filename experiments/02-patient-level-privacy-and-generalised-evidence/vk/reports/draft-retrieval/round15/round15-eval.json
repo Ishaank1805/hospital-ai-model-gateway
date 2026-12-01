@@ -1,0 +1,84 @@
+{
+ "SH10": {
+  "accuracy": {
+   "local": 0.835,
+   "cloud whole": 0.9375,
+   "cascade": 0.915,
+   "cascade, masked": 0.9
+  },
+  "H24_masked_minus_cascade": [
+   -0.015000000000000008,
+   -0.03788032766691304,
+   0.0073529411764705855
+  ],
+  "masked_minus_local": [
+   0.06500000000000002,
+   0.03806865642870911,
+   0.09179005092048571
+  ],
+  "masked_minus_cloud_whole": [
+   -0.03750000000000001,
+   -0.06299212598425198,
+   -0.012405416168857037
+  ],
+  "escalated_masked": 0.225,
+  "verdict_H24": "NOT SHOWN",
+  "llm_attack_top1": {
+   "plain": 0.9615384615384616,
+   "mask": 0.9615384615384616,
+   "qonly": 0.9
+  },
+  "llm_attack_patients": 130,
+  "H25_mask_minus_plain_attack": [
+   -0.0,
+   -0.023076923076923075,
+   0.023076923076923075
+  ],
+  "string_attack_top1": {
+   "plain": 0.46789767130695975,
+   "mask": 0.2781922833142191,
+   "qonly": 0.18375386532311128
+  }
+ },
+ "R13": {
+  "accuracy": {
+   "local": 0.9025,
+   "cloud whole": 0.9375,
+   "cascade": 0.9425,
+   "cascade, masked": 0.94
+  },
+  "H24_masked_minus_cascade": [
+   -0.0025000000000000014,
+   -0.007500000000000004,
+   0.0
+  ],
+  "masked_minus_local": [
+   0.03750000000000001,
+   0.02000000000000001,
+   0.05750000000000003
+  ],
+  "masked_minus_cloud_whole": [
+   0.0025000000000000014,
+   -0.012500000000000008,
+   0.01750000000000001
+  ],
+  "escalated_masked": 0.095,
+  "verdict_H24": "NON-INFERIOR",
+  "llm_attack_top1": {
+   "plain": 0.9619047619047619,
+   "mask": 0.9619047619047619,
+   "qonly": 0.9238095238095239
+  },
+  "llm_attack_patients": 105,
+  "H25_mask_minus_plain_attack": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "string_attack_top1": {
+   "plain": 0.17800314045023455,
+   "mask": 0.11496983460873572,
+   "qonly": 0.0727750254590345
+  }
+ }
+}

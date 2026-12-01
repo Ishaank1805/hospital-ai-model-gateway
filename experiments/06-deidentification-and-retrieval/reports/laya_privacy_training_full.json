@@ -1,0 +1,86 @@
+{
+  "args": {
+    "task": "tasks/medical_privacy.yaml",
+    "train": "data/laya_generated/train.jsonl",
+    "validation": "data/laya_generated/validation.jsonl",
+    "calibration": "data/laya_generated/calibration.jsonl",
+    "base_path": "/home2/anivarth/tah_proj/hospital-ai-model-gateway/.worktrees/laya-minimization/.cache/huggingface/hub/models--convaiinnovations--laya/snapshots/7b928d828b7b0e022f929d9bd2e44165aa270148",
+    "output": "checkpoints/laya_privacy",
+    "seed": 20260923,
+    "epochs": 4,
+    "smoke": false
+  },
+  "config": {
+    "epochs": 4,
+    "tokens_per_batch": 2048,
+    "grad_accum": 8,
+    "freeze_layers": 0
+  },
+  "best_validation_ce": 0.4868686418655591,
+  "improved": true,
+  "smoke_weights_changed": null,
+  "cases": {
+    "train": 140400,
+    "validation": 7800,
+    "calibration": 7800
+  },
+  "source_hashes": {
+    "data/laya_generated/train.jsonl": "2daf9dffd1e9d85f4079e02a44d216c45e3020b9491603c8f1653c51263f399a",
+    "data/laya_generated/validation.jsonl": "31e1e27cbeadff36dd51a6c5fae6dfa54785555769077d9c261bc0df4726e337",
+    "data/laya_generated/calibration.jsonl": "1082b37f2a31dd9f44bf8545cccb077ea3184cf1ad7daa62b109172f34ff407b",
+    "tasks/medical_privacy.yaml": "53e9af4755b148e2b6310c3389df3d62103de1159efd35b2ddc9d0d9e53a1aa0"
+  },
+  "gpu": "NVIDIA GeForce RTX 2080 Ti",
+  "slurm_job_id": "22331",
+  "context_limit": 512,
+  "base_weights_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+  "trainer_source_revision": "398db7fb6e793fe9fbefd08afe89bc2e328eda77",
+  "validation_history": [
+    1.812224371555524,
+    0.48801039952498215,
+    0.487268855266082,
+    0.4870817828789735,
+    0.4868686418655591
+  ],
+  "reload_check": {
+    "expected": {
+      "phi": {
+        "type": "choice",
+        "choice": "PERSON",
+        "probabilities": {
+          "PERSON": 0.9911,
+          "MRN": 0.0018,
+          "PHONE": 0.0018,
+          "LOCATION": 0.0018,
+          "EMAIL": 0.0018,
+          "NONE": 0.0018
+        },
+        "confidence": 0.9638,
+        "answer_confidence": 0.9911,
+        "action": {
+          "act_probability": 1.0
+        }
+      }
+    },
+    "actual": {
+      "phi": {
+        "type": "choice",
+        "choice": "PERSON",
+        "probabilities": {
+          "PERSON": 0.9911,
+          "MRN": 0.0018,
+          "PHONE": 0.0018,
+          "LOCATION": 0.0018,
+          "EMAIL": 0.0018,
+          "NONE": 0.0018
+        },
+        "confidence": 0.9638,
+        "answer_confidence": 0.9911,
+        "action": {
+          "act_probability": 1.0
+        }
+      }
+    }
+  },
+  "complete": true
+}

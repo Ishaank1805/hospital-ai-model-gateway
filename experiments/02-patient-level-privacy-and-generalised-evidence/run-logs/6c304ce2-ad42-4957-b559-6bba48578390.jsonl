@@ -1,0 +1,30 @@
+{"kind": "utility", "dataset": "SH", "arm": "local", "accuracy": 0.46266829865361075, "vs_fallback": -0.1835985312117503, "vs_fallback_ci": [-0.21961147421931734, -0.14539749449965866]}
+{"kind": "utility", "dataset": "SH", "arm": "cloud_initial", "accuracy": 0.49938800489596086, "vs_fallback": -0.14687882496940025, "vs_fallback_ci": [-0.17668269230769232, -0.11771841052607275]}
+{"kind": "utility", "dataset": "SH", "arm": "fallback", "accuracy": 0.6462668298653611, "vs_fallback": 0.0, "vs_fallback_ci": [0.0, 0.0]}
+{"kind": "utility", "dataset": "SH", "arm": "lo_200", "accuracy": 0.7417380660954712, "vs_fallback": 0.09547123623011015, "vs_fallback_ci": [0.057042852020874925, 0.13170920778975231]}
+{"kind": "utility", "dataset": "SH", "arm": "lo_400", "accuracy": 0.7441860465116279, "vs_fallback": 0.09791921664626684, "vs_fallback_ci": [0.06101632261016323, 0.13463946035504315]}
+{"kind": "utility", "dataset": "SH", "arm": "lo_800", "accuracy": 0.7931456548347613, "vs_fallback": 0.14687882496940025, "vs_fallback_ci": [0.10888362764035853, 0.18463681396158]}
+{"kind": "utility", "dataset": "SH", "arm": "lo_1600", "accuracy": 0.8482252141982864, "vs_fallback": 0.20195838433292534, "vs_fallback_ci": [0.16562829675341673, 0.23804256827091314]}
+{"kind": "utility", "dataset": "LH", "arm": "local", "accuracy": 0.395, "vs_fallback": -0.2, "vs_fallback_ci": [-0.2575, -0.1425]}
+{"kind": "utility", "dataset": "LH", "arm": "cloud_initial", "accuracy": 0.535, "vs_fallback": -0.06, "vs_fallback_ci": [-0.1000625, -0.0225]}
+{"kind": "utility", "dataset": "LH", "arm": "fallback", "accuracy": 0.595, "vs_fallback": 0.0, "vs_fallback_ci": [0.0, 0.0]}
+{"kind": "utility", "dataset": "LH", "arm": "lo_200", "accuracy": 0.4925, "vs_fallback": -0.1025, "vs_fallback_ci": [-0.1475, -0.06]}
+{"kind": "utility", "dataset": "LH", "arm": "lo_400", "accuracy": 0.51, "vs_fallback": -0.085, "vs_fallback_ci": [-0.1325, -0.04]}
+{"kind": "utility", "dataset": "LH", "arm": "lo_800", "accuracy": 0.545, "vs_fallback": -0.05, "vs_fallback_ci": [-0.1025, 0.0025]}
+{"kind": "utility", "dataset": "LH", "arm": "lo_1600", "accuracy": 0.58, "vs_fallback": -0.015, "vs_fallback_ci": [-0.075, 0.04006249999999966]}
+{"kind": "leak_loo", "dataset": "SH", "policy": "questions_only", "attack_accuracy": 0.7368421052631579, "vs_fallback": -0.05997552019583843, "vs_fallback_ci": [-0.08963273659625201, -0.031054234929189593], "sh_mean_chars_per_patient": 373.31632653061223}
+{"kind": "leak_loo", "dataset": "SH", "policy": "compact", "attack_accuracy": 0.7980416156670747, "vs_fallback": 0.0012239902080783353, "vs_fallback_ci": [-0.022671456377375773, 0.02389303574205481], "sh_mean_chars_per_patient": 4711.741496598639}
+{"kind": "leak_loo", "dataset": "SH", "policy": "fallback", "attack_accuracy": 0.7968176254589964, "vs_fallback": 0.0, "vs_fallback_ci": [0.0, 0.0], "sh_mean_chars_per_patient": 6222.146258503401}
+{"kind": "leak_loo", "dataset": "SH", "policy": "lookup_only_200", "attack_accuracy": 0.7282741738066095, "vs_fallback": -0.06854345165238677, "vs_fallback_ci": [-0.09923778260710764, -0.03689923569997371], "sh_mean_chars_per_patient": 729.2380952380952}
+{"kind": "leak_loo", "dataset": "SH", "policy": "lookup_only_400", "attack_accuracy": 0.7417380660954712, "vs_fallback": -0.05507955936352509, "vs_fallback_ci": [-0.08352962855904032, -0.025765372908353977], "sh_mean_chars_per_patient": 1171.3367346938776}
+{"kind": "leak_loo", "dataset": "SH", "policy": "lookup_only_800", "attack_accuracy": 0.7784577723378213, "vs_fallback": -0.01835985312117503, "vs_fallback_ci": [-0.04751043749377581, 0.011808128170684844], "sh_mean_chars_per_patient": 1860.6700680272108}
+{"kind": "leak_loo", "dataset": "SH", "policy": "lookup_only_1600", "attack_accuracy": 0.8225214198286414, "vs_fallback": 0.025703794369645042, "vs_fallback_ci": [-0.0035971223021582736, 0.054829779224122396], "sh_mean_chars_per_patient": 2969.4421768707484}
+{"kind": "leak_loo", "dataset": "LH", "policy": "questions_only", "attack_accuracy": 0.52, "vs_fallback": -0.0275, "vs_fallback_ci": [-0.085, 0.035], "sh_mean_chars_per_patient": null}
+{"kind": "leak_loo", "dataset": "LH", "policy": "compact", "attack_accuracy": 0.59, "vs_fallback": 0.0425, "vs_fallback_ci": [-0.0025, 0.09], "sh_mean_chars_per_patient": null}
+{"kind": "leak_loo", "dataset": "LH", "policy": "fallback", "attack_accuracy": 0.5475, "vs_fallback": 0.0, "vs_fallback_ci": [0.0, 0.0], "sh_mean_chars_per_patient": null}
+{"kind": "leak_loo", "dataset": "LH", "policy": "lookup_only_200", "attack_accuracy": 0.51, "vs_fallback": -0.0375, "vs_fallback_ci": [-0.0875, 0.0175], "sh_mean_chars_per_patient": null}
+{"kind": "leak_loo", "dataset": "LH", "policy": "lookup_only_400", "attack_accuracy": 0.53, "vs_fallback": -0.0175, "vs_fallback_ci": [-0.075, 0.0425], "sh_mean_chars_per_patient": null}
+{"kind": "leak_loo", "dataset": "LH", "policy": "lookup_only_800", "attack_accuracy": 0.52, "vs_fallback": -0.0275, "vs_fallback_ci": [-0.08, 0.0275], "sh_mean_chars_per_patient": null}
+{"kind": "leak_loo", "dataset": "LH", "policy": "lookup_only_1600", "attack_accuracy": 0.51, "vs_fallback": -0.0375, "vs_fallback_ci": [-0.095, 0.02], "sh_mean_chars_per_patient": null}
+{"kind": "leak_profile", "policy": "lookup_only_200", "attack_accuracy": 0.47229033840117707, "vs_fallback": -0.35703776360961254, "vs_fallback_ci": [-0.38472693884900877, -0.33079306873906467], "mean_chars_per_patient": 729.2380952380952}
+{"kind": "leak_profile", "policy": "lookup_only_1600", "attack_accuracy": 0.7420304070622854, "vs_fallback": -0.08729769494850417, "vs_fallback_ci": [-0.10609243493657376, -0.06845662250302319], "mean_chars_per_patient": 2969.4421768707484}

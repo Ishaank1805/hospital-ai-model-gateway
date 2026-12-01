@@ -1,0 +1,16 @@
+{
+  "created_utc": "20261105T085900Z",
+  "manifest": "data/fresh_sets.manifest.json",
+  "sets": {
+    "calibration": {
+      "path": "data/fresh_calibration.jsonl",
+      "sha256": "62d460df09a609ac11658dea8cb9b05444b98b00ae846627a47b68efcce2bc22",
+      "patients": 500
+    },
+    "test": {
+      "path": "data/fresh_test.jsonl",
+      "sha256": "b93541923d986f356b178811d49a14a1be9fed9a5e0bb125c401ed897e0b537e",
+      "patients": 300
+    }
+  }
+}

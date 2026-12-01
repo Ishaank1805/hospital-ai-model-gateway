@@ -1,0 +1,185 @@
+{
+  "manifest": {
+    "dataset": "data/privacy_fixtures.jsonl",
+    "dataset_sha256": "f28438a79696c88cf8a4745f73d8d7bfffb0a5410f803996e2de4c2632b4b46d",
+    "python": "3.12.4",
+    "platform": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+    "packages": {
+      "laya": "0.3.21",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0"
+    },
+    "settings": {
+      "dataset": "data/privacy_fixtures.jsonl",
+      "model_path": "/home2/anivarth/tah_proj/hospital-ai-model-gateway/.worktrees/laya-minimization/.cache/huggingface/hub/models--convaiinnovations--laya/snapshots/7b928d828b7b0e022f929d9bd2e44165aa270148",
+      "output": "reports/laya_privacy_base_smoke.json",
+      "threshold": 0.5,
+      "limit": 1
+    },
+    "model_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+    "model_configuration_files": {
+      "encoder/config.json": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+      "rl_agent_config.json": "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd",
+      "tokenizer/tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+      "tokenizer/tokenizer_config.json": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12"
+    },
+    "protocol_files": {
+      "clinical_gateway/laya_privacy.py": "d57f7be7d606f80f5446410cfe00d5741eb8fd37a66949d28785beb983fd79d9",
+      "clinical_gateway/benchmark_privacy.py": "be8031d86a00fc9ef05f1688018b4612dc815f68be59994e78e70bea54c6b8f3",
+      "scripts/run_laya_privacy.py": "8a33e7bf3dbed9dab0a5816a274560987daa413492d7ca549e087cb5517746b0"
+    }
+  },
+  "summary": {
+    "laya": {
+      "precision": 0.389937106918239,
+      "recall": 0.96875,
+      "f1": 0.5560538116591929,
+      "exact_entity_recall": 0.2,
+      "known_identifier_residual_rate": 0.0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 0.0,
+      "latency_ms": 2629.1688249912113,
+      "candidate_exact_entity_recall": 1.0
+    }
+  },
+  "rows": [
+    {
+      "patient_id": "synthetic-0",
+      "method": "laya",
+      "annotation_quality": "exact_synthetic",
+      "precision": 0.389937106918239,
+      "recall": 0.96875,
+      "f1": 0.5560538116591929,
+      "exact_entity_recall": 0.2,
+      "exact_entity_precision": 0.05263157894736842,
+      "exact_entity_f1": 0.08333333333333333,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.0,
+      "clinical_text_preservation": 0.0,
+      "latency_ms": 2629.1688249912113,
+      "input_chars": 189,
+      "output_chars": 125,
+      "per_type_recall": {
+        "EMAIL_ADDRESS": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.9,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "[MRN]: [MRN] [MRN]. [MRN]. [MRN]: [MRN] [MRN]. [MRN]. [MRN]: [MRN]. [MRN]. [MRN] [MRN]. [MRN] [MRN]. [MRN] [MRN] [MRN] [MRN].",
+        "spans": [
+          {
+            "start": 0,
+            "end": 7,
+            "label": "MRN"
+          },
+          {
+            "start": 9,
+            "end": 13,
+            "label": "MRN"
+          },
+          {
+            "start": 14,
+            "end": 19,
+            "label": "MRN"
+          },
+          {
+            "start": 21,
+            "end": 36,
+            "label": "MRN"
+          },
+          {
+            "start": 38,
+            "end": 47,
+            "label": "MRN"
+          },
+          {
+            "start": 49,
+            "end": 59,
+            "label": "MRN"
+          },
+          {
+            "start": 60,
+            "end": 63,
+            "label": "MRN"
+          },
+          {
+            "start": 65,
+            "end": 86,
+            "label": "MRN"
+          },
+          {
+            "start": 88,
+            "end": 93,
+            "label": "MRN"
+          },
+          {
+            "start": 95,
+            "end": 115,
+            "label": "MRN"
+          },
+          {
+            "start": 117,
+            "end": 125,
+            "label": "MRN"
+          },
+          {
+            "start": 127,
+            "end": 132,
+            "label": "MRN"
+          },
+          {
+            "start": 133,
+            "end": 154,
+            "label": "MRN"
+          },
+          {
+            "start": 156,
+            "end": 165,
+            "label": "MRN"
+          },
+          {
+            "start": 166,
+            "end": 170,
+            "label": "MRN"
+          },
+          {
+            "start": 172,
+            "end": 178,
+            "label": "MRN"
+          },
+          {
+            "start": 179,
+            "end": 181,
+            "label": "MRN"
+          },
+          {
+            "start": 182,
+            "end": 183,
+            "label": "MRN"
+          },
+          {
+            "start": 184,
+            "end": 188,
+            "label": "MRN"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 62,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    }
+  ],
+  "initialization_ms": 15751.75061286427,
+  "complete": true,
+  "finished": true,
+  "requested": 1,
+  "succeeded": 1,
+  "failed": 0,
+  "failures": {}
+}

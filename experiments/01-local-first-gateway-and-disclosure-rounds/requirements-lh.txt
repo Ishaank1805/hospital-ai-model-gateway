@@ -1,0 +1,6 @@
+# Ada environment (~/envs/lh-disclosure, Python 3.14), built with uv
+torch==2.11.0+cu128  # --index-url https://download.pytorch.org/whl/cu128; Ada driver supports CUDA 12.8
+transformers==5.23.0
+accelerate==1.16.0
+huggingface_hub==2.4.0
+numpy

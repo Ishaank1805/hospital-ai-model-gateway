@@ -1,0 +1,19 @@
+{
+  "scope": "Fresh-process CLI wall time on two synthetic fixtures, including resource loading; cached model files; not an online-service latency benchmark.",
+  "rows": [
+    {
+      "input_format": "structured",
+      "seconds": 26.237554050050676,
+      "reused_output": false,
+      "original_tokens": 159,
+      "selected_tokens": 26
+    },
+    {
+      "input_format": "prose",
+      "seconds": 21.597778821829706,
+      "reused_output": false,
+      "original_tokens": 131,
+      "selected_tokens": 30
+    }
+  ]
+}

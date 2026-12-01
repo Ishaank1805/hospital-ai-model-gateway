@@ -1,0 +1,101 @@
+{
+  "study": "independent-refinement",
+  "data": {
+    "created_utc": "2026-11-09T22:52:17.198950+00:00",
+    "purpose": "Refinement after the first frozen method failed its 800-patient non-inferiority gate. Original test/shift outcomes cannot select the new policy.",
+    "source_commit": "12c11da9b9164e9f03c99414c3135b0f1e4192d5",
+    "source_sha256": "50db8de76bc7bc1f79f045a0bdd8f6bd147d4ae25d436a320e3eec6c4bdbd4dd",
+    "seed_string": "20261110-kg-refine:",
+    "selection": "Within each question type, exclude the original 80 development IDs, sort SHA256(seed_string + patient_id), first 100 are development and all remaining 480 are confirmation. No answer or note-content filtering.",
+    "sets": {
+      "development": {
+        "path": "data/kg_refine_development.jsonl",
+        "patients": 400,
+        "qtypes": {
+          "patient_fact": 100,
+          "relation": 100,
+          "terminology": 100,
+          "timeline": 100
+        },
+        "sha256": "db0aab611145b4ff1175a2a33809dd24ef731590cf0747f96c38cb3ca1b2c279"
+      },
+      "confirmation": {
+        "path": "data/kg_refine_confirmation.jsonl",
+        "patients": 1920,
+        "qtypes": {
+          "patient_fact": 480,
+          "relation": 480,
+          "terminology": 480,
+          "timeline": 480
+        },
+        "sha256": "45444d3632dc384616c32bcbf018248bf24620b320ceccac51497f5acb2621e3"
+      }
+    }
+  },
+  "models": {
+    "qwen25": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "qwen35": {
+      "model": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+    },
+    "reader": {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "sapbert": {
+      "model": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+      "revision": "090663c3ae57bf35ffe4d0d468a2a88d03051a4d"
+    }
+  },
+  "policies": {
+    "uniform65": {
+      "terminology": 0.65,
+      "broad": 0.65,
+      "other": 0.65,
+      "blocks": false
+    },
+    "uniform70": {
+      "terminology": 0.7,
+      "broad": 0.7,
+      "other": 0.7,
+      "blocks": false
+    },
+    "intent85": {
+      "terminology": 0.35,
+      "broad": 0.85,
+      "other": 0.65,
+      "blocks": false
+    },
+    "intent90": {
+      "terminology": 0.35,
+      "broad": 0.9,
+      "other": 0.6,
+      "blocks": false
+    },
+    "blocks70": {
+      "terminology": 0.7,
+      "broad": 0.7,
+      "other": 0.7,
+      "blocks": true
+    },
+    "intent90_blocks": {
+      "terminology": 0.35,
+      "broad": 0.9,
+      "other": 0.6,
+      "blocks": true
+    }
+  },
+  "seed": 20261110,
+  "source_hashes": {
+    "kg_selector/refinement.py": "89cabcaa5f877e80ee092531ed47328987c1081a0df200d2b1f52f8df99391eb",
+    "kg_selector/selection.py": "f8a224686f36b843ada33479574e47169d79a3ecdf00fb43d0a1c3bf5b08a73d",
+    "kg_selector/runtime.py": "a664903f02793e11f68b1da8652262607e48680537541af722f80dd662cc031d",
+    "kg_selector/models.json": "0631ce7b07d9882bbcde7b656e4026037a932c09a2f35cdaf39cf4b76e49e3ec",
+    "scripts/kg_refine.py": "4f0f0ad44589e4e3fc33d5fc26f31e728c9425bae867c951b07d83e0432c9483",
+    "docs/kg-refinement-plan.md": "968117279865a31da56a2f67718f89c1915f73eca75eeffd28c23a2e2db62847",
+    "data/kg_refine.lock.json": "49d217765f2ea159b0d9002ebac8db6347384e0fd87b8326595ed1279e9a10d2"
+  }
+}

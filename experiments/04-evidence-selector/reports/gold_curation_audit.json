@@ -1,0 +1,33 @@
+{
+  "dataset_source": "data/selector_test.jsonl",
+  "total_records_processed": 107,
+  "annotation_model": "gemini-3.5-flash-lite",
+  "total_annotation_time_s": 32.39,
+  "task_breakdown": {
+    "Question Answering": 47,
+    "Relation Extraction": 31,
+    "Temporal Information Extraction": 29
+  },
+  "adjudication_category_breakdown": {
+    "HYBRID_UNION_ADJUDICATED": 51,
+    "VERIFICATION_FALLBACK_WEAK": 7,
+    "CONCORDANT_AGREEMENT": 33,
+    "LLM_PRUNED_DISTRACTORS": 15,
+    "REJECTED_UNGROUNDED": 1
+  },
+  "adjudication_percentages": {
+    "HYBRID_UNION_ADJUDICATED": 47.66,
+    "VERIFICATION_FALLBACK_WEAK": 6.54,
+    "CONCORDANT_AGREEMENT": 30.84,
+    "LLM_PRUNED_DISTRACTORS": 14.02,
+    "REJECTED_UNGROUNDED": 0.93
+  },
+  "verification_rejection_reasons": {
+    "insufficient_answer_coverage": 7,
+    "annotator_abstained": 1,
+    "support_level_unsupported": 1,
+    "unmatched_quotes": 2
+  },
+  "mean_iou_weak_vs_llm": 0.5327,
+  "mean_gold_context_reduction_pct": 69.13
+}

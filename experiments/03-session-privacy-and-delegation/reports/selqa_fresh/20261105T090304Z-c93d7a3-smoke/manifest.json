@@ -1,0 +1,42 @@
+{
+  "identity": {
+    "experiment": "selqa300",
+    "prereg": "docs/prereg_selector_qa_300.md",
+    "git_commit": "c93d7a3780eba6d188abaed079fe8985807945a1",
+    "dry_run": false,
+    "limit": 5,
+    "conditions": [
+      "full_note",
+      "section_minimizer",
+      "pubmedbert_selector",
+      "random_matched",
+      "lead_matched"
+    ],
+    "data": {
+      "test_set": "fresh",
+      "path": "/home2/ishaan.karan/hag-fresh/data/fresh_test.jsonl",
+      "sha256": "b93541923d986f356b178811d49a14a1be9fed9a5e0bb125c401ed897e0b537e",
+      "patients": 5
+    },
+    "selector": {
+      "weights_sha256": {
+        "model.safetensors": "6d99b9de921c8be6048ba248ec6970b506554c72dd232dff66b54152f1fe7ab5"
+      },
+      "eval_metrics_matches_fb933ed": true
+    },
+    "laya": {},
+    "settings": {
+      "max_new_tokens": 100,
+      "selector_threshold": 0.5,
+      "empty_placeholder": "[NO TASK EVIDENCE IDENTIFIED]",
+      "baseline_seed": 20261105,
+      "repeat_check_pairs": 30
+    },
+    "reader": {
+      "id": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1",
+      "dtype": "float16"
+    }
+  },
+  "created_utc": "20261105T090304Z"
+}

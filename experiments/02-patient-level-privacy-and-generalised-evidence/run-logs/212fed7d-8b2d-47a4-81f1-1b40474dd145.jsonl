@@ -1,0 +1,7 @@
+{"dataset": "SH", "arm": "fallback", "n": 817, "accuracy": 0.6462668298653611, "escalated_share": 0.587515299877601, "vs_fallback": 0.0, "vs_fallback_ci": [0.0, 0.0]}
+{"dataset": "SH", "arm": "lo", "n": 817, "accuracy": 0.7931456548347613, "escalated_share": 0.587515299877601, "vs_fallback": 0.14687882496940025, "vs_fallback_ci": [0.10888362764035853, 0.18463681396158]}
+{"dataset": "SH", "arm": "hybrid", "n": 817, "accuracy": 0.8041615667074663, "escalated_share": 0.587515299877601, "vs_fallback": 0.15789473684210525, "vs_fallback_ci": [0.12557911536707708, 0.1890966460723742]}
+{"dataset": "LH", "arm": "fallback", "n": 400, "accuracy": 0.595, "escalated_share": 0.6175, "vs_fallback": 0.0, "vs_fallback_ci": [0.0, 0.0]}
+{"dataset": "LH", "arm": "lo", "n": 400, "accuracy": 0.545, "escalated_share": 0.6175, "vs_fallback": -0.05, "vs_fallback_ci": [-0.1025, 0.0025]}
+{"dataset": "LH", "arm": "hybrid", "n": 400, "accuracy": 0.5925, "escalated_share": 0.6175, "vs_fallback": -0.0025, "vs_fallback_ci": [-0.04, 0.035]}
+{"attack_policy": "hybrid", "attack_accuracy": 0.7797940166748406, "vs_fallback": -0.049534085335948996, "vs_fallback_ci": [-0.06832800016716432, -0.03242868793979255], "mean_chars_per_patient": 4846.414965986394}

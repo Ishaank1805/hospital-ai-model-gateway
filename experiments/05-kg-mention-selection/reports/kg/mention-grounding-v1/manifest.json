@@ -1,0 +1,42 @@
+{
+  "stage": "representation audit only; not QA qualification",
+  "extract_link_source_snapshot": "source/ (before sentence adapter and negated-instruction regression fix; span/CUI metrics unaffected)",
+  "models": {
+    "model": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+    "revision": "090663c3ae57bf35ffe4d0d468a2a88d03051a4d"
+  },
+  "gpu_job": {
+    "job_id": 67873,
+    "node": "gnode020",
+    "gpu": "NVIDIA GeForce GTX 1080 Ti",
+    "state": "COMPLETED",
+    "exit_code": "0:0",
+    "elapsed_seconds": 56
+  },
+  "local_tests": {
+    "passed": 40,
+    "warnings": 8
+  },
+  "sampling": {
+    "source": "data/kg_refine_development.jsonl",
+    "source_sha256": "db0aab611145b4ff1175a2a33809dd24ef731590cf0747f96c38cb3ca1b2c279",
+    "counts": {
+      "patient_fact": 13,
+      "relation": 13,
+      "terminology": 12,
+      "timeline": 12
+    },
+    "note_order": "sha256(mention-probe-v1: + patient ID)",
+    "sentence_order": "sha256(mention-sentence-v1: + text)",
+    "label_scope": "Partial assistant silver spans and selected polarity checks, before inspecting predictions; no precision claim"
+  },
+  "current_prototype_sources_after_probe": {
+    "kg_selector/mention_grounding.py": "dd9ccc081246d6c40351166e36a69cf77ba13f68f27666626ed330f1973eeed1",
+    "scripts/kg_mentions.py": "e8174485558bc9fc4f879d2f6036de08e5ec0b80fd70e19cfc353176fa8bb599",
+    "scripts/kg_grounding_audit.py": "b4db468429d75978ff95c1afb0a53c5de49886c8c5abde8c6def43f4cdadc9de",
+    "scripts/kg_mentions.slurm": "463479c7960f6e0af800ff4926ed89b05fffb93c6e0ca1e10c22eded25640c13",
+    "requirements-mentions.lock": "cfb41eba05c640309200a1ded5def6a9acbc91ad5cf3cfb9edd34b138e1b982b",
+    "tests/test_kg_mentions.py": "9371446d198235d8609194ef51dc41928721055210e8b20ebf7323dd15038c65",
+    "tests/test_kg_grounding_audit.py": "be052f50117bae6ac6d6c4d9bffb66f8a3ed27aa7cac4d1944ca19b755bc0059"
+  }
+}

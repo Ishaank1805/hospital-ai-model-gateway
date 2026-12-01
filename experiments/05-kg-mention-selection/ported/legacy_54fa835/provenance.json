@@ -1,0 +1,12 @@
+{
+  "source_commit": "54fa8353679b92be50a303cbd83445728464ec6e",
+  "path": "src/backend/app/services/rag",
+  "sha256": {
+    "embeddings.py": "412e78e651b5cf2e06d3e4939b43850e56c0bf9b40ad24603d4d658f2b516282",
+    "graph.py": "47f60bb09acdf47054a3d09d8f0ce128941fbc6a056e7ced3c1b9500b3390cb6",
+    "graph_expand.py": "47ed026376b9c17cf2e661522c14391aadbc73e3c91db33ffe426b6543d9e01f",
+    "term_extractor.py": "008ee7649a004893b0cf3424936550bc30d1ca6a6bd5fe0e242e67c3b137380a",
+    "emr.py": "04863c80150c79cd720ab87e8e12ad4280696f591a5712cfa3d309bc60440577"
+  },
+  "note": "Source reference only; standalone implementation is in kg_selector."
+}

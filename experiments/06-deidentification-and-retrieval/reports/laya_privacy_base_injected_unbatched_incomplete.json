@@ -1,0 +1,3063 @@
+{
+  "manifest": {
+    "dataset": "data/summarization_pilot_llm_injected.jsonl",
+    "dataset_sha256": "4256f87c157466be945d9d5fe32c7009ce25add76204c84fe87a720bfe292d51",
+    "python": "3.12.4",
+    "platform": "Linux-5.15.0-194-generic-x86_64-with-glibc2.35",
+    "packages": {
+      "laya": "0.3.21",
+      "torch": "2.11.0+cu128",
+      "transformers": "5.19.0"
+    },
+    "settings": {
+      "dataset": "data/summarization_pilot_llm_injected.jsonl",
+      "model_path": "/home2/anivarth/tah_proj/hospital-ai-model-gateway/.worktrees/laya-minimization/.cache/huggingface/hub/models--convaiinnovations--laya/snapshots/7b928d828b7b0e022f929d9bd2e44165aa270148",
+      "output": "reports/laya_privacy_base_injected_full.json",
+      "threshold": 0.5,
+      "limit": null
+    },
+    "model_sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c",
+    "model_configuration_files": {
+      "encoder/config.json": "bf3ab80598fdccf414855a2ce80f22859e4492d06ca8a62ddd1cfb63972f8979",
+      "rl_agent_config.json": "ae287b56bbcf5f8c4f4541ae9dfd00c914c4c48b940b8398c3058af37ba92bbd",
+      "tokenizer/tokenizer.json": "6c8aaa9a542084f2457eab775d4eeb51f92a70c0fd9de28d5edb0ddec3c08d30",
+      "tokenizer/tokenizer_config.json": "50044de60daaa73df97d262e15a40d4faf0160e7d742df64b377877a1320dd12"
+    },
+    "protocol_files": {
+      "clinical_gateway/laya_privacy.py": "d57f7be7d606f80f5446410cfe00d5741eb8fd37a66949d28785beb983fd79d9",
+      "clinical_gateway/benchmark_privacy.py": "be8031d86a00fc9ef05f1688018b4612dc815f68be59994e78e70bea54c6b8f3",
+      "scripts/run_laya_privacy.py": "8a33e7bf3dbed9dab0a5816a274560987daa413492d7ca549e087cb5517746b0"
+    }
+  },
+  "summary": {
+    "laya": {
+      "precision": null,
+      "recall": 0.4246759651680366,
+      "f1": null,
+      "exact_entity_recall": 0.10195767195767196,
+      "known_identifier_residual_rate": 0.7175213675213675,
+      "partially_unredacted_identifier_rate": 0.6401088726088726,
+      "clinical_text_preservation": null,
+      "latency_ms": 38502.87702957479,
+      "candidate_exact_entity_recall": 0.8988359788359789
+    }
+  },
+  "rows": [
+    {
+      "patient_id": 902,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.75,
+      "f1": null,
+      "exact_entity_recall": 0.1111111111111111,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.5555555555555556,
+      "known_identifier_count": 9,
+      "known_identifiers_remaining": 5,
+      "partially_unredacted_identifier_rate": 0.4444444444444444,
+      "clinical_text_preservation": null,
+      "latency_ms": 60895.44993499294,
+      "input_chars": 3006,
+      "output_chars": 2832,
+      "per_type_recall": {
+        "LOCATION": 0.9655172413793104,
+        "MRN": 1.0,
+        "PERSON": 0.42857142857142855
+      },
+      "redaction": {
+        "text": "[MRN]: [MRN]. [MRN] ([MRN])\n\n[MRN]: [MRN] [MRN] [MRN]\n\n[MRN]: [MRN] [MRN] [MRN] [MRN] [MRN]) [MRN] [MRN] [MRN]\n\n[MRN] [MRN]:\n\n[MRN]. [MRN] [MRN] [MRN] [MRN] [MRN] ([MRN]) [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN]. [MRN] [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN], [MRN] [MRN] [MRN]/[MRN], [MRN] saturation of 98% on room air. Heart sounds were muffled, and heart rhythm was irregularly irregular. Distention of the jugular veins was observed, and Kussmaul's sign was present. Although pulsus paradoxus was not observed, other physical findings were extremely concerning for cardiac tamponade. Bibasilar crackles were present on lung auscultation. Laboratory data was remarkable for a creatinine of 1.42 and INR of 3.6 (on warfarin for a history of pulmonary embolism). His electrocardiogram revealed atrial fibrillation with a rapid ventricular rate (RVR) and electrical alternans. Chest radiograph showed enlargement of the cardiac silhouette.\n\nA bedside transthoracic echocardiogram (TTE) was obtained, which showed a large pericardial effusion with diastolic compression of the right ventricle, suggestive of cardiac tamponade, as well as mild left ventricular systolic dysfunction (see Figures and ). The patient's INR was reversed to <1.5, and he underwent emergent subxiphoid pericardial window with the removal of 700 ml of turbid, dark, bloody pericardial fluid. He had significant improvement in hemodynamics and respiratory distress. The pericardial fluid cytology and pericardial biopsy were both positive for malignancy, consistent with metastatic UC (see ).\n\nOne week after the pericardial window, the patient underwent a computed tomography (CT) scan of the chest, abdomen, and pelvis, which did not show evidence of metastatic disease elsewhere. Given the recurrence of UC with metastasis to the pericardium, he was started on atezolizumab. Subsequently, he was noted to have recurrent pericardial effusion suggesting failure of treatment (see ). He was then started on pemetrexed, a folate antimetabolite chemotherapy drug, for metastatic UC with plans to complete 6 cycles.\n\nRecommendation:\n\nMr. Verma requires close follow-up with his oncology team to monitor response to treatment and recurrence. He should receive regular [PERSON] [PERSON] to his history of cardiac tamponade. It is recommended that Mr. Verma be advised to maintain a healthy lifestyle and follow-up with his healthcare provider as needed.\n\nDischarge Instructions:\n\nMr. Verma was instructed on the importance of following up with his healthcare provider and oncology team. He should continue taking his medications as prescribed [PERSON] should not miss any scheduled appointments. It is recommended that Mr. Verma seek medical attention immediately if he experiences any symptoms of shortness of breath, chest pain, or palpitations.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 7,
+            "label": "MRN"
+          },
+          {
+            "start": 9,
+            "end": 11,
+            "label": "MRN"
+          },
+          {
+            "start": 13,
+            "end": 23,
+            "label": "MRN"
+          },
+          {
+            "start": 25,
+            "end": 40,
+            "label": "MRN"
+          },
+          {
+            "start": 43,
+            "end": 51,
+            "label": "MRN"
+          },
+          {
+            "start": 53,
+            "end": 57,
+            "label": "MRN"
+          },
+          {
+            "start": 58,
+            "end": 65,
+            "label": "MRN"
+          },
+          {
+            "start": 66,
+            "end": 80,
+            "label": "MRN"
+          },
+          {
+            "start": 82,
+            "end": 91,
+            "label": "MRN"
+          },
+          {
+            "start": 93,
+            "end": 100,
+            "label": "MRN"
+          },
+          {
+            "start": 101,
+            "end": 110,
+            "label": "MRN"
+          },
+          {
+            "start": 111,
+            "end": 117,
+            "label": "MRN"
+          },
+          {
+            "start": 118,
+            "end": 120,
+            "label": "MRN"
+          },
+          {
+            "start": 121,
+            "end": 156,
+            "label": "MRN"
+          },
+          {
+            "start": 158,
+            "end": 162,
+            "label": "MRN"
+          },
+          {
+            "start": 163,
+            "end": 174,
+            "label": "MRN"
+          },
+          {
+            "start": 175,
+            "end": 183,
+            "label": "MRN"
+          },
+          {
+            "start": 185,
+            "end": 193,
+            "label": "MRN"
+          },
+          {
+            "start": 194,
+            "end": 200,
+            "label": "MRN"
+          },
+          {
+            "start": 203,
+            "end": 205,
+            "label": "MRN"
+          },
+          {
+            "start": 207,
+            "end": 215,
+            "label": "MRN"
+          },
+          {
+            "start": 216,
+            "end": 227,
+            "label": "MRN"
+          },
+          {
+            "start": 228,
+            "end": 249,
+            "label": "MRN"
+          },
+          {
+            "start": 250,
+            "end": 254,
+            "label": "MRN"
+          },
+          {
+            "start": 255,
+            "end": 279,
+            "label": "MRN"
+          },
+          {
+            "start": 281,
+            "end": 296,
+            "label": "MRN"
+          },
+          {
+            "start": 298,
+            "end": 308,
+            "label": "MRN"
+          },
+          {
+            "start": 309,
+            "end": 313,
+            "label": "MRN"
+          },
+          {
+            "start": 314,
+            "end": 325,
+            "label": "MRN"
+          },
+          {
+            "start": 326,
+            "end": 333,
+            "label": "MRN"
+          },
+          {
+            "start": 334,
+            "end": 337,
+            "label": "MRN"
+          },
+          {
+            "start": 338,
+            "end": 343,
+            "label": "MRN"
+          },
+          {
+            "start": 344,
+            "end": 348,
+            "label": "MRN"
+          },
+          {
+            "start": 350,
+            "end": 352,
+            "label": "MRN"
+          },
+          {
+            "start": 353,
+            "end": 364,
+            "label": "MRN"
+          },
+          {
+            "start": 366,
+            "end": 372,
+            "label": "MRN"
+          },
+          {
+            "start": 373,
+            "end": 374,
+            "label": "MRN"
+          },
+          {
+            "start": 375,
+            "end": 385,
+            "label": "MRN"
+          },
+          {
+            "start": 386,
+            "end": 388,
+            "label": "MRN"
+          },
+          {
+            "start": 389,
+            "end": 412,
+            "label": "MRN"
+          },
+          {
+            "start": 413,
+            "end": 422,
+            "label": "MRN"
+          },
+          {
+            "start": 423,
+            "end": 425,
+            "label": "MRN"
+          },
+          {
+            "start": 426,
+            "end": 428,
+            "label": "MRN"
+          },
+          {
+            "start": 430,
+            "end": 441,
+            "label": "MRN"
+          },
+          {
+            "start": 442,
+            "end": 446,
+            "label": "MRN"
+          },
+          {
+            "start": 447,
+            "end": 460,
+            "label": "MRN"
+          },
+          {
+            "start": 461,
+            "end": 464,
+            "label": "MRN"
+          },
+          {
+            "start": 466,
+            "end": 472,
+            "label": "MRN"
+          },
+          {
+            "start": 2420,
+            "end": 2434,
+            "label": "PERSON"
+          },
+          {
+            "start": 2435,
+            "end": 2450,
+            "label": "PERSON"
+          },
+          {
+            "start": 2807,
+            "end": 2810,
+            "label": "PERSON"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 1583,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": 1757,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.4666666666666667,
+      "f1": null,
+      "exact_entity_recall": 0.0,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.8461538461538461,
+      "known_identifier_count": 13,
+      "known_identifiers_remaining": 11,
+      "partially_unredacted_identifier_rate": 0.6923076923076923,
+      "clinical_text_preservation": null,
+      "latency_ms": 54875.023655826226,
+      "input_chars": 2820,
+      "output_chars": 2631,
+      "per_type_recall": {
+        "LOCATION": 0.8235294117647058,
+        "MRN": 1.0,
+        "PERSON": 0.2857142857142857
+      },
+      "redaction": {
+        "text": "[MRN] [MRN]  \n[MRN]: [[MRN]]  \n[MRN] [MRN]]  \n[MRN]: [[MRN]]  \n\n[MRN] [MRN]:\n[MRN], [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] ([MRN]) [MRN] [MRN] [MRN] [MRN]. [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] the body, including an exophytic lesion arising from the nasal region. Between 2006 and 2014, he received multiple systemic treatments with no lasting effects. In August 2014, he was referred to our radiotherapy unit and received a conventional radiotherapy with 12 MeV electrons and 6 MV and 18 MV photons. The patient received 36 Gy in 18 fractions (2 Gy per fraction, 5 fractions per week). The lesions disappeared within a few weeks, and no clinical relapse had been noted 3 years after the treatment.\n\nClinical Findings:\nThe extent, progression, and resistance of skin lesions gave a palliative intent to the patient's treatment project. Mr. Rao reported that the appearance of his nose refrained him from interacting with people, leading him to become [PERSON] isolated. He reported difficulties in interacting with his family members, especially with his young grandchildren. Mr. Rao presented acute grade I radiodermatitis, which resolved spontaneously.\n\nAssessment and Plan:\nMr. Rahul Rao presented with folliculotropic mycosis fungoides and was treated with a course of conventional radiotherapy. The lesions disappeared within a few weeks, and no clinical relapse had been noted after 3 years of follow-up. Mr. Rao reported a psychological relief due to the recovery of the normal appearance of his nose and was able to resume some of his social activities, use public transportation, and better interact with friends and family members.\n\nFollow-Up:\nMr. Rahul Rao is recommended to follow up with his primary care physician for routine check-ups. He is also advised to monitor any changes in his skin lesions and report them immediately if there are any concerns. Mr. Rao should continue to practice good skin hygiene and sun protection measures and avoid exposure to any irritants or allergens.\n\nDischarge Medications:\nNone.\n\nDischarge Diagnosis:\nFolliculotropic Mycosis Fungoides.\n\nDischarge Condition:\nStable.\n\nDischarge Instructions:\nMr. Rahul Rao is advised to rest and avoid strenuous physical activity for a few weeks. He should also maintain a healthy diet and stay hydrated. Mr. Rao should avoid exposure to any irritants or allergens and practice good skin hygiene and sun protection measures. Mr. Rao should follow up with his primary care physician for routine check-ups and monitor any changes in his skin lesions and report them immediately if there are any concerns.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 7,
+            "label": "MRN"
+          },
+          {
+            "start": 8,
+            "end": 27,
+            "label": "MRN"
+          },
+          {
+            "start": 30,
+            "end": 33,
+            "label": "MRN"
+          },
+          {
+            "start": 36,
+            "end": 44,
+            "label": "MRN"
+          },
+          {
+            "start": 48,
+            "end": 57,
+            "label": "MRN"
+          },
+          {
+            "start": 58,
+            "end": 73,
+            "label": "MRN"
+          },
+          {
+            "start": 77,
+            "end": 91,
+            "label": "MRN"
+          },
+          {
+            "start": 94,
+            "end": 102,
+            "label": "MRN"
+          },
+          {
+            "start": 107,
+            "end": 115,
+            "label": "MRN"
+          },
+          {
+            "start": 116,
+            "end": 122,
+            "label": "MRN"
+          },
+          {
+            "start": 124,
+            "end": 137,
+            "label": "MRN"
+          },
+          {
+            "start": 139,
+            "end": 145,
+            "label": "MRN"
+          },
+          {
+            "start": 147,
+            "end": 159,
+            "label": "MRN"
+          },
+          {
+            "start": 160,
+            "end": 166,
+            "label": "MRN"
+          },
+          {
+            "start": 167,
+            "end": 172,
+            "label": "MRN"
+          },
+          {
+            "start": 173,
+            "end": 177,
+            "label": "MRN"
+          },
+          {
+            "start": 178,
+            "end": 180,
+            "label": "MRN"
+          },
+          {
+            "start": 182,
+            "end": 197,
+            "label": "MRN"
+          },
+          {
+            "start": 199,
+            "end": 209,
+            "label": "MRN"
+          },
+          {
+            "start": 210,
+            "end": 230,
+            "label": "MRN"
+          },
+          {
+            "start": 231,
+            "end": 238,
+            "label": "MRN"
+          },
+          {
+            "start": 239,
+            "end": 248,
+            "label": "MRN"
+          },
+          {
+            "start": 250,
+            "end": 253,
+            "label": "MRN"
+          },
+          {
+            "start": 254,
+            "end": 270,
+            "label": "MRN"
+          },
+          {
+            "start": 271,
+            "end": 278,
+            "label": "MRN"
+          },
+          {
+            "start": 279,
+            "end": 289,
+            "label": "MRN"
+          },
+          {
+            "start": 290,
+            "end": 302,
+            "label": "MRN"
+          },
+          {
+            "start": 303,
+            "end": 315,
+            "label": "MRN"
+          },
+          {
+            "start": 316,
+            "end": 320,
+            "label": "MRN"
+          },
+          {
+            "start": 322,
+            "end": 337,
+            "label": "MRN"
+          },
+          {
+            "start": 338,
+            "end": 361,
+            "label": "MRN"
+          },
+          {
+            "start": 362,
+            "end": 384,
+            "label": "MRN"
+          },
+          {
+            "start": 385,
+            "end": 392,
+            "label": "MRN"
+          },
+          {
+            "start": 393,
+            "end": 396,
+            "label": "MRN"
+          },
+          {
+            "start": 397,
+            "end": 404,
+            "label": "MRN"
+          },
+          {
+            "start": 405,
+            "end": 413,
+            "label": "MRN"
+          },
+          {
+            "start": 1172,
+            "end": 1194,
+            "label": "PERSON"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 1546,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": 1805,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.5121951219512195,
+      "f1": null,
+      "exact_entity_recall": 0.2857142857142857,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.8571428571428571,
+      "known_identifier_count": 7,
+      "known_identifiers_remaining": 6,
+      "partially_unredacted_identifier_rate": 0.5714285714285714,
+      "clinical_text_preservation": null,
+      "latency_ms": 47499.776935903355,
+      "input_chars": 2245,
+      "output_chars": 2190,
+      "per_type_recall": {
+        "PERSON": 0.5121951219512195
+      },
+      "redaction": {
+        "text": "[PERSON]. [PERSON] [PERSON] [PERSON], [PERSON] [PERSON] [PERSON] [PERSON]. On [PERSON] [PERSON] [PERSON] hospital, [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] associated hypokalaemia. She underwent immediate resuscitation and stabilization involving a potassium infusion up to 40 mmol/hr and an adrenaline and noradrenaline infusion, 4 units of packed red blood cells, and 4 units of albumin. Following electrolyte repletion, the patient had another ventricular fibrillation arrest 4 hours later in the ICU and was subsequently placed on 300mg of IV Thiamine daily.\n\nOn day 2 of her admission, fetal demise occurred and the patient required a dilatation and curettage for retained products of conception. Throughout her inpatient stay, Ms. Smith developed multi-organ dysfunction, including ischaemic hepatitis, mild encephalopathy, and anuric renal failure. After 33 days in the hospital, Ms. Smith was discharged home and is continuing to care for [PERSON].\n\nMedical History:\nMs. Smith's background medical history was unremarkable, with [PERSON] [PERSON] or [PERSON] disorder [PERSON] potassium [PERSON] [PERSON]. Urine [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON], [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] wasting. Furthermore, [PERSON] had no history to suggest an arrhythmogenic disorder, palpitations, presyncope, or syncope.\n\nCardiac Investigations:\nResults of cardiac investigations included a normal coronary angiogram, normal left ventricle ventriculogram, and a transoesophageal echocardiogram, which demonstrated preserved biventricular systolic function and structurally normal valves with moderate mitral regurgitation.\n\nRehabilitation:\nAfter discharge, Ms. [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] independent with her activities of daily living and mobility. She only suffered from mild short-term memory impairment and mild impairment in her concrete problem solving, with normal potassium levels.\n\nConclusion:\nMs. Smith's hospital course was complicated and involved the loss of her pregnancy. [PERSON]. [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON]. Further follow-up and management are recommended.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "label": "PERSON"
+          },
+          {
+            "start": 4,
+            "end": 30,
+            "label": "PERSON"
+          },
+          {
+            "start": 31,
+            "end": 38,
+            "label": "PERSON"
+          },
+          {
+            "start": 39,
+            "end": 53,
+            "label": "PERSON"
+          },
+          {
+            "start": 55,
+            "end": 77,
+            "label": "PERSON"
+          },
+          {
+            "start": 78,
+            "end": 80,
+            "label": "PERSON"
+          },
+          {
+            "start": 81,
+            "end": 96,
+            "label": "PERSON"
+          },
+          {
+            "start": 97,
+            "end": 111,
+            "label": "PERSON"
+          },
+          {
+            "start": 116,
+            "end": 123,
+            "label": "PERSON"
+          },
+          {
+            "start": 124,
+            "end": 126,
+            "label": "PERSON"
+          },
+          {
+            "start": 127,
+            "end": 130,
+            "label": "PERSON"
+          },
+          {
+            "start": 141,
+            "end": 144,
+            "label": "PERSON"
+          },
+          {
+            "start": 145,
+            "end": 148,
+            "label": "PERSON"
+          },
+          {
+            "start": 149,
+            "end": 154,
+            "label": "PERSON"
+          },
+          {
+            "start": 155,
+            "end": 162,
+            "label": "PERSON"
+          },
+          {
+            "start": 163,
+            "end": 169,
+            "label": "PERSON"
+          },
+          {
+            "start": 170,
+            "end": 177,
+            "label": "PERSON"
+          },
+          {
+            "start": 178,
+            "end": 186,
+            "label": "PERSON"
+          },
+          {
+            "start": 187,
+            "end": 212,
+            "label": "PERSON"
+          },
+          {
+            "start": 213,
+            "end": 217,
+            "label": "PERSON"
+          },
+          {
+            "start": 1009,
+            "end": 1021,
+            "label": "PERSON"
+          },
+          {
+            "start": 1103,
+            "end": 1105,
+            "label": "PERSON"
+          },
+          {
+            "start": 1106,
+            "end": 1114,
+            "label": "PERSON"
+          },
+          {
+            "start": 1118,
+            "end": 1143,
+            "label": "PERSON"
+          },
+          {
+            "start": 1153,
+            "end": 1155,
+            "label": "PERSON"
+          },
+          {
+            "start": 1166,
+            "end": 1187,
+            "label": "PERSON"
+          },
+          {
+            "start": 1188,
+            "end": 1201,
+            "label": "PERSON"
+          },
+          {
+            "start": 1209,
+            "end": 1220,
+            "label": "PERSON"
+          },
+          {
+            "start": 1221,
+            "end": 1228,
+            "label": "PERSON"
+          },
+          {
+            "start": 1229,
+            "end": 1232,
+            "label": "PERSON"
+          },
+          {
+            "start": 1233,
+            "end": 1237,
+            "label": "PERSON"
+          },
+          {
+            "start": 1238,
+            "end": 1250,
+            "label": "PERSON"
+          },
+          {
+            "start": 1251,
+            "end": 1261,
+            "label": "PERSON"
+          },
+          {
+            "start": 1263,
+            "end": 1267,
+            "label": "PERSON"
+          },
+          {
+            "start": 1268,
+            "end": 1270,
+            "label": "PERSON"
+          },
+          {
+            "start": 1271,
+            "end": 1279,
+            "label": "PERSON"
+          },
+          {
+            "start": 1280,
+            "end": 1282,
+            "label": "PERSON"
+          },
+          {
+            "start": 1283,
+            "end": 1298,
+            "label": "PERSON"
+          },
+          {
+            "start": 1321,
+            "end": 1324,
+            "label": "PERSON"
+          },
+          {
+            "start": 1757,
+            "end": 1762,
+            "label": "PERSON"
+          },
+          {
+            "start": 1763,
+            "end": 1775,
+            "label": "PERSON"
+          },
+          {
+            "start": 1776,
+            "end": 1780,
+            "label": "PERSON"
+          },
+          {
+            "start": 1781,
+            "end": 1783,
+            "label": "PERSON"
+          },
+          {
+            "start": 1784,
+            "end": 1792,
+            "label": "PERSON"
+          },
+          {
+            "start": 1793,
+            "end": 1795,
+            "label": "PERSON"
+          },
+          {
+            "start": 2095,
+            "end": 2097,
+            "label": "PERSON"
+          },
+          {
+            "start": 2099,
+            "end": 2104,
+            "label": "PERSON"
+          },
+          {
+            "start": 2105,
+            "end": 2124,
+            "label": "PERSON"
+          },
+          {
+            "start": 2125,
+            "end": 2138,
+            "label": "PERSON"
+          },
+          {
+            "start": 2139,
+            "end": 2141,
+            "label": "PERSON"
+          },
+          {
+            "start": 2142,
+            "end": 2163,
+            "label": "PERSON"
+          },
+          {
+            "start": 2164,
+            "end": 2194,
+            "label": "PERSON"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 1144,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 0.7142857142857143
+    },
+    {
+      "patient_id": 1841,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.3275862068965517,
+      "f1": null,
+      "exact_entity_recall": 0.0,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.7777777777777778,
+      "known_identifier_count": 9,
+      "known_identifiers_remaining": 7,
+      "partially_unredacted_identifier_rate": 0.6666666666666666,
+      "clinical_text_preservation": null,
+      "latency_ms": 26133.572881110013,
+      "input_chars": 1271,
+      "output_chars": 1154,
+      "per_type_recall": {
+        "LOCATION": 0.8823529411764706,
+        "MRN": 1.0,
+        "PERSON": 0.17333333333333334,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "[MRN]:\n\n[MRN]. [MRN] [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] ([MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN]. [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN]. [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] liver and measured 7 x 8 cm. Some of the lesions displayed the water lily sign. No solid enhancing components, wall calcification or adjacent infiltrative/inflammatory changes were noted with these lesions.\n\nDuring his hospital course, Mr. Kulkarni was evaluated and monitored. Treatment was not documented in the case report.\n\nPost-discharge, Mr. Kavya Kulkarni (spouse), can be reached at +91-6141519480, discussed post-discharge instructions and follow-up plans. No further follow-up information was provided in the case report.\n\nPrognosis:\nThe prognosis for Mr. Kulkarni is unknown as no follow-up [MRN] in [MRN] case report.\n\nSummary:\nMr. Arjun Kulkarni, a 20-year-old male, presented with complaints of shortness of breath and cough. CT scans revealed multiple cystic lesions in the lungs and liver. He was admitted and evaluated in the hospital. No information was provided regarding treatment or follow-up, and the prognosis for Mr. Kulkarni is unknown.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 17,
+            "label": "MRN"
+          },
+          {
+            "start": 20,
+            "end": 22,
+            "label": "MRN"
+          },
+          {
+            "start": 24,
+            "end": 29,
+            "label": "MRN"
+          },
+          {
+            "start": 30,
+            "end": 38,
+            "label": "MRN"
+          },
+          {
+            "start": 40,
+            "end": 63,
+            "label": "MRN"
+          },
+          {
+            "start": 64,
+            "end": 72,
+            "label": "MRN"
+          },
+          {
+            "start": 73,
+            "end": 75,
+            "label": "MRN"
+          },
+          {
+            "start": 76,
+            "end": 79,
+            "label": "MRN"
+          },
+          {
+            "start": 80,
+            "end": 85,
+            "label": "MRN"
+          },
+          {
+            "start": 86,
+            "end": 93,
+            "label": "MRN"
+          },
+          {
+            "start": 95,
+            "end": 127,
+            "label": "MRN"
+          },
+          {
+            "start": 128,
+            "end": 138,
+            "label": "MRN"
+          },
+          {
+            "start": 139,
+            "end": 151,
+            "label": "MRN"
+          },
+          {
+            "start": 152,
+            "end": 154,
+            "label": "MRN"
+          },
+          {
+            "start": 155,
+            "end": 161,
+            "label": "MRN"
+          },
+          {
+            "start": 162,
+            "end": 165,
+            "label": "MRN"
+          },
+          {
+            "start": 166,
+            "end": 171,
+            "label": "MRN"
+          },
+          {
+            "start": 173,
+            "end": 174,
+            "label": "MRN"
+          },
+          {
+            "start": 175,
+            "end": 177,
+            "label": "MRN"
+          },
+          {
+            "start": 178,
+            "end": 182,
+            "label": "MRN"
+          },
+          {
+            "start": 183,
+            "end": 207,
+            "label": "MRN"
+          },
+          {
+            "start": 208,
+            "end": 215,
+            "label": "MRN"
+          },
+          {
+            "start": 216,
+            "end": 218,
+            "label": "MRN"
+          },
+          {
+            "start": 219,
+            "end": 238,
+            "label": "MRN"
+          },
+          {
+            "start": 240,
+            "end": 243,
+            "label": "MRN"
+          },
+          {
+            "start": 244,
+            "end": 258,
+            "label": "MRN"
+          },
+          {
+            "start": 259,
+            "end": 271,
+            "label": "MRN"
+          },
+          {
+            "start": 272,
+            "end": 279,
+            "label": "MRN"
+          },
+          {
+            "start": 280,
+            "end": 285,
+            "label": "MRN"
+          },
+          {
+            "start": 286,
+            "end": 288,
+            "label": "MRN"
+          },
+          {
+            "start": 289,
+            "end": 292,
+            "label": "MRN"
+          },
+          {
+            "start": 895,
+            "end": 919,
+            "label": "MRN"
+          },
+          {
+            "start": 923,
+            "end": 926,
+            "label": "MRN"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 677,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 0.8888888888888888
+    },
+    {
+      "patient_id": 2621,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.4176470588235294,
+      "f1": null,
+      "exact_entity_recall": 0.08333333333333333,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.8333333333333334,
+      "known_identifier_count": 12,
+      "known_identifiers_remaining": 10,
+      "partially_unredacted_identifier_rate": 0.6666666666666666,
+      "clinical_text_preservation": null,
+      "latency_ms": 32862.28729994036,
+      "input_chars": 1778,
+      "output_chars": 1598,
+      "per_type_recall": {
+        "LOCATION": 0.8275862068965517,
+        "MRN": 1.0,
+        "PERSON": 0.2824427480916031
+      },
+      "redaction": {
+        "text": "[MRN] [MRN] [MRN]  \n[MRN]: [MRN]  \n[MRN]: [MRN]  \n[MRN] [MRN]  \n[MRN] [MRN]: [MRN]  \n\n[MRN] [MRN] [MRN]:\n[MRN]. [MRN], a [MRN], [MRN] admitted to City [MRN] ([MRN]) [MRN] [PERSON] [MRN] third episode [MRN] [MRN] [MRN].\n\n[MRN] [MRN]:\n[MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN], which is characterized by multiple cysts of up to 4 cm in diameter in the lungs.\n\nHospital Course Summary:\nUpon admission, Mr. Aarav Johnson was immediately started on appropriate antibiotic therapy. A chest X-ray and CT scan revealed infiltrative shadows and cystic lesions in the right lower lobe of the lungs. The decision was made to perform an open right lower lobectomy three months after the patient had completed treatment for pneumonia. The procedure was successful, and Mr. Aarav Johnson showed good postoperative recovery. Histological examination of the surgical specimen was consistent with the diagnosis of CCAM type 1, and no atypical cells were identified.\n\nSummary of Treatment:\nMr. Aarav Johnson received appropriate antibiotic treatment for pneumonia from the time of admission. The open right lower lobectomy was performed successfully and Mr. Aarav Johnson's recovery was excellent. No further interventions were required during the patient's hospital stay.\n\nFollow-up:\nMr. Aarav Johnson is advised to follow up with his primary care physician for further management of his condition.\n\nRecommendations:\nMr. Aarav Johnson is advised to avoid exposure to environmental pollutants and to receive frequent follow-ups to monitor the progression of the disease.\n\nSigned:\nDr. Sunita Rao (Attending Physician)",
+        "spans": [
+          {
+            "start": 0,
+            "end": 7,
+            "label": "MRN"
+          },
+          {
+            "start": 8,
+            "end": 23,
+            "label": "MRN"
+          },
+          {
+            "start": 24,
+            "end": 31,
+            "label": "MRN"
+          },
+          {
+            "start": 34,
+            "end": 37,
+            "label": "MRN"
+          },
+          {
+            "start": 39,
+            "end": 41,
+            "label": "MRN"
+          },
+          {
+            "start": 44,
+            "end": 50,
+            "label": "MRN"
+          },
+          {
+            "start": 52,
+            "end": 56,
+            "label": "MRN"
+          },
+          {
+            "start": 59,
+            "end": 68,
+            "label": "MRN"
+          },
+          {
+            "start": 69,
+            "end": 85,
+            "label": "MRN"
+          },
+          {
+            "start": 88,
+            "end": 97,
+            "label": "MRN"
+          },
+          {
+            "start": 98,
+            "end": 102,
+            "label": "MRN"
+          },
+          {
+            "start": 104,
+            "end": 114,
+            "label": "MRN"
+          },
+          {
+            "start": 118,
+            "end": 124,
+            "label": "MRN"
+          },
+          {
+            "start": 125,
+            "end": 128,
+            "label": "MRN"
+          },
+          {
+            "start": 129,
+            "end": 138,
+            "label": "MRN"
+          },
+          {
+            "start": 140,
+            "end": 142,
+            "label": "MRN"
+          },
+          {
+            "start": 144,
+            "end": 157,
+            "label": "MRN"
+          },
+          {
+            "start": 161,
+            "end": 165,
+            "label": "MRN"
+          },
+          {
+            "start": 167,
+            "end": 170,
+            "label": "MRN"
+          },
+          {
+            "start": 188,
+            "end": 212,
+            "label": "MRN"
+          },
+          {
+            "start": 214,
+            "end": 229,
+            "label": "MRN"
+          },
+          {
+            "start": 231,
+            "end": 241,
+            "label": "MRN"
+          },
+          {
+            "start": 242,
+            "end": 267,
+            "label": "PERSON"
+          },
+          {
+            "start": 268,
+            "end": 271,
+            "label": "MRN"
+          },
+          {
+            "start": 286,
+            "end": 305,
+            "label": "MRN"
+          },
+          {
+            "start": 306,
+            "end": 315,
+            "label": "MRN"
+          },
+          {
+            "start": 316,
+            "end": 321,
+            "label": "MRN"
+          },
+          {
+            "start": 324,
+            "end": 329,
+            "label": "MRN"
+          },
+          {
+            "start": 330,
+            "end": 339,
+            "label": "MRN"
+          },
+          {
+            "start": 341,
+            "end": 350,
+            "label": "MRN"
+          },
+          {
+            "start": 351,
+            "end": 368,
+            "label": "MRN"
+          },
+          {
+            "start": 369,
+            "end": 395,
+            "label": "MRN"
+          },
+          {
+            "start": 396,
+            "end": 415,
+            "label": "MRN"
+          },
+          {
+            "start": 416,
+            "end": 437,
+            "label": "MRN"
+          },
+          {
+            "start": 438,
+            "end": 442,
+            "label": "MRN"
+          },
+          {
+            "start": 443,
+            "end": 454,
+            "label": "MRN"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 910,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 0.9166666666666666
+    },
+    {
+      "patient_id": 2721,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.8243243243243243,
+      "f1": null,
+      "exact_entity_recall": 0.2,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.0,
+      "known_identifier_count": 5,
+      "known_identifiers_remaining": 0,
+      "partially_unredacted_identifier_rate": 0.2,
+      "clinical_text_preservation": null,
+      "latency_ms": 41654.71373894252,
+      "input_chars": 2383,
+      "output_chars": 2128,
+      "per_type_recall": {
+        "LOCATION": 1.0,
+        "MRN": 1.0,
+        "PERSON": 0.48,
+        "PHONE_NUMBER": 1.0
+      },
+      "redaction": {
+        "text": "[MRN], [MRN] [MRN] [MRN] ([MRN] [MRN], [MRN] [MRN] [MRN] [MRN] [MRN]. [MRN] [MRN] [MRN] [MRN] [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN]. After several failed attempts to discontinue artificial ventilation, the patient required intubation. Neurological examination revealed external ophthalmoplegia, mild limb weakness, and pyramidal signs. High-density CT signals were observed in the cerebral falx, and T2-weighted MRI revealed areas of high signal intensity in the lateral ventricle, periaqueductal gray matter, and medullary tegmentum. Based on the involvement of multiple systems and the patient's family history, mitochondrial disease was suspected, and muscle biopsy and gene detection studies were performed. The patient was treated with high-dose corticosteroids and immunoglobulin, but symptoms continued to worsen, resulting in myoclonus, ataxia, recurrent pneumonia, and hypotension. Treatment with levetiracetam, L-carnitine, coenzyme Q10, nicotinamide, idebenone tablets, and vitamin B was initiated after obtaining the results of the genetic study, resulting in improvement of symptoms. The patient was discharged after 19 [PHONE] with non-invasive ventilator support required only during sleep.\n\nDischarge Diagnosis:\nMitochondrial disease\n\nDischarge Medications:\nLevetiracetam, L-carnitine, coenzyme Q10, nicotinamide, idebenone tablets, and vitamin B\n\nFamily Communication:\nSunita [PERSON] (son), [PHONE]: [PERSON] the discharge planning conference. She expressed her gratitude for the care [PHONE] [PHONE] [PHONE] medical [PHONE] [PHONE] [PHONE] [PHONE] [PHONE] [PHONE] [PHONE] [PERSON]. [PHONE] [PHONE] she and other family members with a history of seizures and increased blood lactate levels should undergo genetic testing and appropriate screening for mitochondrial disease.\n\nFollow-Up:\nThe patient should follow up with a mitochondrial specialist for further evaluation and management of their disease. It is important for the patient's family members with a history of seizures and increased blood lactate levels to undergo genetic testing and appropriate screening for mitochondrial disease.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 10,
+            "label": "MRN"
+          },
+          {
+            "start": 12,
+            "end": 35,
+            "label": "MRN"
+          },
+          {
+            "start": 36,
+            "end": 47,
+            "label": "MRN"
+          },
+          {
+            "start": 48,
+            "end": 73,
+            "label": "MRN"
+          },
+          {
+            "start": 75,
+            "end": 107,
+            "label": "MRN"
+          },
+          {
+            "start": 108,
+            "end": 117,
+            "label": "MRN"
+          },
+          {
+            "start": 119,
+            "end": 135,
+            "label": "MRN"
+          },
+          {
+            "start": 136,
+            "end": 144,
+            "label": "MRN"
+          },
+          {
+            "start": 145,
+            "end": 156,
+            "label": "MRN"
+          },
+          {
+            "start": 157,
+            "end": 164,
+            "label": "MRN"
+          },
+          {
+            "start": 165,
+            "end": 171,
+            "label": "MRN"
+          },
+          {
+            "start": 173,
+            "end": 180,
+            "label": "MRN"
+          },
+          {
+            "start": 181,
+            "end": 190,
+            "label": "MRN"
+          },
+          {
+            "start": 191,
+            "end": 194,
+            "label": "MRN"
+          },
+          {
+            "start": 195,
+            "end": 218,
+            "label": "MRN"
+          },
+          {
+            "start": 219,
+            "end": 232,
+            "label": "MRN"
+          },
+          {
+            "start": 234,
+            "end": 247,
+            "label": "MRN"
+          },
+          {
+            "start": 248,
+            "end": 261,
+            "label": "MRN"
+          },
+          {
+            "start": 262,
+            "end": 266,
+            "label": "MRN"
+          },
+          {
+            "start": 267,
+            "end": 296,
+            "label": "MRN"
+          },
+          {
+            "start": 297,
+            "end": 309,
+            "label": "MRN"
+          },
+          {
+            "start": 310,
+            "end": 314,
+            "label": "MRN"
+          },
+          {
+            "start": 315,
+            "end": 323,
+            "label": "MRN"
+          },
+          {
+            "start": 324,
+            "end": 352,
+            "label": "MRN"
+          },
+          {
+            "start": 1354,
+            "end": 1379,
+            "label": "PHONE"
+          },
+          {
+            "start": 1632,
+            "end": 1638,
+            "label": "PERSON"
+          },
+          {
+            "start": 1646,
+            "end": 1651,
+            "label": "PHONE"
+          },
+          {
+            "start": 1653,
+            "end": 1687,
+            "label": "PERSON"
+          },
+          {
+            "start": 1764,
+            "end": 1772,
+            "label": "PHONE"
+          },
+          {
+            "start": 1773,
+            "end": 1775,
+            "label": "PHONE"
+          },
+          {
+            "start": 1776,
+            "end": 1779,
+            "label": "PHONE"
+          },
+          {
+            "start": 1788,
+            "end": 1796,
+            "label": "PHONE"
+          },
+          {
+            "start": 1797,
+            "end": 1807,
+            "label": "PHONE"
+          },
+          {
+            "start": 1808,
+            "end": 1811,
+            "label": "PHONE"
+          },
+          {
+            "start": 1812,
+            "end": 1822,
+            "label": "PHONE"
+          },
+          {
+            "start": 1823,
+            "end": 1825,
+            "label": "PHONE"
+          },
+          {
+            "start": 1826,
+            "end": 1835,
+            "label": "PHONE"
+          },
+          {
+            "start": 1836,
+            "end": 1856,
+            "label": "PHONE"
+          },
+          {
+            "start": 1857,
+            "end": 1867,
+            "label": "PERSON"
+          },
+          {
+            "start": 1869,
+            "end": 1872,
+            "label": "PHONE"
+          },
+          {
+            "start": 1873,
+            "end": 1888,
+            "label": "PHONE"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 1151,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 0.8
+    },
+    {
+      "patient_id": 2749,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.6428571428571429,
+      "f1": null,
+      "exact_entity_recall": 0.1111111111111111,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.6666666666666666,
+      "known_identifier_count": 9,
+      "known_identifiers_remaining": 6,
+      "partially_unredacted_identifier_rate": 0.3333333333333333,
+      "clinical_text_preservation": null,
+      "latency_ms": 35458.080337848514,
+      "input_chars": 1685,
+      "output_chars": 1450,
+      "per_type_recall": {
+        "LOCATION": 0.8235294117647058,
+        "MRN": 1.0,
+        "PERSON": 0.6976744186046512,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "[PERSON]:\n[PERSON]. [PERSON] Sharma  \n[PERSON] [PERSON] in the original note]\nGender: Male  \n[MRN] [MRN]: [[MRN] [MRN]]\n[MRN] [MRN]]\n[MRN] [MRN] [MRN] [MRN] [MRN]\n\n[MRN] [MRN]:\n[MRN]. [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] ([MRN]) [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN]. [MRN] [MRN], [MRN] [MRN] [MRN] [MRN] [MRN]. A total body CT scan confirmed a non-osseous pelvic disruption with an opening of the pubic symphysis and of the left sacroiliac joint. He was subsequently admitted to the operating room for surgical pelvic stabilization and external fixation of his left wrist. He was discharged after 10 days and observed full recovery of the pelvic [PHONE] after 6 months. Ablation of the left wrist osteosynthesis material was performed at [PHONE] to residual [PHONE].\n\n[PHONE] [PHONE]:\nNone.\n\nFamily Communication & [PHONE]:\nMr. [PHONE] [PHONE] (Phone: +91-8480087463), was informed about the post-discharge instructions and follow-up. Mr. Sharma was advised to schedule a [PHONE] follow-up appointment with his primary care physician [PHONE] his recovery.\n\n[PHONE]:\n[PHONE] [PHONE] condition and with full recovery of the pelvic disruption. No complications were observed post-discharge.\n\nDiagnosis:\n- Pelvic disruption due to motorcycle accident with an opening of the pubic symphysis and of the left sacroiliac joint.\n\nProcedures:\n- Surgical pelvic stabilization\n- External fixation of the left wrist.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 19,
+            "label": "PERSON"
+          },
+          {
+            "start": 21,
+            "end": 29,
+            "label": "PERSON"
+          },
+          {
+            "start": 31,
+            "end": 37,
+            "label": "PERSON"
+          },
+          {
+            "start": 47,
+            "end": 56,
+            "label": "PERSON"
+          },
+          {
+            "start": 57,
+            "end": 65,
+            "label": "PERSON"
+          },
+          {
+            "start": 103,
+            "end": 112,
+            "label": "MRN"
+          },
+          {
+            "start": 113,
+            "end": 117,
+            "label": "MRN"
+          },
+          {
+            "start": 120,
+            "end": 124,
+            "label": "MRN"
+          },
+          {
+            "start": 125,
+            "end": 137,
+            "label": "MRN"
+          },
+          {
+            "start": 139,
+            "end": 148,
+            "label": "MRN"
+          },
+          {
+            "start": 149,
+            "end": 173,
+            "label": "MRN"
+          },
+          {
+            "start": 175,
+            "end": 184,
+            "label": "MRN"
+          },
+          {
+            "start": 185,
+            "end": 213,
+            "label": "MRN"
+          },
+          {
+            "start": 214,
+            "end": 220,
+            "label": "MRN"
+          },
+          {
+            "start": 221,
+            "end": 231,
+            "label": "MRN"
+          },
+          {
+            "start": 232,
+            "end": 240,
+            "label": "MRN"
+          },
+          {
+            "start": 242,
+            "end": 250,
+            "label": "MRN"
+          },
+          {
+            "start": 251,
+            "end": 257,
+            "label": "MRN"
+          },
+          {
+            "start": 259,
+            "end": 261,
+            "label": "MRN"
+          },
+          {
+            "start": 263,
+            "end": 269,
+            "label": "MRN"
+          },
+          {
+            "start": 271,
+            "end": 282,
+            "label": "MRN"
+          },
+          {
+            "start": 283,
+            "end": 291,
+            "label": "MRN"
+          },
+          {
+            "start": 292,
+            "end": 294,
+            "label": "MRN"
+          },
+          {
+            "start": 295,
+            "end": 298,
+            "label": "MRN"
+          },
+          {
+            "start": 299,
+            "end": 304,
+            "label": "MRN"
+          },
+          {
+            "start": 305,
+            "end": 309,
+            "label": "MRN"
+          },
+          {
+            "start": 310,
+            "end": 312,
+            "label": "MRN"
+          },
+          {
+            "start": 314,
+            "end": 329,
+            "label": "MRN"
+          },
+          {
+            "start": 331,
+            "end": 341,
+            "label": "MRN"
+          },
+          {
+            "start": 342,
+            "end": 346,
+            "label": "MRN"
+          },
+          {
+            "start": 347,
+            "end": 358,
+            "label": "MRN"
+          },
+          {
+            "start": 359,
+            "end": 369,
+            "label": "MRN"
+          },
+          {
+            "start": 370,
+            "end": 380,
+            "label": "MRN"
+          },
+          {
+            "start": 381,
+            "end": 385,
+            "label": "MRN"
+          },
+          {
+            "start": 386,
+            "end": 399,
+            "label": "MRN"
+          },
+          {
+            "start": 400,
+            "end": 401,
+            "label": "MRN"
+          },
+          {
+            "start": 402,
+            "end": 440,
+            "label": "MRN"
+          },
+          {
+            "start": 441,
+            "end": 452,
+            "label": "MRN"
+          },
+          {
+            "start": 453,
+            "end": 477,
+            "label": "MRN"
+          },
+          {
+            "start": 478,
+            "end": 483,
+            "label": "MRN"
+          },
+          {
+            "start": 485,
+            "end": 489,
+            "label": "MRN"
+          },
+          {
+            "start": 490,
+            "end": 497,
+            "label": "MRN"
+          },
+          {
+            "start": 499,
+            "end": 505,
+            "label": "MRN"
+          },
+          {
+            "start": 506,
+            "end": 521,
+            "label": "MRN"
+          },
+          {
+            "start": 522,
+            "end": 528,
+            "label": "MRN"
+          },
+          {
+            "start": 529,
+            "end": 532,
+            "label": "MRN"
+          },
+          {
+            "start": 533,
+            "end": 542,
+            "label": "MRN"
+          },
+          {
+            "start": 879,
+            "end": 889,
+            "label": "PHONE"
+          },
+          {
+            "start": 974,
+            "end": 986,
+            "label": "PHONE"
+          },
+          {
+            "start": 999,
+            "end": 1003,
+            "label": "PHONE"
+          },
+          {
+            "start": 1006,
+            "end": 1015,
+            "label": "PHONE"
+          },
+          {
+            "start": 1016,
+            "end": 1027,
+            "label": "PHONE"
+          },
+          {
+            "start": 1059,
+            "end": 1068,
+            "label": "PHONE"
+          },
+          {
+            "start": 1074,
+            "end": 1082,
+            "label": "PHONE"
+          },
+          {
+            "start": 1083,
+            "end": 1103,
+            "label": "PHONE"
+          },
+          {
+            "start": 1232,
+            "end": 1239,
+            "label": "PHONE"
+          },
+          {
+            "start": 1294,
+            "end": 1304,
+            "label": "PHONE"
+          },
+          {
+            "start": 1320,
+            "end": 1328,
+            "label": "PHONE"
+          },
+          {
+            "start": 1330,
+            "end": 1340,
+            "label": "PHONE"
+          },
+          {
+            "start": 1341,
+            "end": 1363,
+            "label": "PHONE"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 838,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 0.8888888888888888
+    },
+    {
+      "patient_id": 2832,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.3355263157894737,
+      "f1": null,
+      "exact_entity_recall": 0.0,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.75,
+      "known_identifier_count": 16,
+      "known_identifiers_remaining": 12,
+      "partially_unredacted_identifier_rate": 0.8125,
+      "clinical_text_preservation": null,
+      "latency_ms": 37119.301178026944,
+      "input_chars": 1976,
+      "output_chars": 1643,
+      "per_type_recall": {
+        "LOCATION": 0.875,
+        "MRN": 1.0,
+        "PERSON": 0.19230769230769232,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "[MRN] [MRN] [MRN] [MRN] [MRN]. [MRN] [MRN] ([MRN]) [MRN] [MRN] [MRN] [MRN] [MRN]. [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN]. [PERSON] underwent a left modified radical mastectomy and axillary lymph node dissection.\n\nDuring her [PERSON]. Verma was periodically monitored and underwent several tests to ensure a complete assessment of the extent of the cancer. Histological findings from the mastectomy confirmed the diagnosis of primary pure squamous cell carcinoma of the breast. The tissue surrounding the focus showed atypical metaplasia consistent with this diagnosis.\n\nRadiological evaluation conducted before and after the surgery did not show any signs of metastasis. [PERSON]. Verma did not wish to receive any postoperative adjuvant therapy; therefore, she was only observed and underwent full-body or local diagnostic imaging in the outpatient department periodically.\n\nDuring the hospital stay, Ms. Verma developed skin necrosis at the site of surgery, leading to a debridement procedure.\n\nUpon discharge, Ms. Verma's condition was stable.\n\n[PERSON]. Verma will undergo periodic [PERSON] outpatient diagnostic imaging.\n\nInstructions:\nMs. Verma should maintain a healthy [PHONE] [PHONE] [PHONE] imaging.\n\nDr. Meera Iyer, [PERSON], directed care, reviewed diagnostic [PERSON] interventions as [PERSON] course.\n\nFamily [PHONE]:\n[PHONE] Verma (spouse), [PHONE]: +91-6436627696, was informed about Ms. Verma's [PERSON] [PHONE]. [PHONE] Verma was advised to monitor for any [PHONE] [PHONE] recurrence [PHONE] [PHONE] [PHONE] [PHONE] [PHONE] necessary follow-ups.\n\nDr. Meera Iyer signed off on the discharge summary.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 9,
+            "label": "MRN"
+          },
+          {
+            "start": 10,
+            "end": 18,
+            "label": "MRN"
+          },
+          {
+            "start": 19,
+            "end": 30,
+            "label": "MRN"
+          },
+          {
+            "start": 31,
+            "end": 42,
+            "label": "MRN"
+          },
+          {
+            "start": 43,
+            "end": 57,
+            "label": "MRN"
+          },
+          {
+            "start": 59,
+            "end": 74,
+            "label": "MRN"
+          },
+          {
+            "start": 75,
+            "end": 79,
+            "label": "MRN"
+          },
+          {
+            "start": 81,
+            "end": 96,
+            "label": "MRN"
+          },
+          {
+            "start": 98,
+            "end": 121,
+            "label": "MRN"
+          },
+          {
+            "start": 122,
+            "end": 132,
+            "label": "MRN"
+          },
+          {
+            "start": 133,
+            "end": 151,
+            "label": "MRN"
+          },
+          {
+            "start": 152,
+            "end": 153,
+            "label": "MRN"
+          },
+          {
+            "start": 154,
+            "end": 190,
+            "label": "MRN"
+          },
+          {
+            "start": 192,
+            "end": 224,
+            "label": "MRN"
+          },
+          {
+            "start": 225,
+            "end": 228,
+            "label": "MRN"
+          },
+          {
+            "start": 229,
+            "end": 238,
+            "label": "MRN"
+          },
+          {
+            "start": 239,
+            "end": 255,
+            "label": "MRN"
+          },
+          {
+            "start": 256,
+            "end": 264,
+            "label": "MRN"
+          },
+          {
+            "start": 265,
+            "end": 269,
+            "label": "MRN"
+          },
+          {
+            "start": 270,
+            "end": 282,
+            "label": "MRN"
+          },
+          {
+            "start": 283,
+            "end": 287,
+            "label": "MRN"
+          },
+          {
+            "start": 288,
+            "end": 292,
+            "label": "MRN"
+          },
+          {
+            "start": 293,
+            "end": 295,
+            "label": "MRN"
+          },
+          {
+            "start": 296,
+            "end": 309,
+            "label": "MRN"
+          },
+          {
+            "start": 311,
+            "end": 314,
+            "label": "PERSON"
+          },
+          {
+            "start": 408,
+            "end": 427,
+            "label": "PERSON"
+          },
+          {
+            "start": 866,
+            "end": 868,
+            "label": "PERSON"
+          },
+          {
+            "start": 1237,
+            "end": 1239,
+            "label": "PERSON"
+          },
+          {
+            "start": 1269,
+            "end": 1282,
+            "label": "PERSON"
+          },
+          {
+            "start": 1365,
+            "end": 1393,
+            "label": "PHONE"
+          },
+          {
+            "start": 1394,
+            "end": 1405,
+            "label": "PHONE"
+          },
+          {
+            "start": 1406,
+            "end": 1427,
+            "label": "PHONE"
+          },
+          {
+            "start": 1454,
+            "end": 1477,
+            "label": "PERSON"
+          },
+          {
+            "start": 1514,
+            "end": 1536,
+            "label": "PERSON"
+          },
+          {
+            "start": 1554,
+            "end": 1584,
+            "label": "PERSON"
+          },
+          {
+            "start": 1601,
+            "end": 1626,
+            "label": "PHONE"
+          },
+          {
+            "start": 1628,
+            "end": 1633,
+            "label": "PHONE"
+          },
+          {
+            "start": 1650,
+            "end": 1655,
+            "label": "PHONE"
+          },
+          {
+            "start": 1704,
+            "end": 1745,
+            "label": "PERSON"
+          },
+          {
+            "start": 1746,
+            "end": 1750,
+            "label": "PHONE"
+          },
+          {
+            "start": 1752,
+            "end": 1757,
+            "label": "PHONE"
+          },
+          {
+            "start": 1795,
+            "end": 1800,
+            "label": "PHONE"
+          },
+          {
+            "start": 1801,
+            "end": 1803,
+            "label": "PHONE"
+          },
+          {
+            "start": 1815,
+            "end": 1817,
+            "label": "PHONE"
+          },
+          {
+            "start": 1818,
+            "end": 1847,
+            "label": "PHONE"
+          },
+          {
+            "start": 1848,
+            "end": 1879,
+            "label": "PHONE"
+          },
+          {
+            "start": 1880,
+            "end": 1883,
+            "label": "PHONE"
+          },
+          {
+            "start": 1884,
+            "end": 1901,
+            "label": "PHONE"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 997,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 0.75
+    },
+    {
+      "patient_id": 3194,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.703125,
+      "f1": null,
+      "exact_entity_recall": 0.2857142857142857,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.7142857142857143,
+      "known_identifier_count": 7,
+      "known_identifiers_remaining": 5,
+      "partially_unredacted_identifier_rate": 0.42857142857142855,
+      "clinical_text_preservation": null,
+      "latency_ms": 42110.324735054746,
+      "input_chars": 1911,
+      "output_chars": 1748,
+      "per_type_recall": {
+        "LOCATION": 0.6896551724137931,
+        "MRN": 1.0,
+        "PERSON": 0.6
+      },
+      "redaction": {
+        "text": "[MRN]. [MRN], [MRN] [MRN] [MRN] [MRN] General [MRN] ([MRN] [MRN], [MRN] [PERSON], [MRN] [MRN] [MRN]. [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] [MRN]. The patient had a history of HIV infection, cryptococcal meningitis, and pulmonary TB, as well as type II diabetes mellitus.\n\nDuring her hospitalization, Ms. Smith was closely monitored. Her vital signs were within normal range, and her random blood glucose was 7.4 mM (133 mg/dL). On examination, she had a Glasgow Coma Scale score of 14 due to [PERSON] focal neurological signs. She had no evidence of wasting and no palpable lymphadenopathy. She had mild generalized abdominal tenderness without palpable masses or organomegaly, and no abnormalities on thoracic examination.\n\nMs. [PERSON] [PERSON] [PERSON] ([PERSON] prophylactic cotrimoxazole [PERSON] years. She [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON]. [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] and was taking fluconazole secondary prophylaxis. Additionally, she had completed treatment for pulmonary TB three years prior. She was known to have type II diabetes mellitus and took regular metformin and glibenclamide.\n\nUpon [PERSON] [PERSON] prescribed her usual medications including ART and prophylactic cotrimoxazole. She was advised to follow up with her HIV [PERSON] and was provided with information on managing her type II diabetes mellitus.\n\nMs. Smith's condition improved and stabilized during her hospitalization, and [PERSON] was discharged [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON] [PERSON].\n\nDischarge Diagnosis: HIV infection, [PERSON], generalized body weakness, and urinary incontinence.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "label": "MRN"
+          },
+          {
+            "start": 4,
+            "end": 9,
+            "label": "MRN"
+          },
+          {
+            "start": 11,
+            "end": 12,
+            "label": "MRN"
+          },
+          {
+            "start": 13,
+            "end": 36,
+            "label": "MRN"
+          },
+          {
+            "start": 37,
+            "end": 48,
+            "label": "MRN"
+          },
+          {
+            "start": 49,
+            "end": 53,
+            "label": "MRN"
+          },
+          {
+            "start": 62,
+            "end": 78,
+            "label": "MRN"
+          },
+          {
+            "start": 80,
+            "end": 112,
+            "label": "MRN"
+          },
+          {
+            "start": 113,
+            "end": 122,
+            "label": "MRN"
+          },
+          {
+            "start": 124,
+            "end": 128,
+            "label": "MRN"
+          },
+          {
+            "start": 129,
+            "end": 133,
+            "label": "PERSON"
+          },
+          {
+            "start": 135,
+            "end": 165,
+            "label": "MRN"
+          },
+          {
+            "start": 166,
+            "end": 173,
+            "label": "MRN"
+          },
+          {
+            "start": 174,
+            "end": 186,
+            "label": "MRN"
+          },
+          {
+            "start": 188,
+            "end": 189,
+            "label": "MRN"
+          },
+          {
+            "start": 190,
+            "end": 196,
+            "label": "MRN"
+          },
+          {
+            "start": 197,
+            "end": 203,
+            "label": "MRN"
+          },
+          {
+            "start": 204,
+            "end": 218,
+            "label": "MRN"
+          },
+          {
+            "start": 219,
+            "end": 229,
+            "label": "MRN"
+          },
+          {
+            "start": 230,
+            "end": 237,
+            "label": "MRN"
+          },
+          {
+            "start": 238,
+            "end": 247,
+            "label": "MRN"
+          },
+          {
+            "start": 248,
+            "end": 251,
+            "label": "MRN"
+          },
+          {
+            "start": 252,
+            "end": 256,
+            "label": "MRN"
+          },
+          {
+            "start": 257,
+            "end": 266,
+            "label": "MRN"
+          },
+          {
+            "start": 268,
+            "end": 271,
+            "label": "MRN"
+          },
+          {
+            "start": 272,
+            "end": 275,
+            "label": "MRN"
+          },
+          {
+            "start": 276,
+            "end": 281,
+            "label": "MRN"
+          },
+          {
+            "start": 282,
+            "end": 286,
+            "label": "MRN"
+          },
+          {
+            "start": 287,
+            "end": 290,
+            "label": "MRN"
+          },
+          {
+            "start": 291,
+            "end": 307,
+            "label": "MRN"
+          },
+          {
+            "start": 655,
+            "end": 671,
+            "label": "PERSON"
+          },
+          {
+            "start": 900,
+            "end": 905,
+            "label": "PERSON"
+          },
+          {
+            "start": 906,
+            "end": 932,
+            "label": "PERSON"
+          },
+          {
+            "start": 933,
+            "end": 940,
+            "label": "PERSON"
+          },
+          {
+            "start": 942,
+            "end": 950,
+            "label": "PERSON"
+          },
+          {
+            "start": 978,
+            "end": 984,
+            "label": "PERSON"
+          },
+          {
+            "start": 996,
+            "end": 999,
+            "label": "PERSON"
+          },
+          {
+            "start": 1000,
+            "end": 1009,
+            "label": "PERSON"
+          },
+          {
+            "start": 1010,
+            "end": 1013,
+            "label": "PERSON"
+          },
+          {
+            "start": 1014,
+            "end": 1022,
+            "label": "PERSON"
+          },
+          {
+            "start": 1023,
+            "end": 1037,
+            "label": "PERSON"
+          },
+          {
+            "start": 1038,
+            "end": 1052,
+            "label": "PERSON"
+          },
+          {
+            "start": 1053,
+            "end": 1060,
+            "label": "PERSON"
+          },
+          {
+            "start": 1062,
+            "end": 1065,
+            "label": "PERSON"
+          },
+          {
+            "start": 1066,
+            "end": 1069,
+            "label": "PERSON"
+          },
+          {
+            "start": 1070,
+            "end": 1074,
+            "label": "PERSON"
+          },
+          {
+            "start": 1075,
+            "end": 1082,
+            "label": "PERSON"
+          },
+          {
+            "start": 1083,
+            "end": 1099,
+            "label": "PERSON"
+          },
+          {
+            "start": 1100,
+            "end": 1113,
+            "label": "PERSON"
+          },
+          {
+            "start": 1114,
+            "end": 1119,
+            "label": "PERSON"
+          },
+          {
+            "start": 1120,
+            "end": 1125,
+            "label": "PERSON"
+          },
+          {
+            "start": 1354,
+            "end": 1374,
+            "label": "PERSON"
+          },
+          {
+            "start": 1375,
+            "end": 1378,
+            "label": "PERSON"
+          },
+          {
+            "start": 1500,
+            "end": 1523,
+            "label": "PERSON"
+          },
+          {
+            "start": 1680,
+            "end": 1683,
+            "label": "PERSON"
+          },
+          {
+            "start": 1699,
+            "end": 1719,
+            "label": "PERSON"
+          },
+          {
+            "start": 1720,
+            "end": 1728,
+            "label": "PERSON"
+          },
+          {
+            "start": 1729,
+            "end": 1732,
+            "label": "PERSON"
+          },
+          {
+            "start": 1733,
+            "end": 1744,
+            "label": "PERSON"
+          },
+          {
+            "start": 1745,
+            "end": 1748,
+            "label": "PERSON"
+          },
+          {
+            "start": 1749,
+            "end": 1755,
+            "label": "PERSON"
+          },
+          {
+            "start": 1756,
+            "end": 1758,
+            "label": "PERSON"
+          },
+          {
+            "start": 1759,
+            "end": 1773,
+            "label": "PERSON"
+          },
+          {
+            "start": 1774,
+            "end": 1777,
+            "label": "PERSON"
+          },
+          {
+            "start": 1778,
+            "end": 1798,
+            "label": "PERSON"
+          },
+          {
+            "start": 1837,
+            "end": 1857,
+            "label": "PERSON"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 1038,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 0.8571428571428571
+    },
+    {
+      "patient_id": 3382,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "exact_entity_recall": 0.0,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 1.0,
+      "known_identifier_count": 1,
+      "known_identifiers_remaining": 1,
+      "partially_unredacted_identifier_rate": 1.0,
+      "clinical_text_preservation": null,
+      "latency_ms": 24646.26017701812,
+      "input_chars": 1168,
+      "output_chars": 1168,
+      "per_type_recall": {
+        "PERSON": 0.0
+      },
+      "redaction": {
+        "text": "Mr. Verma, a 44-year-old male immigrant with a history of neurocysticercosis and HIV infection, presented to our institution with bilateral parotid gland masses, left greater than right. A CT scan showed a 3.0 x 2.9 cm dominant, ring-enhancing, hypodense lesion in the left superficial parotid gland. \n\nLeft superficial parotidectomy was performed. Pathological analysis revealed a squamous epithelium-lined cyst with lymphoepithelial complexes, consistent with a lymphoepithelial cyst. HIV infection was confirmed with serological studies.\n\nThe patient was discharged with appropriate follow-up instructions and counseling on managing HIV infection. He was recommended follow-up appointments with oncology and infectious disease specialists to address the lymphoepithelial cyst and HIV infection, respectively. Appropriate medications were prescribed, and he was advised to adhere to a healthy diet and lifestyle to maintain overall health and manage HIV infection.\n\nDischarge Diagnosis: Bilateral parotid gland masses, with a dominant ring-enhancing hypodense lesion in the left superficial parotid gland consistent with a lymphoepithelial cyst due to HIV infection.",
+        "spans": [],
+        "method": "laya",
+        "metadata": {
+          "candidates": 578,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": 3527,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "exact_entity_recall": 0.0,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 1.0,
+      "known_identifier_count": 2,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 1.0,
+      "clinical_text_preservation": null,
+      "latency_ms": 36068.70766100474,
+      "input_chars": 1588,
+      "output_chars": 1598,
+      "per_type_recall": {
+        "PERSON": 0.0
+      },
+      "redaction": {
+        "text": "The patient is Mr. Sanjay Iyer, a 50-year-old [PERSON], who presented with abdominal pain and unintentional weight loss over the course of one year. Physical exam and labs were normal. Computed Tomography (CT) of abdomen showed an 8.1 cm heterogeneous left adrenal mass, several bibasilar lung nodules, and several hypodense liver lesions concerning metastatic disease. Positron Emission Tomography (PET) scan showed FDG avid left adrenal mass and mildly avid lung and liver lesions suggestive of metastatic disease. Pheochromocytoma was ruled out with negative urine metanephrines and catecholamines. A nonfunctional adrenal cortical carcinoma (ACC) was considered but ruled out due to lack of clinical evidence of Cushing's Syndrome.\n\nDiagnosis and Treatment:\nEUS-FNA and CB of the left adrenal mass were performed revealing a spindle cell neoplasm with extensive necrosis. Tumor cells stained positive for desmin, cytokeratin Mak6, WT1, and S-100. Stains were negative for CD34 and chromogranin. Based on these findings, a final diagnosis of primary leiomyosarcoma of the left adrenal gland was made. The patient was not a surgical candidate and thus, Adriamycin and olaratumab with palliative radiation for pain were initiated as metastatic disease precluded surgery.\n\nFollow-up plan:\nMr. Iyer was discharged with instructions for follow-up appointments with his oncologist to monitor the effectiveness of his treatment and continue management of his symptoms. He was advised to contact his physician immediately if [PERSON] experiences any worsening of symptoms or development of new symptoms.",
+        "spans": [
+          {
+            "start": 46,
+            "end": 50,
+            "label": "PERSON"
+          },
+          {
+            "start": 1516,
+            "end": 1518,
+            "label": "PERSON"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 847,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": 3738,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.5925925925925926,
+      "f1": null,
+      "exact_entity_recall": 0.16666666666666666,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.3333333333333333,
+      "known_identifier_count": 6,
+      "known_identifiers_remaining": 2,
+      "partially_unredacted_identifier_rate": 0.5,
+      "clinical_text_preservation": null,
+      "latency_ms": 55084.284832002595,
+      "input_chars": 2479,
+      "output_chars": 2277,
+      "per_type_recall": {
+        "LOCATION": 0.9411764705882353,
+        "MRN": 1.0,
+        "PERSON": 0.55,
+        "PHONE_NUMBER": 0.0
+      },
+      "redaction": {
+        "text": "[MRN]. [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] ([MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN]. \n\n[MRN] [MRN] [MRN] [MRN] [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] [MRN], as well as presented a hypersensitive response to percussion and palpation, although adjacent teeth all responded within normal patterns. Radiographic examination showed a large periradicular radiolucency, an open apex, and a complex canal anatomy with type II DI.\n\nRoot canal treatment was performed, and the XP-endo Finisher instrument was used to remove the invaginated tissue with the canal being copiously irrigated with 2.5% NaOCl. A calcium hydroxide filling and temporary filling material were used, and the patient returned for follow-up appointments. During the second appointment, the apical plug of mineral trioxide aggregate (MTA) Repair HP was performed, and the remaining pulp space was filled with gutta-percha and AH Plus sealer using the continuous wave of condensation technique. The access was sealed with a temporary filling material, and a final radiographic was performed.\n\nAfter six and fourteen months, the patient returned for clinical and radiographic examinations. They underwent another CBCT scan at fourteen months, which revealed evidence of advanced healing and periapical repair.\n\nDiagnosis: Painful swelling on the mucosa over the maxillary right lateral incisor.\n\nMedical Management: Root canal treatment, removal of the invaginated tissue with the XP-endo Finisher instrument, calcium hydroxide filling, apical plug of mineral trioxide aggregate (MTA) Repair HP, pulp space filled with gutta-percha and AH Plus sealer using the continuous wave of condensation technique, and a temporary filling material were used during treatment. Follow-up appointments and radiographic examinations were performed.\n\nFollow-up Plans: The patient was referred to her general dentistry and instructed to return for [PHONE], which revealed evidence of advanced healing and periapical repair.\n\nDr. P. V. Ramana directed the care and reviewed diagnostic studies, performing interventions as necessary. \n\n[PHONE] [PHONE]), [PHONE]: +91-6491290336, was informed about the post-discharge instructions and follow-up. He was [PHONE] [PHONE] [PHONE] maintain [PHONE] [PHONE] [PHONE] [PHONE].",
+        "spans": [
+          {
+            "start": 0,
+            "end": 2,
+            "label": "MRN"
+          },
+          {
+            "start": 4,
+            "end": 8,
+            "label": "MRN"
+          },
+          {
+            "start": 10,
+            "end": 35,
+            "label": "MRN"
+          },
+          {
+            "start": 36,
+            "end": 44,
+            "label": "MRN"
+          },
+          {
+            "start": 45,
+            "end": 47,
+            "label": "MRN"
+          },
+          {
+            "start": 48,
+            "end": 57,
+            "label": "MRN"
+          },
+          {
+            "start": 58,
+            "end": 65,
+            "label": "MRN"
+          },
+          {
+            "start": 67,
+            "end": 99,
+            "label": "MRN"
+          },
+          {
+            "start": 100,
+            "end": 107,
+            "label": "MRN"
+          },
+          {
+            "start": 108,
+            "end": 116,
+            "label": "MRN"
+          },
+          {
+            "start": 117,
+            "end": 119,
+            "label": "MRN"
+          },
+          {
+            "start": 120,
+            "end": 123,
+            "label": "MRN"
+          },
+          {
+            "start": 124,
+            "end": 130,
+            "label": "MRN"
+          },
+          {
+            "start": 131,
+            "end": 139,
+            "label": "MRN"
+          },
+          {
+            "start": 140,
+            "end": 149,
+            "label": "MRN"
+          },
+          {
+            "start": 150,
+            "end": 163,
+            "label": "MRN"
+          },
+          {
+            "start": 164,
+            "end": 171,
+            "label": "MRN"
+          },
+          {
+            "start": 175,
+            "end": 201,
+            "label": "MRN"
+          },
+          {
+            "start": 202,
+            "end": 213,
+            "label": "MRN"
+          },
+          {
+            "start": 214,
+            "end": 222,
+            "label": "MRN"
+          },
+          {
+            "start": 223,
+            "end": 230,
+            "label": "MRN"
+          },
+          {
+            "start": 231,
+            "end": 236,
+            "label": "MRN"
+          },
+          {
+            "start": 238,
+            "end": 255,
+            "label": "MRN"
+          },
+          {
+            "start": 256,
+            "end": 259,
+            "label": "MRN"
+          },
+          {
+            "start": 260,
+            "end": 267,
+            "label": "MRN"
+          },
+          {
+            "start": 268,
+            "end": 270,
+            "label": "MRN"
+          },
+          {
+            "start": 271,
+            "end": 275,
+            "label": "MRN"
+          },
+          {
+            "start": 276,
+            "end": 288,
+            "label": "MRN"
+          },
+          {
+            "start": 2024,
+            "end": 2062,
+            "label": "PHONE"
+          },
+          {
+            "start": 2241,
+            "end": 2281,
+            "label": "PHONE"
+          },
+          {
+            "start": 2282,
+            "end": 2294,
+            "label": "PHONE"
+          },
+          {
+            "start": 2297,
+            "end": 2302,
+            "label": "PHONE"
+          },
+          {
+            "start": 2393,
+            "end": 2412,
+            "label": "PHONE"
+          },
+          {
+            "start": 2413,
+            "end": 2420,
+            "label": "PHONE"
+          },
+          {
+            "start": 2421,
+            "end": 2441,
+            "label": "PHONE"
+          },
+          {
+            "start": 2451,
+            "end": 2455,
+            "label": "PHONE"
+          },
+          {
+            "start": 2456,
+            "end": 2460,
+            "label": "PHONE"
+          },
+          {
+            "start": 2461,
+            "end": 2468,
+            "label": "PHONE"
+          },
+          {
+            "start": 2469,
+            "end": 2478,
+            "label": "PHONE"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 1304,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 0.6666666666666666
+    },
+    {
+      "patient_id": 3831,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "exact_entity_recall": 0.0,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 1.0,
+      "known_identifier_count": 4,
+      "known_identifiers_remaining": 4,
+      "partially_unredacted_identifier_rate": 1.0,
+      "clinical_text_preservation": null,
+      "latency_ms": 29899.61490686983,
+      "input_chars": 1517,
+      "output_chars": 1514,
+      "per_type_recall": {
+        "PERSON": 0.0
+      },
+      "redaction": {
+        "text": "Admission Date: [DATE]\nDischarge Date: [DATE]\n\nDiagnosis:\nMr. Arjun Choudhury, a 26-year-old African American male with a past medical history of hypertension and end-stage renal disease managed by hemodialysis, was admitted with complaints of abdominal pain, nausea, and vomiting. Upon examination, he presented with a blood pressure of 231/123 mmHg and laboratory tests showed significant abnormalities, including marked leukocytosis, severe anemia, and thrombocytopenia.\n\nClinical Course:\nDuring his hospitalization, Mr. Choudhury received aggressive medical therapy and was closely monitored in the critical care unit. His antihypertensive medication regimen was re-initiated and properly managed throughout his stay. Further tests revealed schistocytes on a peripheral blood smear indicating Microangiopathic Hemolytic Anemia.\n\nClinical Outcome:\nMr. Choudhury showed significant improvement during his hospitalization and was discharged in stable condition. He was educated on the importance of medication adherence and follow-up with his primary care provider.\n\nDischarge Medications:\nNone.\n\nDischarge Instructions:\nMr. Choudhury was advised to follow up with [PERSON] care provider and receive regular monitoring of his blood pressure and hemodialysis treatment. Education was provided on the importance of strict adherence to his medication regimen, follow-up appointments, and diet and lifestyle modifications. He was also advised to seek immediate medical attention if any concerning symptoms reoccurred.",
+        "spans": [
+          {
+            "start": 1166,
+            "end": 1177,
+            "label": "PERSON"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 714,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": 4073,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.7976190476190477,
+      "f1": null,
+      "exact_entity_recall": 0.2857142857142857,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 0.42857142857142855,
+      "known_identifier_count": 7,
+      "known_identifiers_remaining": 3,
+      "partially_unredacted_identifier_rate": 0.2857142857142857,
+      "clinical_text_preservation": null,
+      "latency_ms": 27327.387095196173,
+      "input_chars": 1400,
+      "output_chars": 1190,
+      "per_type_recall": {
+        "LOCATION": 0.96,
+        "MRN": 1.0,
+        "PERSON": 0.5897435897435898
+      },
+      "redaction": {
+        "text": "[MRN] [MRN]\n\n[MRN]: [MRN]. [MRN] ([MRN])\n\n[MRN] [MRN]:\n\n[MRN]. [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] ([MRN]: [MRN] [MRN] [MRN] [MRN], [MRN] [MRN] [MRN] [MRN] [MRN] [MRN] [MRN]. [MRN] [MRN] treated with propylthiouracil, potassium chloride, cefazolin, propranolol, and magnesium potassium aspartate. His clinical status improved, with normalization of vital signs, muscle strength, and serum creatine kinase.\n\nDiagnostic Studies:\n\nDNA sequencing revealed a homozygous mutation in the SLC12A3 gene (Exon12 1562-1564delTCA) with an amino acid change of 522delIle, which was first reported as a compound heterozygous mutation. Blood tests showed normal liver and kidney function, and further testing indicated normal renin activity and aldosterone levels.\n\nTreatment:\n\nMr. Kulkarni received antithyroid drugs (methimazole 30 mg/d) and additional potassium and magnesium supplementation. His thyroid function improved but hypothyroidism developed during the course of treatment and resolved after reducing the dose of methimazole.\n\nFollow-up:\n\nMr. Kulkarni was advised to undergo I131 therapy, but he refused. No further episodes of paroxysmal paralysis were reported after discharge.",
+        "spans": [
+          {
+            "start": 0,
+            "end": 9,
+            "label": "MRN"
+          },
+          {
+            "start": 10,
+            "end": 17,
+            "label": "MRN"
+          },
+          {
+            "start": 19,
+            "end": 26,
+            "label": "MRN"
+          },
+          {
+            "start": 28,
+            "end": 30,
+            "label": "MRN"
+          },
+          {
+            "start": 32,
+            "end": 47,
+            "label": "MRN"
+          },
+          {
+            "start": 49,
+            "end": 64,
+            "label": "MRN"
+          },
+          {
+            "start": 67,
+            "end": 75,
+            "label": "MRN"
+          },
+          {
+            "start": 76,
+            "end": 82,
+            "label": "MRN"
+          },
+          {
+            "start": 85,
+            "end": 87,
+            "label": "MRN"
+          },
+          {
+            "start": 89,
+            "end": 97,
+            "label": "MRN"
+          },
+          {
+            "start": 99,
+            "end": 100,
+            "label": "MRN"
+          },
+          {
+            "start": 101,
+            "end": 112,
+            "label": "MRN"
+          },
+          {
+            "start": 113,
+            "end": 122,
+            "label": "MRN"
+          },
+          {
+            "start": 123,
+            "end": 131,
+            "label": "MRN"
+          },
+          {
+            "start": 132,
+            "end": 134,
+            "label": "MRN"
+          },
+          {
+            "start": 135,
+            "end": 143,
+            "label": "MRN"
+          },
+          {
+            "start": 144,
+            "end": 160,
+            "label": "MRN"
+          },
+          {
+            "start": 162,
+            "end": 165,
+            "label": "MRN"
+          },
+          {
+            "start": 167,
+            "end": 205,
+            "label": "MRN"
+          },
+          {
+            "start": 206,
+            "end": 221,
+            "label": "MRN"
+          },
+          {
+            "start": 222,
+            "end": 249,
+            "label": "MRN"
+          },
+          {
+            "start": 250,
+            "end": 258,
+            "label": "MRN"
+          },
+          {
+            "start": 260,
+            "end": 284,
+            "label": "MRN"
+          },
+          {
+            "start": 285,
+            "end": 311,
+            "label": "MRN"
+          },
+          {
+            "start": 312,
+            "end": 322,
+            "label": "MRN"
+          },
+          {
+            "start": 323,
+            "end": 358,
+            "label": "MRN"
+          },
+          {
+            "start": 359,
+            "end": 383,
+            "label": "MRN"
+          },
+          {
+            "start": 384,
+            "end": 392,
+            "label": "MRN"
+          },
+          {
+            "start": 393,
+            "end": 401,
+            "label": "MRN"
+          },
+          {
+            "start": 403,
+            "end": 405,
+            "label": "MRN"
+          },
+          {
+            "start": 406,
+            "end": 409,
+            "label": "MRN"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 671,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    },
+    {
+      "patient_id": 4248,
+      "method": "laya",
+      "annotation_quality": "silver_profile_matches",
+      "precision": null,
+      "recall": 0.0,
+      "f1": null,
+      "exact_entity_recall": 0.0,
+      "exact_entity_precision": null,
+      "exact_entity_f1": null,
+      "known_identifier_residual_rate": 1.0,
+      "known_identifier_count": 3,
+      "known_identifiers_remaining": 3,
+      "partially_unredacted_identifier_rate": 1.0,
+      "clinical_text_preservation": null,
+      "latency_ms": 25908.370073884726,
+      "input_chars": 1228,
+      "output_chars": 1234,
+      "per_type_recall": {
+        "PERSON": 0.0
+      },
+      "redaction": {
+        "text": "Mr. Johnson, a male, aged between 71-75 years, with a medical history of high blood pressure, diabetes, and atrial fibrillation, was admitted to the emergency department with complaints of right-sided weakness and decreased mental alertness that had lasted for 44 minutes. The patient had a National Institute of Health Stroke Scale (NIHSS) score of 21. A perfusion delay with a large mean transit time to cerebral blood volume mismatch was observed in the left middle cerebral artery and anterior cerebral artery territories on the Mean Transit Time (MTT) map from a Perfusion Computed Tomography (PCT). The right and left cerebral rSO2 values were calculated as 71.01% and 39.36%, respectively.\n\nThe patient received treatment with combined recanalization therapy for the occlusion of the proximal internal carotid artery. Following close monitoring and evaluation, the patient's condition improved, and he was discharged in a stable clinical condition.\n\nIn summary, Mr. Johnson was admitted with acute stroke, and he received timely intervention, including combined recanalization therapy. [PERSON]. Johnson showed significant improvement during the hospitalization, leading to a stable clinical condition at the time of discharge.",
+        "spans": [
+          {
+            "start": 1093,
+            "end": 1095,
+            "label": "PERSON"
+          }
+        ],
+        "method": "laya",
+        "metadata": {
+          "candidates": 676,
+          "threshold": 0.5
+        }
+      },
+      "candidate_exact_entity_recall": 1.0
+    }
+  ],
+  "initialization_ms": 15137.184635037556,
+  "complete": false,
+  "finished": false,
+  "requested": 100,
+  "succeeded": 15,
+  "failed": 0,
+  "failures": {}
+}

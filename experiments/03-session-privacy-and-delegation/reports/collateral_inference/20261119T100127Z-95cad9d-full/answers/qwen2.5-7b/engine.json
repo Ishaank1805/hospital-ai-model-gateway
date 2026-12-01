@@ -1,0 +1,14 @@
+{
+  "engine": "hf",
+  "reader": "qwen2.5-7b",
+  "source": "Qwen/Qwen2.5-7B-Instruct",
+  "loader": "transformers",
+  "revision": null,
+  "dtype": "bfloat16",
+  "transformers": "5.22.1",
+  "torch": "2.11.0+cu128",
+  "gpus": [
+    "NVIDIA RTX PRO 4500 Blackwell"
+  ],
+  "first_shard_utc": "20261119T132656Z"
+}

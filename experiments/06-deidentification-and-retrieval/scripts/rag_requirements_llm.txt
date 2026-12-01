@@ -1,0 +1,2 @@
+vllm
+python-liquid==1.10.2

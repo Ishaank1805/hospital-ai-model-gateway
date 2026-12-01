@@ -1,0 +1,58 @@
+{
+  "complete": true,
+  "slurm_job_id": "26923",
+  "scope": "public BioASQ11-derived reduced-corpus pilot; NOT official full PubMed evaluation",
+  "dataset": {
+    "repo": "rag-datasets/rag-mini-bioasq",
+    "revision": "224a87f64a5c3a720b5bc627cf760f543b2f1e79",
+    "raw_file_sha256": {
+      "corpus": "93afd23506e6ab65451a43a411fd6481b6378a00fef7983b44cc8c3ddbb37c84",
+      "questions": "12679e03615d16b423b5554f8b2a6eb334f4cad89e62d202da5cc43cb9aeafb0"
+    }
+  },
+  "medrag_revision": "7599a728a28789fd601728c08d313b1148051f41",
+  "models": {
+    "ncbi/MedCPT-Query-Encoder": {
+      "revision": "d83a36cc6b8e3a5c5e9d9d6ba156808c1643dcbc",
+      "path": ".cache/retrieval/models/MedCPT-Query-Encoder",
+      "sha256": "19d78c0d5eaee2f81e6c47c5425bbadcc0c6af016cbb5da4a000d64e59d6e342"
+    },
+    "ncbi/MedCPT-Article-Encoder": {
+      "revision": "d05a736da4bb84ee4057b7f7999485be6ed85465",
+      "path": ".cache/retrieval/models/MedCPT-Article-Encoder",
+      "sha256": "a5d5ffe4d8666c1d0aa15f371b94fc3492ca8f927e5621abd4b3ee9fc845b0f3"
+    },
+    "convaiinnovations/laya": {
+      "path": "/home2/anivarth/tah_proj/hospital-ai-model-gateway/.worktrees/laya-minimization/.cache/huggingface/hub/models--convaiinnovations--laya/snapshots/7b928d828b7b0e022f929d9bd2e44165aa270148",
+      "revision": "7b928d828b7b0e022f929d9bd2e44165aa270148",
+      "sha256": "891102d372688fc2a094dac56a384bc537b87c63f21f9f3dac0be2b7cbc8d86c"
+    }
+  },
+  "corpus_articles": 40221,
+  "invalid_corpus_records": [],
+  "duplicate_question_rows_merged": [
+    "890",
+    "1105",
+    "1408",
+    "1454",
+    "1596"
+  ],
+  "questions": 4714,
+  "split_counts": {
+    "development": 878,
+    "test": 3836
+  },
+  "macro_gold_article_coverage": 1.0,
+  "questions_with_all_gold_available": 4714,
+  "questions_with_no_gold_available": 0,
+  "prepared_sha256": {
+    "corpus.jsonl": "f8b78040acc5526c8158eaebb6ff6784354dacec69726eba2df52ea89a15dcc1",
+    "gold.jsonl": "95a652d7e1070c35fcc6dd35c47706cdc64f5b3a02cb3fd9340cf3f0fb7a0101",
+    "queries.jsonl": "006a0b4df63a3ab55cc9bf84a2f541e3f0578985e6dcba727d403cf2f76dff32"
+  },
+  "snippet_evaluation": {
+    "available": false,
+    "reason": "derived dataset lacks official section/offset gold snippets"
+  },
+  "official_bioasq_status": "Awaiting registered official Task B gold JSON and sufficiently sized corpus storage."
+}

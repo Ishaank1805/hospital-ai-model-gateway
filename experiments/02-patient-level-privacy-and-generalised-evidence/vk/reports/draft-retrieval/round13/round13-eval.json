@@ -1,0 +1,106 @@
+{
+ "all": {
+  "n": 400,
+  "accuracy": {
+   "local": 0.9025,
+   "local closed-book": 0.4525,
+   "cloud whole": 0.9375,
+   "cloud whole, de-identified": 0.945,
+   "cascade, de-identified fallback": 0.9425
+  },
+  "H20_cascade_minus_local": [
+   0.04000000000000002,
+   0.02000000000000001,
+   0.06250000000000003
+  ],
+  "H21_cascade_minus_cloud_whole": [
+   0.005000000000000004,
+   -0.012500000000000006,
+   0.022500000000000006
+  ],
+  "H22_deid_whole_minus_whole": [
+   0.007500000000000004,
+   -0.005000000000000003,
+   0.020000000000000014
+  ],
+  "cascade_minus_closed_book": [
+   0.48999999999999977,
+   0.4375000000000003,
+   0.5399999999999999
+  ],
+  "confident_share": 0.7375,
+  "escalated_share": 0.095,
+  "mean_record_share_sent": 0.1056351300313297,
+  "verdicts": {
+   "H20": "BETTER",
+   "H21": "NON-INFERIOR",
+   "H22": "NON-INFERIOR"
+  }
+ },
+ "cc-date": {
+  "n": 200,
+  "accuracy": {
+   "local": 0.99,
+   "local closed-book": 0.195,
+   "cloud whole": 1.0,
+   "cloud whole, de-identified": 1.0,
+   "cascade, de-identified fallback": 0.995
+  },
+  "H20_cascade_minus_local": [
+   0.005,
+   -0.0,
+   0.015000000000000001
+  ],
+  "H21_cascade_minus_cloud_whole": [
+   -0.005,
+   -0.015000000000000001,
+   0.0
+  ],
+  "H22_deid_whole_minus_whole": [
+   -0.0,
+   -0.0,
+   0.0
+  ],
+  "cascade_minus_closed_book": [
+   0.7999999999999997,
+   0.7399999999999997,
+   0.8549999999999995
+  ],
+  "confident_share": 0.975,
+  "escalated_share": 0.005,
+  "mean_record_share_sent": 0.0062113493747407685
+ },
+ "cc-dx": {
+  "n": 200,
+  "accuracy": {
+   "local": 0.815,
+   "local closed-book": 0.71,
+   "cloud whole": 0.875,
+   "cloud whole, de-identified": 0.89,
+   "cascade, de-identified fallback": 0.89
+  },
+  "H20_cascade_minus_local": [
+   0.075,
+   0.035,
+   0.11500000000000002
+  ],
+  "H21_cascade_minus_cloud_whole": [
+   0.015000000000000001,
+   -0.015000000000000001,
+   0.05
+  ],
+  "H22_deid_whole_minus_whole": [
+   0.015000000000000001,
+   -0.01,
+   0.04
+  ],
+  "cascade_minus_closed_book": [
+   0.18000000000000002,
+   0.11500000000000002,
+   0.24500000000000005
+  ],
+  "confident_share": 0.5,
+  "escalated_share": 0.185,
+  "mean_record_share_sent": 0.20505891068791862
+ }
+}

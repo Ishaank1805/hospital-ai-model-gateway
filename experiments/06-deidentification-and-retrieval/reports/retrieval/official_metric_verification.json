@@ -1,0 +1,28 @@
+{
+  "complete": true,
+  "slurm_job_id": "26925",
+  "revision": "8c8e689068a41c1370fec55260e5fbfe3a6a6016",
+  "artifact_sha256": {
+    "BioASQEvaluation.jar": "40321d159d9770b42724967d9d401993d9c5bd052abf4d90da18e483472fa539",
+    "lib/commons-cli-1.2.jar": "e7cd8951956d349b568b7ccfd4f5b2529a8c113e67c32b028f52ffda371259d9",
+    "lib/gson-2.2.4.jar": "08a99b852eafa908f76b1f4c8723c47c3399cbdc682ba9106a7556f1c06bf167",
+    "lib/SnowBallStemmer.jar": "2101c729c8b68efb4b241f86410cb18408311f2436d51f1c7796959be80d6aad"
+  },
+  "official_map": 0.7916666666666666,
+  "local_map": 0.7916666666666666,
+  "command": [
+    "/usr/bin/java",
+    "-cp",
+    "third_party/BioASQEvaluation/BioASQEvaluation.jar:third_party/BioASQEvaluation/lib/*",
+    "evaluation.EvaluatorTask1b",
+    "-phaseA",
+    "-e",
+    "9",
+    ".cache/retrieval/metric_check/gold.json",
+    ".cache/retrieval/metric_check/prediction.json",
+    "-verbose"
+  ],
+  "stdout": "0.0 0.0 0.0 0.0 0.0 0.8333333333333333 0.9166666666666667 0.8545454545454545 0.7916666666666666 0.7637729811708887 NaN NaN NaN NaN 0.0 0.0 0.0 0.0 0.0 0.0\nMPrec concepts: 0.0\nMRec concepts: 0.0\nMF1 concepts: 0.0\nMAP concepts: 0.0\nGMAP concepts: 0.0\nMPrec documents: 0.8333333333333333\nMRec documents: 0.9166666666666667\nMF1 documents: 0.8545454545454545\nMAP documents: 0.7916666666666666\nGMAP documents: 0.7637729811708887\nMPrec snippets: NaN\nMRec snippets: NaN\nMF1 snippets: NaN\nMAP snippets: NaN\nGMAP snippets: 0.0\nMPrec triples: 0.0\nMRec triples: 0.0\nMF1 triples: 0.0\nMAP triples: 0.0\nGMAP triples: 0.0\n",
+  "stderr": "",
+  "note": "Document MAP parity on hand-computed fixtures only; no claim of official snippet evaluation."
+}

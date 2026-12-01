@@ -1,0 +1,188 @@
+{
+  "context": "Medications:\nMetformin 500 mg twice daily is continued.\nAspirin 81 mg was stopped after gastrointestinal bleeding.",
+  "spans": [
+    [
+      158,
+      170
+    ],
+    [
+      171,
+      213
+    ],
+    [
+      214,
+      272
+    ]
+  ],
+  "fallback": null,
+  "tokens": 30,
+  "budget": 91,
+  "over_budget": false,
+  "policy": "coverage70_blocks",
+  "query_intent": "other",
+  "fraction": 0.7,
+  "extraction": {
+    "categories": [
+      "medicine"
+    ],
+    "terms": [],
+    "parse_error": false,
+    "raw": "```json\n{\n  \"categories\": [\"medicine\"],\n  \"terms\": []\n}\n```"
+  },
+  "features": {
+    "spans": [
+      [
+        0,
+        17
+      ],
+      [
+        19,
+        35
+      ],
+      [
+        36,
+        118
+      ],
+      [
+        119,
+        156
+      ],
+      [
+        158,
+        170
+      ],
+      [
+        171,
+        213
+      ],
+      [
+        214,
+        272
+      ],
+      [
+        274,
+        293
+      ],
+      [
+        294,
+        357
+      ],
+      [
+        359,
+        369
+      ],
+      [
+        370,
+        416
+      ],
+      [
+        417,
+        477
+      ]
+    ],
+    "scores": [
+      0.22692345082759857,
+      0.24047072231769562,
+      0.22661930322647095,
+      0.20609712600708008,
+      0.5009714365005493,
+      0.4730818122625351,
+      0.49550938606262207,
+      0.2248542755842209,
+      0.2913179397583008,
+      0.1717696338891983,
+      0.2266606241464615,
+      0.23841604590415955
+    ],
+    "no_graph_scores": [
+      0.22692345082759857,
+      0.24047072231769562,
+      0.22661930322647095,
+      0.20609712600708008,
+      0.5009714365005493,
+      0.4730818122625351,
+      0.49550938606262207,
+      0.2248542755842209,
+      0.2913179397583008,
+      0.1717696338891983,
+      0.2266606241464615,
+      0.23841604590415955
+    ],
+    "original_kept": [
+      4,
+      5,
+      6
+    ],
+    "direct": [
+      0.45384690165519714,
+      0.48094144463539124,
+      0.4532386064529419,
+      0.41219425201416016,
+      0.5019428730010986,
+      0.4461636245250702,
+      0.49101877212524414,
+      0.4497085511684418,
+      0.5826358795166016,
+      0.3435392677783966,
+      0.453321248292923,
+      0.4768320918083191
+    ],
+    "lexical": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      1.0,
+      1.0,
+      1.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "graph": [
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0,
+      0.0
+    ],
+    "required": [
+      4,
+      5,
+      6
+    ],
+    "seeds": [],
+    "expanded": 0,
+    "original_expanded": 0
+  },
+  "original_tokens": 131,
+  "source": "/home2/vikeshkansal/kg-emr-selection/tests/fixtures/kg_note.txt",
+  "source_format": "note",
+  "model_pins": {
+    "qwen25": {
+      "model": "Qwen/Qwen2.5-1.5B-Instruct",
+      "revision": "989aa7980e4cf806f80c7fef2b1adb7bc71aa306"
+    },
+    "qwen35": {
+      "model": "Qwen/Qwen3.5-2B",
+      "revision": "15852e8c16360a2fea060d615a32b45270f8a8fc"
+    },
+    "reader": {
+      "model": "Qwen/Qwen2.5-3B-Instruct",
+      "revision": "aa8e72537993ba99e69dfaafa59ed015b17504d1"
+    },
+    "sapbert": {
+      "model": "cambridgeltl/SapBERT-from-PubMedBERT-fulltext",
+      "revision": "090663c3ae57bf35ffe4d0d468a2a88d03051a4d"
+    }
+  }
+}

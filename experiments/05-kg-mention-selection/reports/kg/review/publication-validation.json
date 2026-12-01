@@ -1,0 +1,12 @@
+{
+  "tracked_files_checked": 413,
+  "json_documents_checked": 115,
+  "jsonl_rows_checked": 128502,
+  "numeric_values_unchanged": true,
+  "clinical_payloads_unchanged": true,
+  "tracked_name_and_content_scan_clear": true,
+  "compressed_payload_scan_clear": true,
+  "published_digest_mapping_verified": true,
+  "normalized_final_source_and_audit_digests_verified": true,
+  "scope": "Publication normalization checks only; no new inference or performance claim"
+}

@@ -1,0 +1,444 @@
+{
+  "run": "20261107T180225Z-5553d15-full",
+  "generated_utc": "20261108T103515Z",
+  "blockers": [],
+  "reference": "qwen2.5-32b-awq",
+  "reference_hosted": false,
+  "reference_empty_answers": 0,
+  "local_readers": [
+    "qwen2.5-0.5b",
+    "qwen2.5-1.5b",
+    "qwen2.5-3b",
+    "qwen2.5-7b"
+  ],
+  "level_per_question_type": 0.0125,
+  "menu": {
+    "patient_fact": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    },
+    "timeline": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    },
+    "relation": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    },
+    "terminology": {
+      "reader": "qwen2.5-32b-awq",
+      "cut": "full",
+      "local": false,
+      "share_sent": 1.0,
+      "selection_drop": 0.0,
+      "strength": 32.0,
+      "certification_drop": 0.0,
+      "is_fallback": true
+    }
+  },
+  "certificates": {
+    "patient_fact": {
+      "selection_patients": 200,
+      "certification_patients": 400,
+      "candidates": 59,
+      "ordered": 4,
+      "tested": [
+        {
+          "reader": "qwen2.5-32b-awq",
+          "cut": "0.1",
+          "local": false,
+          "share_sent": 0.5216226666666661,
+          "selection_drop": 0.007107346408805635,
+          "certification_drop": 0.01501651800004343,
+          "p_quality": 0.5147637031885707,
+          "p_degradation": 2.883684017287624e-09,
+          "p": 0.5147637031885707
+        }
+      ],
+      "certified": 0
+    },
+    "timeline": {
+      "selection_patients": 200,
+      "certification_patients": 400,
+      "candidates": 59,
+      "ordered": 3,
+      "tested": [
+        {
+          "reader": "qwen2.5-14b",
+          "cut": "full",
+          "local": false,
+          "share_sent": 1.0,
+          "selection_drop": -0.0011271367234514272,
+          "certification_drop": 0.011495844492143099,
+          "p_quality": 0.7451930068120299,
+          "p_degradation": 0.0005676079452858709,
+          "p": 0.7451930068120299
+        }
+      ],
+      "certified": 0
+    },
+    "relation": {
+      "selection_patients": 200,
+      "certification_patients": 400,
+      "candidates": 59,
+      "ordered": 3,
+      "tested": [
+        {
+          "reader": "qwen2.5-32b-awq",
+          "cut": "0.1",
+          "local": false,
+          "share_sent": 0.4951063333333328,
+          "selection_drop": 0.011609506587650743,
+          "certification_drop": 0.018867977139302477,
+          "p_quality": 0.9178194349754583,
+          "p_degradation": 1.2894292454780441e-08,
+          "p": 0.9178194349754583
+        }
+      ],
+      "certified": 0
+    },
+    "terminology": {
+      "selection_patients": 200,
+      "certification_patients": 400,
+      "candidates": 59,
+      "ordered": 2,
+      "tested": [
+        {
+          "reader": "qwen2.5-14b",
+          "cut": "full",
+          "local": false,
+          "share_sent": 1.0,
+          "selection_drop": -0.0005979035708951593,
+          "certification_drop": 0.02574206647446677,
+          "p_quality": 0.9096113725739909,
+          "p_degradation": 0.20272654251850664,
+          "p": 0.9096113725739909
+        }
+      ],
+      "certified": 0
+    }
+  },
+  "test": {
+    "overall": {
+      "menu": {
+        "n": 800,
+        "f1": 0.5461988167022566,
+        "drop": 0.0,
+        "drop_ci_low": 0.0,
+        "drop_ci_high": 0.0,
+        "share": 1.0,
+        "tokens": 415.85,
+        "safety_omitted": 0.0,
+        "share_vs": {
+          "reference, whole note": {
+            "mean_diff": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "reference, fixed cut 0.5": {
+            "mean_diff": 0.7309720000000002,
+            "ci_low": 0.7210400000000006,
+            "ci_high": 0.7411498749999997
+          },
+          "local only (qwen2.5-3b), whole note": {
+            "mean_diff": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        }
+      },
+      "reference, whole note": {
+        "n": 800,
+        "f1": 0.5461988167022566,
+        "drop": 0.0,
+        "drop_ci_low": 0.0,
+        "drop_ci_high": 0.0,
+        "share": 1.0,
+        "tokens": 415.85,
+        "safety_omitted": 0.0,
+        "share_vs": {
+          "menu": {
+            "mean_diff": 0.0,
+            "ci_low": 0.0,
+            "ci_high": 0.0
+          },
+          "reference, fixed cut 0.5": {
+            "mean_diff": 0.7309720000000002,
+            "ci_low": 0.7210400000000006,
+            "ci_high": 0.7411498749999997
+          },
+          "local only (qwen2.5-3b), whole note": {
+            "mean_diff": 1.0,
+            "ci_low": 1.0,
+            "ci_high": 1.0
+          }
+        }
+      },
+      "reference, fixed cut 0.5": {
+        "n": 800,
+        "f1": 0.5130685040588058,
+        "drop": 0.033130312643451176,
+        "drop_ci_low": 0.02350395046958425,
+        "drop_ci_high": 0.04297958156030905,
+        "share": 0.2690279999999998,
+        "tokens": 107.62,
+        "safety_omitted": 0.17011160714285714,
+        "share_vs": {
+          "menu": {
+            "mean_diff": -0.7309720000000002,
+            "ci_low": -0.7411498749999997,
+            "ci_high": -0.7210400000000006
+          },
+          "reference, whole note": {
+            "mean_diff": -0.7309720000000002,
+            "ci_low": -0.7411498749999997,
+            "ci_high": -0.7210400000000006
+          },
+          "local only (qwen2.5-3b), whole note": {
+            "mean_diff": 0.2690279999999998,
+            "ci_low": 0.2588501249999998,
+            "ci_high": 0.2789600000000001
+          }
+        }
+      },
+      "local only (qwen2.5-3b), whole note": {
+        "n": 800,
+        "f1": 0.5164498160128063,
+        "drop": 0.02974900068945086,
+        "drop_ci_low": 0.017830440109274075,
+        "drop_ci_high": 0.04145384997353819,
+        "share": 0.0,
+        "tokens": 0.0,
+        "safety_omitted": 0.0,
+        "share_vs": {
+          "menu": {
+            "mean_diff": -1.0,
+            "ci_low": -1.0,
+            "ci_high": -1.0
+          },
+          "reference, whole note": {
+            "mean_diff": -1.0,
+            "ci_low": -1.0,
+            "ci_high": -1.0
+          },
+          "reference, fixed cut 0.5": {
+            "mean_diff": -0.2690279999999998,
+            "ci_low": -0.2789600000000001,
+            "ci_high": -0.2588501249999998
+          }
+        }
+      }
+    },
+    "by_qtype": {
+      "patient_fact": {
+        "menu": {
+          "n": 200,
+          "f1": 0.5862389558110483,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 426.735,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, whole note": {
+          "n": 200,
+          "f1": 0.5862389558110483,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 426.735,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, fixed cut 0.5": {
+          "n": 200,
+          "f1": 0.5538170983165761,
+          "drop": 0.03242185749447185,
+          "drop_ci_low": 0.018473955108289086,
+          "drop_ci_high": 0.04618495365353406,
+          "share": 0.3246705000000001,
+          "tokens": 133.29,
+          "safety_omitted": 0.15258333333333332,
+          "share_vs": {}
+        },
+        "local only (qwen2.5-3b), whole note": {
+          "n": 200,
+          "f1": 0.5536411244540773,
+          "drop": 0.03259783135697112,
+          "drop_ci_low": 0.016237425117131138,
+          "drop_ci_high": 0.04832458819131303,
+          "share": 0.0,
+          "tokens": 0.0,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        }
+      },
+      "timeline": {
+        "menu": {
+          "n": 200,
+          "f1": 0.6076045434917551,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 408.84,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, whole note": {
+          "n": 200,
+          "f1": 0.6076045434917551,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 408.84,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, fixed cut 0.5": {
+          "n": 200,
+          "f1": 0.57907632168678,
+          "drop": 0.028528221804975145,
+          "drop_ci_low": 0.008328169530906177,
+          "drop_ci_high": 0.047305015809230945,
+          "share": 0.24583100000000005,
+          "tokens": 96.22,
+          "safety_omitted": 0.18608333333333335,
+          "share_vs": {}
+        },
+        "local only (qwen2.5-3b), whole note": {
+          "n": 200,
+          "f1": 0.585647900765637,
+          "drop": 0.021956642726118466,
+          "drop_ci_low": -0.000769027560608522,
+          "drop_ci_high": 0.043587342122686605,
+          "share": 0.0,
+          "tokens": 0.0,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        }
+      },
+      "relation": {
+        "menu": {
+          "n": 200,
+          "f1": 0.5345864027326774,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 417.085,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, whole note": {
+          "n": 200,
+          "f1": 0.5345864027326774,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 417.085,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, fixed cut 0.5": {
+          "n": 200,
+          "f1": 0.5153395716410447,
+          "drop": 0.019246831091632485,
+          "drop_ci_low": 0.0027911781055605235,
+          "drop_ci_high": 0.035304347487124035,
+          "share": 0.28831950000000006,
+          "tokens": 114.875,
+          "safety_omitted": 0.17170833333333335,
+          "share_vs": {}
+        },
+        "local only (qwen2.5-3b), whole note": {
+          "n": 200,
+          "f1": 0.5059160532249288,
+          "drop": 0.02867034950774826,
+          "drop_ci_low": 0.007815990021509052,
+          "drop_ci_high": 0.05015001352802258,
+          "share": 0.0,
+          "tokens": 0.0,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        }
+      },
+      "terminology": {
+        "menu": {
+          "n": 200,
+          "f1": 0.45636536477354467,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 410.74,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, whole note": {
+          "n": 200,
+          "f1": 0.45636536477354467,
+          "drop": 0.0,
+          "drop_ci_low": 0.0,
+          "drop_ci_high": 0.0,
+          "share": 1.0,
+          "tokens": 410.74,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        },
+        "reference, fixed cut 0.5": {
+          "n": 200,
+          "f1": 0.4040410245908192,
+          "drop": 0.052324340182725526,
+          "drop_ci_low": 0.026651873743909073,
+          "drop_ci_high": 0.07941967815841851,
+          "share": 0.217291,
+          "tokens": 86.095,
+          "safety_omitted": 0.17007142857142857,
+          "share_vs": {}
+        },
+        "local only (qwen2.5-3b), whole note": {
+          "n": 200,
+          "f1": 0.4205941856065796,
+          "drop": 0.03577117916696557,
+          "drop_ci_low": 0.0028824191293302837,
+          "drop_ci_high": 0.06673008742224552,
+          "share": 0.0,
+          "tokens": 0.0,
+          "safety_omitted": 0.0,
+          "share_vs": {}
+        }
+      }
+    }
+  },
+  "price_per_million_tokens": null,
+  "verdicts": {
+    "quality_non_inferior_to_reference": true,
+    "sends_less_than_reference_whole_note": false,
+    "sends_less_than_reference_fixed_cut": false,
+    "record_types_with_a_smaller_or_local_model": []
+  }
+}
