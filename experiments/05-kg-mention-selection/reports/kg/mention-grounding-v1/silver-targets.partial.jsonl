@@ -1,3 +1,0 @@
-{"doc_id": "mention-71927", "targets": [{"text": "infection", "start": 992, "end": 1001}], "annotation": "Partial assistant silver targets, not clinician gold; before predictions; no precision metric"}
-{"doc_id": "mention-30058", "targets": [{"text": "Prednisone", "start": 1116, "end": 1126}, {"text": "surveillance imaging", "start": 1185, "end": 1205}], "annotation": "Partial assistant silver targets, not clinician gold; before predictions; no precision metric"}
-{"doc_id": "mention-49901", "targets": [], "annotation": "Partial assistant silver targets, not clinician gold; before predictions; no precision metric"}
