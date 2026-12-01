@@ -1,0 +1,108 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,booktabs}
+\usepackage[hidelinks]{hyperref}
+\title{Small Requests, Large Disclosures\\Patient-Level Privacy in Local--Cloud Clinical QA}
+\author{Anonymous authors}
+\date{Working manuscript}
+\begin{document}
+\maketitle
+\begin{abstract}
+Clinical question-answering gateways often use a local model and send selected patient evidence to a cloud model. Evaluating each request in isolation misses what a recipient learns by combining requests. Across fictional clinical records, a retrieval policy with nominal 30\% cuts covered 84.6\% of clinical words after ten questions. A separate collateral-inference study found that fragments with annotated target evidence removed still helped a reader recover withheld facts relative to a placebo using another patient's fragment. Controlled experiments isolated two further channels: repeated date placeholders and the choice to escalate. On an exact extraction task, sending only the requested field reduced mean request size by 72\%, while a deterministic local baseline answered every item. Together these studies motivate evaluating the entire patient transcript alongside answer quality. They provide complementary evidence about failure modes and an experimental design for testing a cumulative disclosure policy.
+\end{abstract}
+
+\section{Introduction}
+A local--cloud gateway retrieves evidence from a record and may consult a stronger remote reader when the local reader is uncertain. Three metrics answer different questions: how much text the recipient receives on a call, how much of a patient's record it eventually sees, and what it can infer about the patient. A small payload can score well on the first metric and poorly on the other two. A central question is whether the benefit of cloud assistance survives when all releases for a patient are accounted for together.
+
+We study direct exposure, inference from withheld evidence, and selective escalation. We treat patient linkage, hidden-attribute prediction, and literal record coverage as separate endpoints. We use LongHealth fictional records and a separate Synthetic Hospital benchmark, plus controlled simulations of transcript accounting. The experiments address different populations, tasks, and denominators. We use the GitHub study and archived workshop draft as the foundation for the measurement results, and add controlled accounting and actual model utility experiments.
+
+\section{Threat model and measurements}
+The recipient can link requests for a patient and retain what it sees. We consider the question and answer choices, transformed context, and routing signals available under the observer's access assumptions. When the observer knows the request schedule, it may distinguish a local decision from a cloud call. An observer that sees only arrivals has a different view. Registry linkage additionally assumes access to a specified candidate registry. Our empirical results apply to these views and synthetic cohorts.
+
+Let $S_t$ be the source word positions released on turn $t$ from a record of length $L$. Direct exposure after $k$ turns is $|\bigcup_{t\le k}S_t|/L$. This measure excludes unseen but inferable facts. To measure those, we report recovery of withheld facts against a placebo, classification discrimination for a hidden attribute, or simulated posterior threshold crossings. For accuracy comparisons, we use paired questions and resample patients when per-item predictions support it.
+
+\section{Evidence from existing clinical gateway studies}
+\subsection{Small cuts accumulate}
+The session study replays 50 seeded question orders per patient on LongHealth, a benchmark of 20 fictional cases and 400 questions \cite{longhealth}. Table~\ref{tab:coverage} reports percentage coverage of source clinical words. The nominal cut labels describe selection policies. Realized coverage at turn one is shown explicitly.
+
+\begin{table}[ht]
+\centering
+\caption{Mean cumulative word coverage in the LongHealth session study \cite{session}.}
+\label{tab:coverage}
+\begin{tabular}{lrrrr}
+\toprule
+Policy & Turn 1 & Turn 5 & Turn 10 & Turn 20 \\
+\midrule
+Nominal 10\% cut & 13.9 & 37.0 & 51.6 & 66.6 \\
+Nominal 30\% cut & 39.1 & 73.3 & 84.6 & 92.1 \\
+Annotated evidence & 2.0 & 8.5 & 15.0 & 27.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+For the nominal 30\% policy, the patient-bootstrap interval at ten questions was 83.3--85.9\%. A companion gateway study reports that a confidence-and-agreement cascade with whole-record fallback sent the entire de-identified record of all 20 LongHealth patients in its replay, with a median first full disclosure on question three \cite{gateway}. An oracle that escalated only when the remote reader corrected the local answer still sent the full record for 18 of 20 patients. This isolates the effect of the full-record fallback from avoidable routing errors in that replay.
+
+\subsection{Withheld facts remain inferable}
+The collateral-inference study built 1,983 source--target pairs from 400 LongHealth questions. The target's annotated evidence was excluded from the source cut. Its primary recovery subset contained targets each reader answered correctly with the whole chart and incorrectly without a chart. A same-patient cut recovered 30.0\% of the 907 qualifying targets for Qwen2.5-32B-AWQ, compared with 8.2\% using a different patient's cut. The gain was 21.8 points (patient-bootstrap 95\% CI 14.2--29.7). The prespecified model-size trend was inconclusive, and the recovery subsets varied by reader \cite{collateral}.
+
+\subsection{An accurate cascade can still expose patients}
+On two preregistered Synthetic Hospital question sets, the redacted confidence-and-agreement cascade improved on local 2B accuracy by 4.0 points (95\% CI 2.0--6.25, 400 questions) and 1.6 points (0.5--2.8, 943 questions across 100 patients). Both comparisons against the external reader passed the study's three-point non-inferiority margin. These results establish a useful reference for the privacy evaluation \cite{study}.
+
+\subsection{Registry linkage and minimization}
+On two Synthetic Hospital sets, the 9B observer matched gateway transcripts to the correct patient among ten candidates 96.2\% and 91.4\% of the time, compared with 69.2\% and 74.3\% for questions and options alone. Empty and mismatched payload controls scored at or below 10\%. Candidate-set structure still carried information: a no-text heuristic scored 27.9\% and 23.9\%. With diagnosis categories in place of diagnosis names and medications, linkage fell to 60.8\% and 51.4\%. Decoys were still constructed using the full registry. These are conditional linkage results for a synthetic registry, with the full-text and question-only comparison as the principal contrast \cite{study}.
+
+Generative minimization lowered linkage from 91.4\% to 74.3\% on the round-13 candidate sets, near the question-and-option floor. QA accuracy fell from 94.25\% to 90.75\%, and non-inferiority was not established. The exploratory extractive sentence selection lowered linking to 82.9\% on the same set but lost 6.25 accuracy points (95\% CI 3.75--9.0 points lost). The minimized variants therefore illustrate the cost of discarding useful context \cite{study,minimiser,extractive}. An empirical audit in 100 synthetic patients also found no reliable diagnosis-category signal from call and escalation counts. In a separate abstention test, all three readers failed the joint criterion of at least 60\% abstention on evidence-deleted questions and at most 10\% on answerable questions \cite{session}. We use the controlled side-channel study below to show a possible failure mode when difficulty is strongly correlated with a protected attribute.
+
+\section{Controlled transcript and utility experiments}
+\paragraph{Literal and indirect disclosure.}
+Across 160 linked synthetic sessions, chart-only date masking exposed a mean of seven distinct exact dates per patient because the questions still carried dates. A persistent two-date cap held throughout the replay. Resetting it mid-session led to 23 patients crossing two dates. On 157 patients with at least five requests, a held-out date-marker count auditor distinguished charts with eight encounters from charts with five to seven at AUROC 0.742. Emitting one marker per request reduced that auditor to 0.500. A lexical auditor remained at 0.673. This is discrimination on a synthetic attribute, with limited evidence for probability calibration.
+
+\paragraph{Routing and evidence compose.}
+In a controlled simulation with a known transcript likelihood and equal prior odds, the strongest association setting gave each policy 20,000 patients with ten turns each. Assigning the full risk allowance independently to routing and evidence led 245 patients to cross 90\% auditor confidence. Splitting the allowance across both channels produced zero crossings. Charging evidence only when a cloud call was made increased modeled accuracy from 72.76\% to 73.25\% at the same cloud-call rate. Auditor accuracy also increased from 58.03\% to 61.96\%. These experiments use assumed answer accuracies and a simplified observation channel. They test the accounting mechanism. A separate shift stress test found that a fitted graded-release policy exceeded the 90\% threshold for 99.96\% of patients on a stronger held-out synthetic shift. A fixed transcript likelihood-ratio budget produced zero crossings across four tested distributions. On the extreme shift, a front-loaded budget achieved 69.9\% simulated answer accuracy, compared with 58.8\% for uniform allocation and 54.2\% with evidence withheld. The responder knew the synthetic distribution.
+
+\paragraph{Actual model utility.}
+On 785 exact chief-complaint questions from 157 synthetic patients, reducing average request text size from 1,978 to 558 bytes changed Qwen3.5-9B accuracy from 96.7\% to 96.3\% (paired patient-bootstrap change $-0.4$ points, 95\% CI $[-1.7,0.9]$). For Qwen3.5-2B, it rose from 58.9\% to 90.2\%. An exact local lookup answered all 785 items since the answer choices were built from the structured field. This gives a baseline for keeping structured lookups local. In a follow-up on 314 pairs from the same 157 patients, we asked which chief complaint occurred first. Qwen3.5-9B scored 65.3\% with exact dates and full notes, 93.0\% with full notes and explicitly ordered aliases, and 96.8\% with two labeled complaint fields and the same ordering instruction. The paired patient-bootstrap gains were 27.7 points (95\% CI 22.3--33.1) for ordered aliases over exact dates and 3.8 points (0.6--7.0) for structured evidence over ordered aliases. Structured inputs averaged 723 bytes versus 3,636 for exact-date inputs. Qwen3.5-2B scored 29.6\%, 31.8\%, and 73.2\% in the three conditions. The alias transformation performs the date comparison at the edge and reveals its result as relative order. The comparison therefore evaluates a change in task decomposition as well as masking. It establishes utility on this synthetic task and does not measure cumulative inference from the transmitted orderings or complaints.
+
+\section{Candidate gateway}
+We propose retaining local deterministic tools for exact tasks and using edge confidence or calibrated expected cloud gain for the remaining questions. The gateway chooses among local response, compact structured evidence, redacted passages, and controlled fallbacks. A persistent ledger records released spans, facts and time resolution per patient and recipient group. A pre-send auditor compares a candidate transcript with its current history, then the gateway transforms, withholds, or releases the request according to a policy fixed on development patients.
+
+A conservative accounting rule is available for restricted randomized channels. Suppose each observable action and payload have conditional likelihood ratio bounded by $e^{b_t}$ and $e^{c_t}$ respectively across protected inputs, given the same observable history. The chain rule bounds the transcript likelihood ratio by $\exp(\sum_t (b_t+c_t))$. With equal binary prior odds, a budget of $\log 9$ bounds posterior confidence by 0.9 in this specified channel. Timing, prompts, and other patient-dependent outputs need their own terms or a reason they are independent. We separate this analytic result from empirical redaction of free text, which is evaluated through audits. The mechanism builds on sequential privacy accounting and local masking approaches \cite{dwork,has}.
+
+\section{Decisive evaluation before submission}
+\begin{enumerate}
+\item \textbf{One paired end-to-end result.} Freeze baselines, transformations, thresholds, evaluation code, and primary endpoints before opening a patient-disjoint confirmation set. Compare local tools plus edge model, cloud with full permitted context, per-request redaction and minimization, and the persistent gateway. Use the same patient sessions and models. Include questions requiring multiple encounters, along with plausible unanswerable cases and explicit abstention scoring.
+\item \textbf{A joint success rule.} Require both clinical-answer non-inferiority to the strongest practical baseline and a prespecified reduction in longitudinal leakage. Set the accuracy margin before testing with task stakeholders and power the study using independent patients and paired variance. Report paired patient-level intervals, rescue and regression counts, cloud calls, total bytes, latency, and leakage trajectories by session length. As a design example, test whether the lower 95\% confidence bound on accuracy change exceeds $-3$ percentage points and whether the upper bound on ten-turn leakage change is below a prespecified meaningful reduction. Choose the leakage endpoint before confirmation and report the other privacy endpoints as secondary. Set sample size from the variance of paired per-patient differences on a separate development cohort and power for the joint success rule.
+\item \textbf{Auditor validity.} Include prior-only, question-only, routing-only, and full-transcript observers. For linkage, include empty and mismatched payloads, registry-only heuristics, candidate construction independent of the target within declared strata, and incomplete or coarse registries. For attribute inference, calibrate separately, report a proper scoring rule, and evaluate held-out shifts.
+\item \textbf{Mechanism ablations and replication.} Test ledger reset versus persistence, one shared versus separate budget, aliases versus exact dates, and query-conditioned versus fixed budget allocation. Evaluate realistic orderings and seeded replays. Replicate the locked primary contrast on a second cohort or generator. Publish aggregate provenance, versioned prompts, parser validation, and paired analysis code where permitted.
+\end{enumerate}
+
+\section{Limitations and conclusion}
+The clinical records studied here are fictional or synthetic. Registry linkage depends on the registry and candidate protocol. The endpoint in the structured utility pilot is exact extraction, and the selective routing budget tests are simulations. The available evidence supports the finding that per-question measurements miss cumulative disclosure. The gateway's benefit under a joint privacy and utility endpoint remains an empirical question.
+
+\appendix
+\section{Evidence and reproduction map}
+The LongHealth companion studies are indexed by pinned GitHub snapshots in the bibliography. The controlled date replay, lexical audit, joint accounting, adaptive accounting and model utility use the following internal run identifiers. Releases must preserve dataset access terms and exclude clinical text from logs.
+
+\begin{itemize}
+\item Date replay: \texttt{5d81219c-edf8-48f6-afb4-f379951c7c9d}.
+\item Formatting and lexical audit: \texttt{f66ae74b-9274-4849-8250-661bd7f3bc8e}.
+\item Graded and fixed-budget stress tests: \texttt{c2a5fef0} and \texttt{6e8632b6}.
+\item Shared and adaptive accounting: \texttt{13a94bfb} and \texttt{57ce1fe0}.
+\item Linked extraction: \texttt{79038c57-8bd7-4191-ba73-dcf1120b37b0}.
+\item Two-encounter temporal QA: \texttt{0afeea9a-1de0-4f54-8046-5346c0cabde5}. A fresh job on the same node, \texttt{a9839b8c}, reproduced all 2,512 logged item-level correctness and request-size rows byte for byte. These files do not contain the predicted class or logits.
+\end{itemize}
+
+\begingroup\small
+\begin{thebibliography}{9}
+\bibitem{longhealth} Adams et al. LongHealth: A Question Answering Benchmark with Long Clinical Documents. 2025. \url{https://doi.org/10.1007/s41666-025-00204-w}
+\bibitem{session} Project study. Session accumulation and abstention. GitHub snapshot \texttt{f5328c2}, \href{https://github.com/Ishaank1805/hospital-ai-model-gateway/blob/f5328c2/reports/session_abstention/AUTONOMOUS_REPORT.md}{Execution report}.
+\bibitem{collateral} Project study. Collateral inference, gate experiment. GitHub snapshot \texttt{f5328c2}, \href{https://github.com/Ishaank1805/hospital-ai-model-gateway/blob/f5328c2/reports/collateral_inference/AUTONOMOUS_REPORT.md}{Execution report}.
+\bibitem{gateway} Project study. Per-question disclosure hides per-patient exposure in local--cloud clinical gateways. GitHub snapshot \texttt{edfd035}, \href{https://github.com/Ishaank1805/hospital-ai-model-gateway/blob/edfd035/reports/disclosure-gateway/disclosure-gateway-report.md}{Gateway report}.
+\bibitem{study} Project study. Minimised per question, exposed per patient. Snapshot \texttt{84ebcac}. \href{https://github.com/Ishaank1805/hospital-ai-model-gateway/blob/84ebcac/reports/disclosure-gateway/STUDY.md}{Study report}.
+\bibitem{extractive} Project study. Extractive minimization evaluation, round 20. Snapshot \texttt{84ebcac}. \href{https://github.com/Ishaank1805/hospital-ai-model-gateway/blob/84ebcac/reports/draft-retrieval/round20/round20-eval.json}{Evaluation output}.
+\bibitem{minimiser} Project study. Generative minimization evaluation. GitHub snapshot \texttt{edfd035}, \href{https://github.com/Ishaank1805/hospital-ai-model-gateway/blob/edfd035/reports/draft-retrieval/round19/round19-eval.json}{Evaluation output}.
+\bibitem{dwork} Dwork and Roth. The Algorithmic Foundations of Differential Privacy. 2014. \url{https://doi.org/10.1561/0400000042}
+\bibitem{has} Hide and Seek (HaS): A Lightweight Framework for Prompt Privacy Protection. 2023. \url{https://arxiv.org/abs/2309.03057}
+\end{thebibliography}
+\endgroup
+\end{document}
