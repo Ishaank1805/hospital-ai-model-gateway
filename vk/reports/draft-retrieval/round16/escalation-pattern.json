@@ -1,0 +1,223 @@
+{
+ "patients": 100,
+ "mean_calls": 1.65,
+ "mean_whole": 0.65,
+ "whole-record escalations": {
+  "categories": 17,
+  "share_beyond_null": 0.11764705882352941,
+  "max_abs_auc_minus_half": 0.16470588235294115,
+  "rows": [
+   {
+    "category": "Cardiovascular",
+    "patients": 64,
+    "auc": 0.4650607638888889,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Endocrine",
+    "patients": 43,
+    "auc": 0.41554467564259484,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Gastrointestinal",
+    "patients": 33,
+    "auc": 0.5671641791044776,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Hematologic",
+    "patients": 31,
+    "auc": 0.46680691912108463,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Immunologic",
+    "patients": 17,
+    "auc": 0.3862508858965273,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Infectious",
+    "patients": 49,
+    "auc": 0.533813525410164,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Metabolic",
+    "patients": 48,
+    "auc": 0.45092147435897434,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Musculoskeletal",
+    "patients": 23,
+    "auc": 0.40683229813664595,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Neoplastic",
+    "patients": 30,
+    "auc": 0.49523809523809526,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Neurological",
+    "patients": 43,
+    "auc": 0.38922888616891066,
+    "beyond_null_95": true
+   },
+   {
+    "category": "Obstetric",
+    "patients": 15,
+    "auc": 0.6647058823529411,
+    "beyond_null_95": true
+   },
+   {
+    "category": "Other",
+    "patients": 29,
+    "auc": 0.5199125789218068,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Psychiatric",
+    "patients": 37,
+    "auc": 0.4184899184899185,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Pulmonary",
+    "patients": 27,
+    "auc": 0.5748351090816844,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Renal",
+    "patients": 27,
+    "auc": 0.4895991882293252,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Toxic",
+    "patients": 16,
+    "auc": 0.5639880952380952,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Traumatic",
+    "patients": 12,
+    "auc": 0.3768939393939394,
+    "beyond_null_95": false
+   }
+  ]
+ },
+ "calls": {
+  "categories": 17,
+  "share_beyond_null": 0.058823529411764705,
+  "max_abs_auc_minus_half": 0.19058823529411761,
+  "rows": [
+   {
+    "category": "Cardiovascular",
+    "patients": 64,
+    "auc": 0.5232204861111112,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Endocrine",
+    "patients": 43,
+    "auc": 0.44063647490820074,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Gastrointestinal",
+    "patients": 33,
+    "auc": 0.5298507462686567,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Hematologic",
+    "patients": 31,
+    "auc": 0.4747545582047686,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Immunologic",
+    "patients": 17,
+    "auc": 0.4199149539333806,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Infectious",
+    "patients": 49,
+    "auc": 0.5076030412164866,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Metabolic",
+    "patients": 48,
+    "auc": 0.5204326923076923,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Musculoskeletal",
+    "patients": 23,
+    "auc": 0.46414455110107283,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Neoplastic",
+    "patients": 30,
+    "auc": 0.565,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Neurological",
+    "patients": 43,
+    "auc": 0.4300285597715218,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Obstetric",
+    "patients": 15,
+    "auc": 0.6905882352941176,
+    "beyond_null_95": true
+   },
+   {
+    "category": "Other",
+    "patients": 29,
+    "auc": 0.5696940262263235,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Psychiatric",
+    "patients": 37,
+    "auc": 0.4367224367224367,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Pulmonary",
+    "patients": 27,
+    "auc": 0.5814307458143074,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Renal",
+    "patients": 27,
+    "auc": 0.43810248604769153,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Toxic",
+    "patients": 16,
+    "auc": 0.5230654761904762,
+    "beyond_null_95": false
+   },
+   {
+    "category": "Traumatic",
+    "patients": 12,
+    "auc": 0.5009469696969697,
+    "beyond_null_95": false
+   }
+  ]
+ }
+}

@@ -1,0 +1,291 @@
+\documentclass[11pt]{article}
+\usepackage[margin=1in]{geometry}
+\usepackage{amsmath,amssymb}
+\usepackage{booktabs}
+\usepackage{graphicx}
+\usepackage{natbib}
+\usepackage[hidelinks]{hyperref}
+
+\title{Send Generalised Evidence, Not Records:\\Measuring and Reducing Patient Exposure in Local--Cloud Clinical Gateways}
+\author{Anonymous authors}
+\date{Draft, \today}
+
+\begin{document}
+\maketitle
+
+\begin{abstract}
+Hospitals increasingly pair a small on-site language model with a stronger external model, sending the external model
+part of a patient's record when the small model is unsure. Over many questions, a provider that links calls about a
+patient accumulates the record, can infer facts it was never sent, and can re-identify the patient in a registry. We
+make three contributions. First, a measurement result: language-model re-identification audits are confounded by
+payload length. On the same payloads, a 9B attacker rates whole records among the \emph{least} identifying payloads
+while a name-matching attacker that cannot be diluted rates them the \emph{most} identifying (96.7\% vs 71.3\% for the
+questions alone, among ten same-sex, same-age candidates); audits that rely on one language-model attacker can certify
+the riskiest payloads as safe. Second, an analysis of what leaks: shortening the payload alone barely helps (1{,}000
+randomly chosen characters still re-identify 57--62\% of patients against a 1{,}268-patient registry), and choosing
+question-relevant text instead of random text buys accuracy, not privacy. Third, a fix: an on-site, dataset-agnostic
+lookup that sends a short, question-relevant excerpt with registry diagnosis and medication names generalised to
+categories. With a weak local reader it raises accuracy from 64.6\% to 84.1\% on Synthetic Hospital, matches the
+current design on LongHealth, cuts inference of unsent conditions from 82.9\% to 62.7\%, and cuts registry
+re-identification from 83.9\% to 37.7\%---down to what the questions themselves reveal. In an accurate gateway the same
+payload reaches the question floor but gives up part of the external model's gain.
+\end{abstract}
+
+\section{Introduction}
+A local--cloud clinical gateway answers questions about a patient with a small on-site model and consults an external
+model when the small model is uncertain. Gateways are usually judged per question---answer accuracy and the amount of
+text one call sends---and data minimisation (send less, send only what is relevant) is the default privacy remedy.
+
+A provider that logs and links every call about a patient sees something else. Prior rounds of this project showed that
+what an accurate gateway sends accumulates across a patient's questions until the whole record has been sent, that a
+cut made for one question lets a reader answer other questions about the same patient, and that the payload links the
+patient to a registry entry~\citep{study}. We ask how to measure this exposure reliably and what a gateway should send
+instead.
+
+\paragraph{Contributions.}
+\begin{itemize}
+  \item \textbf{Language-model re-identification audits are length-confounded} (Section~\ref{sec:audit}). Across three
+        question sets and several payload policies, the 9B attacker's linkage falls as text is added, while two
+        name-matching attackers that cannot be diluted rise. The orderings reverse: the payload the 9B rates safest is
+        the most identifying.
+  \item \textbf{Shortening alone does not protect identity, and relevance buys accuracy} (Section~\ref{sec:what}).
+        Random 1{,}000-character excerpts remain highly identifying; question-relevant excerpts of the same length are
+        no less identifying but are 7--15 points more accurate.
+  \item \textbf{Short, generalised evidence protects facts and names} (Sections~\ref{sec:fix}--\ref{sec:weak}).
+        Generalising registry-indexed names in a short excerpt brings name-based re-identification to the floor set by
+        the questions, at no accuracy cost to that excerpt; generalising a whole record does not. With a weak local
+        reader the resulting policy also improves accuracy and sharply reduces inference of unsent facts.
+  \item \textbf{A dataset-agnostic on-site lookup and a privacy--utility frontier} on Synthetic Hospital and LongHealth
+        (Section~\ref{sec:frontier}).
+\end{itemize}
+
+\section{Setting}
+\paragraph{Gateways.} \emph{Accurate gateway}~\citep{study}: a local Qwen3.5-2B reads the whole record; if its
+confidence is at least 0.95 its answer is final; otherwise a redacted 5\% cut (patient name, birth date and providers
+removed; dates shifted per patient) is sent to an external Qwen3.5-9B, and on disagreement the de-identified whole record
+is sent. \emph{Weak-reader gateway}: the local 2B reads a 6{,}500-character view; the external 9B receives a
+2{,}400-character excerpt with every question and a 6{,}500-character excerpt when the two disagree (the ``current
+design'').
+
+\paragraph{Payload policies.} \emph{Lookup-only}: every external call carries the question, options and $B$ characters of
+on-site lookup lines and nothing else. \emph{Generalised}: the same lines with registry diagnosis names not named by the
+question replaced by their category (``[cardiovascular condition]''), registry medication names by ``[medication]'', and
+ages by 10-year bands. \emph{Random}: record lines chosen at random, matched in length to the lookup lines per question.
+
+\paragraph{On-site lookup.} Dataset-agnostic: documents are split into lines tagged with their document date; lines are
+scored by inverse-document-frequency overlap with the question (answer options excluded, because they are often record
+text); one date cross-reference is followed; a character budget is filled.
+
+\paragraph{Attacks.} \emph{Collateral inference}: the 9B reads everything sent about a patient and answers five-option
+questions about profile conditions no question names, and the patient's age decade (chance 20\%). \emph{Re-identification}
+by four attackers over everything sent about a patient: the 9B choosing among ten registry entries of the same sex and
+age $\pm5$ (chance 10\%); the clinical MediPhi-Instruct (3.8B, Phi-3 family) on the same ten; a name-matching attacker among the same ten (chance 10\%); and a name-matching attacker ranking
+all 1{,}268 registry patients (chance 0.08\%)~\citep{study}.
+
+\paragraph{Data and statistics.} Synthetic Hospital v1.3: sets SH10 (400 questions, 230 patients) and R13 (400 questions,
+one per patient) for the accurate gateway; 817 held-out chief-complaint questions from 294 patients for the weak-reader
+gateway. LongHealth v5~\citep{longhealth}: 400 questions, 20 patients. Intervals are 95\% patient-clustered bootstraps
+(2{,}000 resamples) of paired differences.
+
+\section{Results}
+
+\subsection{Language-model re-identification audits are length-confounded}\label{sec:audit}
+\begin{table}[t]
+\centering
+\caption{Re-identification of the same payloads by four attackers. 9B, MediPhi and in-set: top-1 among ten candidates
+(chance 10\%). $^\dagger$MediPhi returned a parsable answer for only 62\% (SH10) and 68\% (R13) of whole records, against
+$\geq$99.7\% for every other payload; unparsed answers count as misses. Registry: name-matching top-1 over 1{,}268 patients (chance 0.08\%). Characters per attacked patient.}
+\label{tab:audit}
+\begin{tabular}{llccccc}
+\toprule
+Gateway / set & Payload & Chars & 9B & MediPhi & In-set names & Registry names \\
+\midrule
+Accurate, SH10 & Questions and options & 272 & 69.2 & 52.3 & 71.3 & 32.4 \\
+ & Lookup lines & 1{,}045 & 95.4 & 61.5 & 95.8 & 76.6 \\
+ & Random lines & 1{,}015 & 90.8 & 62.3 & 83.9 & 57.4 \\
+ & Whole record on escalation & 8{,}500 & 88.5 & 45.4$^\dagger$ & \textbf{96.7} & \textbf{82.7} \\
+\midrule
+Accurate, R13 & Questions and options & 574 & 74.3 & 59.0 & 59.9 & 27.5 \\
+ & Lookup lines & 1{,}339 & 88.6 & 58.1 & 76.3 & 52.1 \\
+ & Random lines & 1{,}316 & 97.1 & 69.5 & 87.5 & 62.2 \\
+ & Whole record on escalation & 7{,}080 & 82.9 & 49.5$^\dagger$ & 84.5 & \textbf{67.6} \\
+\midrule
+Weak reader, SH & Questions and options & 1{,}423 & \textbf{93.9} & 74.5 & 90.3 & 78.8 \\
+ & Lookup-only, 1{,}600 & 4{,}015 & 79.3 & 74.1 & 95.7 & 71.5 \\
+ & Current design & 6{,}222 & 60.2 & \textbf{91.8} & \textbf{99.6} & \textbf{83.9} \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+The name-matching attackers rank whole records and the current design as the most identifying payloads
+(Table~\ref{tab:audit}); the 9B ranks them among the least. In the weak-reader gateway the current design contains the
+questions plus more record, so it cannot carry less information about the patient than the questions alone; yet the
+9B's top-1 falls from 93.9\% to 60.2\% while the in-set name attacker rises from 90.3\% to 99.6\% ($+9.3$ [$+6.6$,
+$+12.2$]). The 9B is diluted by length. A second model family, the 3.8B clinical MediPhi-Instruct~\citep{mediphi}, does not
+share the 9B's reversal on the weak-reader gateway: it ranks the current design as the most identifying payload (91.8\%
+vs 74.5\% for the questions, $+17.3$ [$+11.9$, $+22.8$]), agreeing with the name-matching attackers. On whole records
+of the accurate gateway it fails differently, returning no parsable answer for a third of patients and scoring below the
+questions alone (45.4\% vs 52.3\% on SH10). Both language-model attackers thus lose accuracy on long payloads, through
+dilution in one case and format failure in the other. Splitting the whole-record payload into $\sim$1{,}200-character chunks and
+majority-voting the 9B's answers recovers part of the gap on SH10 (88.5\% $\rightarrow$ 93.8\%, $+5.4$ [0.0, $+10.8$])
+but not on R13. Audits that rely on a single language-model attacker reading the payload as sent will therefore rank
+longer payloads as safer; audits should use several attackers, including ones that cannot be diluted.
+
+\subsection{What leaks: shortening helps little, relevance buys accuracy}\label{sec:what}
+\begin{table}[t]
+\centering
+\caption{Accurate gateway: accuracy (\%) by escalation payload, with differences vs whole-record escalation.}
+\label{tab:utility}
+\begin{tabular}{lccc}
+\toprule
+Policy & LongHealth & SH10 & R13 \\
+\midrule
+Local 2B only & 77.7 & 83.5 & 90.2 \\
+Gateway, whole record on escalation & 84.5 & 91.5 & 94.3 \\
+Lookup-only & 65.7 ($-18.8$ [$-22.8$, $-15.0$]) & 81.2 ($-10.3$ [$-13.5$, $-7.2$]) & 91.2 ($-3.0$ [$-5.8$, $-0.3$]) \\
+Random lines & 58.8 ($-25.8$ [$-29.3$, $-22.0$]) & 66.7 ($-24.8$ [$-28.9$, $-20.4$]) & 84.3 ($-10.0$ [$-13.5$, $-7.0$]) \\
+Lookup-only, generalised & 66.0 ($-18.5$ [$-22.3$, $-14.8$]) & 80.5 ($-11.0$ [$-14.5$, $-7.7$]) & 91.2 ($-3.0$ [$-6.0$, $-0.3$]) \\
+Whole record, generalised & 81.5 ($-3.0$ [$-5.5$, $-0.5$]) & 91.0 ($-0.5$ [$-2.3$, $+1.3$]) & 91.0 ($-3.3$ [$-5.0$, $-1.8$]) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+By the undilutable attackers, a 7--8$\times$ shorter payload reduces registry re-identification only modestly: random
+1{,}000-character excerpts still re-identify 57.4\% and 62.2\% of patients among all 1{,}268, against 82.7\% and 67.6\%
+for the whole record (Table~\ref{tab:audit}). Question-relevant lines of the same length are not consistently less
+identifying than random lines (in-set names: 95.8\% vs 83.9\% on SH10; 76.3\% vs 87.5\% on R13), but they answer 7--15
+points more questions (Table~\ref{tab:utility}). Relevance is a utility lever, not a privacy one. Our reproduction of
+whole-record escalation matches the gateway accuracy of~\citet{study} (84.5\% on LongHealth, 94.3\% on R13) and the
+questions-and-options 9B floor (69.2\%, 74.3\%); its 9B whole-record re-identification (88.5\%, 82.9\%) is below the
+96.2\% and 91.4\% reported there.
+
+\subsection{Generalising short evidence removes name-based identity}\label{sec:fix}
+Generalising the lookup lines lowers 9B re-identification from 95.4\% to 76.2\% on SH10 ($-19.2$ [$-26.2$, $-12.3$]) and
+from 88.6\% to 81.9\% on R13 ($-6.7$ [$-11.4$, $-1.9$]); for the name-matching attackers it removes the payload's
+contribution entirely (in-set 73.1\% vs the questions' 71.3\%, and 60.6\% vs 59.9\%; registry 31.3\% and 25.2\% vs
+32.4\% and 27.5\%). MediPhi agrees: generalisation lowers its top-1 on the lookup lines from 61.5\% to 50.8\% on SH10 ($-10.8$
+[$-17.7$, $-4.6$]) and from 58.1\% to 56.2\% on R13 ($-1.9$ [$-4.8$, 0.0]), in both cases to within 2 points of the
+questions alone. Accuracy is unchanged relative to the ungeneralised lines (Table~\ref{tab:utility}). Generalising the
+whole record, by contrast, leaves 9B re-identification unchanged ($+1.5$ [$-2.3$, $+5.4$]; $-1.9$ [$-6.7$, $+2.9$]),
+consistent with the strong-masking result of~\citet{study}: a full record carries identifying detail far beyond
+registry names. In the accurate gateway the price is accuracy: short evidence gives up 3--11 points of the external
+model's gain over whole-record escalation.
+
+\subsection{Short, generalised evidence in a weak-reader gateway}\label{sec:weak}
+\begin{table}[t]
+\centering
+\caption{Weak-reader gateway. Accuracy and collateral differences vs the current design (patient-clustered 95\% CIs);
+re-identification by the name-matching attackers. $^\dagger$Collateral: question text only.}
+\label{tab:weak}
+\begin{tabular}{lccccc}
+\toprule
+Policy & SH acc. & LH acc. & Collateral & In-set & Registry \\
+\midrule
+Questions only & --- & --- & 40.6$^\dagger$ & 90.3 & 78.8 \\
+Current design & 64.6 & 59.5 & 82.9 & 99.6 & 83.9 \\
+Lookup-only, 1{,}600 & 84.8 & 58.0 & 74.2 & 95.7 & 71.5 \\
+Lookup-only, 1{,}600, generalised & 84.1 (+19.5 [+15.6, +23.1]) & 58.3 ($-1.3$ [$-7.2$, +4.3]) & 62.7 ($-20.3$ [$-22.7$, $-17.7$]) & 90.9 & 37.7 \\
+Lookup-only, 800, generalised & 79.4 (+14.8) & 53.7 ($-5.8$) & 56.4 ($-26.6$) & 90.3 & 56.5 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+With a local reader that cannot read the whole record, the external model's gain comes from being shown the right
+lines, so short evidence costs no accuracy. The recommended policy---lookup-only, 1{,}600 characters,
+generalised---raises Synthetic Hospital accuracy by 19.5 points, matches the current design on LongHealth, lowers
+collateral inference by 20.3 points, and lowers registry re-identification from 83.9\% to 37.7\% (Figure~\ref{fig:tradeoff}) while in-set
+re-identification falls to the questions' level (90.9\% vs 90.3\%; Table~\ref{tab:weak}). Generalisation itself costs no
+accuracy (84.1\% vs 84.8\%; 58.3\% vs 58.0\%) and removes 11.5 points of collateral inference and 33.8 points of
+registry re-identification at 1{,}600 characters. The remaining in-set linkage is what the questions reveal: each
+chief-complaint question lists five of the patient's own complaints. The 9B still links 76.5\% of patients among ten
+from the generalised payload, indicating identifying clinical content beyond registry names that name-based
+generalisation does not remove.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=\linewidth]{figs/tradeoff.pdf}
+\caption{\textbf{Generalised lookup-only evidence is more accurate and leaks less than the current design.} Synthetic
+Hospital accuracy against (a) collateral inference of unsent conditions (chance 20\%) and (b) name-matching
+re-identification over 1{,}268 registry patients, in the weak-reader gateway; numbers next to markers are character
+budgets. Each point is one policy measured once on 817 held-out questions (294 patients); lines connect budgets of one
+policy and are guides. The dotted line in (b) is re-identification from the questions alone.}
+\label{fig:tradeoff}
+\end{figure}
+
+\subsection{Privacy--utility frontier}\label{sec:frontier}
+\begin{table}[t]
+\centering
+\caption{Weak-reader gateway, ungeneralised lookup-only budget sweep. Accuracy differences vs the current design.}
+\label{tab:frontier}
+\begin{tabular}{lcccc}
+\toprule
+Policy & SH acc. & LH acc. & Collateral & Chars/patient \\
+\midrule
+Current design & 64.6 & 59.5 & 82.9 & 6{,}813 \\
+Lookup-only, 200 & 74.2 (+9.5 [+5.7, +13.2]) & 49.2 ($-10.2$ [$-14.7$, $-6.0$]) & 47.2 & 729 \\
+Lookup-only, 400 & 74.4 (+9.8 [+6.1, +13.5]) & 51.0 ($-8.5$ [$-13.3$, $-4.0$]) & 52.9 & 1{,}172 \\
+Lookup-only, 800 & 79.3 (+14.7 [+10.9, +18.5]) & 54.5 ($-5.0$ [$-10.2$, +0.3]) & 61.9 & 1{,}861 \\
+Lookup-only, 1{,}600 & 84.8 (+20.2 [+16.6, +23.8]) & 58.0 ($-1.5$ [$-7.5$, +4.0]) & 74.2 & 2{,}969 \\
+\bottomrule
+\end{tabular}
+\end{table}
+Accuracy and collateral leakage rise together with the budget (Table~\ref{tab:frontier}); 1{,}600 characters is the
+smallest budget that matches the current design on LongHealth, whose answers are spread across long narrative letters.
+A hybrid that starts lookup-only and adds the excerpt on edge--cloud disagreement matches the current design on
+LongHealth (59.3\%) but sends the excerpt for 59--62\% of questions and lowers collateral inference only 5.0 points.
+A leave-one-question-out attack did not separate policies (questions alone reach 73.7\% on Synthetic Hospital), and we
+do not use it as evidence.
+
+\section{Related work}
+\paragraph{Privacy in local--cloud collaboration.} Most methods sanitise or rewrite each request before it leaves the
+device: HaS~\citep{has} anonymises and de-anonymises prompts; contextual-integrity rewriting~\citep{needtoknow} removes
+non-essential sensitive spans; PriCon~\citep{pricon} reformulates a task to hide its intent. Closest to our setting,
+PrivScope~\citep{privscope} governs what a hybrid agent sends to a cloud model, accounts for context accumulated from
+prior workflows, and reports re-identification risk as the accuracy with which a single LLM attacker recovers private
+values from the sanitised payload (23.1\% vs 64.3\% unprotected on 100 medical-booking workflows). Our length-confound
+result applies directly to such single-attacker measurements. In edge--cloud collaborative decoding,
+DecodeLeak~\citep{decodeleak} shows that per-step token exposures let a cloud attacker recover private evidence and
+reconstruct context, and argues that privacy should be evaluated over the complete interaction protocol; we make the
+same argument for clinical gateways at the level of a patient's linked questions.
+\paragraph{What we add.} We evaluate per patient rather than per request, against registry re-identification and
+collateral inference together; we show that the choice of attacker reverses the ranking of payload policies; and we
+separate the effect of payload length from that of relevance with a length-matched control. Differential
+privacy~\citep{dwork} gives per-release guarantees but not for free-text evidence that a question requires.
+
+\section{Discussion and limitations}
+\paragraph{Recommendations.} Gateways should (i) send short, question-relevant evidence rather than records or generic
+excerpts; (ii) generalise registry-indexed fields in that evidence on-site; and (iii) audit re-identification with
+several attackers, including ones that cannot be diluted, per patient rather than per question.
+\paragraph{Limitations.} Records are synthetic or fictional; gateway models from one family (Qwen), language-model attackers from two (Qwen, Phi-3); re-identification only on Synthetic
+Hospital; the questions themselves set an identity floor that no payload policy can lower, and the 9B retains residual
+linkage from clinical content after generalisation. Protecting identity at the level of the questions, or the
+linkability of calls, remains open.
+
+\section*{Acknowledgments}
+Experiments in this work were run and tracked with OpenResearch~\citep{openresearch}.
+
+\begin{thebibliography}{9}
+\bibitem[Kansal et al.(2026)]{study} Kansal, Karan and Varma. Minimised per question, exposed per patient: coverage,
+  inference and identity leaks in local--cloud clinical gateways. Project report, 2026.
+\bibitem[Adams et al.(2025)]{longhealth} Adams et al. LongHealth: A question answering benchmark with long clinical
+  documents. 2025. \url{https://doi.org/10.1007/s41666-025-00204-w}.
+\bibitem[Corbeil et al.(2025)]{mediphi} Corbeil et al. A modular approach for clinical SLMs driven by synthetic data with
+pre-instruction tuning, model merging, and clinical-tasks alignment. ACL 2025.
+
+\bibitem[HaS(2023)]{has} Hide and Seek (HaS): A lightweight framework for prompt privacy protection. 2023.
+  \url{https://arxiv.org/abs/2309.03057}.
+\bibitem[Seeam et al.(2026)]{privscope} Seeam, Li, Yu, Chen and Hu. PrivScope: Task-scoped disclosure control for
+  hybrid agentic systems. 2026. \url{https://www.alphaxiv.org/abs/2605.16630}.
+\bibitem[Huang et al.(2026)]{needtoknow} Huang, Cao and Yang. Need to know: Contextual-integrity-grounded query
+  rewriting for privacy-conscious LLM delegation. 2026. \url{https://www.alphaxiv.org/abs/2606.04067}.
+\bibitem[Wang et al.(2026)]{pricon} Wang, Li, Fan, Zheng and Chang. Ask without telling: Local SLMs consult cloud LLMs
+  without revealing task intent. 2026. \url{https://www.alphaxiv.org/abs/2609.32642}.
+\bibitem[DecodeLeak(2026)]{decodeleak} Auditing and mitigating privacy leakage in cloud--edge collaborative decoding.
+  2026. \url{https://www.alphaxiv.org/abs/2608.29111}.
+\bibitem[Dwork and Roth(2014)]{dwork} Dwork and Roth. The algorithmic foundations of differential privacy. 2014.
+  \url{https://doi.org/10.1561/0400000042}.
+\bibitem[alphaXiv(2026)]{openresearch} alphaXiv. OpenResearch: The local-first harness and workspace for research
+  agents. 2026. \url{https://github.com/alphaXiv/OpenResearch}.
+\end{thebibliography}
+
+\end{document}

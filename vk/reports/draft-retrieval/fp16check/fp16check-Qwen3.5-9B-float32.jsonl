@@ -1,0 +1,130 @@
+{"key": "T1:patient_13:6|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: Radiotherapy.", "tokens": 12, "prompt_tokens": 1471, "finite": true}
+{"key": "T1:patient_19:1|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Damus-Kaye-Stansel Procedure.", "tokens": 18, "prompt_tokens": 1294, "finite": true}
+{"key": "T1:patient_14:4|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: Acetaminophen.", "tokens": 15, "prompt_tokens": 1526, "finite": true}
+{"key": "T1:patient_19:5|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: 2/6 ejection murmur.", "tokens": 18, "prompt_tokens": 1456, "finite": true}
+{"key": "T1:patient_20:14|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: Not enough information to determine.", "tokens": 15, "prompt_tokens": 1598, "finite": true}
+{"key": "T1:patient_16:12|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Diazepam.", "tokens": 12, "prompt_tokens": 1271, "finite": true}
+{"key": "T1:patient_06:10|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Creatinine.", "tokens": 12, "prompt_tokens": 1568, "finite": true}
+{"key": "T1:patient_01:10|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: It was recommended to discontinue the current therapy regime because of possible adverse interactions with chemotherapy.", "tokens": 27, "prompt_tokens": 1558, "finite": true}
+{"key": "T1:patient_07:10|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1687, "finite": true, "oom": true}
+{"key": "T1:patient_15:9|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: 4030 g.", "tokens": 16, "prompt_tokens": 1239, "finite": true}
+{"key": "T1:patient_18:14|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: Not specified.", "tokens": 12, "prompt_tokens": 1569, "finite": true}
+{"key": "T1:patient_12:7|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Double dosing of Cyclosporin A.", "tokens": 19, "prompt_tokens": 1516, "finite": true}
+{"key": "T1:patient_10:5|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Ampicillin/Sulbactam.", "tokens": 18, "prompt_tokens": 1390, "finite": true}
+{"key": "T1:patient_02:8|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: BRAF V600E.", "tokens": 17, "prompt_tokens": 1386, "finite": true}
+{"key": "T1:patient_08:0|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: L2 and Th8.", "tokens": 15, "prompt_tokens": 1187, "finite": true}
+{"key": "T1:patient_16:11|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: 7.8 g/dL.", "tokens": 17, "prompt_tokens": 1585, "finite": true}
+{"key": "T1:patient_02:5|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 2218, "finite": true, "oom": true}
+{"key": "T1:patient_18:7|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1731, "finite": true, "oom": true}
+{"key": "T1:patient_18:0|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: 53%.", "tokens": 13, "prompt_tokens": 1446, "finite": true}
+{"key": "T1:patient_05:13|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: Acetaminophen 500 mg.", "tokens": 20, "prompt_tokens": 1420, "finite": true}
+{"key": "T1:patient_19:10|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Atretic.", "tokens": 13, "prompt_tokens": 1356, "finite": true}
+{"key": "T1:patient_08:4|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: Spine-whole in 2 planes.", "tokens": 18, "prompt_tokens": 1569, "finite": true}
+{"key": "T1:patient_01:14|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: <20%.", "tokens": 13, "prompt_tokens": 1499, "finite": true}
+{"key": "T1:patient_16:10|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1865, "finite": true, "oom": true}
+{"key": "T1:patient_13:9|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: Valsartan.", "tokens": 14, "prompt_tokens": 1427, "finite": true}
+{"key": "T1:patient_13:19|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: PSMA PET-CT + MRI < Cystogram < Ultrasound < Cystogram < CT scan abdomen/pelvis < PSMA PET scan < CT scan chest/abdomen < PSMA PET scan.", "tokens": 53, "prompt_tokens": 1663, "finite": true}
+{"key": "T1:patient_09:9|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: Pulmonary Emphysema.", "tokens": 16, "prompt_tokens": 1156, "finite": true}
+{"key": "T1:patient_08:13|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1685, "finite": true, "oom": true}
+{"key": "T1:patient_15:7|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Backward Digit Span.", "tokens": 14, "prompt_tokens": 1240, "finite": true}
+{"key": "T1:patient_15:2|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: Vomiting.", "tokens": 12, "prompt_tokens": 1248, "finite": true}
+{"key": "T1:patient_20:13|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Erythematous Antral Gastritis.", "tokens": 19, "prompt_tokens": 1359, "finite": true}
+{"key": "T1:patient_02:9|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1711, "finite": true, "oom": true}
+{"key": "T1:patient_01:3|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1711, "finite": true, "oom": true}
+{"key": "T1:patient_06:18|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Regular fluoridation of the teeth and guideline-based antibiotic prophylaxis prior to major dental procedures.", "tokens": 29, "prompt_tokens": 1168, "finite": true}
+{"key": "T1:patient_06:15|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: 85 kg.", "tokens": 14, "prompt_tokens": 1212, "finite": true}
+{"key": "T1:patient_13:4|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: PSMA PET-CT + MRI.", "tokens": 17, "prompt_tokens": 1383, "finite": true}
+{"key": "T1:patient_02:11|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Her viral load decreased, but Ct values remained the same from admission to discharge.", "tokens": 25, "prompt_tokens": 1483, "finite": true}
+{"key": "T1:patient_05:5|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: Reinitiation of Temozolomide chemotherapy.", "tokens": 20, "prompt_tokens": 1588, "finite": true}
+{"key": "T1:patient_09:1|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: T2 hyperintensity, marked diffusion restriction, arterial phase enhancement, and venous phase washout.", "tokens": 30, "prompt_tokens": 1486, "finite": true}
+{"key": "T1:patient_10:18|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: Pantoprazole and Prednisolone were removed from the medication plan.", "tokens": 25, "prompt_tokens": 1616, "finite": true}
+{"key": "T1:patient_01:1|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: She has 3-vessel CHD.", "tokens": 18, "prompt_tokens": 1296, "finite": true}
+{"key": "T1:patient_18:15|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Remained constant at 28%.", "tokens": 17, "prompt_tokens": 1469, "finite": true}
+{"key": "T1:patient_20:6|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Chronic diarrhea.", "tokens": 12, "prompt_tokens": 1197, "finite": true}
+{"key": "T1:patient_04:11|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Known metastatic lung nodules increased in size.", "tokens": 19, "prompt_tokens": 1517, "finite": true}
+{"key": "T1:patient_14:13|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Chronic kidney disease.", "tokens": 13, "prompt_tokens": 1236, "finite": true}
+{"key": "T1:patient_09:0|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: 8.3 x 6 cm.", "tokens": 18, "prompt_tokens": 1511, "finite": true}
+{"key": "T1:patient_06:8|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Lymphocytes.", "tokens": 13, "prompt_tokens": 1379, "finite": true}
+{"key": "T1:patient_06:5|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: 2.9 cm.", "tokens": 15, "prompt_tokens": 1281, "finite": true}
+{"key": "T1:patient_15:14|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Myopic astigmatism.", "tokens": 15, "prompt_tokens": 1172, "finite": true}
+{"key": "T1:patient_07:15|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1695, "finite": true, "oom": true}
+{"key": "T1:patient_03:5|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: CT Whole Body > MR Spine Scan > CT Spine Scan > PSMA-PET-CT Scan > CT Chest > CT Whole Body > Whole Body CT scan.", "tokens": 43, "prompt_tokens": 1522, "finite": true}
+{"key": "T1:patient_11:19|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 2009, "finite": true, "oom": true}
+{"key": "T1:patient_12:5|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Lymphocyte proliferation inhibitor.", "tokens": 15, "prompt_tokens": 1517, "finite": true}
+{"key": "T1:patient_20:15|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1814, "finite": true, "oom": true}
+{"key": "T1:patient_06:14|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: 6 weeks.", "tokens": 13, "prompt_tokens": 1210, "finite": true}
+{"key": "T1:patient_14:8|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: Not specified.", "tokens": 12, "prompt_tokens": 1443, "finite": true}
+{"key": "T1:patient_08:14|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1687, "finite": true, "oom": true}
+{"key": "T1:patient_02:2|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: brain, lungs, liver, heart, lymph nodes, muscles, bones.", "tokens": 24, "prompt_tokens": 1461, "finite": true}
+{"key": "T1:patient_17:18|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1789, "finite": true, "oom": true}
+{"key": "T1:patient_18:6|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: No significant myocardial damage.", "tokens": 15, "prompt_tokens": 1350, "finite": true}
+{"key": "T1:patient_06:13|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: 10/10/2014.", "tokens": 21, "prompt_tokens": 1490, "finite": true}
+{"key": "T1:patient_10:0|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: 2013.", "tokens": 15, "prompt_tokens": 1681, "finite": true}
+{"key": "T1:patient_01:12|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: Cardiac stress testing.", "tokens": 14, "prompt_tokens": 1280, "finite": true}
+{"key": "T1:patient_03:3|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Th4.", "tokens": 12, "prompt_tokens": 1343, "finite": true}
+{"key": "T1:patient_03:9|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 2019, "finite": true, "oom": true}
+{"key": "T1:patient_12:19|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Levels decreased but remained within the normal range.", "tokens": 18, "prompt_tokens": 1500, "finite": true}
+{"key": "T1:patient_05:10|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Twice.", "tokens": 11, "prompt_tokens": 1321, "finite": true}
+{"key": "T1:patient_11:11|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Regressive.", "tokens": 12, "prompt_tokens": 1577, "finite": true}
+{"key": "T1:patient_17:4|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: 11.6 g/dL.", "tokens": 18, "prompt_tokens": 1570, "finite": true}
+{"key": "T1:patient_11:6|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1734, "finite": true, "oom": true}
+{"key": "T1:patient_02:6|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1979, "finite": true, "oom": true}
+{"key": "T1:patient_13:8|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is D: First cycle of Actinium-225 labeled PSMA in combination with Lutetium-177 PSMA for tandem radioligand therapy.", "tokens": 41, "prompt_tokens": 1395, "finite": true}
+{"key": "T1:patient_15:13|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Within the normal range.", "tokens": 14, "prompt_tokens": 1224, "finite": true}
+{"key": "T1:patient_07:19|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Mammography and Tomosynthesis < Breast MRI < CT chest and abdomen < Digital Mammography.", "tokens": 30, "prompt_tokens": 1288, "finite": true}
+{"key": "T1:patient_02:17|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1900, "finite": true, "oom": true}
+{"key": "T1:patient_16:0|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Motocross accident.", "tokens": 14, "prompt_tokens": 1629, "finite": true}
+{"key": "T1:patient_07:5|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: Hemoglobin level.", "tokens": 13, "prompt_tokens": 1567, "finite": true}
+{"key": "T1:patient_16:4|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1974, "finite": true, "oom": true}
+{"key": "T1:patient_05:12|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: MRI.", "tokens": 11, "prompt_tokens": 1382, "finite": true}
+{"key": "T1:patient_20:19|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: Unremarkable mucosa in the bulb and descending part of the duodenum.", "tokens": 26, "prompt_tokens": 1358, "finite": true}
+{"key": "T1:patient_12:18|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: Transitioned from normal to high range.", "tokens": 17, "prompt_tokens": 1471, "finite": true}
+{"key": "T1:patient_11:9|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1845, "finite": true, "oom": true}
+{"key": "T1:patient_18:5|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1725, "finite": true, "oom": true}
+{"key": "T1:patient_12:0|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: 1989.", "tokens": 15, "prompt_tokens": 1570, "finite": true}
+{"key": "T1:patient_13:14|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Re-genetic sequencing of a subdiaphragmatic lymph node metastasis.", "tokens": 24, "prompt_tokens": 1324, "finite": true}
+{"key": "T1:patient_05:1|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: 08/11/19.", "tokens": 19, "prompt_tokens": 1566, "finite": true}
+{"key": "T1:patient_17:0|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: 09/24/2021.", "tokens": 21, "prompt_tokens": 1683, "finite": true}
+{"key": "T1:patient_01:6|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1760, "finite": true, "oom": true}
+{"key": "T1:patient_09:14|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1781, "finite": true, "oom": true}
+{"key": "T1:patient_02:13|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Excision of malignant melanoma on the left upper back.", "tokens": 21, "prompt_tokens": 1482, "finite": true}
+{"key": "T1:patient_13:7|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Feb 21.", "tokens": 14, "prompt_tokens": 1371, "finite": true}
+{"key": "T1:patient_04:5|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Chronic cholecystitis.", "tokens": 15, "prompt_tokens": 1343, "finite": true}
+{"key": "T1:patient_14:15|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is B: Potassium level.", "tokens": 13, "prompt_tokens": 1544, "finite": true}
+{"key": "T1:patient_12:11|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Unsuccessful.", "tokens": 12, "prompt_tokens": 1363, "finite": true}
+{"key": "T1:patient_04:19|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is A: Lovenox.", "tokens": 13, "prompt_tokens": 1347, "finite": true}
+{"key": "T1:patient_08:10|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: Esophageal varices with alarm signs.", "tokens": 18, "prompt_tokens": 1392, "finite": true}
+{"key": "T1:patient_18:17|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Normal thyroid function, as indicated by T3 and T4 within reference range.", "tokens": 25, "prompt_tokens": 1364, "finite": true}
+{"key": "T1:patient_14:5|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is E: No acute findings.", "tokens": 13, "prompt_tokens": 1453, "finite": true}
+{"key": "T1:patient_11:17|cut", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 1887, "finite": true, "oom": true}
+{"key": "T1:patient_13:17|cut", "model": "Qwen3.5-9B/float32", "text": "The correct answer is C: Polyneuropathy syndrome of the lower extremities.", "tokens": 20, "prompt_tokens": 1462, "finite": true}
+{"key": "T1:patient_13:10|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13086, "finite": true, "oom": true}
+{"key": "T1:patient_11:10|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13467, "finite": true, "oom": true}
+{"key": "T1:patient_07:14|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 11451, "finite": true, "oom": true}
+{"key": "T1:patient_12:9|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13560, "finite": true, "oom": true}
+{"key": "T1:patient_13:5|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13084, "finite": true, "oom": true}
+{"key": "T1:patient_16:13|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 11451, "finite": true, "oom": true}
+{"key": "T1:patient_08:18|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 10452, "finite": true, "oom": true}
+{"key": "T1:patient_15:12|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 11840, "finite": true, "oom": true}
+{"key": "T1:patient_09:4|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 10824, "finite": true, "oom": true}
+{"key": "T1:patient_09:2|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 10836, "finite": true, "oom": true}
+{"key": "T1:patient_11:8|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13461, "finite": true, "oom": true}
+{"key": "T1:patient_14:3|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 12080, "finite": true, "oom": true}
+{"key": "T1:patient_06:16|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 11664, "finite": true, "oom": true}
+{"key": "T1:patient_06:17|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 11671, "finite": true, "oom": true}
+{"key": "T1:patient_11:2|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13478, "finite": true, "oom": true}
+{"key": "T1:patient_19:13|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13570, "finite": true, "oom": true}
+{"key": "T1:patient_18:18|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 12889, "finite": true, "oom": true}
+{"key": "T1:patient_20:9|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 12507, "finite": true, "oom": true}
+{"key": "T1:patient_19:8|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13531, "finite": true, "oom": true}
+{"key": "T1:patient_02:1|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13119, "finite": true, "oom": true}
+{"key": "T1:patient_13:15|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13124, "finite": true, "oom": true}
+{"key": "T1:patient_17:7|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 11969, "finite": true, "oom": true}
+{"key": "T1:patient_08:5|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 10493, "finite": true, "oom": true}
+{"key": "T1:patient_08:7|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 10490, "finite": true, "oom": true}
+{"key": "T1:patient_18:2|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 12881, "finite": true, "oom": true}
+{"key": "T1:patient_02:10|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13134, "finite": true, "oom": true}
+{"key": "T1:patient_20:0|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 12491, "finite": true, "oom": true}
+{"key": "T1:patient_16:6|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 11439, "finite": true, "oom": true}
+{"key": "T1:patient_16:14|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 11440, "finite": true, "oom": true}
+{"key": "T1:patient_03:7|whole", "model": "Qwen3.5-9B/float32", "text": "", "tokens": 0, "prompt_tokens": 13508, "finite": true, "oom": true}
